@@ -1,0 +1,1 @@
+import{B as o}from"./BlogList-5O8WnnQb.js?v=tour94";import{d as e,o as t,q as r}from"./index-FKYNTR2V.js?v=tour94";const _=e({__name:"blog-view",setup(a){return(s,n)=>(t(),r(o,{"blog-title":""}))}});export{_ as default};

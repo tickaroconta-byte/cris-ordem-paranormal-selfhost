@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.tmp
+*.log
+
+# Dados locais (contas, fichas, segredos) — nunca versionar
+data/
+backups/
+
+# Conteúdo de livros comprados — importar localmente, nunca versionar
+server/livros-texto.json.gz
+server/livros-capas/
+server/livros-thumbs/
+public/img/livros/
+livros-arquivos/
