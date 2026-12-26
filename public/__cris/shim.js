@@ -519,7 +519,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v101'; /* cenas sincronizadas + barras mobile menores */
+  var VERSAO = 'v102'; /* redesign dossie profissional, sem neon/rainbow */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -527,9 +527,9 @@
     el.textContent = 'C.R.I.S. ' + VERSAO;
     el.title = 'Versao do C.R.I.S. carregada nesta sessao';
     el.style.cssText = 'position:fixed;right:.6rem;bottom:.6rem;z-index:99990;pointer-events:none;' +
-      'background:rgba(10,8,20,.72);border:1px solid rgba(163,71,255,.4);color:#cbb8ff;' +
-      'border-radius:999px;padding:.18rem .55rem;font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.8';
-    if (window.innerWidth <= 1023 && document.querySelector('.bottom-nav,.mobile-nav,[class*=bottom-nav]')) el.style.bottom = 'calc(96px + env(safe-area-inset-bottom))';
+      'background:rgba(13,11,9,.88);border:1px solid #2e2a23;color:#a99d88;' +
+      'border-radius:3px;padding:.18rem .5rem;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9';
+    if (window.innerWidth <= 1023) el.style.bottom = 'calc(76px + env(safe-area-inset-bottom))';
     document.body.appendChild(el);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcador);
@@ -2635,7 +2635,7 @@
     '@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}' +
     /* tema v81: filete dos 5 elementos, vidro roxo, alvos de toque */
     'body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:100000;pointer-events:none;background:linear-gradient(90deg,var(--op-sangue),var(--op-energia),var(--op-conhecimento),var(--op-medo),var(--op-morte));opacity:.85}' +
-    '[class*=card i]{border-radius:16px!important;background-image:linear-gradient(180deg,rgba(124,58,237,.07),transparent 55%)!important}' +
+    '[class*=card i]{border-radius:4px!important}' +
     '@media (hover:hover){[class*=card i]{transition:transform .18s,box-shadow .18s,border-color .18s}[class*=card i]:hover{transform:translateY(-2px);border-color:rgba(196,181,253,.55)!important;box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 30px rgba(124,58,237,.22)}}' +
     /* cartão expandido (ritual/poder/item): fundo contínuo, imagem sem caixa — internos sem tema próprio */
     '.card .card-info-image-container,.card .card-image,.card .card-footer,.card-image-full{border-color:transparent!important;box-shadow:none!important;background-image:none!important;border-radius:0!important}' +
@@ -2933,7 +2933,7 @@
     /* paineis e modais da mesa */
     'body.cris-na-mesa .vtt-modal-content{background:linear-gradient(180deg,rgba(28,17,50,.97),rgba(10,9,17,.98))!important;border:1px solid rgba(163,71,255,.42)!important;border-radius:20px!important;box-shadow:0 30px 80px rgba(0,0,0,.7);backdrop-filter:blur(14px)}' +
     'body.cris-na-mesa .vtt-modal-title,body.cris-na-mesa .modal-title{color:#e9d5ff!important;letter-spacing:.03em}' +
-    'body.cris-na-mesa .scene-card,body.cris-na-mesa .token-card,body.cris-na-mesa .card{background:linear-gradient(180deg,rgba(34,20,62,.85),rgba(13,10,22,.92))!important;border:1px solid rgba(163,71,255,.32)!important;border-radius:16px!important}' +
+    'body.cris-na-mesa .scene-card,body.cris-na-mesa .token-card,body.cris-na-mesa .card{border:1px solid #2e2a23!important;border-radius:4px!important}' +
     'body.cris-na-mesa .token-component-active{border-color:#c4b5fd!important;box-shadow:0 0 0 2px rgba(163,71,255,.75),0 0 26px rgba(163,71,255,.65);border-radius:50%}' +
     'body.cris-na-mesa .initial-view-content *{max-width:100%!important;box-sizing:border-box}' +
     'body.cris-na-mesa .initial-view-content{scrollbar-width:thin;scrollbar-color:#7c3aed transparent}' +
@@ -6332,8 +6332,8 @@
     wrap.setAttribute('aria-label', 'Painel do agente');
     /* so o que a navbar nao tem: continuar de onde parou. Sem repetir
      * Meus agentes/Campanhas/Homebrew/Livros/Perfil (ja estao no menu). */
-    wrap.innerHTML = '<div class="cris-painel-card"><h2>🕯 Mesa do agente</h2>' +
-      '<div class="cris-painel-extra" style="color:#cbb8ff">Carregando seu último registro…</div></div>';
+    wrap.innerHTML = '<div class="cris-painel-card"><h2>Mesa do agente</h2>' +
+      '<div class="cris-painel-extra" style="color:#a99d88">Carregando seu último registro…</div></div>';
     if (!inserirAbaixoDoHeader(wrap)) return; /* header ainda nao montou: tenta no proximo tick */
     painelHomeFeito = sessao.uid;
     Promise.all([
@@ -6351,12 +6351,12 @@
       var html = '';
       if (agentes.length) {
         var a = agentes[agentes.length - 1];
-        html += '<div class="cris-atalhos"><a href="/agente/' + esc(a.id) + '">▶ Continuar: ' + esc(a.name || 'agente sem nome') +
+        html += '<div class="cris-atalhos"><a href="/agente/' + esc(a.id) + '">Continuar — ' + esc(a.name || 'agente sem nome') +
           (a.currentPv != null ? ' · PV ' + a.currentPv + '/' + (a.maxPv || '?') : '') + '</a></div>';
       }
       if (camps.length) {
         var c = camps[camps.length - 1];
-        html += '<div class="cris-atalhos" style="margin-top:.45rem"><a href="/campanha/' + esc(c.id) + '">🎲 Última campanha: ' + esc(c.name || 'sem nome') + '</a>' +
+        html += '<div class="cris-atalhos" style="margin-top:.45rem"><a href="/campanha/' + esc(c.id) + '">Última campanha — ' + esc(c.name || 'sem nome') + '</a>' +
           '<a href="/mesa-virtual/' + esc(c.id) + '">Mesa Virtual</a></div>';
       }
       var lista = favs.concat(recentes).slice(0, 6);
@@ -7023,5 +7023,441 @@
     '#cm-modulos-aba .cm-item{flex-wrap:wrap}' +
     '#cm-modulos-aba .cm-item>span{justify-content:flex-start}' +
     '}';
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+(function () {
+  'use strict';
+  var st = document.createElement('style'); st.id = 'cris-v102-css';
+  st.textContent = `/* ===== v102: redesign dossie profissional =====
+   Subtrai a camada neon/glass/pill das versoes anteriores e os residuos
+   do C.R.I.S. antigo. So pele + ocultacao de residuo: nenhuma geometria
+   funcional da mesa (toolbar, barras 67px, lista de cenas 132px, bottom
+   nav 68px, zoom/chat) e alterada. */
+:root{
+  --d-bg:#0d0b09; --d-sup:#15120f; --d-sup2:#1b1813; --d-inset:#0a0908;
+  --d-linha:#2e2a23; --d-linha2:#453d31;
+  --d-txt:#ece5d8; --d-mut:#a99d88; --d-faint:#7d7263;
+  --d-acento:#b08a4f; --d-perigo:#a63d34; --d-ok:#6d7f57;
+  --d-sangue:#b3232f; --d-energia:#7a5aa6; --d-conhecimento:#c9a227;
+  --d-morte:#9aa0a8; --d-medo:#4f8f86;
+  --d-raio:3px; --d-raio-card:4px;
+  --d-serif:Georgia,'Times New Roman',serif;
+  --d-rotulo:'Barlow',Roboto,sans-serif;
+  --d-sans:'Inter',Roboto,system-ui,sans-serif;
+  --color-primary:#b08a4f; --color-secondary:#241c15;
+  --color-smoky-black:#0d0b09; --color-light-black:#1b1813;
+  --color-black:#0a0908; --color-dark-gray:#2e2a23;
+  --color-white:#ece5d8; --color-gray:rgba(236,229,216,.12);
+  --color-off-white:#a99d88; --color-red:#a63d34; --color-green:#6d7f57;
+  --op-sangue:#b3232f; --op-morte:#9aa0a8; --op-energia:#7a5aa6;
+  --op-conhecimento:#c9a227; --op-medo:#4f8f86;
+}
+html body{background:var(--d-bg)!important;background-image:none!important;
+  color:var(--d-txt);font-family:var(--d-sans)}
+html body::before{display:none!important}
+::selection{background:rgba(176,138,79,.4);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--d-inset)}
+::-webkit-scrollbar-thumb{background:#3a342a;border-radius:2px;border:2px solid var(--d-inset)}
+html body h1,html body h2,html body h3{color:var(--d-txt);text-shadow:none!important}
+html body a{color:var(--d-txt)}
+html body a:hover{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{
+  outline:2px solid var(--d-acento)!important;outline-offset:2px;box-shadow:none!important}
+button{transition:background-color .15s,border-color .15s,color .15s}
+button:active{transform:none}
+
+/* --- header / nav / drawer / footer --- */
+html body .header,html body header{background:#100e0b!important;
+  border-bottom:1px solid var(--d-linha);box-shadow:none!important;backdrop-filter:none!important}
+html body .header-line{background:var(--d-linha)!important;background-image:none!important;height:1px!important}
+html body .cris-icon,html body .cris-text{filter:grayscale(1) brightness(1.65) sepia(.32)}
+html body .nav-link{font-family:var(--d-rotulo);font-size:.82rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--d-mut)}
+html body .nav-link:hover,html body .nav-link.link-border{color:var(--d-txt)}
+html body .nav-link.link-border{border-bottom:2px solid var(--d-acento)}
+html body .open-header-button,html body .close-header-button{
+  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important;color:var(--d-txt)}
+html body .cris-drawer-id{background:transparent!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid var(--d-linha)!important;border-radius:0!important;
+  box-shadow:none!important}
+html body .cris-drawer-id img{border:1px solid var(--d-linha);border-radius:var(--d-raio);background:var(--d-sup2)}
+html body .cris-drawer-id small{color:var(--d-mut);text-transform:uppercase;
+  letter-spacing:.1em;font-size:.7rem}
+html body .dropdown-container{background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
+html body .footer-container{background:#100e0b!important;border-top:1px solid var(--d-linha)}
+html body .footer-text{color:var(--d-faint);font-size:.78rem;line-height:1.55}
+/* residuos antigos: promo/social/institucional fora; texto legal fica */
+html body .footer-links-container,html body .footer-links-row,
+html body a[href="https://jamboeditora.com.br"],
+html body .nav-link[href="/__cris/patente"],
+html body .switch-container{display:none!important}
+
+/* --- botoes / inputs / rotulos / abas --- */
+html body .button-primary,html body button.button-primary{
+  background:var(--d-txt)!important;color:#171310!important;border:1px solid var(--d-txt)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+html body .button-primary:hover{background:#fff!important}
+html body .button-secondary,html body .home-button,html body .customize-button,
+html body .new-button,html body .button-naked{
+  background:transparent!important;color:var(--d-txt)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;
+  box-shadow:none!important;font-family:var(--d-rotulo);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase}
+html body .button-secondary:hover,html body .home-button:hover,
+html body .new-button:hover{background:var(--d-sup2)!important}
+html body input,html body select,html body textarea,
+html body .input-primary,html body .text-input{
+  background-color:var(--d-inset)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;box-shadow:none!important}
+html body input:focus,html body select:focus,html body textarea:focus{
+  border-color:var(--d-acento)!important;box-shadow:none!important}
+html body label,html body .label,html body table th{
+  font-family:var(--d-rotulo);letter-spacing:.12em;text-transform:uppercase;color:var(--d-mut)}
+html body .tab,html body .sheet-tab,html body .tab-secondary,html body .source-button{
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);letter-spacing:.08em;text-transform:uppercase}
+html body [class*=badge i],html body [class*=chip i],html body [class*=tag i]{
+  border-radius:2px!important;box-shadow:none!important}
+
+/* --- cards genericos (enumerados, sem [class*=card] amplo) --- */
+html body .card,html body .card-gray,html body .card-black,
+html body .char-status-card-container,html body .settings-container{
+  background-color:var(--d-sup)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .card:hover{transform:none!important;box-shadow:none!important;
+  border-color:var(--d-linha2)!important}
+html body .card .name,html body .homebrew-title,html body .campaign-name{
+  font-family:var(--d-serif);letter-spacing:.02em;color:var(--d-txt)}
+html body .primary-card-button{border-radius:2px!important;box-shadow:none!important;
+  background:transparent!important;border:1px solid var(--d-linha2)!important;color:var(--d-txt)!important;
+  font-family:var(--d-rotulo);letter-spacing:.08em;text-transform:uppercase}
+html body .info-container{background:var(--d-sup)!important;border:1px solid var(--d-linha);
+  border-radius:var(--d-raio)!important;color:var(--d-mut)}
+html body .no-content{font-family:var(--d-serif);color:var(--d-mut)}
+html body .lds-dual-ring:after{border-color:var(--d-acento) transparent var(--d-acento) transparent;border-width:2px}
+html body .toast,html body .toast-wrapper{background:var(--d-sup2)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;box-shadow:none!important}
+html body .not-found-container{border:1px solid var(--d-linha);background:var(--d-sup);
+  border-radius:var(--d-raio-card);max-width:560px;margin:4rem auto;padding:2.5rem}
+html body .not-found-container h1{font-family:var(--d-serif)}
+
+/* --- modais --- */
+html body .modal-container,html body .modal-content,html body [role=dialog]{
+  border-color:var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
+html body .modal-content,html body .vtt-modal-content{
+  background:var(--d-sup)!important;background-image:none!important}
+html body .modal-header,html body .vtt-modal-title{font-family:var(--d-serif);color:var(--d-txt)}
+
+/* --- home: logado sem marketing; deslogado so o essencial --- */
+body:has(#cris-painel-agente) .home-container{display:none!important}
+html body .home-container .content-column-container,
+html body .home-container .catarse-button-container{display:none!important}
+html body .home-container .title{font-family:var(--d-serif);font-weight:600;letter-spacing:.02em}
+html body .home-container .title .underline{border-bottom:2px solid var(--d-acento)}
+html body .home-container .text{font-size:1.02rem;line-height:1.65;color:var(--d-mut);max-width:62ch}
+html body .home-container .text .bold{color:var(--d-txt)}
+html body .home-container .img{border:1px solid var(--d-linha);border-radius:var(--d-raio)}
+html body .cris-painel-agente{max-width:880px;margin:1.5rem auto;padding:0 1rem}
+html body .cris-painel-card{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;
+  box-shadow:none!important;padding:0!important;overflow:hidden}
+html body .cris-painel-card h2{font-family:var(--d-serif);text-transform:uppercase;
+  letter-spacing:.12em;font-size:.95rem;color:var(--d-mut);
+  padding:1rem 1.1rem .7rem;margin:0;border-bottom:1px solid var(--d-linha)}
+html body .cris-painel-extra{padding:.4rem 0 .8rem}
+html body .cris-atalhos{flex-direction:column!important;gap:0!important}
+html body .cris-atalhos a{background:transparent!important;border:0!important;
+  border-top:1px solid var(--d-linha)!important;border-radius:0!important;
+  box-shadow:none!important;padding:.9rem 1.1rem!important;font-weight:600;color:var(--d-txt)!important;
+  min-height:48px;display:flex;align-items:center}
+html body .cris-atalhos a:first-child{border-top:0!important}
+html body .cris-atalhos a:hover{background:var(--d-sup2)!important}
+
+/* --- agentes --- */
+html body .cris-busca-agentes{background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;box-shadow:none!important}
+@media (max-width:1022px){
+  html body .cris-busca-agentes{width:calc(100% - 5.5rem)!important;margin-left:4.2rem!important}
+}
+html body .card.cris-agent-card{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .card.cris-agent-card .name{font-family:var(--d-serif);letter-spacing:.02em}
+html body .card.cris-agent-card .class{color:var(--d-mut)!important;text-transform:uppercase;
+  font-size:.72rem;letter-spacing:.12em;font-family:var(--d-rotulo)}
+html body .cris-card-meta span{background:none!important;border:0!important;padding:0!important;
+  color:var(--d-mut)!important;font-weight:600;border-radius:0!important}
+html body .cris-card-meta span+span::before{content:"· ";color:var(--d-linha2)}
+html body .cris-mini-barra{height:6px!important;border-radius:0!important;
+  background:#26221c!important;border:0!important;box-shadow:none!important}
+html body .cris-mini-barra i{border-radius:0!important;box-shadow:none!important}
+html body .card.cris-agent-card .card-button{background:transparent!important;color:var(--d-txt)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);letter-spacing:.08em;text-transform:uppercase}
+html body .card.cris-agent-card .card-button:hover{background:var(--d-sup2)!important}
+html body #cris-pontos-atributos{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-top:2px solid var(--d-acento)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;box-shadow:none!important}
+html body .stepper-container .title{font-family:var(--d-rotulo);letter-spacing:.12em;
+  text-transform:uppercase;font-size:.8rem;color:var(--d-mut)}
+html body .stepper-container .active .title{color:var(--d-txt);border-bottom:2px solid var(--d-acento)}
+
+/* --- ficha: so chrome, sigilo/medalhao/pericias intocados --- */
+html body .sheet-input{border-bottom:1px solid var(--d-linha)!important}
+html body .sheet-input:focus{border-bottom-color:var(--d-acento)!important}
+html body #cris-exportar-ficha{background:var(--d-sup)!important;color:var(--d-txt)!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio)!important;
+  box-shadow:none!important;white-space:nowrap}
+html body .apps-button,html body .campaign-log-button-mobile{
+  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important}
+
+/* --- perfil --- */
+html body .user-profile-card{background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .user-profile-card .tier-picture{max-height:128px;width:auto}
+html body #cris-delete-account button{background:none!important;border:0!important;
+  color:#c05a64!important;font-size:.85rem;text-decoration:underline;box-shadow:none!important}
+html body .cris-notif-badge{background:var(--d-perigo)!important;border-radius:2px!important;box-shadow:none!important}
+html body #cris-papel-selo{background:transparent!important;border:1px solid var(--d-linha2)!important;
+  color:var(--d-mut)!important;border-radius:2px!important;box-shadow:none!important}
+
+/* --- flutuantes: quadrados, planos, sem cobrir nav --- */
+html body #cris-instalar,html body #cris-share,html body #cris-elemento-btn{
+  background:var(--d-sup)!important;background-image:none!important;color:var(--d-txt)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45)!important;
+  font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+body[data-elemento]::before{display:none!important}
+
+/* --- modal elemento --- */
+html body #cris-elemento-ov{background:rgba(6,5,4,.92)!important;backdrop-filter:none!important}
+html body .ce-card{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .ce-card h2{font-family:var(--d-serif);text-transform:uppercase;letter-spacing:.12em}
+html body .ce-sub{color:var(--d-mut)}
+html body .ce-el{background:var(--d-sup2)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important}
+html body .ce-el small{color:var(--d-mut)}
+html body .ce-el:hover,html body .ce-el:focus-visible{border-color:var(--d-acento)!important}
+html body .ce-modos button,html body .ce-op{background:transparent!important;
+  border:1px solid var(--d-linha)!important;color:var(--d-txt)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important}
+html body .ce-prog{height:4px!important;border-radius:0!important;background:#26221c!important}
+html body .ce-prog i{background:var(--d-acento)!important;background-image:none!important}
+
+/* --- busca global --- */
+html body .cb-caixa{background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:0 24px 64px rgba(0,0,0,.55)!important}
+html body .cb-item{border-radius:0!important;border-bottom:1px solid var(--d-linha)}
+html body .cb-item.sel,html body .cb-item:hover{background:var(--d-sup2)!important}
+html body .cb-tipo{background:none!important;color:var(--d-faint)!important;padding:0!important;
+  text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;border-radius:0!important}
+html body .cb-fav.on{color:var(--d-acento)!important}
+
+/* --- livros --- */
+html body #cris-livros{--cl-bg:#0d0b09;--cl-card:#15120f;--cl-card2:#1b1813;
+  --cl-borda:#2e2a23;--cl-borda-forte:#453d31;--cl-texto:#ece5d8;--cl-suave:#a99d88;
+  --cl-energia:#7a5aa6;--cl-conhecimento:#c9a227;--cl-sangue:#b3232f;
+  --cl-morte:#9aa0a8;--cl-medo:#ece5d8;background:var(--d-bg)!important;background-image:none!important}
+html body #cris-livros::before,html body #cris-livros::after,
+html body .cl-top::after,html body .cl-cabeca::before{display:none!important}
+html body .cl-top{background:var(--d-bg)!important;background-image:none!important;
+  backdrop-filter:none!important;box-shadow:none!important;border-bottom:1px solid var(--d-linha)}
+html body .cl-titulo h1,html body .cl-cabeca h2,html body .cl-grupo h2,
+html body .cl-livro-info b{font-family:var(--d-serif);letter-spacing:.02em}
+html body .cl-titulo h1::before,html body .cl-grupo h2::before{content:none!important}
+html body .cl-chip,html body .cl-btn,html body .cl-pdf,html body .cl-btn-mini{
+  border-radius:var(--d-raio)!important;background:transparent!important;
+  border:1px solid var(--d-linha)!important;box-shadow:none!important;color:var(--d-txt)!important}
+html body .cl-chip.ativo,html body .cl-secoes .cl-chip.ativo{
+  background:var(--d-txt)!important;color:#171310!important;border-color:var(--d-txt)!important;box-shadow:none!important}
+html body .cl-busca{border-radius:var(--d-raio)!important;background:var(--d-inset)!important;
+  border:1px solid var(--d-linha)!important}
+html body .cl-busca:focus{box-shadow:none!important;border-color:var(--d-acento)!important}
+html body .cl-livro{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .cl-livro::before{width:2px!important;background:var(--d-linha2)!important;background-image:none!important}
+html body .cl-livro:hover{box-shadow:none!important;transform:none!important}
+html body .cl-livro:hover img{transform:none!important}
+html body .cl-livro-info .cl-total{display:none!important}
+html body .cl-item{background:transparent!important;background-image:none!important;border:0!important;
+  border-bottom:1px solid var(--d-linha)!important;border-radius:0!important;box-shadow:none!important}
+html body .cl-item:hover{transform:none!important;background:var(--d-sup)!important}
+html body .cl-seta{color:var(--d-mut)!important}
+html body .cl-cabeca{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .cl-grupo h2::after{background:var(--d-linha)!important;background-image:none!important}
+html body .cl-thumb{border-radius:var(--d-raio)!important}
+html body .cl-pb-fab{border-radius:var(--d-raio)!important;background:var(--d-txt)!important;
+  color:#171310!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+html body .cl-pb-painel{background:var(--d-sup)!important;background-image:none!important;
+  border-radius:var(--d-raio-card) var(--d-raio-card) 0 0!important;box-shadow:0 -18px 44px rgba(0,0,0,.5)!important}
+html body .cl-oculto{border-radius:2px!important;background:transparent!important;
+  border:1px solid var(--d-perigo)!important;color:#c05a64!important}
+
+/* --- mesa virtual: pele plana, geometria intocada --- */
+html body .virtual-table-container{background:var(--d-bg)!important;background-image:none!important}
+html body .virtual-table-container .navbar-container{
+  background:var(--d-sup)!important;background-image:none!important;backdrop-filter:none!important;
+  border-color:var(--d-linha)!important;box-shadow:none!important}
+html body .virtual-table-container .navbar-container .button{border-radius:var(--d-raio)!important}
+html body .virtual-table-container .initial-view-content .title{
+  font-family:var(--d-serif);text-shadow:none!important;letter-spacing:.04em}
+html body .virtual-table-container .map-img{border-radius:var(--d-raio-card)!important;
+  box-shadow:0 0 0 1px var(--d-linha),0 18px 44px rgba(0,0,0,.5)!important}
+html body .virtual-table-container .zoom-button-container{
+  background:var(--d-sup)!important;background-image:none!important;backdrop-filter:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+html body .virtual-table-container .zoom-button{border-radius:var(--d-raio)!important;
+  background:var(--d-sup2)!important;background-image:none!important;box-shadow:none!important;color:var(--d-txt)}
+html body .virtual-table-container .token-component{filter:none!important}
+html body .virtual-table-container .token-component .token-img{
+  border:2px solid var(--d-linha2)!important;background:var(--d-sup2)!important;
+  background-image:none!important;box-shadow:0 4px 12px rgba(0,0,0,.55)!important}
+html body .virtual-table-container .token-component-active{
+  border:0!important;box-shadow:none!important}
+html body .virtual-table-container .token-component-active .token-img{
+  border-color:var(--d-acento)!important;box-shadow:0 0 0 2px var(--d-acento),0 4px 12px rgba(0,0,0,.55)!important}
+html body .scene-card,html body .token-card{
+  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .scene-card .card-button,html body .token-card .card-button{
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase}
+html body #cf-tools{background:var(--d-sup)!important;background-image:none!important;
+  backdrop-filter:none!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+html body #cf-tools button{border-radius:var(--d-raio)!important;color:var(--d-mut)}
+html body #cf-tools button span{filter:none!important}
+html body #cf-tools button.cf-ativa{background:var(--d-txt)!important;background-image:none!important;
+  color:#171310!important;box-shadow:none!important}
+html body #cf-painel{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
+html body .cf-painel-topo{background:var(--d-sup)!important;background-image:none!important;backdrop-filter:none!important}
+html body #cf-painel-fechar{border-radius:var(--d-raio-card)!important;border-color:var(--d-linha)!important}
+html body .cf-botoes button,html body .cf-cond button{border-radius:var(--d-raio)!important;
+  background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;color:var(--d-txt)!important;box-shadow:none!important}
+html body .cf-botoes button.cf-ativa,html body .cf-cond button.cf-ativa{
+  background:var(--d-txt)!important;color:#171310!important}
+html body #cf-audio-btn{border-radius:var(--d-raio)!important;background:var(--d-sup)!important;
+  background-image:none!important;border:1px solid var(--d-linha)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45)!important;color:var(--d-txt)!important}
+html body .cf-nome-token{text-shadow:0 1px 2px #000!important}
+html body .cf-sem-ficha-tag{border-radius:2px!important;border-color:var(--d-linha2)!important;color:var(--d-mut)!important}
+
+/* --- chat / dados / modulos --- */
+html body #cris-mesa-btn{border-radius:var(--d-raio)!important;background:var(--d-sup)!important;
+  background-image:none!important;border:1px solid var(--d-linha2)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45)!important;color:var(--d-txt)!important;
+  font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase}
+html body #cris-mesa-painel{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
+html body .cm-abas button{border-radius:var(--d-raio)!important;background:transparent!important;
+  border:1px solid var(--d-linha)!important;color:var(--d-mut)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);letter-spacing:.08em;text-transform:uppercase}
+html body .cm-abas button.ativa,html body .cm-abas button[aria-selected="true"]{
+  background:var(--d-txt)!important;color:#171310!important;border-color:var(--d-txt)!important}
+html body .cm-dados button,html body .cm-grid2 button,html body .cm-wide,
+html body .cm-item button,html body .cm-campo{border-radius:var(--d-raio)!important;box-shadow:none!important}
+html body .cm-grid2 button.ativa{background:var(--d-txt)!important;background-image:none!important;color:#171310!important}
+html body .cm-resultado{background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-acento)!important;border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .cm-msg{border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .cm-minha{background:var(--d-sup2)!important;background-image:none!important;
+  border-left:2px solid var(--d-acento)!important}
+html body .cm-rolagem{background:var(--d-sup2)!important}
+html body .cm-avatar{box-shadow:none!important}
+html body .cm-el-badge,html body .cm-tag{border-radius:2px!important;background:transparent!important;
+  border:1px solid var(--d-linha2)!important;color:var(--d-mut)!important;box-shadow:none!important}
+html body .cm-balao-caixa{background:var(--d-sup)!important;background-image:none!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.5)!important}
+html body .cm-skin{border-radius:var(--d-raio-card)!important}
+html body .cm-skin.ativa{box-shadow:0 0 0 2px var(--d-acento)!important}
+html body #cris-dado-overlay{background:rgba(6,5,4,.35)!important;background-image:none!important}
+html body .cm-dado-legenda{border-radius:var(--d-raio)!important}
+html body #cris-mesa-toast{border-radius:var(--d-raio)!important;background:var(--d-sup2)!important;
+  border:1px solid var(--d-linha2)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+html body #cm-modulos-aba{background:var(--d-bg)!important;background-image:none!important}
+html body .cm-mod-topo{background:var(--d-sup)!important;background-image:none!important;
+  backdrop-filter:none!important;border-bottom:1px solid var(--d-linha)}
+html body .cm-mod-topo::before{display:none!important}
+html body .cm-mod-fechar{border-radius:var(--d-raio-card)!important}
+html body .cm-mod-busca{border-radius:var(--d-raio)!important;background:var(--d-inset)!important;
+  border:1px solid var(--d-linha)!important}
+html body .cm-mod-busca:focus{box-shadow:none!important;border-color:var(--d-acento)!important}
+html body .cm-mod-cat{border-radius:var(--d-raio)!important;background:transparent!important;
+  border:1px solid var(--d-linha)!important;color:var(--d-mut)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase}
+html body .cm-mod-cat.ativa{background:var(--d-txt)!important;background-image:none!important;
+  color:#171310!important;border-color:var(--d-txt)!important;box-shadow:none!important}
+html body .cm-sec-cat{border-radius:2px!important;background:transparent!important;
+  border:1px solid var(--d-linha2)!important;color:var(--d-mut)!important}
+html body .cm-sec{background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .cm-sec[open]{border-color:var(--d-linha2)!important;box-shadow:none!important}
+html body .cm-item{border-radius:var(--d-raio-card)!important}
+html body .cm-tray,html body .cm-ini,html body .cm-mundi{border-radius:var(--d-raio-card)!important;box-shadow:none!important}
+html body .cm-hotbar button{background:var(--d-sup2)!important;background-image:none!important;
+  border-radius:var(--d-raio)!important}
+
+/* --- skeleton / loading --- */
+html body .cris-skeleton{background:var(--d-sup)!important;border:1px solid var(--d-linha);
+  border-radius:var(--d-raio-card)!important}
+html body #cris-mesa-loading{background:var(--d-bg)!important;background-image:none!important}
+html body #cris-offline{background:var(--d-sup2)!important;border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;box-shadow:none!important}
+
+/* refinamentos pos-screenshot v102 */
+@media (max-width:1022px){
+  html body .cris-painel-card h2{padding-left:4.4rem}
+}
+html body .cris-atalhos a{font-size:1rem}
+html body .footer-text{border-top:1px solid var(--d-linha);padding-top:1rem}
+html body .card.cris-agent-card .card-button,html body .card.cris-agent-card button.card-button{
+  background:transparent!important;color:var(--d-txt)!important}
+html body .card.cris-agent-card .card-button:hover{background:var(--d-sup2)!important}
+html body .cl-busca input{color:var(--d-txt)!important}
+html body .cl-busca input::placeholder{color:var(--d-faint)}
+html body #cf-tools button.cf-ativa,html body #cf-tools button.cf-ativa span{color:#171310!important}
+html body .virtual-table-container .navbar-container{background:#100e0b!important}
+html body .virtual-table-container .zoom-button-container,
+html body .virtual-table-container .zoom-button{background:var(--d-sup)!important;color:var(--d-txt)!important}
+html body #cris-mesa-btn{background:var(--d-sup)!important}
+html body .cf-status{box-shadow:0 4px 12px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
+html body .virtual-table-container .logo,html body .virtual-table-container img[src*="cris-icon"]{
+  filter:grayscale(1) brightness(1.65) sepia(.32)}
+
+html body .cm-sec>summary{color:var(--d-txt)!important}
+html body .cm-sec>summary::after{color:var(--d-mut)!important}
+html body .cm-sec{border-left:1px solid var(--d-linha)!important}
+html body .cm-item{background:var(--d-sup2)!important;border:1px solid var(--d-linha)!important;color:var(--d-txt)}
+html body .cm-mod-fechar{background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;color:var(--d-txt)!important}
+html body .cm-mod-topo p,html body .cm-mod-sub{color:var(--d-mut)!important}
+html body .cris-fav-mod{color:var(--d-acento)!important}
+html body img.cris-img-quebrada{background:var(--d-sup2)!important;background-image:none!important;
+  filter:grayscale(1) brightness(1.4) sepia(.3)}
+html body .cm-sec svg{color:var(--d-mut)}
+
+html body .cm-sec[data-cat]{border-left:1px solid var(--d-linha)!important}
+html body .cm-mod-topo p,html body .cm-mod-topo small,html body #cm-modulos-aba .cm-mod-contagem{
+  color:var(--d-mut)!important}
+html body .cm-item button{background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;color:var(--d-txt)!important}
+html body .cm-mod-cat.cm-ativa{background:var(--d-txt)!important;background-image:none!important;color:#171310!important;border-color:var(--d-txt)!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+`;
   (document.head || document.documentElement).appendChild(st);
 })();

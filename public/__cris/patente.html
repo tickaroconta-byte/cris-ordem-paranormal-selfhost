@@ -8,12 +8,12 @@
 <link rel="stylesheet" href="/fonts/google.css">
 <style>
   :root {
-    --bg: #121212;
-    --card: #1B1B1B;
-    --line: rgba(255, 255, 255, .1);
-    --text: #fff;
-    --muted: rgba(255, 255, 255, .6);
-    --accent: #A347FF;
+    --bg: #0d0b09;
+    --card: #15120f;
+    --line: #2e2a23;
+    --text: #ece5d8;
+    --muted: #a99d88;
+    --accent: #b08a4f;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Roboto, system-ui, -apple-system, sans-serif; }
@@ -26,9 +26,9 @@
   p { margin: 0 0 14px; line-height: 1.65; color: var(--muted); }
   p strong, p b { color: #fff; font-weight: 500; }
   .lead { max-width: 760px; }
-  .badge { display: inline-block; margin-top: 14px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #BFB200; }
+  .badge { display: inline-block; margin-top: 14px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #BFB200; }
   .tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
-  .tier { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
+  .tier { position: relative; border: 1px solid var(--line); border-radius: 4px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
   .tier img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: center 18%; }
   .tier .info { padding: 10px 12px 13px; }
   .tier .n { font-size: 10px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
@@ -36,7 +36,7 @@
   .tier .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
   .tier .me { position: absolute; top: 8px; right: 8px; background: var(--accent); color: #fff; font-size: 9px; letter-spacing: .12em; padding: 3px 7px; border-radius: 99px; text-transform: uppercase; }
   .tier.zero { justify-content: center; min-height: 190px; }
-  .benefits { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+  .benefits { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--card); }
   .benefits div { display: flex; gap: 12px; align-items: baseline; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
   .benefits div:last-child { border-bottom: 0; }
   .benefits .k { flex: 0 0 74px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }

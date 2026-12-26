@@ -18,7 +18,7 @@ function page({ title, body, script = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <link rel="icon" href="/assets/cris-icon-CsAI_VB6.png">
-<link rel="preload" as="script" href="/__cris/shim.js?v=101">
+<link rel="preload" as="script" href="/__cris/shim.js?v=102">
 <link rel="preload" as="script" href="/__cris/fs-client.js?v=94">
 <link rel="modulepreload" href="/assets/index-FKYNTR2V.js?v=tour94">
 <link rel="preload" as="style" href="/assets/index-JsIibfMf.css">
@@ -26,34 +26,33 @@ function page({ title, body, script = '' }) {
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: #0f0b16; color: #fff3ff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .card { width: min(460px, 92vw); background: linear-gradient(180deg,#1d1330,#120c1e); border: 1px solid #4c2a86; border-radius: 18px; padding: 0 28px 28px; overflow:hidden; box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 44px rgba(124,58,237,.22); }
-  .filete { height:4px; margin:0 -28px 22px; background:linear-gradient(90deg,#c81e3a,#a347ff,#e8b93c,#2dd4bf,#8b93a7); }
-  .logo { display:block; width:74px; height:74px; object-fit:contain; margin:0 auto 8px; filter:drop-shadow(0 8px 22px rgba(163,71,255,.55)); }
+    background: #0d0b09; color: #ece5d8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { width: min(460px, 92vw); background: #15120f; border: 1px solid #2e2a23; border-radius: 4px; padding: 28px; overflow:hidden; box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+  .logo { display:block; width:74px; height:74px; object-fit:contain; margin:0 auto 8px; filter:grayscale(1) brightness(1.65) sepia(.32); }
   h1 { text-align:center; font-family:Georgia,serif; letter-spacing:.06em; text-transform:uppercase; }
   p.sub { text-align:center; }
-  h1 { font-size: 1.35rem; margin: 0 0 6px; color: #c69cff; letter-spacing: .02em; }
-  p.sub { margin: 0 0 18px; font-size: .85rem; color: #b9a8d0; }
-  label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #b59be0; margin: 14px 0 6px; }
-  input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #3a2b52; background: #0f0b16; color: #fff; font-size: .95rem; }
-  input:focus { outline: 2px solid #a347ff; outline-offset: 1px; }
-  button { cursor: pointer; border: 0; border-radius: 8px; padding: 11px 14px; font-size: .92rem; font-weight: 600; }
-  .primary { width: 100%; margin-top: 18px; background: #a347ff; color: #fff; }
-  .primary:hover { background: #b566ff; }
-  .ghost { width: 100%; margin-top: 10px; background: #2a1f3a; color: #e8d9ff; }
-  .ghost:hover { background: #38294d; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; color: #ece5d8; letter-spacing: .02em; }
+  p.sub { margin: 0 0 18px; font-size: .85rem; color: #a99d88; }
+  label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: #a99d88; margin: 14px 0 6px; }
+  input { width: 100%; padding: 10px 12px; border-radius: 3px; border: 1px solid #2e2a23; background: #0a0908; color: #ece5d8; font-size: .95rem; }
+  input:focus { outline: 2px solid #b08a4f; outline-offset: 1px; }
+  button { cursor: pointer; border: 0; border-radius: 3px; padding: 11px 14px; font-size: .92rem; font-weight: 600; }
+  .primary { width: 100%; margin-top: 18px; background: #ece5d8; color: #171310; text-transform: uppercase; letter-spacing: .06em; }
+  .primary:hover { background: #fff; }
+  .ghost { width: 100%; margin-top: 10px; background: transparent; border: 1px solid #453d31; color: #ece5d8; }
+  .ghost:hover { background: #1b1813; }
   .accounts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
-  .account { display: flex; align-items: center; gap: 10px; background: #21172e; border: 1px solid #3a2b52; border-radius: 10px;
+  .account { display: flex; align-items: center; gap: 10px; background: #1b1813; border: 1px solid #2e2a23; border-radius: 3px;
     padding: 9px 12px; text-align: left; color: inherit; width: 100%; }
-  .account:hover { border-color: #a347ff; }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #2a1450; border:2px solid #a347ff; display: grid; place-items: center; font-weight: 700; object-fit: contain; flex:0 0 auto; }
-  .account[aria-pressed="true"] { border-color:#c4b5fd; background:#2a1450; box-shadow:0 0 0 1px #7c3aed; }
-  .error { border:1px solid #c81e3a; background:rgba(200,30,58,.14); border-radius:10px; padding:10px 12px; }
+  .account:hover { border-color: #b08a4f; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #1b1813; border:1px solid #453d31; display: grid; place-items: center; font-weight: 700; object-fit: contain; flex:0 0 auto; }
+  .account[aria-pressed="true"] { border-color:#b08a4f; background:#1b1813; box-shadow:0 0 0 1px #b08a4f; }
+  .error { border:1px solid #a63d34; background:rgba(166,61,52,.14); border-radius:3px; padding:10px 12px; }
   .error:empty { display:none; } .ok { text-align:center; }
-  .account small { display: block; color: #b9a8d0; font-weight: 400; }
-  .account-count { margin: 6px 0 0; font-size: .72rem; color: #8d7aa8; }
+  .account small { display: block; color: #a99d88; font-weight: 400; }
+  .account-count { margin: 6px 0 0; font-size: .72rem; color: #7d7263; }
   #acc-search { margin-bottom: 10px; }
-  .divider { margin: 18px 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #7e6a9b; }
+  .divider { margin: 18px 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #7d7263; }
   .error { margin-top: 12px; color: #ff8f8f; font-size: .85rem; min-height: 1.1em; }
   .ok { margin-top: 12px; color: #8fffb0; font-size: .9rem; }
 </style>
@@ -70,7 +69,6 @@ function page({ title, body, script = '' }) {
 export function renderLoginPage(req, res, url) {
   const google = !!config.googleClientId;
   const body = `
-  <div class="filete"></div>
   <img class="logo" src="/icon-192.png" alt="">
   <h1>C.R.I.S.</h1>
   <p class="sub">Central de Registro e Investigação Sobrenatural<br>Entre com sua conta de agente da Ordem.</p>
@@ -83,12 +81,12 @@ export function renderLoginPage(req, res, url) {
   ${google ? `<button class="ghost" id="google">Entrar com Google</button><div class="divider">ou</div>` : ''}
   <form id="form">
     <label for="email">E-mail</label>
-    <input id="email" type="email" autocomplete="email" placeholder="agente@ordem.com (ou toque numa conta acima)">
+    <input id="email" type="email" autocomplete="email" placeholder="agente@ordem.com">
     <label for="name">Nome do agente</label>
     <input id="name" type="text" maxlength="60" placeholder="Opcional">
     <label for="password">Senha da conta</label>
     <div style="display:flex;gap:8px;align-items:stretch">
-      <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha (mín. 4 caracteres)" style="flex:1 1 auto;min-width:0;width:auto">
+      <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" style="flex:1 1 auto;min-width:0;width:auto">
       <button type="button" id="toggle-password" class="ghost" style="white-space:nowrap;flex:0 0 auto;width:auto;padding:11px 16px">Mostrar</button>
     </div>
     <p class="account-count">Primeira vez nesta conta? A senha digitada vira a senha dela. Depois, só entra com ela.</p>
