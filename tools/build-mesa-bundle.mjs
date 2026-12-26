@@ -14,7 +14,7 @@ try { esbuild = await import('esbuild'); }
 catch { esbuild = await import(process.env.ESBUILD_PATH || '/tmp/mesa76/node_modules/esbuild/lib/main.js'); }
 
 const STUB = (nome) => `
-import {d as defineComponent, r as ref, a as h} from "./index-FKYNTR2V.js?v=474567b0";
+import {d as defineComponent, r as ref, l as h} from "./index-FKYNTR2V.js?v=474567b0";
 export default defineComponent({inheritAttrs:false,setup(props,ctx){
   const comp=ref(null);
   import("/assets/mesa-paineis76.js?v=mesa76").then(m=>{comp.value=m.${nome};}).catch(()=>{});
@@ -22,7 +22,7 @@ export default defineComponent({inheritAttrs:false,setup(props,ctx){
     :h("div",{class:"cris-lazy-loading",style:"padding:1rem;color:#cbb8ff"},"Carregando…");
 }});`;
 const STUB_TOAST = `
-import {d as defineComponent, r as ref, a as h} from "./index-FKYNTR2V.js?v=474567b0";
+import {d as defineComponent, r as ref, l as h} from "./index-FKYNTR2V.js?v=474567b0";
 function lazy(nome){return defineComponent({inheritAttrs:false,setup(props,ctx){
   const comp=ref(null);
   import("/assets/mesa-paineis76.js?v=mesa76").then(m=>{comp.value=m[nome];}).catch(()=>{});

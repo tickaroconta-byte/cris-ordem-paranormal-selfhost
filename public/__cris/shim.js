@@ -519,7 +519,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v100'; /* placeholder: coordenador bumpa junto do deploy */
+  var VERSAO = 'v101'; /* cenas sincronizadas + barras mobile menores */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -2692,6 +2692,10 @@
       var inicial = document.querySelector('.initial-view-container,.no-scene-container');
       var mapa = document.querySelector('.map-img');
       if (semAcesso || pronto) { esconder(); return; }
+      /* v101: reentrar na mesa (SPA/resize) podia nao redisparar o fit e o
+         overlay ficava preso pra sempre; mapa+tokens na tela = libera */
+      if (mapa && document.querySelector('.token-component') &&
+          Date.now() - inicio > 6000) { esconder(); return; }
       /* tela inicial/sem cena (sem mapa): espera estabilizar 1,2s e libera */
       if (inicial && !mapa) {
         if (!semMapaDesde) semMapaDesde = Date.now();
@@ -6899,34 +6903,90 @@
     'body.cris-na-mesa:has(.modal-container) #cf-painel,' +
     'body.cris-na-mesa:has(.modal-container) #cf-audio-btn,' +
     'body.cris-na-mesa:has(.modal-container) .zoom-button-container,' +
+    'body.cris-na-mesa:has(.modal-container) #cris-mesa-painel,' +
     'body.cris-na-mesa:has(.modal-container) #cris-mesa-btn,' +
     'body.cris-na-mesa:has(.vtt-modal-container) #cf-tools,' +
     'body.cris-na-mesa:has(.vtt-modal-container) .zoom-button-container,' +
+    'body.cris-na-mesa:has(.vtt-modal-container) #cris-mesa-painel,' +
     'body.cris-na-mesa:has(.vtt-modal-container) #cris-mesa-btn,' +
     'body.cris-na-mesa:has(.sheet-modal-container) #cf-tools,' +
     'body.cris-na-mesa:has(.sheet-modal-container) .zoom-button-container,' +
+    'body.cris-na-mesa:has(.sheet-modal-container) #cris-mesa-painel,' +
     'body.cris-na-mesa:has(.sheet-modal-container) #cris-mesa-btn,' +
     'body.cris-na-mesa:has(.master-screen-modal-container) #cf-tools,' +
     'body.cris-na-mesa:has(.master-screen-modal-container) .zoom-button-container,' +
+    'body.cris-na-mesa:has(.master-screen-modal-container) #cris-mesa-painel,' +
     'body.cris-na-mesa:has(.master-screen-modal-container) #cris-mesa-btn' +
     '{display:none!important}' +
     /* painel acima de qualquer overlay restante, lista rolavel ate o fim */
     'body.cris-na-mesa .modal-container{z-index:99997!important}' +
+    /* v101: ficha do agente acima de trilho/chat/dados; toque nos botoes
+       da navbar/cards sem atraso nem cancelamento por gesto do mapa */
+    'body.cris-na-mesa .sheet-modal-container{z-index:99997!important}' +
+    'body.cris-na-mesa .navbar-container .button,body.cris-na-mesa .card-container{touch-action:manipulation;cursor:pointer}' +
     '@media (max-width:1023px){body.cris-na-mesa .modal-container{height:calc(100dvh - 68px - env(safe-area-inset-bottom))!important}' +
+    'body.cris-na-mesa .sheet-modal-container{height:calc(100dvh - 68px - env(safe-area-inset-bottom))!important;width:100%!important;max-width:100%!important}' +
     'body.cris-na-mesa .scene-card{cursor:pointer;touch-action:manipulation}' +
-    'body.cris-na-mesa .scene-card .card-button{min-height:44px}}';
+    'body.cris-na-mesa .scene-card .card-button{min-height:44px}' +
+    /* v101: lista flex encolhia os cards (flex-shrink) e os textos se
+       sobrepunham ao rolar; card nao encolhe e a lista rola de verdade */
+    'body.cris-na-mesa .modal-list-container{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding:4px 2px 18px;box-sizing:border-box}' +
+    'body.cris-na-mesa .scene-card{flex:0 0 auto!important;box-sizing:border-box;min-height:132px;overflow:hidden}' +
+    'body.cris-na-mesa .scene-card .card-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}';
   (document.head || document.documentElement).appendChild(st);
 
+  /* v101: EXIBIR/tocar numa cena troca mestre E jogadores juntos.
+   * Causa do video 26/12: o bundle so gravava currentPlayersCena no
+   * EXIBIR (a vista do mestre usa currentCena) e o toast antigo saia
+   * sem confirmar nada. O bundle agora grava os dois campos numa
+   * escrita so; aqui o shim so CONFIRMA relendo o vtt antes de fechar
+   * o painel e anunciar — toast nunca mente. */
+  var confirmandoCena = false;
   document.addEventListener('click', function (ev) {
-    var btn = ev.target && ev.target.closest ? ev.target.closest('.scene-card .card-button') : null;
-    if (!btn) return;
-    var exibindo = /EXIBIR/.test(btn.textContent || '');
-    setTimeout(function () {
-      var fechar = document.querySelector('.modal-container .modal-header button');
-      if (fechar) fechar.click();
-      if (window.__crisToast) window.__crisToast(exibindo ? 'Cena exibida para os jogadores' : 'Cena escondida dos jogadores');
-    }, 450);
-  }, true); /* captura: handler Vue do botao usa .stop */
+    var card = ev.target && ev.target.closest ? ev.target.closest('.scene-card') : null;
+    if (!card) return;
+    var btn = ev.target.closest('.card-button');
+    if (!btn && ev.target.closest('button')) return; /* editar cena */
+    var m = location.pathname.match(/^\/mesa-virtual\/([^/]+)/);
+    if (!m || confirmandoCena) return;
+    var parando = !!(btn && /PARAR/.test(btn.textContent || ''));
+    var nome = ((card.querySelector('.card-name') || {}).textContent || '').trim();
+    var campanhaId = decodeURIComponent(m[1]);
+    confirmandoCena = true;
+    var tentativas = 0;
+    var conferir = function () {
+      fetch('/api/fs/get', { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: 'vtt/' + campanhaId }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var vtt = d && d.doc && d.doc.data;
+          var cena = vtt && (vtt.cenas || []).find(function (c) {
+            return String(c.name || '').trim() === nome;
+          });
+          var ok = !!(vtt && cena && (parando
+            ? vtt.currentPlayersCena === ''
+            : vtt.currentCena === cena.id && vtt.currentPlayersCena === cena.id));
+          if (ok) {
+            confirmandoCena = false;
+            var fechar = document.querySelector('.modal-container .modal-header button');
+            if (fechar) fechar.click();
+            if (window.__crisToast) window.__crisToast(parando
+              ? 'Cena escondida dos jogadores'
+              : 'Cena exibida para os jogadores: ' + nome);
+          } else if (++tentativas <= 8) setTimeout(conferir, 350);
+          else {
+            confirmandoCena = false;
+            if (window.__crisToast) window.__crisToast('Não consegui confirmar a troca de cena — tenta de novo');
+          }
+        })
+        .catch(function () {
+          if (++tentativas <= 8) setTimeout(conferir, 350);
+          else confirmandoCena = false;
+        });
+    };
+    setTimeout(conferir, 450);
+  }, true);
 })();
 
 /* ===== v97 (modulos87): cards de Modulos sem texto cortado/sobreposto =====

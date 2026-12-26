@@ -4,7 +4,7 @@
 // força reload da página; a versão nova entra no próximo carregamento/
 // navegação. Bump da versão abaixo a cada deploy que mexer neste arquivo
 // ou nos assets mutáveis, p/ purgar o cache velho de uma vez.
-const C = 'cris-v21';
+const C = 'cris-v22';
 // assets que mudam no lugar (sem hash no nome): rede primeiro, cache só
 // como reserva offline. Cache-first aqui prendia a mesa na versão velha.
 const MUTAVEL = /\/assets\/(index-[^/]+|[^/]*bundle76|mesa-paineis76|mesa76\.css)|\/(sw\.js|manifest\.webmanifest)$/;

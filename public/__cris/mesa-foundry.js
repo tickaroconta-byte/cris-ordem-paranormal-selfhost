@@ -134,17 +134,17 @@
     /* mobile padrão (não expandido): cartão estreito medalhão+barra+número,
        sem rótulo VIDA/SANIDADE/ESFORÇO nem Temp. — tap expande o completo.
        Desktop não usa .cf-movel e fica idêntico. */
-    '.cf-status.cf-movel{padding:calc(4px*var(--cf-k)) calc(6px*var(--cf-k)) calc(5px*var(--cf-k)) calc(13px*var(--cf-k));border-radius:calc(9px*var(--cf-k));background:rgba(5,5,8,.9)}' +
-    '.cf-movel .cf-nome-token{font-size:calc(11px*var(--cf-k));line-height:1.1}' +
+    '.cf-status.cf-movel{padding:calc(3px*var(--cf-k)) calc(5px*var(--cf-k)) calc(4px*var(--cf-k)) calc(11px*var(--cf-k));border-radius:calc(8px*var(--cf-k));background:rgba(5,5,8,.9)}' +
+    '.cf-movel .cf-nome-token{font-size:calc(10.5px*var(--cf-k));line-height:1.05}' +
     '.cf-movel .cf-cond-badges{gap:calc(2px*var(--cf-k));margin:calc(2px*var(--cf-k)) 0 0}' +
     '.cf-movel .cf-cond-badges span{width:calc(15px*var(--cf-k));height:calc(15px*var(--cf-k))}' +
     '.cf-movel .cf-cond-badges svg{width:calc(9.5px*var(--cf-k));height:calc(9.5px*var(--cf-k))}' +
-    '.cf-movel .cf-barra-linha.cf-mini-linha{margin-top:calc(3px*var(--cf-k))}' +
-    '.cf-movel .cf-mini-linha .cf-medalhao{left:calc(-11px*var(--cf-k));width:calc(23px*var(--cf-k));height:calc(23px*var(--cf-k));border-width:calc(1.5px*var(--cf-k))}' +
+    '.cf-movel .cf-barra-linha.cf-mini-linha{margin-top:calc(2px*var(--cf-k))}' +
+    '.cf-movel .cf-mini-linha .cf-medalhao{left:calc(-10px*var(--cf-k));width:calc(20px*var(--cf-k));height:calc(20px*var(--cf-k));border-width:calc(1.5px*var(--cf-k))}' +
     '.cf-movel .cf-mini-linha .cf-medalhao::after{inset:calc(-3px*var(--cf-k))}' +
-    '.cf-movel .cf-mini-linha .cf-medalhao svg{width:calc(14px*var(--cf-k));height:calc(14px*var(--cf-k))}' +
-    '.cf-movel .cf-mini-linha .cf-barra{height:calc(15px*var(--cf-k));margin-left:calc(7px*var(--cf-k))}' +
-    '.cf-movel .cf-mini-linha .cf-barra b{justify-content:center;gap:calc(4px*var(--cf-k));padding:0 calc(4px*var(--cf-k)) 0 calc(8px*var(--cf-k));font-size:calc(10.5px*var(--cf-k))}' +
+    '.cf-movel .cf-mini-linha .cf-medalhao svg{width:calc(12px*var(--cf-k));height:calc(12px*var(--cf-k))}' +
+    '.cf-movel .cf-mini-linha .cf-barra{height:calc(13px*var(--cf-k));margin-left:calc(6px*var(--cf-k))}' +
+    '.cf-movel .cf-mini-linha .cf-barra b{justify-content:center;gap:calc(3px*var(--cf-k));padding:0 calc(3px*var(--cf-k)) 0 calc(7px*var(--cf-k));font-size:calc(10px*var(--cf-k))}' +
     '.cf-movel .cf-barra-temp-mini{margin-left:0;font-size:calc(8px*var(--cf-k));color:#d8b4fe}' +
     '.cf-status.cf-sem-ficha{border-style:dashed;border-color:rgba(216,180,254,.4)}' +
     '.cf-status.cf-sem-ficha .cf-medalhao{filter:saturate(.45) brightness(.82)}' +
@@ -493,13 +493,15 @@
          Desktop mantém 176/216 e os mesmos alvos de sempre. */
       var movel = window.innerWidth <= 1023;
       var movelCompacto = movel && !expandido;
-      var alvoTela = expandido ? (movel ? 0.98 : 1.12) : (movel ? 0.78 : 1);
+      /* v101: mobile padrao bem menor (96x0,70=67px de tela, era 98px
+         cobrindo mapa/vizinhos no zoom 10% do video); expandido 156px */
+      var alvoTela = expandido ? (movel ? 0.82 : 1.12) : (movel ? 0.7 : 1);
       /* piso menor no mobile compacto: com zoom alto o cartão continua
-         ~98px de tela em vez de crescer junto com o mapa */
+         ~67px de tela em vez de crescer junto com o mapa */
       var k = Math.max(movelCompacto ? 0.3 : 0.58, Math.min(5.2, alvoTela / Math.max(zoom, 0.17)));
       el.style.setProperty('--cf-k', k.toFixed(2));
-      var largura = (expandido ? 216 : (movelCompacto ? 126 : 176)) * k;
-      var alturaEst = ((expandido ? 168 : (movelCompacto ? 78 : 104)) +
+      var largura = (expandido ? (movel ? 190 : 216) : (movelCompacto ? 96 : 176)) * k;
+      var alturaEst = ((expandido ? 168 : (movelCompacto ? 64 : 104)) +
         (movelCompacto && meta.condicoes && meta.condicoes.length ? 18 : 0)) * k;
       var mapaW = img.offsetWidth || largura, mapaH = img.offsetHeight || 0;
       /* ABAIXO do token, sobrepondo só a borda inferior do disco: rosto
@@ -623,7 +625,7 @@
       placementsMovel.sort(function (a, b) { return (a.top - b.top) || (a.left - b.left); });
       var colocados = [];
       placementsMovel.forEach(function (p) {
-        for (var tent = 0; tent < 4; tent++) {
+        for (var tent = 0; tent < 8; tent++) {
           var conflito = null;
           for (var i = 0; i < colocados.length; i++)
             if (sobrepoe(p.left, p.top, p.w, p.h, colocados[i])) { conflito = colocados[i]; break; }
@@ -640,7 +642,7 @@
             continue;
           }
           var ox = Math.min(p.left + p.w, conflito.left + conflito.w) - Math.max(p.left, conflito.left);
-          if (ox <= 22) {
+          if (ox <= 64) {
             var dx = ((p.left + p.w / 2) >= (conflito.left + conflito.w / 2) ? 1 : -1) * (ox + 3);
             if (p.left + dx >= 6 && p.left + dx + p.w <= window.innerWidth - 6) {
               p.left += dx; p.dx += dx; continue;
@@ -648,7 +650,7 @@
           }
           var novoTop = p.posicao === 'acima' ? conflito.top - p.h - 4 : conflito.top + conflito.h + 4;
           if (novoTop < 6 || novoTop + p.h > window.innerHeight - 76 ||
-              Math.abs(p.dy + novoTop - p.top) > p.h * 1.4) break;
+              Math.abs(p.dy + novoTop - p.top) > p.h * 2.4) break;
           p.dy += novoTop - p.top; p.top = novoTop;
         }
         if (p.dx) p.el.style.left = (p.centroX + p.dx / p.zoom) + 'px';
