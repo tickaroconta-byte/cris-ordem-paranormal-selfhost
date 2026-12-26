@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   var SKINS = {
-    cris:         { label: 'C.R.I.S.',     img: '/img/skins/energia-skin-dice-icon.webp',     cor: '#a347ff', fundo1: '#7c3aed', fundo2: '#1e0a3d', texto: '#ffffff', borda: '#c4b5fd', brilho: 'rgba(167,71,255,.55)' },
-    sangue:       { label: 'Sangue',       img: '/img/skins/sangue-skin-dice-icon.webp',      cor: '#c81e3a', fundo1: '#8f0018', fundo2: '#26000a', texto: '#ffe3e3', borda: '#ff2a3c', brilho: 'rgba(200,30,58,.55)' },
-    morte:        { label: 'Morte',        img: '/img/skins/morte-skin-dice-icon.webp',       cor: '#8e8e8e', fundo1: '#2b2b30', fundo2: '#050506', texto: '#f2f2f2', borda: '#9a9aa2', brilho: 'rgba(180,180,190,.4)' },
-    energia:      { label: 'Energia',      img: '/img/skins/energia-skin-dice-icon.webp',     cor: '#7F1ECC', fundo1: '#a347ff', fundo2: '#2a0050', texto: '#ffffff', borda: '#e0aaff', brilho: 'rgba(163,71,255,.6)' },
-    conhecimento: { label: 'Conhecimento', img: '/img/skins/conhecimento-skin-dice-icon.webp',cor: '#E4B303', fundo1: '#c99302', fundo2: '#3d2a00', texto: '#fff7d6', borda: '#ffe066', brilho: 'rgba(228,179,3,.5)' },
-    medo:         { label: 'Medo',         img: '/img/skins/medo-skin-dice-icon.webp',        cor: '#3340c8', fundo1: '#141a5e', fundo2: '#010014', texto: '#dbe2ff', borda: '#6b7cff', brilho: 'rgba(80,100,255,.55)' }
+    cris:         { label: 'C.R.I.S.',     img: '/img/skins/energia-skin-dice-icon.webp',     cor: '#b08a4f', fundo1: '#2e251a', fundo2: '#120e0a', texto: '#ece5d8', borda: '#b08a4f', brilho: 'rgba(176,138,79,.22)' },
+    sangue:       { label: 'Sangue',       img: '/img/skins/sangue-skin-dice-icon.webp',      cor: '#b3232f', fundo1: '#3d1216', fundo2: '#170a09', texto: '#ece0d4', borda: '#b3232f', brilho: 'rgba(179,35,47,.25)' },
+    morte:        { label: 'Morte',        img: '/img/skins/morte-skin-dice-icon.webp',       cor: '#9aa0a8', fundo1: '#2a2721', fundo2: '#100e0c', texto: '#ece5d8', borda: '#9aa0a8', brilho: 'rgba(154,160,168,.20)' },
+    energia:      { label: 'Energia',      img: '/img/skins/energia-skin-dice-icon.webp',     cor: '#7a5aa6', fundo1: '#2c2138', fundo2: '#141013', texto: '#ece5d8', borda: '#7a5aa6', brilho: 'rgba(122,90,166,.25)' },
+    conhecimento: { label: 'Conhecimento', img: '/img/skins/conhecimento-skin-dice-icon.webp',cor: '#c9a227', fundo1: '#33270f', fundo2: '#171106', texto: '#efe3c2', borda: '#c9a227', brilho: 'rgba(201,162,39,.22)' },
+    medo:         { label: 'Medo',         img: '/img/skins/medo-skin-dice-icon.webp',        cor: '#4f8f86', fundo1: '#17302c', fundo2: '#0b1210', texto: '#e6ede2', borda: '#4f8f86', brilho: 'rgba(79,143,134,.22)' }
   };
 
   /* ---------- vetores/quaternions ---------- */
@@ -121,7 +121,7 @@
     canvas.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;z-index:99998;pointer-events:none;display:none';
     document.body.appendChild(canvas);
     legendaEl=document.createElement('div');
-    legendaEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:13dvh;z-index:99999;display:none;background:rgba(10,6,20,.94);border:1px solid #7c3aed;color:#fff;border-radius:999px;padding:.6rem 1.2rem;font-weight:800;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 40px rgba(0,0,0,.7);font-family:inherit';
+    legendaEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:13dvh;z-index:99999;display:none;background:rgba(21,18,15,.94);border:1px solid #453d31;color:#ece5d8;border-radius:3px;padding:.6rem 1.2rem;font-weight:800;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 40px rgba(0,0,0,.7);font-family:inherit';
     document.body.appendChild(legendaEl);
     gl=canvas.getContext('webgl',{alpha:true,antialias:true})||canvas.getContext('experimental-webgl');
     if(!gl)return false;
@@ -130,7 +130,7 @@
     var fs='precision mediump float;varying vec3 N;varying vec2 T;varying vec3 W;uniform sampler2D tex;uniform vec3 brilho;uniform float alfa;'+
       'void main(){vec3 L=normalize(vec3(-0.45,0.85,0.65));vec3 V=normalize(vec3(0.0,3.2,9.0)-W);'+
       'float dif=max(dot(normalize(N),L),0.0);float esp=pow(max(dot(reflect(-L,normalize(N)),V),0.0),42.0);'+
-      'vec4 c=texture2D(tex,T);vec3 cor=c.rgb*(0.55+0.72*dif)+esp*0.5+brilho*0.10;gl_FragColor=vec4(cor,alfa);}';
+      'vec4 c=texture2D(tex,T);vec3 cor=c.rgb*(0.55+0.72*dif)+esp*0.25+brilho*0.10;gl_FragColor=vec4(cor,alfa);}';
     function sh(tipo,src){var s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);return s;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
@@ -156,7 +156,7 @@
   function mulMat(a,b){var r=new Array(16);for(var c=0;c<4;c++)for(var l=0;l<4;l++){
     r[c*4+l]=a[l]*b[c*4]+a[4+l]*b[c*4+1]+a[8+l]*b[c*4+2]+a[12+l]*b[c*4+3];}return r;}
 
-  function hexRgb(hex){var m=/^#([0-9a-f]{6})$/i.exec(hex||'');if(!m)return[0.65,0.28,1];
+  function hexRgb(hex){var m=/^#([0-9a-f]{6})$/i.exec(hex||'');if(!m)return[0.69,0.54,0.31];
     return[parseInt(m[1].slice(0,2),16)/255,parseInt(m[1].slice(2,4),16)/255,parseInt(m[1].slice(4,6),16)/255];}
 
   /* dados: [{lados,valor}] — d100 vira dezena+unidade */

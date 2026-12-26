@@ -15,50 +15,90 @@ function page({ title, body, script = '' }) {
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b09">
 <title>${esc(title)}</title>
 <link rel="icon" href="/assets/cris-icon-CsAI_VB6.png">
-<link rel="preload" as="script" href="/__cris/shim.js?v=102">
+<link rel="stylesheet" href="/fonts/google.css">
+<link rel="preload" as="script" href="/__cris/shim.js?v=103">
 <link rel="preload" as="script" href="/__cris/fs-client.js?v=94">
 <link rel="modulepreload" href="/assets/index-FKYNTR2V.js?v=tour94">
 <link rel="preload" as="style" href="/assets/index-JsIibfMf.css">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark;
+    --d-bg:#0d0b09; --d-sup:#15120f; --d-sup2:#1b1813; --d-inset:#0a0908;
+    --d-linha:#2e2a23; --d-linha2:#453d31; --d-linha-forte:#6b5f4c;
+    --d-txt:#ece5d8; --d-mut:#a99d88; --d-faint:#9c8f7a;
+    --d-acento:#b08a4f; --d-perigo:#a63d34; --d-perigo-txt:#cf7a6e;
+    --d-ok:#6d7f57; --d-ok-txt:#8a9c6e; --d-invertido:#171310;
+    --d-sangue:#b3232f; --d-morte:#9aa0a8; --d-energia:#7a5aa6;
+    --d-conhecimento:#c9a227; --d-medo:#4f8f86;
+    --d-raio:3px; --d-raio-card:4px;
+    --d-serif:Georgia,'Times New Roman',serif;
+    --d-rotulo:'Barlow',Roboto,system-ui,sans-serif;
+    --d-sans:'Inter',Roboto,system-ui,-apple-system,'Segoe UI',sans-serif; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: #0d0b09; color: #ece5d8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .card { width: min(460px, 92vw); background: #15120f; border: 1px solid #2e2a23; border-radius: 4px; padding: 28px; overflow:hidden; box-shadow: 0 24px 64px rgba(0,0,0,.55); }
-  .logo { display:block; width:74px; height:74px; object-fit:contain; margin:0 auto 8px; filter:grayscale(1) brightness(1.65) sepia(.32); }
-  h1 { text-align:center; font-family:Georgia,serif; letter-spacing:.06em; text-transform:uppercase; }
-  p.sub { text-align:center; }
-  h1 { font-size: 1.35rem; margin: 0 0 6px; color: #ece5d8; letter-spacing: .02em; }
-  p.sub { margin: 0 0 18px; font-size: .85rem; color: #a99d88; }
-  label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: #a99d88; margin: 14px 0 6px; }
-  input { width: 100%; padding: 10px 12px; border-radius: 3px; border: 1px solid #2e2a23; background: #0a0908; color: #ece5d8; font-size: .95rem; }
-  input:focus { outline: 2px solid #b08a4f; outline-offset: 1px; }
-  button { cursor: pointer; border: 0; border-radius: 3px; padding: 11px 14px; font-size: .92rem; font-weight: 600; }
-  .primary { width: 100%; margin-top: 18px; background: #ece5d8; color: #171310; text-transform: uppercase; letter-spacing: .06em; }
-  .primary:hover { background: #fff; }
-  .ghost { width: 100%; margin-top: 10px; background: transparent; border: 1px solid #453d31; color: #ece5d8; }
-  .ghost:hover { background: #1b1813; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: flex-start; justify-content: center;
+    padding: clamp(16px, 5dvh, 56px) 16px calc(32px + env(safe-area-inset-bottom));
+    background: var(--d-bg); color: var(--d-txt); font-family: var(--d-sans); }
+  .card { position: relative; width: min(460px, 92vw); background: var(--d-sup); border: 1px solid var(--d-linha);
+    border-radius: var(--d-raio-card); padding: 28px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+  /* sigilo existente como marca d'água sutil atrás do card (Ritual Contido) */
+  .card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: url(/icon-512.png) center 38% / 340px no-repeat;
+    filter: grayscale(1) sepia(.45); opacity: .055; }
+  .card > * { position: relative; z-index: 1; }
+  .filete-elementos { height: 3px; margin: -28px -28px 22px;
+    background: linear-gradient(90deg, var(--d-sangue) 0 20%, var(--d-morte) 20% 40%, var(--d-energia) 40% 60%, var(--d-conhecimento) 60% 80%, var(--d-medo) 80% 100%); }
+  .logo { display: block; width: 74px; height: 74px; object-fit: contain; margin: 0 auto 8px; filter: grayscale(1) brightness(1.65) sepia(.32); }
+  h1 { text-align: center; font-family: var(--d-serif); font-size: 1.35rem; margin: 0 0 6px; color: var(--d-txt);
+    letter-spacing: .06em; text-transform: uppercase; }
+  p.sub { text-align: center; margin: 0 0 14px; font-size: .85rem; line-height: 1.55; color: var(--d-mut); }
+  .carimbo { width: fit-content; margin: 0 auto 18px; font-family: var(--d-rotulo); font-size: .68rem; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--d-mut); text-align: center;
+    border: 1px solid var(--d-linha2); outline: 1px solid var(--d-linha); outline-offset: 2px;
+    border-radius: var(--d-raio); padding: 5px 10px; }
+  label { display: block; font-family: var(--d-rotulo); font-size: .75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--d-mut); margin: 14px 0 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  input { width: 100%; min-height: 48px; padding: 10px 12px; border-radius: var(--d-raio);
+    border: 1px solid var(--d-linha-forte); background: var(--d-inset); color: var(--d-txt);
+    font-family: inherit; font-size: 1rem; }
+  input::placeholder { color: var(--d-faint); opacity: 1; }
+  input:focus { outline: 2px solid var(--d-acento); outline-offset: 1px; }
+  button { cursor: pointer; border: 0; border-radius: var(--d-raio); min-height: 48px; padding: 11px 14px;
+    font-family: var(--d-rotulo); font-size: .95rem; font-weight: 600; }
+  button:focus-visible, .account:focus-visible { outline: 2px solid var(--d-acento); outline-offset: 2px; }
+  .primary { width: 100%; margin-top: 18px; background: var(--d-txt); color: var(--d-invertido);
+    text-transform: uppercase; letter-spacing: .06em; }
+  .primary:hover { background: #d9cfba; }
+  .ghost { width: 100%; margin-top: 10px; background: transparent; border: 1px solid var(--d-linha-forte); color: var(--d-txt); }
+  .ghost:hover { background: var(--d-sup2); }
+  .senha-row { display: flex; gap: 8px; align-items: stretch; }
+  .senha-row input { flex: 1 1 auto; min-width: 0; width: auto; }
+  .toggle-senha { width: auto; margin: 0; flex: 0 0 auto; white-space: nowrap; padding: 11px 16px; }
   .accounts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
-  .account { display: flex; align-items: center; gap: 10px; background: #1b1813; border: 1px solid #2e2a23; border-radius: 3px;
-    padding: 9px 12px; text-align: left; color: inherit; width: 100%; }
-  .account:hover { border-color: #b08a4f; }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #1b1813; border:1px solid #453d31; display: grid; place-items: center; font-weight: 700; object-fit: contain; flex:0 0 auto; }
-  .account[aria-pressed="true"] { border-color:#b08a4f; background:#1b1813; box-shadow:0 0 0 1px #b08a4f; }
-  .error { border:1px solid #a63d34; background:rgba(166,61,52,.14); border-radius:3px; padding:10px 12px; }
-  .error:empty { display:none; } .ok { text-align:center; }
-  .account small { display: block; color: #a99d88; font-weight: 400; }
-  .account-count { margin: 6px 0 0; font-size: .72rem; color: #7d7263; }
+  .account { display: flex; align-items: center; gap: 10px; min-height: 56px; background: var(--d-sup2);
+    border: 1px solid var(--d-linha); border-radius: var(--d-raio); padding: 9px 12px; text-align: left;
+    color: inherit; width: 100%; font-family: var(--d-sans); }
+  .account:hover { border-color: var(--d-acento); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--d-sup2); border: 1px solid var(--d-linha2);
+    display: grid; place-items: center; font-weight: 700; object-fit: contain; flex: 0 0 auto; }
+  .account[aria-pressed="true"] { border-color: var(--d-acento); background: var(--d-sup2); box-shadow: 0 0 0 1px var(--d-acento); }
+  .account small { display: block; color: var(--d-mut); font-weight: 400; }
+  .account-count { margin: 6px 0 0; font-size: .75rem; color: var(--d-faint); }
   #acc-search { margin-bottom: 10px; }
-  .divider { margin: 18px 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #7d7263; }
-  .error { margin-top: 12px; color: #ff8f8f; font-size: .85rem; min-height: 1.1em; }
-  .ok { margin-top: 12px; color: #8fffb0; font-size: .9rem; }
+  .divider { margin: 18px 0 4px; font-family: var(--d-rotulo); font-size: .72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .12em; color: var(--d-faint); }
+  .error { margin-top: 12px; border: 1px solid var(--d-perigo); background: rgba(166,61,52,.14);
+    border-radius: var(--d-raio); padding: 10px 12px; color: var(--d-perigo-txt); font-size: .85rem; min-height: 1.1em; }
+  .error:empty { display: none; }
+  .ok { margin-top: 12px; text-align: center; color: var(--d-ok-txt); font-size: .9rem; }
 </style>
 </head>
 <body>
-<div class="card">${body}</div>
+<div class="card"><div class="filete-elementos" aria-hidden="true"></div>${body}</div>
 <script>window.CRIS_API_KEY = ${JSON.stringify(config.apiKey)};</script>
 <script src="/__cris/login-client.js"></script>
 <script>${script}</script>
@@ -72,8 +112,10 @@ export function renderLoginPage(req, res, url) {
   <img class="logo" src="/icon-192.png" alt="">
   <h1>C.R.I.S.</h1>
   <p class="sub">Central de Registro e Investigação Sobrenatural<br>Entre com sua conta de agente da Ordem.</p>
+  <div class="carimbo" aria-hidden="true">Acesso restrito — Ordo Realitas</div>
   <div id="accounts-box" style="display:none">
     <div class="divider" style="margin-top:0">Contas neste servidor</div>
+    <label class="sr-only" for="acc-search">Buscar conta pelo nome do agente</label>
     <input id="acc-search" type="search" placeholder="Buscar conta pelo nome do agente" autocomplete="off">
     <div class="accounts" id="accounts"></div>
     <div class="account-count" id="acc-count"></div>
@@ -85,14 +127,14 @@ export function renderLoginPage(req, res, url) {
     <label for="name">Nome do agente</label>
     <input id="name" type="text" maxlength="60" placeholder="Opcional">
     <label for="password">Senha da conta</label>
-    <div style="display:flex;gap:8px;align-items:stretch">
-      <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" style="flex:1 1 auto;min-width:0;width:auto">
-      <button type="button" id="toggle-password" class="ghost" style="white-space:nowrap;flex:0 0 auto;width:auto;padding:11px 16px">Mostrar</button>
+    <div class="senha-row">
+      <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+      <button type="button" id="toggle-password" class="ghost toggle-senha" aria-pressed="false">Mostrar</button>
     </div>
     <p class="account-count">Primeira vez nesta conta? A senha digitada vira a senha dela. Depois, só entra com ela.</p>
     <button class="primary" type="submit">Entrar / Criar conta</button>
   </form>
-  <div class="error" id="error"></div>`;
+  <div class="error" id="error" role="status" aria-live="polite"></div>`;
 
   const script = `
   var errorEl = document.getElementById('error');
@@ -186,6 +228,7 @@ export function renderLoginPage(req, res, url) {
     var pw = document.getElementById('password');
     pw.type = pw.type === 'password' ? 'text' : 'password';
     togglePw.textContent = pw.type === 'password' ? 'Mostrar' : 'Ocultar';
+    togglePw.setAttribute('aria-pressed', pw.type === 'text' ? 'true' : 'false');
     pw.focus();
   });
 

@@ -430,7 +430,7 @@
         if (!Array.from(modal.querySelectorAll('button')).some(function (b) { return b.textContent.trim() === 'Confirmar'; })) {
           var conf = document.createElement('button');
           conf.type = 'button'; conf.textContent = 'Confirmar';
-          conf.style.cssText = 'width:100%;padding:.7rem;margin-top:.6rem;border-radius:6px;border:0;background:#7c3aed;color:#fff;font-weight:700;cursor:pointer';
+          conf.style.cssText = 'width:100%;padding:.7rem;margin-top:.6rem;border-radius:3px;border:1px solid #ece5d8;background:#ece5d8;color:#171310;font-weight:700;cursor:pointer';
           img.parentNode.insertBefore(conf, img.nextSibling);
         }
         var barra = document.createElement('div');
@@ -438,10 +438,10 @@
         function botao(txt, corte) {
           var b = document.createElement('button');
           b.type = 'button'; b.textContent = txt;
-          b.style.cssText = 'flex:1;padding:.55rem;border-radius:6px;border:1px solid #7c3aed;cursor:pointer;font-weight:600';
+          b.style.cssText = 'flex:1;padding:.55rem;border-radius:3px;border:1px solid #453d31;cursor:pointer;font-weight:600';
           function pintar() {
             var ativo = !!window.__crisModoCorte === corte;
-            b.style.background = ativo ? '#7c3aed' : 'transparent';
+            b.style.background = ativo ? '#ece5d8' : 'transparent'; b.style.color = ativo ? '#171310' : '#ece5d8';
             b.style.color = ativo ? '#fff' : '#c4b5fd';
           }
           b._pintar = pintar; pintar();
@@ -519,7 +519,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v102'; /* redesign dossie profissional, sem neon/rainbow */
+  var VERSAO = 'v103'; /* Arquivo da Ordo Realitas: identidade OP + residuos fora */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -527,8 +527,8 @@
     el.textContent = 'C.R.I.S. ' + VERSAO;
     el.title = 'Versao do C.R.I.S. carregada nesta sessao';
     el.style.cssText = 'position:fixed;right:.6rem;bottom:.6rem;z-index:99990;pointer-events:none;' +
-      'background:rgba(13,11,9,.88);border:1px solid #2e2a23;color:#a99d88;' +
-      'border-radius:3px;padding:.18rem .5rem;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9';
+      'background:rgba(13,11,9,.72);border:1px solid #2e2a23;color:#9c8f7a;' +
+      'border-radius:3px;padding:.14rem .42rem;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.62';
     if (window.innerWidth <= 1023) el.style.bottom = 'calc(76px + env(safe-area-inset-bottom))';
     document.body.appendChild(el);
   }
@@ -563,7 +563,7 @@
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1rem';
     ov.innerHTML = '<div style="background:#1f1f23;color:#fff;border-radius:10px;max-width:520px;width:100%;max-height:92dvh;overflow:auto;padding:1.2rem">' +
       '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Foto de Perfil</h2><button id="cf-fechar" style="background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer">×</button></div>' +
-      '<div id="cf-corpo" style="margin-top:1rem"><button id="cf-escolher" style="width:100%;padding:.8rem;border-radius:6px;border:0;background:#7c3aed;color:#fff;font-weight:700;cursor:pointer">Selecionar Imagem</button></div>' +
+      '<div id="cf-corpo" style="margin-top:1rem"><button id="cf-escolher" style="width:100%;padding:.8rem;border-radius:3px;border:1px solid #ece5d8;background:#ece5d8;color:#171310;font-weight:700;cursor:pointer">Selecionar Imagem</button></div>' +
       '<input id="cf-file" type="file" accept="image/*" style="display:none"></div>';
     document.body.appendChild(ov);
     var file = ov.querySelector('#cf-file'), corpo = ov.querySelector('#cf-corpo');
@@ -574,13 +574,13 @@
       window.__crisFotoOriginal = f; window.__crisModoCorte = false;
       var url = URL.createObjectURL(f);
       corpo.innerHTML = '<div style="display:flex;gap:.5rem;margin-bottom:.6rem">' +
-        '<button id="cf-inteira" style="flex:1;padding:.55rem;border-radius:6px;border:1px solid #7c3aed;background:#7c3aed;color:#fff;font-weight:600;cursor:pointer">Foto inteira</button>' +
-        '<button id="cf-cortar" style="flex:1;padding:.55rem;border-radius:6px;border:1px solid #7c3aed;background:transparent;color:#c4b5fd;font-weight:600;cursor:pointer">Cortar</button></div>' +
+        '<button id="cf-inteira" style="flex:1;padding:.55rem;border-radius:3px;border:1px solid #ece5d8;background:#ece5d8;color:#171310;font-weight:600;cursor:pointer">Foto inteira</button>' +
+        '<button id="cf-cortar" style="flex:1;padding:.55rem;border-radius:3px;border:1px solid #453d31;background:transparent;color:#a99d88;font-weight:600;cursor:pointer">Cortar</button></div>' +
         '<img id="cf-img" src="' + url + '" style="width:100%;max-height:55dvh;object-fit:contain;display:block;background:#111">' +
         '<canvas id="cf-canvas" style="display:none;width:100%;background:#111;touch-action:none"></canvas>' +
         '<p id="cf-dica" style="display:none;color:#aaa;font-size:.85rem">Arraste pra mover o corte. Use os botões + e − pra zoom.</p>' +
         '<div id="cf-zoom" style="display:none;gap:.5rem;margin:.5rem 0"><button id="cf-menos" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid #555;background:#2a2a2e;color:#fff;cursor:pointer">−</button><button id="cf-mais" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid #555;background:#2a2a2e;color:#fff;cursor:pointer">+</button></div>' +
-        '<button id="cf-confirmar" style="width:100%;padding:.8rem;margin-top:.7rem;border-radius:6px;border:0;background:#7c3aed;color:#fff;font-weight:700;cursor:pointer">Confirmar</button>';
+        '<button id="cf-confirmar" style="width:100%;padding:.8rem;margin-top:.7rem;border-radius:3px;border:1px solid #ece5d8;background:#ece5d8;color:#171310;font-weight:700;cursor:pointer">Confirmar</button>';
       var img = corpo.querySelector('#cf-img'), canvas = corpo.querySelector('#cf-canvas');
       var corte = { x: 0, y: 0, escala: 1, imgObj: null };
       function desenhar() {
@@ -605,9 +605,9 @@
         canvas.style.display = cortar ? 'block' : 'none';
         corpo.querySelector('#cf-dica').style.display = cortar ? 'block' : 'none';
         corpo.querySelector('#cf-zoom').style.display = cortar ? 'flex' : 'none';
-        corpo.querySelector('#cf-inteira').style.background = cortar ? 'transparent' : '#7c3aed';
+        corpo.querySelector('#cf-inteira').style.background = cortar ? 'transparent' : '#ece5d8'; corpo.querySelector('#cf-inteira').style.color = cortar ? '#a99d88' : '#171310';
         corpo.querySelector('#cf-inteira').style.color = cortar ? '#c4b5fd' : '#fff';
-        corpo.querySelector('#cf-cortar').style.background = cortar ? '#7c3aed' : 'transparent';
+        corpo.querySelector('#cf-cortar').style.background = cortar ? '#ece5d8' : 'transparent'; corpo.querySelector('#cf-cortar').style.color = cortar ? '#171310' : '#a99d88';
         corpo.querySelector('#cf-cortar').style.color = cortar ? '#fff' : '#c4b5fd';
         if (cortar) setTimeout(desenhar, 30);
       }
@@ -840,14 +840,14 @@
     var ov=document.createElement('div');
     ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;display:grid;place-items:center;padding:1rem;box-sizing:border-box';
     var box=document.createElement('div');
-    box.style.cssText='background:#121218;border:1px solid #7a1fa9;border-radius:16px;max-width:560px;width:100%;max-height:85dvh;overflow:auto;padding:1.2rem;color:#eee;box-sizing:border-box';
+    box.style.cssText='background:#15120f;border:1px solid #453d31;border-radius:4px;max-width:560px;width:100%;max-height:85dvh;overflow:auto;padding:1.2rem;color:#eee;box-sizing:border-box';
     var h='<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Novidades</h2><button id="cn-x" style="background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer">✕</button></div>';
-    if(!list.length) h+='<p style="color:#aaa">Nenhuma notificação por enquanto.</p>';
+    if(!list.length) h+='<p style="color:#a99d88">Nenhuma notificação por enquanto.</p>';
     list.forEach(function(n){
-      var d=document.createElement('div');d.style.cssText='border:1px solid #333;border-radius:12px;padding:.9rem;margin-top:.8rem';
+      var d=document.createElement('div');d.style.cssText='border:1px solid #2e2a23;border-radius:4px;padding:.9rem;margin-top:.8rem';
       var t=document.createElement('b');t.textContent=n.title;
-      var b=document.createElement('div');b.style.cssText='color:#ccc;margin-top:.3rem;white-space:pre-wrap';b.textContent=n.body||'';
-      var dt=document.createElement('small');dt.style.color='#888';dt.textContent=new Date(n.createdAt).toLocaleString('pt-BR');
+      var b=document.createElement('div');b.style.cssText='color:#ece5d8;margin-top:.3rem;white-space:pre-wrap';b.textContent=n.body||'';
+      var dt=document.createElement('small');dt.style.color='#9c8f7a';dt.textContent=new Date(n.createdAt).toLocaleString('pt-BR');
       d.appendChild(t);d.appendChild(b);d.appendChild(dt);box.appendChild(d);
     });
     box.insertAdjacentHTML('afterbegin',h);
@@ -874,7 +874,7 @@
           if(!box.querySelector('#cris-papel-selo')){
             var selo=document.createElement('div');selo.id='cris-papel-selo';
             selo.textContent=j.role==='mestre'?'★ Mestre':'Jogador';
-            selo.style.cssText='display:inline-block;margin:.35rem .5rem .15rem;padding:.14rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;'+(j.role==='mestre'?'background:rgba(255,178,36,.16);color:#ffb224':'background:rgba(167,159,192,.16);color:#a79fc0');
+            selo.style.cssText='display:inline-block;margin:.35rem .5rem .15rem;padding:.14rem .6rem;border-radius:2px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid #453d31;'+(j.role==='mestre'?'background:rgba(176,138,79,.14);color:#c9a86a':'background:transparent;color:#a99d88');
             box.insertBefore(selo,box.firstChild);
           }
           /* Escudo do Mestre é por campanha (/escudo-do-mestre/:id):
@@ -926,10 +926,10 @@
     try{dispensados=JSON.parse(localStorage.getItem('cris-banners-dismiss')||'[]')}catch(e){}
     list.filter(function(b){return dispensados.indexOf(b.id||b.text)<0}).slice(0,2).forEach(function(b){
       var d=document.createElement('div');
-      d.style.cssText='background:linear-gradient(135deg,#7a1fa9,#4c1d95);color:#fff;padding:.45rem .5rem .45rem .9rem;border:1px solid rgba(216,180,254,.6);border-radius:999px;max-width:94vw;text-align:center;font-weight:600;font-size:.85rem;box-shadow:0 4px 16px rgba(0,0,0,.5);display:flex;gap:.5rem;align-items:center';
+      d.style.cssText='background:#1b1813;color:#ece5d8;padding:.45rem .5rem .45rem .9rem;border:1px solid #453d31;border-left:3px solid #b08a4f;border-radius:3px;max-width:94vw;text-align:center;font-weight:600;font-size:.85rem;box-shadow:0 4px 16px rgba(0,0,0,.5);display:flex;gap:.5rem;align-items:center';
       var span=document.createElement('span'); span.textContent=b.text; d.appendChild(span);
       var x=document.createElement('button'); x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','Dispensar aviso');
-      x.style.cssText='background:rgba(0,0,0,.35);color:#fff;border:0;border-radius:50%;width:32px;height:32px;min-width:32px;cursor:pointer;font-weight:900';
+      x.style.cssText='background:transparent;color:#a99d88;border:1px solid #453d31;border-radius:3px;width:36px;height:36px;min-width:36px;cursor:pointer;font-weight:900';
       x.addEventListener('click',function(){
         try{var l=JSON.parse(localStorage.getItem('cris-banners-dismiss')||'[]');l.push(b.id||b.text);localStorage.setItem('cris-banners-dismiss',JSON.stringify(l.slice(-30)))}catch(e){}
         d.remove();
@@ -1174,7 +1174,7 @@
     --cl-bg:#0b0912; --cl-card:#171126; --cl-card2:#1d1533;
     --cl-borda:#342452; --cl-borda-forte:#5b3a99;
     --cl-texto:#f4efff; --cl-suave:#c9bce8;
-    --cl-energia:#a347ff; --cl-energia-esc:#7a1fa9;
+    --cl-energia:#7a5aa6; --cl-energia-esc:#4a3866;
     --cl-conhecimento:#e8b64c; --cl-sangue:#c62f45;
     --cl-morte:#8f8aa3; --cl-medo:#f5f1e6;
     --cl-top-h:190px; /* altura real do header, medida no JS da busca PDF */
@@ -2536,7 +2536,7 @@
   function toast(msg) {
     var t = document.createElement('div');
     t.textContent = msg;
-    t.style.cssText = 'position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#241a3d;color:#fff;border:1px solid #3b2a5e;border-radius:999px;padding:.6rem 1.1rem;z-index:100001;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    t.style.cssText = 'position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#1b1813;color:#ece5d8;border:1px solid #453d31;border-radius:3px;padding:.6rem 1.1rem;z-index:100001;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.5)';
     if (!document.body) return;
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 3200);
@@ -2552,7 +2552,7 @@
     btn = document.createElement('button');
     btn.id = 'cris-share'; btn.type = 'button'; btn.textContent = 'Compartilhar';
     btn.setAttribute('aria-label', 'Compartilhar link desta página');
-    btn.style.cssText = 'position:fixed;right:1rem;bottom:calc(5.6rem + env(safe-area-inset-bottom));z-index:99998;min-height:44px;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:.65rem 1.15rem;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 10px 26px rgba(124,58,237,.45)';
+    btn.style.cssText = 'position:fixed;right:1rem;bottom:calc(5.6rem + env(safe-area-inset-bottom));z-index:99998;min-height:44px;background:#15120f;color:#ece5d8;border:1px solid #453d31;border-radius:3px;padding:.65rem 1.15rem;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5)';
     btn.addEventListener('click', function () {
       var dados = { title: document.title, url: location.href };
       if (navigator.share) navigator.share(dados).catch(function () {});
@@ -2603,7 +2603,7 @@
 (function () {
   var st = document.createElement('style'); st.id = 'cris-tema-ordem';
   st.textContent =
-    ':root{--op-sangue:#c81e3a;--op-morte:#8b93a7;--op-energia:#a347ff;--op-conhecimento:#e8b93c;--op-medo:#2dd4bf}' +
+    ':root{--op-sangue:#b3232f;--op-morte:#9aa0a8;--op-energia:#7a5aa6;--op-conhecimento:#c9a227;--op-medo:#4f8f86}' +
     '::selection{background:rgba(163,71,255,.55);color:#fff}' +
     '::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#0a0a10}' +
     '::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#5b21b6,#2a1450);border-radius:8px;border:2px solid #0a0a10}' +
@@ -2669,12 +2669,12 @@
     if (!overlay) {
       overlay = document.createElement('div'); overlay.id = 'cris-mesa-loading';
       overlay.setAttribute('role', 'status'); overlay.setAttribute('aria-label', 'Abrindo a Mesa Virtual');
-      overlay.style.cssText = 'position:fixed;inset:0;z-index:100003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:radial-gradient(90% 70% at 50% 0%,#2a1450,#07070c 70%);color:#fff;text-align:center;padding:1.5rem';
-      overlay.innerHTML = '<div style="width:54px;height:54px;border-radius:50%;border:5px solid rgba(163,71,255,.25);border-top-color:#a347ff;animation:cris-girar .8s linear infinite"></div>' +
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:100003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:radial-gradient(90% 70% at 50% 0%,#1b1813,#0d0b09 70%);color:#ece5d8;text-align:center;padding:1.5rem';
+      overlay.innerHTML = '<div style="width:54px;height:54px;border-radius:50%;border:5px solid rgba(176,138,79,.25);border-top-color:#b08a4f;animation:cris-girar .8s linear infinite"></div>' +
         '<style>@keyframes cris-girar{to{transform:rotate(360deg)}}</style>' +
         '<div style="font-size:1.25rem;font-weight:800">Abrindo a Mesa Virtual…</div>' +
-        '<div class="cml-dica" style="color:#cbb8ff;font-size:.92rem;max-width:22rem">Carregando mapa, tokens e dados. Na primeira vez pode demorar um pouco.</div>' +
-        '<button type="button" class="cml-recarregar" style="display:none;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:.7rem 1.3rem;font-weight:800;min-height:44px;cursor:pointer">Recarregar</button>';
+        '<div class="cml-dica" style="color:#a99d88;font-size:.92rem;max-width:22rem">Carregando mapa, tokens e dados. Na primeira vez pode demorar um pouco.</div>' +
+        '<button type="button" class="cml-recarregar" style="display:none;background:#ece5d8;color:#171310;border:1px solid #ece5d8;border-radius:3px;padding:.7rem 1.3rem;font-weight:800;min-height:48px;cursor:pointer">Recarregar</button>';
       overlay.querySelector('.cml-recarregar').addEventListener('click', function () { location.reload(); });
       document.body.appendChild(overlay);
     }
@@ -2860,18 +2860,18 @@
     '.cm-tela-cheia p{max-width:640px;color:#d9c8ff;line-height:1.55}' +
     '.cm-tela-cheia button{background:linear-gradient(135deg,#8b3dff,#5b21b6);color:#fff;border:0;border-radius:999px;padding:.7rem 1.4rem;font-weight:900;cursor:pointer;min-height:48px}' +
     /* ===== Aba dedicada de Módulos (85) + tema da campanha que pinta de verdade ===== */
-    'body{--cm-tema:#a347ff;--cm-tema2:#7c3aed}' +
-    'body[data-tema-campanha="sangue"]{--cm-tema:#e11d48;--cm-tema2:#7f1d2d}' +
-    'body[data-tema-campanha="conhecimento"]{--cm-tema:#e4b303;--cm-tema2:#8a6d00}' +
-    'body[data-tema-campanha="medo"]{--cm-tema:#5b6cff;--cm-tema2:#27306e}' +
-    'body[data-tema-campanha="roxo"]{--cm-tema:#a347ff;--cm-tema2:#7c3aed}' +
+    'body{--cm-tema:#b08a4f;--cm-tema2:#6e5636}' +
+    'body[data-tema-campanha="sangue"]{--cm-tema:#b3232f;--cm-tema2:#6e1a22}' +
+    'body[data-tema-campanha="conhecimento"]{--cm-tema:#c9a227;--cm-tema2:#7d6414}' +
+    'body[data-tema-campanha="medo"]{--cm-tema:#4f8f86;--cm-tema2:#2e554f}' +
+    'body[data-tema-campanha="roxo"]{--cm-tema:#7a5aa6;--cm-tema2:#4a3866}' +
     '#cris-mesa-btn{background:linear-gradient(135deg,var(--cm-tema2),#1a0f33)!important;border-color:var(--cm-tema)!important;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 22px var(--cm-tema)}' +
     '#cris-mesa-painel{border-color:var(--cm-tema)}' +
     'body.cris-na-mesa .map-img{box-shadow:0 0 0 1px var(--cm-tema),0 30px 80px rgba(0,0,0,.75),0 0 70px var(--cm-tema)}' +
     '#cm-modulos-aba{position:fixed;inset:0;z-index:99998;display:none;flex-direction:column;background:radial-gradient(90% 55% at 50% -8%,rgba(124,58,237,.42),transparent 62%),radial-gradient(55% 40% at 108% 112%,rgba(200,30,58,.18),transparent 65%),radial-gradient(50% 38% at -8% 105%,rgba(59,130,246,.12),transparent 65%),#07070c;color:#f3efff}' +
     '#cm-modulos-aba.aberta{display:flex}' +
     '.cm-mod-topo{flex:0 0 auto;padding:calc(.7rem + env(safe-area-inset-top)) .9rem .65rem;border-bottom:1px solid rgba(163,71,255,.35);background:linear-gradient(180deg,rgba(26,17,46,.92),rgba(10,10,16,.88));backdrop-filter:blur(14px)}' +
-    '.cm-mod-topo::before{content:"";display:block;height:3px;margin:-.7rem -.9rem .65rem;background:linear-gradient(90deg,#e11d48,#e4b303,#a347ff,#5b6cff,#b8b8c4)}' +
+    '.cm-mod-topo::before{content:"";display:block;height:3px;margin:-.7rem -.9rem .65rem;background:linear-gradient(90deg,#b3232f 0 20%,#9aa0a8 20% 40%,#7a5aa6 40% 60%,#c9a227 60% 80%,#4f8f86 80% 100%)}' +
     '.cm-mod-linha{display:flex;align-items:center;gap:.6rem;max-width:980px;margin:0 auto;width:100%}' +
     '.cm-mod-titulo{flex:1;min-width:0}.cm-mod-titulo h2{margin:0;font-family:Georgia,serif;font-size:1.28rem;letter-spacing:.06em;text-transform:uppercase}' +
     '.cm-mod-titulo small{color:#b79ced;display:block;margin-top:.1rem;font-size:.8rem}' +
@@ -3056,11 +3056,11 @@
     return idiomasConhecidos.indexOf(idioma) >= 0 || idioma === meuElemento;
   }
   var ELEMENTOS_CHAT = {
-    sangue: { nome: 'Sangue', cor: '#e11d48', icone: '<path d="M12.2 2.8c2.9 4.6 6.1 8.1 5.9 11.2-.2 3.6-2.8 6-6.1 5.9-3.2-.1-5.7-2.7-5.5-6.2.2-3.2 3-6.6 5.7-10.9z"/>' },
-    morte: { nome: 'Morte', cor: '#b8b8c4', icone: '<path d="M12.2 2.8v14.4M6.8 8.1h10.5M7.9 21.2h8.4M9.1 17.4h6.1"/>' },
-    energia: { nome: 'Energia', cor: '#a347ff', icone: '<path d="M13.4 2.4 5.2 13.6h5.1L9.4 21.6l8.4-11.4h-5.2z"/>' },
-    conhecimento: { nome: 'Conhecimento', cor: '#e4b303', icone: '<path d="M2.2 12.1c2.4-3.9 5.8-6 9.9-5.9 4 .1 7.3 2.3 9.7 6-2.5 3.8-5.9 5.9-9.9 5.8-4-.1-7.2-2.3-9.7-5.9z"/><circle cx="12.1" cy="12.1" r="3.1"/>' },
-    medo: { nome: 'Medo', cor: '#5b6cff', icone: '<path d="M12.1 12.2c.2-1.8 2.2-2.6 3.6-1.5 1.7 1.3 1.4 4.2-.5 5.5-2.3 1.6-5.8.4-6.9-2.2-1.3-3.1.9-6.7 4.2-7.3 3.9-.7 7.6 2.4 7.7 6.4.1 4.7-3.9 8.4-8.6 8.2"/>' }
+    sangue: { nome: 'Sangue', cor: '#b3232f', icone: '<path d="M12.2 2.8c2.9 4.6 6.1 8.1 5.9 11.2-.2 3.6-2.8 6-6.1 5.9-3.2-.1-5.7-2.7-5.5-6.2.2-3.2 3-6.6 5.7-10.9z"/>' },
+    morte: { nome: 'Morte', cor: '#9aa0a8', icone: '<path d="M12.2 2.8v14.4M6.8 8.1h10.5M7.9 21.2h8.4M9.1 17.4h6.1"/>' },
+    energia: { nome: 'Energia', cor: '#7a5aa6', icone: '<path d="M13.4 2.4 5.2 13.6h5.1L9.4 21.6l8.4-11.4h-5.2z"/>' },
+    conhecimento: { nome: 'Conhecimento', cor: '#c9a227', icone: '<path d="M2.2 12.1c2.4-3.9 5.8-6 9.9-5.9 4 .1 7.3 2.3 9.7 6-2.5 3.8-5.9 5.9-9.9 5.8-4-.1-7.2-2.3-9.7-5.9z"/><circle cx="12.1" cy="12.1" r="3.1"/>' },
+    medo: { nome: 'Medo', cor: '#4f8f86', icone: '<path d="M12.1 12.2c.2-1.8 2.2-2.6 3.6-1.5 1.7 1.3 1.4 4.2-.5 5.5-2.3 1.6-5.8.4-6.9-2.2-1.3-3.1.9-6.7 4.2-7.3 3.9-.7 7.6 2.4 7.7 6.4.1 4.7-3.9 8.4-8.6 8.2"/>' }
   };
   function elInfo(k) { return ELEMENTOS_CHAT[k] || null; }
   function elSvg(k, tam) { var e = elInfo(k); if (!e) return '';
@@ -5956,11 +5956,11 @@
 /* ===== Escolha seu elemento: escolher / teste de personalidade / aleatório (v87) ===== */
 (function () {
   var ELEMENTOS = {
-    sangue: { nome: 'Sangue', cor: '#e11d48', desc: 'Sentimento, dor e desejo. Você sente tudo na pele — e devolve na mesma intensidade.', icone: '<path d="M12.2 2.8c2.9 4.6 6.1 8.1 5.9 11.2-.2 3.6-2.8 6-6.1 5.9-3.2-.1-5.7-2.7-5.5-6.2.2-3.2 3-6.6 5.7-10.9z"/><path d="M9.4 14.6c.3 1.9 1.6 3.1 3.4 3.2" opacity=".75"/>' },
-    morte: { nome: 'Morte', cor: '#b8b8c4', desc: 'Tempo, fim e inevitável. Você aceita o que acaba — e usa cada segundo que resta.', icone: '<path d="M12.2 2.8v14.4M6.8 8.1h10.5M7.9 21.2h8.4M9.1 17.4h6.1"/>' },
-    energia: { nome: 'Energia', cor: '#a347ff', desc: 'Caos, mudança e possibilidade. Você é a faísca que ninguém consegue prever.', icone: '<path d="M13.4 2.4 5.2 13.6h5.1L9.4 21.6l8.4-11.4h-5.2z"/>' },
-    conhecimento: { nome: 'Conhecimento', cor: '#e4b303', desc: 'Segredo, padrão e verdade. Você precisa entender — mesmo o que não devia ser entendido.', icone: '<path d="M2.2 12.1c2.4-3.9 5.8-6 9.9-5.9 4 .1 7.3 2.3 9.7 6-2.5 3.8-5.9 5.9-9.9 5.8-4-.1-7.2-2.3-9.7-5.9z"/><circle cx="12.1" cy="12.1" r="3.1"/>' },
-    medo: { nome: 'Medo', cor: '#5b6cff', desc: 'O desconhecido que olha de volta. Você encara o abismo — e ele pisca primeiro.', icone: '<path d="M12.1 12.2c.2-1.8 2.2-2.6 3.6-1.5 1.7 1.3 1.4 4.2-.5 5.5-2.3 1.6-5.8.4-6.9-2.2-1.3-3.1.9-6.7 4.2-7.3 3.9-.7 7.6 2.4 7.7 6.4.1 4.7-3.9 8.4-8.6 8.2"/>' }
+    sangue: { nome: 'Sangue', cor: '#b3232f', desc: 'Sentimento, dor e desejo. Você sente tudo na pele — e devolve na mesma intensidade.', icone: '<path d="M12.2 2.8c2.9 4.6 6.1 8.1 5.9 11.2-.2 3.6-2.8 6-6.1 5.9-3.2-.1-5.7-2.7-5.5-6.2.2-3.2 3-6.6 5.7-10.9z"/><path d="M9.4 14.6c.3 1.9 1.6 3.1 3.4 3.2" opacity=".75"/>' },
+    morte: { nome: 'Morte', cor: '#9aa0a8', desc: 'Tempo, fim e inevitável. Você aceita o que acaba — e usa cada segundo que resta.', icone: '<path d="M12.2 2.8v14.4M6.8 8.1h10.5M7.9 21.2h8.4M9.1 17.4h6.1"/>' },
+    energia: { nome: 'Energia', cor: '#7a5aa6', desc: 'Caos, mudança e possibilidade. Você é a faísca que ninguém consegue prever.', icone: '<path d="M13.4 2.4 5.2 13.6h5.1L9.4 21.6l8.4-11.4h-5.2z"/>' },
+    conhecimento: { nome: 'Conhecimento', cor: '#c9a227', desc: 'Segredo, padrão e verdade. Você precisa entender — mesmo o que não devia ser entendido.', icone: '<path d="M2.2 12.1c2.4-3.9 5.8-6 9.9-5.9 4 .1 7.3 2.3 9.7 6-2.5 3.8-5.9 5.9-9.9 5.8-4-.1-7.2-2.3-9.7-5.9z"/><circle cx="12.1" cy="12.1" r="3.1"/>' },
+    medo: { nome: 'Medo', cor: '#4f8f86', desc: 'O desconhecido que olha de volta. Você encara o abismo — e ele pisca primeiro.', icone: '<path d="M12.1 12.2c.2-1.8 2.2-2.6 3.6-1.5 1.7 1.3 1.4 4.2-.5 5.5-2.3 1.6-5.8.4-6.9-2.2-1.3-3.1.9-6.7 4.2-7.3 3.9-.7 7.6 2.4 7.7 6.4.1 4.7-3.9 8.4-8.6 8.2"/>' }
   };
   var PERGUNTAS = [
     ['Numa cena de crime paranormal, você primeiro…', [['sangue','Sente o cheiro e o clima do lugar'],['conhecimento','Procura padrões e pistas escondidas'],['energia','Testa algo arriscado pra ver o que acontece'],['morte','Reconstrói os últimos minutos da vítima'],['medo','Escuta o silêncio — algo ainda está aqui']]],
@@ -6180,11 +6180,11 @@
     '@media (max-width:700px){.card:has(.card-img){width:min(100%,560px)!important;height:auto!important;min-height:8rem;margin-inline:auto;overflow:hidden}.card:has(.card-img) .card-content{min-width:0!important;width:auto!important;flex:1 1 auto!important}.card:has(.card-img) .name,.card:has(.card-img) .class{width:auto!important;padding-right:3.1rem;box-sizing:border-box}}' +
     '@media (max-width:480px){.card.cris-agent-card{min-height:138px}.card.cris-agent-card>div:has(>.card-img){flex-basis:84px!important;width:84px!important}.card.cris-agent-card .card-img{width:84px!important;min-height:138px}.card.cris-agent-card .card-content{padding:.65rem .75rem .75rem}.card.cris-agent-card .name{font-size:1rem}}' +
     /* novo agente: contador de pontos */
-    '#cris-pontos-atributos{position:sticky;top:.6rem;z-index:50;max-width:520px;margin:.6rem auto;text-align:center;background:linear-gradient(135deg,#2a1450,#120a24);border:1px solid #a347ff;color:#fff;border-radius:999px;padding:.6rem 1rem;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.55)}' +
+    '#cris-pontos-atributos{position:sticky;top:.6rem;z-index:50;max-width:520px;margin:.6rem auto;text-align:center;background:#15120f;border:1px solid #453d31;border-top:2px solid #b08a4f;color:#ece5d8;border-radius:3px;padding:.6rem 1rem;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.55)}' +
     /* ordenação ameaças */
     '#cris-ordenar-ameacas{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;margin:.6rem auto}' +
-    '#cris-ordenar-ameacas button{background:#17102a;color:#d9c8ff;border:1px solid #4c2a86;border-radius:999px;padding:.5rem .95rem;font-weight:800;min-height:42px;cursor:pointer}' +
-    '#cris-ordenar-ameacas button.ativa{background:#7c3aed;color:#fff}' +
+    '#cris-ordenar-ameacas button{background:transparent;color:#a99d88;border:1px solid #453d31;border-radius:3px;padding:.5rem .95rem;font-weight:700;min-height:44px;cursor:pointer;font-family:Barlow,Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}' +
+    '#cris-ordenar-ameacas button.ativa{background:#ece5d8;color:#171310;border-color:#ece5d8}' +
     '@media (max-width:1022px){html,body{overflow-x:clip!important;max-width:100%!important}img,video{max-width:100%!important}' +
     '.open-header-button{position:fixed!important;top:.55rem!important;left:.55rem!important;z-index:99992;width:46px!important;height:46px!important;min-height:46px!important;max-height:46px!important;border-radius:14px;background:rgba(18,12,34,.94)!important;border:1px solid rgba(163,71,255,.55)!important;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.55)}' +
     '.open-header-img{width:24px;height:24px;object-fit:contain}' +
@@ -6364,7 +6364,7 @@
         html += '<div style="margin-top:.6rem"><b style="color:#fff">Favoritos e recentes</b><div class="cris-atalhos" style="margin-top:.4rem">' +
           lista.map(function (x) { return '<a href="' + esc(x.rota || '#') + '">' + esc(x.nome || x.rota || '') + '</a>'; }).join('') + '</div></div>';
       }
-      extra.innerHTML = html || 'Nenhum agente ainda — cria o primeiro em <a href="/novo-agente" style="color:#c9a7ff">Novo agente</a>.';
+      extra.innerHTML = html || 'Nenhum agente ainda — cria o primeiro em <a href="/novo-agente" style="color:#b08a4f;text-decoration:underline">Novo agente</a>.';
     });
   }
 
@@ -6466,7 +6466,7 @@
         el.dataset.crisEmpty = '1';
         var btn = document.createElement('button');
         btn.type = 'button'; btn.textContent = 'Limpar busca e filtros';
-        btn.style.cssText = 'display:block;margin:.7rem auto;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:.6rem 1.1rem;font-weight:800;min-height:44px;cursor:pointer';
+        btn.style.cssText = 'display:block;margin:.7rem auto;background:transparent;color:#ece5d8;border:1px solid #453d31;border-radius:3px;padding:.6rem 1.1rem;font-weight:800;min-height:48px;cursor:pointer';
         btn.addEventListener('click', function () {
           document.querySelectorAll('input[type=search],input[placeholder*=usca i],input[placeholder*=iltr i]').forEach(function (i) {
             i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true }));
@@ -6832,10 +6832,10 @@
         var load = document.getElementById('cris-mesa-loading'); if (load) load.style.display = 'none';
         if (document.getElementById('cris-mesa-sem-acesso')) return;
         var ov = document.createElement('div'); ov.id = 'cris-mesa-sem-acesso';
-        ov.style.cssText = 'position:fixed;inset:0;z-index:100004;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:radial-gradient(90% 70% at 50% 0%,#2a1450,#07070c 70%);color:#fff;text-align:center';
+        ov.style.cssText = 'position:fixed;inset:0;z-index:100004;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:radial-gradient(90% 70% at 50% 0%,#1b1813,#0d0b09 70%);color:#ece5d8;text-align:center';
         ov.innerHTML = '<div style="max-width:440px"><h2 style="font-family:Georgia,serif;letter-spacing:.05em">' +
           (camp ? 'Você ainda não entrou nesta campanha' : 'Campanha não encontrada') + '</h2>' +
-          '<p style="color:#d9c8ff;line-height:1.55">' + (camp
+          '<p style="color:#a99d88;line-height:1.55">' + (camp
             ? 'A mesa é só pra quem já entrou pelo convite do mestre. Pede o link de convite pra ele e entra por lá — depois a mesa abre normal.'
             : 'Confere se o link da mesa está certo ou pede um novo pro mestre.') + '</p>' +
           '<div class="cris-atalhos" style="justify-content:center"><a href="/campanhas">Minhas campanhas</a>' +
@@ -7460,4 +7460,103 @@ html body .cm-mod-cat.cm-ativa{background:var(--d-txt)!important;background-imag
 }
 `;
   (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ===== v103: Arquivo da Ordo Realitas =====
+ * Identidade Ordem Paranormal sobre a base v102: faixa dos 5 elementos,
+ * carimbo de arquivo, vinheta quente, sigilo em estados vazios, fim dos
+ * residuos roxos/arco-iris e correcoes mobile/acessibilidade.
+ * So pele: nenhuma logica, geometria da mesa ou simbolo de atributos
+ * (pentagrama AGI/FOR/INT/PRE/VIG) e removido/substituido aqui. */
+(function () {
+  'use strict';
+  var st = document.createElement('style'); st.id = 'cris-v103-css';
+  st.textContent = `
+:root{
+  --d-faint:#9c8f7a; --d-borda-interativa:#6b5f4c;
+  --d-sangue-txt:#d98a92; --d-energia-txt:#b79ad6;
+  --d-sombra:0 8px 24px rgba(0,0,0,.45); --d-sombra-card:0 18px 44px rgba(0,0,0,.55);
+  --d-filete-elementos:linear-gradient(90deg,var(--d-sangue) 0 20%,var(--d-morte) 20% 40%,var(--d-energia) 40% 60%,var(--d-conhecimento) 60% 80%,var(--d-medo) 80% 100%);
+}
+/* vinheta de arquivo: quente, sutil, sem imagem externa */
+html body{background-image:radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),radial-gradient(60% 42% at 108% 112%,rgba(179,35,47,.05),transparent 65%)!important;background-attachment:fixed}
+/* faixa dos 5 elementos sob o header */
+html body .header,html body header{position:relative}
+html body .header::after,html body header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--d-filete-elementos);opacity:.85;pointer-events:none}
+/* logo sem gradiente que apaga o I.S. */
+html body .cris-text{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--d-txt)!important}
+/* links/placeholders/sublinhados fora do roxo */
+html body a{color:var(--d-txt)}
+html body .cris-painel-extra a,html body .no-content a{color:var(--d-acento)!important;text-decoration:underline;text-underline-offset:3px}
+html body input::placeholder,html body textarea::placeholder{color:var(--d-faint)!important;opacity:1}
+html body .underline,html body [class*=underline]{border-bottom-color:var(--d-acento)!important;text-decoration-color:var(--d-acento)!important}
+/* bordas interativas visiveis (WCAG 3:1) */
+html body input,html body select,html body textarea,html body .input-primary,html body .text-input{border-color:var(--d-borda-interativa)!important}
+html body .button-secondary,html body .home-button,html body .customize-button,html body .new-button{border-color:var(--d-borda-interativa)!important}
+/* home deslogada: fim do fundo roxo e da borda neon da ficha */
+html body .home-container{background:transparent!important;background-image:none!important}
+html body .home-container .img,html body .home-container img{border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;box-shadow:var(--d-sombra-card)!important;filter:saturate(.82) sepia(.12)}
+html body .home-container .title{color:var(--d-txt)}
+html body .home-container .img-container{border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;box-shadow:var(--d-sombra-card)!important;background:var(--d-sup)!important}
+html body h1 .underline,html body .title .underline{background-image:none!important;border-bottom:2px solid var(--d-acento)!important}
+/* painel do agente: respiro + carimbo */
+html body .cris-painel-card{position:relative}
+html body .cris-painel-extra{padding:.9rem 1.1rem 1rem!important;color:var(--d-mut);line-height:1.6}
+html body .cris-carimbo{position:absolute;top:.7rem;right:.9rem;transform:rotate(-2deg);font-family:var(--d-rotulo);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(192,90,100,.85);border:1px solid rgba(166,61,52,.65);outline:1px solid rgba(166,61,52,.35);outline-offset:2px;border-radius:2px;padding:.22rem .5rem;pointer-events:none;background:rgba(13,11,9,.35)}
+/* estados vazios com sigilo */
+html body .no-content{position:relative;text-align:center;padding:3.2rem 1.2rem!important;line-height:1.65}
+html body .no-content::before{content:"";display:block;width:84px;height:84px;margin:0 auto 1rem;background:url(/icon-512.png) center/contain no-repeat;filter:grayscale(1) sepia(.35) brightness(1.5);opacity:.16}
+/* header: patente/avatar sem neon */
+html body .header img,html body header img{filter:grayscale(.55) sepia(.28) brightness(1.08)}
+html body .header .cris-icon,html body header .cris-icon{filter:grayscale(1) brightness(1.65) sepia(.32)}
+/* blog: hierarquia de arquivo */
+html body [class*=blog] .card,html body .blog-card,html body .post-card{background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;border-left:2px solid var(--d-acento)!important;border-radius:var(--d-raio-card)!important}
+html body [class*=blog] h1,html body [class*=blog] h2,html body .blog-title,html body .post-title{font-family:var(--d-serif)!important;color:var(--d-txt)!important;text-decoration:none!important;border-bottom:0!important}
+html body [class*=blog] p{text-align:left!important;color:var(--d-mut);line-height:1.65}
+/* ameacas: abas com ponto do elemento */
+html body .tab,html body .sheet-tab{min-height:44px}
+html body .cl-chip,html body .cl-btn{min-height:44px}
+/* badge de versao discreto, sem cobrir conteudo/drawer */
+html body #cris-versao{z-index:9000!important;opacity:.55!important}
+/* botao elemento integrado: dossiê, acima da nav, sem orfandade */
+html body #cris-elemento-btn{left:.7rem!important;bottom:calc(5.6rem + env(safe-area-inset-bottom))!important;border-radius:var(--d-raio)!important;background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;color:var(--d-txt)!important;font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase;font-size:.76rem!important;box-shadow:var(--d-sombra)!important;min-height:44px}
+/* cantos de ficha em cards principais */
+html body .cris-painel-card,html body .user-profile-card{box-shadow:inset 0 0 0 1px rgba(176,138,79,.08)!important}
+/* login do drawer/header com alvo de toque */
+html body .login-button{min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:.5rem 1rem!important}
+/* simbolo de atributos original (pentagrama AGI/FOR/INT/PRE/VIG):
+   permanece na ficha, criacao e mesa, sem filtro que descaracterize;
+   valores dinamicos por cima, legiveis */
+html body .attr-image,html body .att-image{filter:none!important;opacity:1!important}
+html body .attr-container .attr{color:var(--d-txt)!important;font-family:var(--d-serif);text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.85)}
+html body .attr-container .attr:hover{color:var(--d-acento)!important}
+html body .image-container .input{background:rgba(10,9,8,.72)!important;border:1px solid var(--d-linha2)!important;color:var(--d-txt)!important;font-family:var(--d-serif);text-align:center}
+/* reduzido: para loops tambem */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+@media (max-width:1023px){
+  /* CTA principal legivel no mobile */
+  html body .home-container .home-button,html body .home-container .button-primary,html body .home-container button{font-size:.95rem!important;min-height:52px!important;width:min(22rem,100%)!important;padding:.8rem 1.2rem!important}
+  html body .home-container .text{font-size:1.02rem!important;line-height:1.55!important}
+  html body .home-container .title{font-size:clamp(1.7rem,7vw,2.4rem)!important;line-height:1.15!important}
+  html body input,html body select,html body textarea{font-size:1rem!important;min-height:48px}
+  html body .cris-carimbo{display:none}
+  html body #cris-versao{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  html body .footer-text{font-size:.8rem}
+}
+`;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* carimbo de arquivo no painel da home logada */
+  function carimbo() {
+    document.querySelectorAll('.cris-painel-card').forEach(function (card) {
+      if (card.querySelector('.cris-carimbo')) return;
+      var s = document.createElement('span');
+      s.className = 'cris-carimbo'; s.setAttribute('aria-hidden', 'true');
+      s.textContent = 'Arquivo · Ordo Realitas';
+      card.appendChild(s);
+    });
+  }
+  setInterval(carimbo, 1500); carimbo();
 })();
