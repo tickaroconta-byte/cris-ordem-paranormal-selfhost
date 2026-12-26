@@ -519,7 +519,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v99'; /* placeholder: coordenador bumpa junto do deploy */
+  var VERSAO = 'v100'; /* placeholder: coordenador bumpa junto do deploy */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -529,7 +529,7 @@
     el.style.cssText = 'position:fixed;right:.6rem;bottom:.6rem;z-index:99990;pointer-events:none;' +
       'background:rgba(10,8,20,.72);border:1px solid rgba(163,71,255,.4);color:#cbb8ff;' +
       'border-radius:999px;padding:.18rem .55rem;font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.8';
-    if (window.innerWidth <= 1023) el.style.bottom = 'calc(96px + env(safe-area-inset-bottom))';
+    if (window.innerWidth <= 1023 && document.querySelector('.bottom-nav,.mobile-nav,[class*=bottom-nav]')) el.style.bottom = 'calc(96px + env(safe-area-inset-bottom))';
     document.body.appendChild(el);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcador);
@@ -706,7 +706,7 @@
 /* Menu mobile opaco tela cheia: pagina nao aparece atras */
 (function () {
   function fix() {
-    if (window.innerWidth > 900) return;
+    if (window.innerWidth > 1022) return;
     document.querySelectorAll('.nav-link').forEach(function (a) {
       if (!/Agentes/.test(a.textContent)) return;
       var el = a;
@@ -6181,6 +6181,17 @@
     '#cris-ordenar-ameacas{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;margin:.6rem auto}' +
     '#cris-ordenar-ameacas button{background:#17102a;color:#d9c8ff;border:1px solid #4c2a86;border-radius:999px;padding:.5rem .95rem;font-weight:800;min-height:42px;cursor:pointer}' +
     '#cris-ordenar-ameacas button.ativa{background:#7c3aed;color:#fff}' +
+    '@media (max-width:1022px){html,body{overflow-x:clip!important;max-width:100%!important}img,video{max-width:100%!important}' +
+    '.open-header-button{position:fixed!important;top:.55rem!important;left:.55rem!important;z-index:99992;width:46px!important;height:46px!important;min-height:46px!important;max-height:46px!important;border-radius:14px;background:rgba(18,12,34,.94)!important;border:1px solid rgba(163,71,255,.55)!important;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.55)}' +
+    '.open-header-img{width:24px;height:24px;object-fit:contain}' +
+    '.home-container .home-margin{width:auto!important;margin:0!important;padding:1rem 1rem 3rem!important;box-sizing:border-box}' +
+    'body:not(:has(#cris-painel-agente)) .home-container .home-margin{padding-top:4.2rem!important}' +
+    '.home-container .title{font-size:clamp(1.35rem,6vw,1.75rem)!important;overflow-wrap:anywhere}' +
+    '.home-container .text{font-size:1rem!important;line-height:1.55}' +
+    '.home-container .img{max-width:min(20rem,100%)!important;height:auto}' +
+    '.home-container .catarse-button{width:min(14rem,100%)!important;min-height:44px}' +
+    '.home-container .home-button{width:min(10rem,100%)!important;min-height:44px}' +
+    '.cris-painel-agente{margin-top:4.4rem}}' +
     '@media (prefers-reduced-motion:reduce){.cris-skeleton i{animation:none}}';
   (document.head || document.documentElement).appendChild(st);
 
@@ -6218,7 +6229,7 @@
     if (ev.key !== 'Escape') return;
     var fecharBtn = document.querySelector('.close-header-button');
     var headerAberto = document.querySelector('.header:not(.header-closed),.nav-container');
-    if (fecharBtn && fecharBtn.getClientRects().length && headerAberto && innerWidth <= 900) { fecharBtn.click(); return; }
+    if (fecharBtn && fecharBtn.getClientRects().length && headerAberto && innerWidth <= 1022) { fecharBtn.click(); return; }
     ['cris-elemento-ov', 'cris-notif-ov'].forEach(function (id) {
       var ov = document.getElementById(id); if (ov) ov.remove();
     });
@@ -6244,7 +6255,7 @@
   var perfilCache = null;
   function drawerIdentidade() {
     var nav = document.querySelector('.header-content, .nav-container');
-    if (window.innerWidth > 900) {
+    if (window.innerWidth > 1022) {
       var idDesktop = document.querySelector('.cris-drawer-id');
       if (idDesktop) idDesktop.remove();
       return;
