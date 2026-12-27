@@ -14881,3 +14881,179 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
   else tick();
 })();
+
+/* ===== v107 correcao: card "+ Adicionar agente" da campanha =====
+ * Causa: o card procurava o botao original em
+ * '.header-buttons .campaign-buttons', mas a frente B moveu
+ * "Adicionar Agentes" (e "Foto de Capa") para a grade extra
+ * .v107b-acoes fora do header — o clique nao achava o botao e
+ * nao fazia nada. Os botoes da grade extra tambem ficaram com
+ * fonte maior (14px) que os da grade principal (11.5px) e o
+ * rotulo vazava sobre o vizinho. Correcao isolada no fim do
+ * shim, sem tocar nos blocos aprovados. */
+(function () {
+  if (!document.getElementById('cris-v107-add-agente-css')) {
+    var st = document.createElement('style');
+    st.id = 'cris-v107-add-agente-css';
+    st.textContent =
+      '@media (max-width:1022px){' +
+      'html body.v107b-campanha .v107b-acoes-extra .campaign-buttons{' +
+      'font-size:11.5px!important;line-height:1.15;min-width:0!important;' +
+      'width:100%!important;box-sizing:border-box;overflow:hidden;' +
+      'white-space:normal!important;padding:6px 14px!important;' +
+      'height:auto!important;min-height:47px!important}' +
+      'html body.v107b-campanha .v107b-agente.novo{cursor:pointer}' +
+      '}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  document.addEventListener('click', function (ev) {
+    var card = ev.target.closest && ev.target.closest('.v107b-agente.novo');
+    if (!card) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var orig = Array.prototype.find.call(
+      document.querySelectorAll('.campaign-buttons'),
+      function (x) { return /adicionar/i.test(x.textContent); });
+    if (orig) { orig.click(); return; }
+    var id = location.pathname.split('/')[2] || '';
+    if (id) location.href = '/campanha/adicionar-agente/' + id;
+  }, true);
+})();
+
+/* ===== v107: tela "Escolha um agente" mais bonita =====
+ * Pedido do usuario: "So deixe essa tela aqui mais bonita".
+ * Arquivo de investigacao fiel a v107: cabecalho de dossie com
+ * faixa dos 5 elementos, cards-evidencia numerados com medalhao,
+ * carimbo em quem ja esta na campanha e ADICIONAR dourado.
+ * Escopo fechado na rota /campanha/adicionar-agente/<id> e no
+ * container [data-v-7a3223f6]; nenhum handler tocado. */
+(function () {
+  var CSS =
+    '.campaign-join-container[data-v-7a3223f6]{margin:0 auto!important;' +
+    'padding:78px 16px 110px!important;max-width:640px;box-sizing:border-box}' +
+    '.campaign-join-container[data-v-7a3223f6] .text{position:relative;' +
+    'font-family:Georgia,serif!important;font-size:27px!important;line-height:1.25!important;' +
+    'color:#ece5d8!important;text-align:left!important;margin:6px 0 22px;' +
+    'padding:18px 18px 20px;background:linear-gradient(180deg,#1b1611,#14100c);' +
+    'border:1px solid #453d31;border-top:3px solid #b08a4f;border-radius:4px;' +
+    'box-shadow:0 14px 34px rgba(0,0,0,.45)}' +
+    '.campaign-join-container[data-v-7a3223f6] .text::before{' +
+    'content:"ARQUIVO DA ORDO REALITAS \\00B7 RECRUTAMENTO";display:block;' +
+    'font-family:Barlow,sans-serif;font-size:10px;font-weight:800;' +
+    'letter-spacing:.22em;color:#dcbd82;margin-bottom:10px}' +
+    '.campaign-join-container[data-v-7a3223f6] .text::after{content:"";' +
+    'position:absolute;left:18px;right:18px;bottom:12px;height:3px;' +
+    'background:linear-gradient(90deg,#b3232f 0 20%,#9aa0a8 20% 40%,' +
+    '#7a5aa6 40% 60%,#c9a227 60% 80%,#4f8f86 80% 100%)}' +
+    '.campaign-join-container[data-v-7a3223f6] .cards-container{' +
+    'display:flex!important;flex-direction:column;gap:14px}' +
+    '.campaign-join-container[data-v-7a3223f6] .card{position:relative;' +
+    'background:linear-gradient(180deg,#1a1510,#130f0b)!important;' +
+    'border:1px solid #453d31!important;border-left:3px solid #b08a4f!important;' +
+    'border-radius:4px!important;padding:16px 16px 16px 84px!important;'+
+    'height:auto!important;min-height:128px;box-sizing:border-box;' +
+    'box-shadow:0 10px 26px rgba(0,0,0,.4);overflow:hidden}' +
+    '.campaign-join-container[data-v-7a3223f6] .card::after{content:"";' +
+    'position:absolute;right:-34px;top:-34px;width:110px;height:110px;' +
+    'border:1px solid rgba(176,138,79,.22);border-radius:50%;' +
+    'box-shadow:0 0 0 14px rgba(176,138,79,.05),0 0 0 30px rgba(176,138,79,.03);' +
+    'pointer-events:none}' +
+    '.cris-escolha-medalhao{position:absolute;left:16px;top:16px;width:52px;height:52px;' +
+    'border-radius:50%;display:flex;align-items:center;justify-content:center;' +
+    'font-family:Georgia,serif;font-size:22px;color:#ece5d8;' +
+    'background:radial-gradient(circle at 38% 30%,#574a36,#241c13 72%);' +
+    'border:1px solid #b08a4f;box-shadow:inset 0 0 0 4px rgba(13,11,9,.55)}' +
+    '.cris-escolha-evidencia{font-family:"Courier New",monospace;font-size:9.5px;' +
+    'letter-spacing:.18em;color:#a99d88;text-transform:uppercase;margin-bottom:4px}' +
+    '.campaign-join-container[data-v-7a3223f6] .card-content{padding:0!important}' +
+    '.campaign-join-container[data-v-7a3223f6] .name{' +
+    'font-family:Georgia,serif!important;font-size:23px!important;line-height:1.15!important;' +
+    'color:#ece5d8!important;text-align:left!important}' +
+    '.campaign-join-container[data-v-7a3223f6] .class{display:inline-block;width:fit-content;' +
+    'font-family:Barlow,sans-serif!important;font-size:10.5px!important;font-weight:800;' +
+    'letter-spacing:.16em;text-transform:uppercase;color:#dcbd82!important;' +
+    'border:1px solid #574a36;border-radius:2px;padding:3px 8px;margin-top:8px}' +
+    '.campaign-join-container[data-v-7a3223f6] .register-date{' +
+    'font-family:"Courier New",monospace!important;font-size:10.5px!important;' +
+    'letter-spacing:.06em;color:#a99d88!important;margin-top:8px;text-align:left!important}' +
+    '.campaign-join-container[data-v-7a3223f6] .already-in-campaign{' +
+    'display:inline-block;margin-top:14px;padding:6px 12px;' +
+    'font-family:Barlow,sans-serif!important;font-size:11px!important;font-weight:800;' +
+    'letter-spacing:.14em;text-transform:uppercase;color:#9aa0a8!important;' +
+    'border:2px solid rgba(154,160,168,.55);border-radius:3px;transform:rotate(-2deg)}' +
+    '.campaign-join-container[data-v-7a3223f6] .sheet-button-container{margin-top:14px}' +
+    '.campaign-join-container[data-v-7a3223f6] .card-button{' +
+    'width:100%!important;min-height:48px!important;border:0!important;border-radius:3px!important;' +
+    'background:linear-gradient(180deg,#dcbd82,#b08a4f)!important;color:#171310!important;' +
+    'font-family:Barlow,sans-serif!important;font-size:13px!important;font-weight:800!important;' +
+    'letter-spacing:.18em;text-transform:uppercase;cursor:pointer;' +
+    'box-shadow:0 8px 20px rgba(176,138,79,.25)}' +
+    '.campaign-join-container[data-v-7a3223f6] .card-button:active{transform:translateY(1px)}' +
+    '.campaign-join-container[data-v-7a3223f6] .info-message{' +
+    'font-family:Georgia,serif!important;font-size:22px!important;color:#ece5d8!important;' +
+    'background:linear-gradient(180deg,#1b1611,#14100c);border:1px solid #453d31;' +
+    'border-top:3px solid #b3232f;border-radius:4px;padding:22px 18px;text-align:center}' +
+    '.campaign-join-container[data-v-7a3223f6] .info-message-button{' +
+    'margin-top:16px;min-height:48px;padding:0 28px;border:0;border-radius:3px;' +
+    'background:linear-gradient(180deg,#dcbd82,#b08a4f);color:#171310;' +
+    'font-family:Barlow,sans-serif;font-weight:800;letter-spacing:.16em;text-transform:uppercase}';
+  function decorar() {
+    if (!/^\/campanha\/adicionar-agente\//.test(location.pathname)) return;
+    if (!document.getElementById('cris-v107-escolha-css')) {
+      var st = document.createElement('style');
+      st.id = 'cris-v107-escolha-css';
+      st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    document.querySelectorAll(
+      '.campaign-join-container[data-v-7a3223f6] .card').forEach(function (card, i) {
+      if (card.dataset.crisEscolha) return;
+      card.dataset.crisEscolha = '1';
+      var nome = ((card.querySelector('.name') || {}).textContent || '?').trim();
+      var medalhao = document.createElement('span');
+      medalhao.className = 'cris-escolha-medalhao';
+      medalhao.setAttribute('aria-hidden', 'true');
+      medalhao.textContent = (nome[0] || '?').toUpperCase();
+      card.appendChild(medalhao);
+      var evidencia = document.createElement('div');
+      evidencia.className = 'cris-escolha-evidencia';
+      evidencia.textContent = 'Evidência Nº ' + String(i + 1).padStart(2, '0');
+      var conteudo = card.querySelector('.card-content') || card;
+      conteudo.insertBefore(evidencia, conteudo.firstChild);
+    });
+  }
+  setInterval(decorar, 600);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorar);
+  else decorar();
+})();
+
+/* ===== v107 ajuste: foto do personagem no card de agente da campanha =====
+ * A foto ficava numa faixa de 84px com a altura toda do card (~381px):
+ * retrato cortado nas laterais, personagem mal enquadrado. Coluna mais
+ * larga (128px mobile / 148px desktop) + object-position no rosto
+ * (topo) mostra bem mais do personagem, sem tocar nas barras medalhao
+ * nem no ACESSAR FICHA. So na campanha (body.v107b-campanha). */
+(function () {
+  if (document.getElementById('cris-v107-foto-agente-campanha-css')) return;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-foto-agente-campanha-css';
+  st.textContent =
+    'html body.v107b-campanha .card.cris-agent-card>div:has(>.card-img){' +
+    'flex:0 0 148px!important;width:148px!important;position:relative;' +
+    'border-right:1px solid var(--d-acento,#b08a4f)}' +
+    'html body.v107b-campanha .card.cris-agent-card>div:has(>.card-img) .card-img{' +
+    'width:100%!important;object-position:50% 12%!important}' +
+    'html body.v107b-campanha .card.cris-agent-card>div:has(>.card-img)::after{' +
+    'content:"";position:absolute;inset:0;pointer-events:none;' +
+    'background:linear-gradient(90deg,transparent 78%,rgba(13,11,9,.55))}' +
+    '@media (max-width:700px){' +
+    'html body.v107b-campanha .card.cris-agent-card>div:has(>.card-img){' +
+    'flex-basis:128px!important;width:128px!important}' +
+    'html body.v107b-campanha .card.cris-agent-card .card-content{' +
+    'padding:.65rem .7rem .75rem!important}' +
+    'html body.v107b-campanha .card.cris-agent-card .cris-barra-card{' +
+    'padding-left:3.15rem}' +
+    'html body.v107b-campanha .card.cris-agent-card .name{font-size:1rem}' +
+    '}';
+  (document.head || document.documentElement).appendChild(st);
+})();
