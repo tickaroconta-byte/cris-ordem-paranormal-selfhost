@@ -15153,8 +15153,8 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
     });
     if (!slugArte) return candidatas;
     var out = [];
-    if (ARTE_GERADA[slugArte]) out.push('/img/homebrew-gerado/' + slugArte + '.webp');
     if (ARTE_REAL[slugArte]) out.push('/img/homebrew-real/' + slugArte + '.webp');
+    if (ARTE_GERADA[slugArte]) out.push('/img/homebrew-gerado/' + slugArte + '.webp');
     candidatas.forEach(function (c) {
       if (c.indexOf('/img/homebrew/') === 0) {
         out.push(c.replace('/img/homebrew/', '/img/homebrew-v2/'));
@@ -15183,10 +15183,13 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
     [/revolver/, [HB + 'revolver.svg']],
     [/machadinha/, [HB + 'machadinha.svg']],
     [/machado|acha/, [LV + 'item-as09-machado.webp', HB + 'machado.svg']],
-    [/marreta/, [LV + 'item-marreta-transtornada.webp', HB + 'marreta.svg']],
+    [/marreta-transtornada/, [LV + 'item-marreta-transtornada.webp', HB + 'marreta.svg']],
+    [/marreta/, [HB + 'marreta.svg']],
     [/martelo/, [HB + 'martelo.svg']],
-    [/^maca|maca-/, [LV + 'item-maca-obsessiva.webp', HB + 'maca.svg']],
-    [/florete/, [LV + 'item-florete-obsessivo.webp', HB + 'florete.svg']],
+    [/maca-obsessiva/, [LV + 'item-maca-obsessiva.webp', HB + 'maca.svg']],
+    [/^maca|maca-/, [HB + 'maca.svg']],
+    [/florete-obsessivo/, [LV + 'item-florete-obsessivo.webp', HB + 'florete.svg']],
+    [/florete/, [HB + 'florete.svg']],
     [/katana/, [HB + 'katana.svg']],
     [/montante/, [HB + 'montante.svg']],
     [/espada/, [HB + 'espada.svg']],
@@ -15196,8 +15199,10 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
     [/punhal|adaga/, [HB + 'punhal.svg']],
     [/^faca/, [HB + 'faca.svg']],
     [/gadanho|foice/, [HB + 'gadanho.svg']],
-    [/^lanca|arpao/, [LV + 'item-arpao-do-pescador.webp', HB + 'lanca.svg']],
-    [/bastao-policial|tonfa/, [HB + 'bastao-policial.svg']],
+    [/arpao/, [LV + 'item-arpao-do-pescador.webp', HB + 'lanca.svg']],
+    [/^lanca/, [HB + 'lanca.svg']],
+    [/bastao-policial/, [HB + 'bastao-policial.svg']],
+    [/tonfa/, [HB + 'tonfa.svg']],
     [/cassetete/, [HB + 'cassetete.svg']],
     [/cajado/, [LV + 'item-as07-cajado.webp', HB + 'cajado.svg']],
     [/bastao/, [HB + 'bastao.svg']],
@@ -15210,7 +15215,8 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
     [/picareta/, [HB + 'picareta.svg']],
     [/gancho/, [HB + 'gancho-de-carne.svg']],
     [/pregador/, [HB + 'pregador-pneumatico.svg']],
-    [/estaca/, ['/img/items/estaca-vampirica.webp', HB + 'estaca.svg']],
+    [/estaca-vampirica/, ['/img/items/estaca-vampirica.webp', HB + 'estaca.svg']],
+    [/estaca/, [HB + 'estaca.svg']],
     [/dinamite/, [HB + 'dinamite.svg']],
     [/granada/, [HB + 'granada.svg']],
     [/^mina/, [HB + 'mina.svg']],
@@ -15974,8 +15980,8 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
     });
     if (!slugArte) return candidatas;
     var out = [];
-    if (ARTE_GERADA[slugArte]) out.push('/img/homebrew-gerado/' + slugArte + '.webp');
     if (ARTE_REAL[slugArte]) out.push('/img/homebrew-real/' + slugArte + '.webp');
+    if (ARTE_GERADA[slugArte]) out.push('/img/homebrew-gerado/' + slugArte + '.webp');
     candidatas.forEach(function (c) {
       if (c.indexOf('/img/homebrew/') === 0) {
         out.push(c.replace('/img/homebrew/', '/img/homebrew-v2/'));
@@ -16004,10 +16010,13 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
     [/revolver/, [HB + 'revolver.svg']],
     [/machadinha/, [HB + 'machadinha.svg']],
     [/machado|acha/, [LV + 'item-as09-machado.webp', HB + 'machado.svg']],
-    [/marreta/, [LV + 'item-marreta-transtornada.webp', HB + 'marreta.svg']],
+    [/marreta-transtornada/, [LV + 'item-marreta-transtornada.webp', HB + 'marreta.svg']],
+    [/marreta/, [HB + 'marreta.svg']],
     [/martelo/, [HB + 'martelo.svg']],
-    [/^maca|maca-/, [LV + 'item-maca-obsessiva.webp', HB + 'maca.svg']],
-    [/florete/, [LV + 'item-florete-obsessivo.webp', HB + 'florete.svg']],
+    [/maca-obsessiva/, [LV + 'item-maca-obsessiva.webp', HB + 'maca.svg']],
+    [/^maca|maca-/, [HB + 'maca.svg']],
+    [/florete-obsessivo/, [LV + 'item-florete-obsessivo.webp', HB + 'florete.svg']],
+    [/florete/, [HB + 'florete.svg']],
     [/katana/, [HB + 'katana.svg']],
     [/montante/, [HB + 'montante.svg']],
     [/espada/, [HB + 'espada.svg']],
@@ -16017,8 +16026,10 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
     [/punhal|adaga/, [HB + 'punhal.svg']],
     [/^faca/, [HB + 'faca.svg']],
     [/gadanho|foice/, [HB + 'gadanho.svg']],
-    [/^lanca|arpao/, [LV + 'item-arpao-do-pescador.webp', HB + 'lanca.svg']],
-    [/bastao-policial|tonfa/, [HB + 'bastao-policial.svg']],
+    [/arpao/, [LV + 'item-arpao-do-pescador.webp', HB + 'lanca.svg']],
+    [/^lanca/, [HB + 'lanca.svg']],
+    [/bastao-policial/, [HB + 'bastao-policial.svg']],
+    [/tonfa/, [HB + 'tonfa.svg']],
     [/cassetete/, [HB + 'cassetete.svg']],
     [/cajado/, [LV + 'item-as07-cajado.webp', HB + 'cajado.svg']],
     [/bastao/, [HB + 'bastao.svg']],
@@ -16126,7 +16137,7 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
         : ehArma ? 'arma' : /categoria:|espacos:|defesa:/.test(textoN) ? 'item' : 'poder';
       var candidatas = arteSemantica(nome);
       var img = arte.querySelector('img');
-      if (candidatas && (ehArma || img) && !ehAmaldicoado) {
+      if (candidatas && (ehArma || img) && !ehAmaldicoado && !card.dataset.oficialArte) {
         /* arte do tipo certo, mesmo com pictureURL errada gravada;
            item amaldicoado com nome de arma tambem entra (marreta etc) */
         card.dataset.hbFoto = '1';
@@ -16376,6 +16387,7 @@ function porImg(arte,src){var img=arte.querySelector('img');
  img.style.mixBlendMode='normal'; return img;}
 function tick(){
  document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.oficialArte)return; /* oficial/fanart vence gerada, sem flicker */
   var arte=card.querySelector('.cris-c2-tarot-arte');var tit=card.querySelector('.header .title,.title');
   if(!arte||!tit)return; var nome=tit.textContent.trim();var texto=card.textContent||'';
   var tipo=card.dataset.hbTipo||''; var busca=norm(nome)+' '+norm(texto.slice(0,400));
@@ -16402,7 +16414,8 @@ function tick(){
   var texto=card.textContent||''; var nome=tit?tit.textContent.trim():'';
   if(!nome||/evidencia/i.test(nome)){var linhas=texto.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean); nome=linhas.filter(function(x){return !/evidencia|vd:|pessoa|criatura|ficha/i.test(x);})[0]||nome;}
   var img=box.querySelector('img'); var src=null; var s=norm(nome);
-  for(var ek in D.amExatos){if(norm(texto).indexOf(ek)>=0){src=D.amExatos[ek][0];break;}}
+  if(card.dataset.oficialArte)return;
+  for(var ek in D.amExatos){if(s===ek){src=D.amExatos[ek][0];break;}}
   if(!src&&(placeholder(img)||!img)){
    for(var i=0;i<D.amRegras.length;i++){if(rx(D.amRegras[i].regex).test(s+' '+norm(texto.slice(0,300)))){src='/img/homebrew-ameacas/'+D.amRegras[i].arquivo;break;}}
    if(!src&&/pessoa/i.test(texto))src='/img/homebrew-ameacas/pessoa-misteriosa.webp';
@@ -16417,4 +16430,380 @@ function tick(){
 }
 new MutationObserver(function(){setTimeout(tick,80);}).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(tick,1500);tick();
+})();
+
+/* ===== lucifero ao vivo 2026-12-27: permissao UI + metadados ===== */
+(function(){
+'use strict'; if(window.__crisLucifero)return; window.__crisLucifero=true;
+var st=document.createElement('style');st.id='cris-lucifero-css';
+st.textContent=[
+'body:not(.cris-hb-admin) .homebrew-page .card-footer button,',
+'body:not(.cris-hb-admin) .homebrew-page .settings-row,',
+'body:not(.cris-hb-admin) .homebrew-page button.settings-button{display:none!important}',
+'body:not(.cris-hb-criar) .homebrew-page .cris-hb-novo{display:none!important}',
+'.cris-c2-tarot .item-info-container{flex-wrap:wrap!important;gap:2px 12px!important}',
+'.cris-c2-tarot .item-info{flex:0 1 auto!important;min-width:0!important}',
+'.cris-c2-tarot .item-info h3{white-space:normal!important;overflow-wrap:anywhere}',
+'body:not(.cris-v107c-homebrew) .cris-c2-tarot{display:none!important}'
+].join('');document.head.appendChild(st);
+function permissao(){
+ fetch('/api/me/permissions',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(p){
+  document.body.classList.toggle('cris-hb-admin',!!p.admin);
+  document.body.classList.toggle('cris-hb-criar',!!(p.admin||p.criarHomebrew));
+ }).catch(function(){});
+}
+permissao(); setInterval(permissao,15000);
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function tick(){
+ document.querySelectorAll('button,a').forEach(function(b){
+  if(/novo registro|\+ novo|novo homebrew/i.test(b.textContent||''))b.classList.add('cris-hb-novo');
+ });
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.lucifero)return; card.dataset.lucifero='1';
+  var tit=card.querySelector('.header .title,.title');
+  if(tit){
+   var t=tit.textContent.trim();
+   t=t.replace(/<Elemento>/gi,'').replace(/\s*\((Trilha|Ocultista|Combatente|Especialista)\)\s*$/i,'').trim();
+   if(t&&t!==tit.textContent.trim())tit.textContent=t;
+  }
+  card.querySelectorAll('.item-info h3').forEach(function(h){
+   var txt=h.textContent.trim(); var m=txt.match(/^([^:]+):\s*(.+)$/); if(!m)return;
+   var rot=norm(m[1]), val=m[2].trim(); var caixa=h.closest('.item-info');
+   if((rot==='dano'&&/^(0|-|—|–)$/.test(val))||(rot==='espacos'&&/^(0|-|—|–)$/.test(val))||(rot==='defesa'&&/^\+?0$/.test(val))){if(caixa)caixa.style.display='none';}
+   if(rot==='espacos'){var s=h.querySelector('span');if(s)s.textContent=val.replace('.',',');}
+   if(rot==='categoria'&&/^0$/.test(val)&&caixa)caixa.style.display='none';
+  });
+  var rodape=card.querySelector('.cris-c2-tarot-rodape');
+  if(rodape&&/^varia$/i.test(rodape.textContent.trim()))rodape.textContent='—';
+  var desc=card.querySelector('.description');
+  if(desc){
+   desc.querySelectorAll('p,span').forEach(function(p){
+    if(/sem arte propria|placeholder|element gravado|nota de importacao|importado de|TODO/i.test(norm(p.textContent)))p.style.display='none';
+   });
+  }
+  var arte=card.querySelector('.cris-c2-tarot-arte');
+  if(arte&&!arte.querySelector('img')&&card.dataset.hbTipo==='poder'){
+   var img=document.createElement('img');img.className='cris-tarot-foto';img.alt='';
+   img.src='/img/poderes-ilustracoes/generico.webp';arte.appendChild(img);
+  }
+ });
+}
+new MutationObserver(function(){setTimeout(tick,80);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,1500);tick();
+})();
+
+/* lucifero: pools ampliados ameacas/itens/poderes */
+(function(){
+'use strict'; if(window.__crisLuciferoArte)return; window.__crisLuciferoArte=true;
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;}
+var PESSOA=['pessoa-misteriosa','pessoa-armada','cultista','pessoa-idosa','pessoa-assassina','pessoa-medico','pessoa-cientista','pessoa-policial','cultista-mascarada','pessoa-empresario','pessoa-mercenario','pessoa-bruxo','pessoa-mascarada','pessoa-mensageiro','pessoa-padre'];
+var EL={sangue:['criatura-sangue','sangue-fera','sangue-humanoide','sangue-parasita','sangue-morcego','sangue-verme','sangue-brutamontes','fera'],
+morte:['criatura-morte','morte-cervo','morte-ceifador','morte-mumia','morte-mariposa','morte-fera-ossea','morte-mascara','zumbi','espectro'],
+energia:['criatura-energia','energia-humanoide','energia-agua-viva','energia-aranha-mecanica','energia-incinerado','energia-fera','energia-cristal'],
+conhecimento:['criatura-conhecimento','conhecimento-olho','conhecimento-coruja','conhecimento-arquivista','conhecimento-mascara','conhecimento-centopeia','conhecimento-esfinge'],
+medo:['criatura-medo','medo-homem-alto','medo-sombra-porta','medo-mulher-veu','medo-cao-preto','medo-maos','medo-espelho']};
+var ITEM={'primeira adaga':'primeira-adaga','balas curtas':'balas-curtas','balas longas':'balas-longas','capacete':'capacete','escudo balistico':'escudo-balistico','cartuchos':'cartuchos-espingarda'};
+function tick(){
+ document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  if(card.dataset.oficialArte)return;
+  var box=card.querySelector('.card-flex > .img-container'); if(!box)return;
+  var img=box.querySelector('img'); var src=img?img.getAttribute('src')||'':'';
+  if(img&&src&&!/banner|generico|placeholder|energia/i.test(src)&&card.dataset.lucArte)return;
+  var texto=card.textContent||''; var nome=(card.querySelector('.name')||{}).textContent||texto.split('\n')[0]||'';
+  var pool=null; var el=(norm(texto).match(/sangue|morte|energia|conhecimento|medo/)||[])[0];
+  if(/pessoa|npc/i.test(texto))pool=PESSOA; else if(el)pool=EL[el];
+  else pool=['generico','humanoide','fera','entidade','criatura-grande','criatura-pequena','criatura-voadora','criatura-aquatica'];
+  var arte=pool[hash(norm(nome))%pool.length];
+  if(!img){img=document.createElement('img');img.className='card-img';box.appendChild(img);}
+  img.src='/img/homebrew-ameacas/'+arte+'.webp'; img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+  card.dataset.lucArte='1';
+ });
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.oficialArte)return;
+  var tit=card.querySelector('.header .title,.title'); if(!tit)return;
+  var nome=norm(tit.textContent); var arte=null;
+  for(var k in ITEM)if(nome.indexOf(k)>=0)arte=ITEM[k];
+  if(!arte&&/capacete/.test(nome))arte='capacete';
+  if(!arte&&card.dataset.hbTipo==='amaldicoado'){
+   var el2=(norm(card.textContent).match(/sangue|morte|energia|conhecimento|medo/)||[])[0];
+   var img0=card.querySelector('.cris-c2-tarot-arte img');
+   if(el2&&(!img0||/banner|generico|placeholder/i.test(img0.getAttribute('src')||'')))
+    arte={'sangue':'amaldicoado-sangue-calice','morte':'amaldicoado-morte-relogio','conhecimento':'amaldicoado-conhecimento-livro','energia':'amaldicoado-energia-chave','medo':'amaldicoado-medo-boneca'}[el2];
+  }
+  if(arte){var box2=card.querySelector('.cris-c2-tarot-arte');if(box2){var im=box2.querySelector('img');
+   if(!im){im=document.createElement('img');im.className='cris-tarot-foto item';box2.appendChild(im);}
+   var novo='/img/homebrew-gerado/'+arte+'.webp'; if(im.getAttribute('src')!==novo)im.src=novo;}}
+ });
+}
+new MutationObserver(function(){setTimeout(tick,90);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,1600);tick();
+})();
+
+/* anti-duplicata vizinha global + placeholders finais */
+(function(){
+'use strict'; if(window.__crisAntiDup)return; window.__crisAntiDup=true;
+var POOLS={
+ poder:['generico','ocultismo','conhecimento','mente-2','presenca','instinto','olhar','ritual','tema-combate','tema-social','tema-sorte','elemento-medo','elemento-sangue'],
+ ameaca:['pessoa-misteriosa','pessoa-armada','cultista','pessoa-idosa','pessoa-medico','pessoa-policial','pessoa-mascarada','pessoa-padre','humanoide','fera','entidade','generico'],
+ item:['tipo-geral','tipo-arma','tipo-protecao','tipo-municao','tipo-amaldicoado','tipo-medicamento','tipo-tecnologia','tipo-explosivo']};
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;}
+function tick(){
+ var vistos={};
+ document.querySelectorAll('.cris-c2-tarot,.homebrew-page .card:has(> .card-flex)').forEach(function(card,idx){
+  var img=card.querySelector('.cris-c2-tarot-arte img,.img-container img'); if(!img)return;
+  var src=img.getAttribute('src')||'';
+  var nome=((card.querySelector('.title,.name')||{}).textContent||'').trim();
+  if(card.dataset.oficialArte||/\/img\/(oficial-|fanart)/.test(src)){vistos[src]={idx:idx};return;}
+  if(/banner|placeholder|item-generico|cubo|mochila\.webp/i.test(src)||!src){
+   var tipo=card.dataset.hbTipo||'item';
+   if(card.querySelector('.card-flex')){img.src='/img/homebrew-ameacas/'+POOLS.ameaca[hash(nome+idx)%POOLS.ameaca.length]+'.webp';}
+   else if(tipo==='poder'){img.src='/img/poderes-ilustracoes/'+POOLS.poder[hash(nome+idx)%POOLS.poder.length]+'.webp';}
+   else{img.src='/img/homebrew-gerado/'+POOLS.item[hash(nome+idx)%POOLS.item.length]+'.webp';}
+   src=img.getAttribute('src');
+  }
+  if(vistos[src]&&idx-vistos[src].idx<=2){
+   var tipo2=card.dataset.hbTipo||'item'; var novo=null;
+   if(card.querySelector('.card-flex'))novo='/img/homebrew-ameacas/'+POOLS.ameaca[(hash(nome)+idx)%POOLS.ameaca.length]+'.webp';
+   else if(tipo2==='poder')novo='/img/poderes-ilustracoes/'+POOLS.poder[(hash(nome)+idx)%POOLS.poder.length]+'.webp';
+   if(novo&&novo!==src){img.src=novo;src=novo;}
+  }
+  vistos[src]={idx:idx};
+ });
+}
+new MutationObserver(function(){setTimeout(tick,120);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,2000);tick();
+})();
+
+/* auditoria completa lucifero: deslogado, blog, 404, hero, paginacao */
+(function(){
+'use strict'; if(window.__crisAuditoria)return; window.__crisAuditoria=true;
+var st=document.createElement('style');st.id='cris-auditoria-css';
+st.textContent=[
+'.cris-entrar{position:fixed;top:10px;right:12px;z-index:9999;background:#b08a4f;color:#14100b;',
+'font:800 11px Barlow,sans-serif;letter-spacing:.18em;padding:10px 16px;border-radius:4px;text-decoration:none}',
+'body.cris-logado .cris-entrar{display:none}',
+'.cris-selo-exemplo{display:inline-block;border:1px solid #b08a4f;color:#dcbd82;font:700 9px monospace;',
+'letter-spacing:.2em;padding:2px 8px;border-radius:3px;margin:4px 0}',
+'.cris-mais{display:block;margin:18px auto;padding:12px 22px;background:none;border:1px solid #b08a4f;',
+'color:#dcbd82;font:800 11px Barlow,sans-serif;letter-spacing:.2em;cursor:pointer;border-radius:4px}',
+'body{opacity:1!important;visibility:visible!important}'
+].join('');document.head.appendChild(st);
+function logado(){
+ fetch('/api/me/permissions',{credentials:'same-origin'}).then(function(r){
+  document.body.classList.toggle('cris-logado',r.ok);
+  if(!r.ok&&!document.querySelector('.cris-entrar')){
+   var a=document.createElement('a');a.className='cris-entrar';a.href='/__cris/login';a.textContent='ENTRAR';
+   document.body.appendChild(a);
+  }
+ }).catch(function(){});
+}
+logado();setInterval(logado,20000);
+var limite=60;
+function tick(){
+ /* blog tags coladas: separa texto */
+ document.querySelectorAll('a,h1,h2,h3').forEach(function(el){
+  if(el.dataset.aud)return; var t=el.textContent||'';
+  if(/(Aberto|Fechado)(Conhecimento|Sangue|Morte|Energia|Medo)ARQ/.test(t)){
+   el.dataset.aud='1'; el.textContent=t.replace(/(Aberto|Fechado)(Conhecimento|Sangue|Morte|Energia|Medo)(ARQ)/,'$1 · $2 · $3');
+  }
+ });
+ if(/Helena Vasques/.test(document.body.textContent||'')&&!document.querySelector('.cris-selo-exemplo')){
+  var h=[].slice.call(document.querySelectorAll('*')).find(function(e){return e.children.length===0&&/Helena Vasques/.test(e.textContent);});
+  if(h){var s=document.createElement('span');s.className='cris-selo-exemplo';s.textContent='FICHA DE EXEMPLO';h.after(s);}
+ }
+ /* paginacao visual poderes/homebrew: 60 por vez */
+ var cards=[].slice.call(document.querySelectorAll('.cris-c2-tarot'));
+ if(cards.length>limite){
+  cards.forEach(function(c,i){var w=c.closest('.class-abilitie-card')||c.parentElement||c;
+   w.style.display=i<limite?'':'none';});
+  if(!document.querySelector('.cris-mais')){
+   var b=document.createElement('button');b.className='cris-mais';b.textContent='MOSTRAR MAIS';
+   b.onclick=function(){limite+=60;b.remove();tick();};
+   var grade=cards[0].parentElement; if(grade&&grade.parentElement)grade.parentElement.appendChild(b);
+  }
+ }
+ /* 404 visivel */
+ if(/404|nao encontrada|não encontrada/i.test(document.body.textContent||'')){
+  document.body.style.opacity='1';document.body.style.visibility='visible';
+ }
+}
+new MutationObserver(function(){setTimeout(tick,100);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,1800);tick();
+})();
+
+/* mapeamentos finais geral/poderes/ameacas */
+(function(){
+'use strict'; if(window.__crisMapaFinal)return; window.__crisMapaFinal=true;
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+var MAP=[[/agrupador/,'agrupador'],[/alarme/,'alarme'],[/amarras/,'amarras'],[/ampulheta/,'ampulheta'],
+[/couraca|armadura/,'armadura-couraca'],[/capacete/,'capacete-tatico-correto'],
+[/balas curtas/,'balas-curtas'],[/balas longas/,'balas-longas'],
+[/escudo.*(led|balistico)/,'escudo-balistico-led'],[/^escudo/,'escudo-comum'],
+[/machadinha/,'machadinha'],[/estaca/,'estaca-madeira'],[/revolver compacto/,'revolver-compacto'],
+[/pistola de pregos/,'pistola-de-pregos'],[/escudo espiral/,'escudo-espiral-temporal'],
+[/balestra/,'balestra'],[/bazuca/,'bazuca']];
+function tick(){
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.oficialArte)return;
+  var tit=card.querySelector('.header .title,.title'); if(!tit)return;
+  var nome=norm(tit.textContent); var arte=null;
+  for(var i=0;i<MAP.length;i++)if(MAP[i][0].test(nome)){arte=MAP[i][1];break;}
+  if(!arte&&card.dataset.hbTipo==='poder'){
+   if(/110%/.test(nome))arte=null;
+  }
+  var box=card.querySelector('.cris-c2-tarot-arte'); if(!box)return;
+  var img=box.querySelector('img');
+  if(arte){if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';box.appendChild(img);}
+   var novo='/img/homebrew-gerado/'+arte+'.webp'; if(img.getAttribute('src')!==novo)img.src=novo; return;}
+  if(card.dataset.hbTipo==='poder'&&img){
+   var src=img.getAttribute('src')||'';
+   if(/110%/.test(nome)&&!/poder-110/.test(src))img.src='/img/poderes-ilustracoes/poder-110.webp';
+   else if(/habilidade/.test(nome)&&!/habilidade-escolha/.test(src))img.src='/img/poderes-ilustracoes/habilidade-escolha.webp';
+   else if(/elemento/.test(nome)&&!/elemento-escolha/.test(src))img.src='/img/poderes-ilustracoes/elemento-escolha.webp';
+  }
+ });
+}
+new MutationObserver(function(){setTimeout(tick,110);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,1700);tick();
+})();
+
+/* ===== artes oficiais/fanart primeiro (2026-12-27) =====
+   Usuario: nada generico, nada com cara de IA, arte especifica OP.
+   Oficial dos livros/Drive e fanart assinada vencem qualquer gerada;
+   gerada e so ultimo recurso. Slug exato do nome do card. */
+(function(){
+'use strict'; if(window.__crisOficial)return; window.__crisOficial=true;
+var OFICIAL={"oficial-itens": ["3-sois", "a-antena", "acacia", "agrupador-ritualistico", "agua", "algemas", "alianca-tragica", "ampulheta-tempo-sofrido", "amuleto-de-tenebris", "amuleto-sinalizador", "anel-invertido", "angulamina", "anotacoes-dos-passados", "aplicador-adrenalina", "ariete-portatil", "armadura-couraca", "arpao-do-pescador", "asas-impulsivas", "bandagem", "bandagem-suja", "bastao", "bastao-policial", "bestial", "binoculos", "binoculos-militares", "bloody-mary-batizada-no-sangue", "bordo-escarlate", "boroscopio-articulado", "bussola-antiga", "cabeca-petrificante", "caixa-de-ferramentas", "caixa-de-musica-perturbadoura", "caixa-de-vinhos", "cajado-cruz-de-sangue", "calice-do-discernimento", "camera-aura-paranormal", "camera-filmadora", "camera-modificada", "camera-obscura", "camiseta-psikolera", "capacete-ops-core", "carranca-cacadora", "cartuchos", "celular", "chapeu-do-espantalho", "chave-sala-restrita", "chaveiro", "chaveiro-enferrujado", "chaves-da-caminhonete", "chaves-de-onibus", "chaves-de-sucata", "cobertores-termicos", "coldre-de-couro", "combustivel-de-sangue", "comida-enlatada", "compendio-da-ordem", "componente-ritualistico-conhecimento", "componente-ritualistico-energia", "componente-ritualistico-morte", "componente-ritualistico-sangue", "conciliadora", "conector-de-membros", "corda", "corta-membranas", "corvus-post-mortem", "cranio-dominador", "cranio-fulgido", "cutelo-carniceiro", "demon-duo", "demoportal", "diabreth", "dinamite", "discografia-psikolera", "distintivo", "dmr", "donut", "dose-da-praga", "dracopacto", "droga-rubra", "drone-militar-portatil", "emissor-pulsos-paranormais", "enxame-fantasmagorico", "escudo-balistico-led", "escuta-ruidos-paranormais", "esmaga-kraken", "espada-da-sabara", "espingarda-cano-duplo", "espingarda-cano-serrado", "esqueleto-escondido", "estaca-vampirica", "estatueta-do-serafim", "estilha-alvo", "estojo-de-maquiagem", "faca", "faca-predadora", "faca-tatica", "faixas-da-videncia", "fermentado-de-umbu", "flip-phone", "florete-obsessivo", "fracktur", "frascolamina", "fuzil-assalto", "fuzil-caca", "fuzil-precisao", "gaiola-do-corvo", "galhada-carmesin", "garra-diabral", "garra-do-harpia", "garrafa-de-cerveja", "garrafa-de-vinho", "geoativa", "granada", "granada-ctrl-c-ctrl-v", "granada-de-lodo", "granada-de-tinta", "granada-gas-lacrimogeneo", "granadeira-portatil", "guarda-heroica", "incenso", "injecao-de-lodo", "insanigladius", "instantaneo-mortal", "ira-ancestral", "jerico-cruel", "joias-da-mente", "katana", "kit-de-arrombamento", "kit-de-escalada", "kit-ferramentas", "laboratorio-portatil", "lamina-pena-de-anjo", "lampada-delirante", "lanca-nitrogenio", "lancador-de-granadas", "lanterna-tatica", "lanterna-ultravioleta", "larva-da-furia", "laser-de-varredura", "leitor-infravermelho", "ligacao-direta-infernal", "lodo-etereo", "maca-obsessiva", "machado-hexatombe", "machado-tatico", "machete", "magmadaga", "mandibula-agonizante", "manivela", "manoplas", "marreta-transtornada", "materiais-de-enfermaria", "medidor-condicao-vertebral", "medidor-emf", "medidor-estabilidade-membrana", "mochila", "mochila-militar", "municao-cangaceira", "municao-de-rifle", "municao-pistola", "necroafetiva", "notebook", "oculos-de-caca", "ossada-arcaica", "pacoca", "parasita-do-abismo", "parte-galaxias", "pe-de-cabra", "pe-de-coelho", "pe-de-morto", "pedra-de-amolar", "pena-da-fenix", "picareta", "pistola", "pistola-de-pregos", "pistola-taser", "po-revelador", "pochete-de-perna", "presas-de-kharr", "primeira-estrela", "projetil-de-lodo", "pulso-estatico", "punhal-x", "quebra-reinados", "radio-chiador", "radio-modificado", "repositorio-do-fracasso", "ressoar-estridente", "retalho-tenebroso", "revisiter", "rios-de-lodo", "rosario-reluzente", "rubra", "ruido-das-entidades", "ruinosa", "sal-exorcizado", "salgadinho", "sangue-ampliador", "scanner-manifestacao-paranormal", "sede-de-morte", "seis", "sem-escape", "shuriken", "skate-caotico", "sniper-da-kemi", "sucata", "suco-de-caixinha", "tabula-saber-custoso", "tenis-lepidos", "terco-maculado", "termometro-diferencial", "tiranogume", "tomo-cinzento-do-amalgamar", "tordenv-aer", "tufo-de-cabelo", "valete-da-salvacao", "vazio-crescente", "vendetta", "veu-mesogleio", "vidabreve"], "fanart-itens": ["a-antena", "anel-invertido", "armadura-camelia-ana", "armadura-do-argano", "cabeca-do-espreitar", "camera-energizante", "capacete-do-labirinto", "capuz-de-x", "colar-banhado-em-sangue", "consolata-arcabuz-moretti", "contencao-obscura", "correntes-de-erika", "cranio-espiral", "cristal-lugubre", "cristal-preto-santo-berco", "cristal-vermelho-santo-berco", "dedo-decepado", "elmo-do-colosso", "elmo-sangrento", "ereshkigal", "faca-sanguinaria", "faixas-da-fantasma", "faixas-da-videncia", "folha-do-pavor", "fuzil-alheio", "grimorio-de-arnaldo-fritz", "jaqueta-de-verissimo", "joia-reflexiva", "joias-de-escudo-mental", "katana-erosiva", "larva-da-furia", "lentes-funebres", "leque-da-fatalidade", "livro-calisto", "machado-do-mutilador", "machado-lancinante", "manoplas-do-colosso", "mascara-da-cacadora-de-gente", "mascara-do-mutilador-noturno", "mascara-pessoas-nas-sombras-joui", "mascara-pessoas-nas-sombras-nathaniel", "mascara-psikolera-cindy", "medalhao-oxidado", "municao-potente", "pelucia-do-tempo-perdido", "polaroid-do-acaso", "punhal-x", "punho-do-leao", "radio-de-captacao-especial", "relicario-memorial", "reliquia-de-energia-katana", "relogio-de-arnaldo", "shi-no-kage", "skate-caotico", "sniper-fantasma", "tablet-maldito", "teclado-de-conexao-neural", "tenis-lepidos", "trono-reliquia-de-sangue", "vidro-marcado", "violao-colerico", "vislumbre-do-fim"], "oficial-ameacas": ["aeneas", "afogado", "agatha", "aguiar", "ale", "alice-cruzes", "alvira", "amigo-imaginario", "amphitruo", "ana", "anfitriao", "anulado", "apostata", "apostolo", "arara", "argano", "arnold-strolley", "aughisk", "bilu", "caio", "caio-leal", "caito", "cao-de-guarda", "capanga", "capivara-de-sangue", "carrara", "cascavel", "chispa", "chloe-grey", "cientista", "cindy", "cleo", "colosso", "coruja", "corvo", "cria-da-floresta", "cristino", "dalmo", "dama-de-sangue", "derretido", "doppelganger-1", "doppelganger-2", "doppelganger-3", "doppelganger-4", "dr-eduardo", "dr-neruda", "dr-nicacio", "dra-laura", "eduarda-flom", "ellen-trechend", "eloy", "enfermeira-nivea", "enfermeiro-joaquim", "escarlata", "espectro-inesquecido", "estimulo", "estrangeiro", "existido-de-morte", "fantasma", "franco", "fummu", "giordano-argento", "giovanni", "guarda-costas", "harpia", "helena-martins", "hikikomori", "incendiario", "infectado-1", "infectado-2", "interflorado", "jacare", "jae", "jaguatirica", "jason-bloom", "jasper", "juan", "juliana-barbosa", "julieta", "karen-brown", "kemi", "ketan-arjuna", "labirinto", "laila-verdante", "lampiao", "larissa-ribeiro", "larva-da-furia", "lena", "liber", "livia-takeda", "manda-chuva", "marcapasso", "maria", "matheus-cardoso", "medusa", "melancolia", "memento-mori", "memofligico", "mescla", "miasma", "mosto", "mutilador", "nando", "ocultista-f", "ocultista-m", "onca-de-sangue", "papagaio", "plautus", "policial-1", "policial-2", "policial-federal-luis", "pomba", "prea", "producao-1", "producao-2", "producao-3", "profundo", "quibungo", "quimera-de-sangue", "ramiro", "rascunho", "rastropoda", "raziel", "regina-ferreira-da-cunha", "remi", "roberto-ghular", "roy-stevens", "ryder-staten", "sabara", "seguranca-1", "seguranca-2", "sepultado", "sereia-de-morte", "silenus", "simulacro", "ssabaka", "stella-green", "strzyga", "suellen", "sussurro-enraizado", "tarrafa", "tatupeba", "torvo", "transtornado-apostolo-do-sangue", "transtornado-assecla", "transtornado-investido", "troy-walker", "tuco", "uivar", "velho-geraldo", "velisar", "x", "zefero", "zumbi-de-sangue"], "fanart": ["agatha-volkomenn", "dalmo-magno-colosso", "jonas-aguiar-mutilador-noturno", "kemi", "kemi-fanart-vitor-rodrigues", "labirinto", "park-jae-yoon"], "oficial-poderes": ["classe-combatente-arma-de-fogo", "classe-combatente-espada", "classe-especialista-agente", "classe-especialista-investigador", "classe-ocultista", "classe-ocultista-2", "classe-sobrevivente", "elemento-conhecimento-abertura", "elemento-energia-abertura", "elemento-medo-abertura", "elemento-morte-abertura", "elemento-sangue-abertura", "origem-agente-de-saude", "origem-atleta", "origem-fanatico-por-criaturas", "origem-fotografo", "origem-inventor-paranormal", "origem-legista-turno-da-noite", "origem-policial", "origem-ti", "sanidade-insanidade", "trilha-agente-secreto", "trilha-bibliotecario", "trilha-cacador", "trilha-exorcista", "trilha-monstruoso-conhecimento", "trilha-monstruoso-energia", "trilha-monstruoso-morte", "trilha-monstruoso-sangue", "trilha-muambeiro", "trilha-parapsicologo", "trilha-perseverante", "trilha-possuido"]};
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function tem(pasta,slug){return OFICIAL[pasta].indexOf(slug)>=0;}
+/* auditoria 2026-12-27: titulo do card != slug do arquivo (preposicao/nome
+   alternativo das tabelas *-origem.md). So nome completo/variante do mesmo
+   item — nada de generico apontando pra especifico (sem troca de item). */
+var ALIAS_ITEM={
+ 'aplicador-de-adrenalina':'oficial-itens/aplicador-adrenalina',
+ 'ampulheta-do-tempo-sofrido':'oficial-itens/ampulheta-tempo-sofrido',
+ 'armadura-de-guevara':'oficial-itens/armadura-couraca',
+ 'armaduras-dos-couracas':'oficial-itens/armadura-couraca',
+ 'cajado-da-cruz-de-sangue':'oficial-itens/cajado-cruz-de-sangue',
+ 'camera-de-aura-paranormal':'oficial-itens/camera-aura-paranormal',
+ 'capacete-tatico':'oficial-itens/capacete-ops-core',
+ 'chave-da-sala-restrita':'oficial-itens/chave-sala-restrita',
+ 'componentes-ritualisticos-conhecimento':'oficial-itens/componente-ritualistico-conhecimento',
+ 'componentes-ritualisticos-energia':'oficial-itens/componente-ritualistico-energia',
+ 'componentes-ritualisticos-morte':'oficial-itens/componente-ritualistico-morte',
+ 'componentes-ritualisticos-sangue':'oficial-itens/componente-ritualistico-sangue',
+ 'dose-d-a-praga':'oficial-itens/dose-da-praga',
+ 'drone-de-combate-tatico':'oficial-itens/drone-militar-portatil',
+ 'emissor-de-pulsos-paranormais':'oficial-itens/emissor-pulsos-paranormais',
+ 'escuta-de-ruidos-paranormais':'oficial-itens/escuta-ruidos-paranormais',
+ 'espingarda-de-cano-duplo':'oficial-itens/espingarda-cano-duplo',
+ 'espingarda-de-cano-serrado':'oficial-itens/espingarda-cano-serrado',
+ 'espingarda-serrada':'oficial-itens/espingarda-cano-serrado',
+ 'frack-tur':'oficial-itens/fracktur',
+ 'fuzil-de-assalto':'oficial-itens/fuzil-assalto',
+ 'fuzil-de-caca':'oficial-itens/fuzil-caca',
+ 'fuzil-de-precisao':'oficial-itens/fuzil-precisao',
+ 'granada-de-gas-lacrimogeneo':'oficial-itens/granada-gas-lacrimogeneo',
+ 'granadeira':'oficial-itens/granadeira-portatil',
+ 'lancador-de-granadas-portatil':'oficial-itens/granadeira-portatil',
+ 'kit-de-ferramentas':'oficial-itens/kit-ferramentas',
+ 'lanterna-de-estouro-ultravioleta':'oficial-itens/lanterna-ultravioleta',
+ 'medidor-de-condicao-vertebral':'oficial-itens/medidor-condicao-vertebral',
+ 'medidor-de-estabilidade-da-membrana':'oficial-itens/medidor-estabilidade-membrana',
+ 'rifle-de-atirador-designado':'oficial-itens/dmr',
+ 'scanner-de-manifestacao-paranormal':'oficial-itens/scanner-manifestacao-paranormal',
+ 'tabula-do-saber-custoso':'oficial-itens/tabula-saber-custoso',
+ 'armadura-camelia':'fanart-itens/armadura-camelia-ana',
+ 'consolata':'fanart-itens/consolata-arcabuz-moretti',
+ 'consolata-arcabuz-da-familia-moretti':'fanart-itens/consolata-arcabuz-moretti',
+ 'cristais-pretos':'fanart-itens/cristal-preto-santo-berco',
+ 'cristais-pretos-santo-berco':'fanart-itens/cristal-preto-santo-berco',
+ 'cristais-vermelhos':'fanart-itens/cristal-vermelho-santo-berco',
+ 'cristais-vermelhos-santo-berco':'fanart-itens/cristal-vermelho-santo-berco',
+ 'mascara-das-pessoas-nas-sombras-joui':'fanart-itens/mascara-pessoas-nas-sombras-joui',
+ 'mascara-das-pessoas-nas-sombras-nathaniel':'fanart-itens/mascara-pessoas-nas-sombras-nathaniel',
+ 'reliquia-de-energia':'fanart-itens/reliquia-de-energia-katana',
+ 'trono':'fanart-itens/trono-reliquia-de-sangue'};
+var ALIAS_AMEACA={
+ 'policial':'oficial-ameacas/policial-1','seguranca':'oficial-ameacas/seguranca-1',
+ 'producao':'oficial-ameacas/producao-1','infectado':'oficial-ameacas/infectado-1',
+ 'doppelganger':'oficial-ameacas/doppelganger-1',
+ 'dalmo-magno':'fanart/dalmo-magno-colosso',
+ 'jonas-aguiar':'fanart/jonas-aguiar-mutilador-noturno',
+ 'mutilador-noturno':'fanart/jonas-aguiar-mutilador-noturno'};
+var PODER_FAMILIA=[
+ [/elemento-sangue|sangue-abertura/,'elemento-sangue-abertura'],
+ [/elemento-morte|morte-abertura/,'elemento-morte-abertura'],
+ [/elemento-conhecimento|conhecimento-abertura/,'elemento-conhecimento-abertura'],
+ [/elemento-energia|energia-abertura/,'elemento-energia-abertura'],
+ [/elemento-medo|medo-abertura/,'elemento-medo-abertura'],
+ [/monstruoso-sangue/,'trilha-monstruoso-sangue'],[/monstruoso-morte/,'trilha-monstruoso-morte'],
+ [/monstruoso-conhecimento/,'trilha-monstruoso-conhecimento'],[/monstruoso-energia/,'trilha-monstruoso-energia'],
+ [/agente-secreto|espiao|infiltr/,'trilha-agente-secreto'],[/cacador/,'trilha-cacador'],
+ [/bibliotecario|arquivista/,'trilha-bibliotecario'],[/perseverante/,'trilha-perseverante'],
+ [/muambeiro|contrabando/,'trilha-muambeiro'],[/exorcista|banimento/,'trilha-exorcista'],
+ [/possuido|possessao/,'trilha-possuido'],[/parapsicologo/,'trilha-parapsicologo'],
+ [/legista/,'origem-legista-turno-da-noite'],[/fanatico/,'origem-fanatico-por-criaturas'],
+ [/fotografo|fotografia/,'origem-fotografo'],
+ [/agente-de-saude|medico-de-campo/,'origem-agente-de-saude'],
+ [/policial|tropa-de-choque/,'origem-policial'],[/atleta/,'origem-atleta'],
+ [/inventor|invencao-paranormal/,'origem-inventor-paranormal'],
+ [/origem-ti|hacker|tecnico|programador/,'origem-ti'],
+ [/arma-de-fogo|pontaria|atirador/,'classe-combatente-arma-de-fogo'],
+ [/especialista-agente|agente-especialista/,'classe-especialista-agente'],
+ [/especialista|investigador/,'classe-especialista-investigador'],
+ [/ocultista-2/,'classe-ocultista-2'],[/ocultista/,'classe-ocultista'],
+ [/sobrevivente|sobrevivencia/,'classe-sobrevivente'],
+ [/combatente|guerreiro|espada/,'classe-combatente-espada'],
+ [/sangue|hemorrag|veia/,'trilha-monstruoso-sangue'],
+ [/morte|necrom|cadaver|espirito/,'trilha-monstruoso-morte'],
+ [/conhecimento|segredo|sigilo|runas/,'trilha-monstruoso-conhecimento'],
+ [/energia|eletric|plasma|caos/,'trilha-monstruoso-energia'],
+ [/medo|terror|sanidade|insanidade|pesadelo/,'sanidade-insanidade'],
+ [/pericia|investigacao/,'classe-especialista-investigador'],
+ [/ritual|invocac|grimorio/,'classe-ocultista'],
+ [/luta|golpe|brutal/,'classe-combatente-espada'],
+ [/instinto/,'classe-sobrevivente'],[/atletismo|agilidade|velocidade/,'origem-atleta'],
+ [/cura|medicina/,'origem-agente-de-saude'],[/tecnologia/,'origem-ti'],
+ [/erudito/,'trilha-bibliotecario'],[/psiqu/,'trilha-parapsicologo']];
+function tick(){
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  var tit=card.querySelector('.header .title,.title'); if(!tit)return;
+  var slug=norm(tit.textContent); var arte=card.querySelector('.cris-c2-tarot-arte'); if(!arte)return;
+  var src=null;
+  if(card.dataset.hbTipo==='ritual')return; /* diagrama original intocado */
+  if(tem('oficial-itens',slug))src='/img/oficial-itens/'+slug+'.webp';
+  else if(tem('fanart-itens',slug))src='/img/fanart-itens/'+slug+'.webp';
+  else if(ALIAS_ITEM[slug])src='/img/'+ALIAS_ITEM[slug]+'.webp';
+  else if(card.dataset.hbTipo==='poder'||/poder de origem|poder geral/i.test(card.textContent||'')){
+   /* nome do poder manda; descricao so desempata (senao qualquer poder que
+      cita sangue/morte na descricao virava monstruoso daquele elemento) */
+   var busca=norm((card.textContent||'').slice(0,400));
+   for(var i=0;i<PODER_FAMILIA.length&&!src;i++)if(PODER_FAMILIA[i][0].test(slug))src='/img/oficial-poderes/'+PODER_FAMILIA[i][1]+'.webp';
+   for(var j=0;j<PODER_FAMILIA.length&&!src;j++)if(PODER_FAMILIA[j][0].test(busca))src='/img/oficial-poderes/'+PODER_FAMILIA[j][1]+'.webp';
+  }
+  if(!src)return;
+  var img=arte.querySelector('img');
+  if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';arte.appendChild(img);}
+  if(img.getAttribute('src')!==src){img.onerror=function(){img.onerror=null;};img.src=src;}
+  img.style.mixBlendMode='normal'; card.dataset.oficialArte='1';
+ });
+ document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  var box=card.querySelector('.card-flex > .img-container'); if(!box)return;
+  var nome=((card.querySelector('.name')||{}).textContent||'').trim();
+  if(!nome){var t=card.querySelector('.content-container h2,.title,h2,h3');nome=t?t.textContent.trim():'';}
+  var slug=norm(nome); var src=null;
+  if(tem('oficial-ameacas',slug))src='/img/oficial-ameacas/'+slug+'.webp';
+  else if(tem('fanart',slug))src='/img/fanart/'+slug+'.webp';
+  else if(ALIAS_AMEACA[slug])src='/img/'+ALIAS_AMEACA[slug]+'.webp';
+  if(!src)return;
+  var img=box.querySelector('img');
+  if(!img){img=document.createElement('img');img.className='card-img';box.appendChild(img);}
+  if(img.getAttribute('src')!==src){img.onerror=function(){img.onerror=null;};img.src=src;}
+  img.style.cssText='width:100%;height:100%;object-fit:cover;display:block'; card.dataset.oficialArte='1';
+ });
+}
+new MutationObserver(function(){setTimeout(tick,60);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,1400);tick();
 })();

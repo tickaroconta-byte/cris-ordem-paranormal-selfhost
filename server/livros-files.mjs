@@ -27,7 +27,11 @@
  * slug é o que aparece na URL, nunca o nome do arquivo.
  *
  * Visibilidade (mesmo estado do Admin, ver homebrew-visibility.mjs):
- *  - anônimo: 401 nas duas rotas;
+ *  - anônimo: 401 em todas as rotas;
+ *  - logado sem permissão "pdfs" (opt-in do admin; conta nova nasce sem):
+ *    403 em arquivo/download, galeria, entrada, thumb e busca — ZIP de
+ *    extras/fichas também, pois carrega PDF dentro; manifesto volta sem
+ *    arquivos e com permissoes.pdfs:false. Admin sempre pode;
  *  - livro escondido (hiddenBooks contém o livroId): jogador 403 no arquivo
  *    e o item nem aparece no manifesto dele; admin vê/baixa normal
  *    (manifesto marca escondido:true). Vale pra todo arquivo com aquele
@@ -118,12 +122,14 @@ export function arquivoEscondido(item, uid) {
         || avulsos.includes('livros-arquivo/' + item.id)) return true;
   }
   /* permissão por player (global acima vale por cima): livro/seção negados
-   * e toggle PDFs desligado escondem o item pra este uid */
+   * escondem o item pra este uid; sem a permissão opt-in "pdfs" NENHUM
+   * arquivo sai (PDF direto e ZIP de extras/fichas, que carrega PDF
+   * dentro) — conta nova nasce sem ela, admin concede no painel */
   if (uid) {
     const perm = permissionsFor(uid);
     if (item.livroId && perm.deniedBooks.includes(item.livroId)) return true;
     if (perm.deniedSections.includes(item.secao)) return true;
-    if (item.tipo === 'pdf' && !perm.pdfs) return true;
+    if (!perm.pdfs) return true;
   }
   return false;
 }
@@ -704,6 +710,14 @@ export function handleLivrosFiles(req, res, url) {
   if (isBanned(acc.uid)) { sendJson(res, 403, { error: 'banned' }); return true; }
   const admin = isAdmin(acc);
   const veMestre = admin || isMasterUid(acc.uid); /* pasta APENAS PARA O MESTRE */
+  /* Abrir/baixar exige login AUTORIZADO: admin ou permissão opt-in
+   * "pdfs" concedida no painel (conta nova nasce sem). Vale pro PDF,
+   * pro ZIP de extras/fichas, pra entrada/thumb da galeria e pra busca
+   * no texto; manifesto/capa seguem e já filtram por arquivoEscondido. */
+  if (!admin && !permissionsFor(acc.uid).pdfs && (m || mGaleria || mEntrada || mThumb || isBusca)) {
+    sendJson(res, 403, { error: 'forbidden-pdfs' });
+    return true;
+  }
   if (isBusca) {
     buscaNosPdfs(url.searchParams.get('q') || '', admin, acc.uid)
       .then(r => sendJson(res, 200, r))

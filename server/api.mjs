@@ -37,8 +37,9 @@ export function roleOf(acc){return isMaster(acc)?'mestre':'jogador';}
 
 /* Conteúdo compartilhado dos livros: docs homebrew com uid sentinela
  * "livros-ordem" + shared:true. Visível pra mesa toda logada (merge na
- * query), editável só pelo admin (guarda de escrita aqui e no
- * firestore-rest). A checagem é só no nível superior do doc: cópia
+ * query), editável só pelo admin. Homebrew pessoal só o dono (ou admin)
+ * cria/edita/deleta — guarda única homebrewWriteError, usada aqui e no
+ * firestore-rest. A checagem é só no nível superior do doc: cópia
  * embutida em ficha/campanha (array com shared:true dentro) não é
  * bloqueada. */
 export { SHARED_UID, isSharedData } from './homebrew-visibility.mjs';
@@ -90,6 +91,55 @@ export function createHomebrewBlocked(acc, collection, existingData) {
 }
 export function sharedWriteBlocked(acc, existingData, payloadData) {
   return (isSharedData(existingData) || isSharedData(payloadData)) && !isAdmin(acc);
+}
+/** Dono de um doc homebrew: uid (campo canônico) ou ownerId (docs do shim). */
+export function homebrewOwnerOf(data) {
+  if (!data || typeof data !== 'object') return null;
+  if (typeof data.uid === 'string' && data.uid) return data.uid;
+  if (typeof data.ownerId === 'string' && data.ownerId) return data.ownerId;
+  return null;
+}
+/**
+ * Guarda de escrita homebrew (vale pra /api/fs/* e firestore-rest):
+ * retorna o código de erro 403 ou null se pode escrever.
+ * Só dono ou admin cria/edita/deleta nas 4 coleções homebrew:
+ * - admin: tudo (inclusive compartilhado dos livros);
+ * - doc existente compartilhado (shared:true ou uid "livros-ordem"):
+ *   somente leitura pra não-admin -> 'forbidden-shared';
+ * - doc existente de outro dono (ou sem dono): -> 'forbidden-not-owner';
+ * - payload tentando virar compartilhado -> 'forbidden-shared';
+ *   payload com uid/ownerId de outra pessoa (spoof/transferência)
+ *   -> 'forbidden-not-owner';
+ * - criação (op 'set'/'create' sem doc existente): payload precisa
+ *   reivindicar a posse (uid ou ownerId == conta logada) e a permissão
+ *   criarHomebrew precisa estar liberada -> 'forbidden-create-homebrew';
+ * - op 'update' em doc inexistente: sem bloqueio aqui (a rota responde
+ *   404); op 'delete' em doc inexistente: no-op permitido (idempotente).
+ * Leitura não passa por aqui e continua como está. Mestre não-admin
+ * NÃO ganha escrita em homebrew alheio/compartilhado.
+ */
+export function homebrewWriteError(acc, path, existingData, payloadData, op) {
+  const collection = String(path || '').replace(/^\/+/, '').split('/')[0];
+  if (!HOMEBREW_COLLECTIONS.has(collection)) return null;
+  if (isAdmin(acc)) return null;
+  if (!acc) return 'forbidden-not-owner'; // rotas já respondem 401 antes
+  if (isSharedData(existingData)) return 'forbidden-shared';
+  if (payloadData != null) {
+    if (typeof payloadData !== 'object' || Array.isArray(payloadData)) return 'forbidden-not-owner';
+    if (payloadData.shared === true || payloadData.uid === SHARED_UID) return 'forbidden-shared';
+    for (const field of ['uid', 'ownerId']) {
+      const v = payloadData[field];
+      if (v !== undefined && v !== null && v !== '' && v !== acc.uid) return 'forbidden-not-owner';
+    }
+  }
+  if (existingData) {
+    return homebrewOwnerOf(existingData) === acc.uid ? null : 'forbidden-not-owner';
+  }
+  if (op === 'delete' || op === 'update') return null;
+  const claimed = !!payloadData && (payloadData.uid === acc.uid || payloadData.ownerId === acc.uid);
+  if (!claimed) return 'forbidden-not-owner';
+  if (!permissionsFor(acc.uid).criarHomebrew) return 'forbidden-create-homebrew';
+  return null;
 }
 /* Id opaco pra lista de contas do login: nao expoe uid/e-mail, mas
  * clicar na conta continua funcionando (resolve no servidor). */
@@ -367,7 +417,8 @@ export async function handleApi(req, res, url) {
         ? body.hiddenTypes.filter(t=>HOMEBREW_TYPE_KEYS.has(t))
         : undefined;
       const permissions = setUserPermissions(uid,{ deniedBooks, deniedSections, hiddenElements, hiddenTypes,
-        pdfs:body.pdfs!==false, galerias:body.galerias!==false, criarHomebrew:body.criarHomebrew!==false });
+        /* pdfs opt-in: só concede com true explícito (omitido = negado) */
+        pdfs:body.pdfs===true, galerias:body.galerias!==false, criarHomebrew:body.criarHomebrew!==false });
       audit('user-permissions', uid+' '+JSON.stringify(permissions));
       notifyHomebrewCountChanged();
       return sendJson(res,200,{ok:true,permissions});
@@ -584,8 +635,8 @@ export async function handleApi(req, res, url) {
     if (needsLogin()) return true;
     const body = await readJson(req);
     if (!body.path) return sendJson(res, 400, { error: 'missing-path' });
-    if (sharedWriteBlocked(acc, getDoc(body.path)?.data, body.data)) return sendJson(res, 403, { error: 'forbidden-shared' });
-    if (createHomebrewBlocked(acc, body.path, getDoc(body.path)?.data)) return sendJson(res, 403, { error: 'forbidden-create-homebrew' });
+    const hbErr = homebrewWriteError(acc, body.path, getDoc(body.path)?.data, body.data || {}, 'set');
+    if (hbErr) return sendJson(res, 403, { error: hbErr });
     const doc = setDoc(body.path, body.data || {}, { merge: !!body.merge });
     notifyHomebrewCountChanged(body.path);
     return sendJson(res, 200, { doc });
@@ -594,7 +645,8 @@ export async function handleApi(req, res, url) {
   if (pathname === '/api/fs/update' && method === 'POST') {
     if (needsLogin()) return true;
     const body = await readJson(req);
-    if (sharedWriteBlocked(acc, getDoc(body.path)?.data, body.data)) return sendJson(res, 403, { error: 'forbidden-shared' });
+    const hbErr = homebrewWriteError(acc, body.path, getDoc(body.path)?.data, body.data || {}, 'update');
+    if (hbErr) return sendJson(res, 403, { error: hbErr });
     try {
       const doc = updateDoc(body.path, body.data || {});
       notifyHomebrewCountChanged(body.path);
@@ -608,8 +660,8 @@ export async function handleApi(req, res, url) {
   if (pathname === '/api/fs/add' && method === 'POST') {
     if (needsLogin()) return true;
     const body = await readJson(req);
-    if (sharedWriteBlocked(acc, null, body.data)) return sendJson(res, 403, { error: 'forbidden-shared' });
-    if (createHomebrewBlocked(acc, body.collection, null)) return sendJson(res, 403, { error: 'forbidden-create-homebrew' });
+    const hbErr = homebrewWriteError(acc, body.collection, null, body.data || {}, 'create');
+    if (hbErr) return sendJson(res, 403, { error: hbErr });
     const doc = addDoc(body.collection, body.data || {});
     notifyHomebrewCountChanged(body.collection);
     return sendJson(res, 200, { doc });
@@ -618,7 +670,8 @@ export async function handleApi(req, res, url) {
   if (pathname === '/api/fs/delete' && method === 'POST') {
     if (needsLogin()) return true;
     const body = await readJson(req);
-    if (sharedWriteBlocked(acc, getDoc(body.path)?.data, null)) return sendJson(res, 403, { error: 'forbidden-shared' });
+    const hbErr = homebrewWriteError(acc, body.path, getDoc(body.path)?.data, null, 'delete');
+    if (hbErr) return sendJson(res, 403, { error: hbErr });
     deleteDoc(body.path);
     notifyHomebrewCountChanged(body.path);
     return sendJson(res, 200, { ok: true });

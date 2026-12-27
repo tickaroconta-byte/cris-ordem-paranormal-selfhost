@@ -2,7 +2,7 @@
 import { getDoc, setDoc, updateDoc, deleteDoc, queryDocs } from './store.mjs';
 import { readJson, sendJson } from './http-util.mjs';
 import { config } from './config.mjs';
-import { currentAccount, sharedWriteBlocked, createHomebrewBlocked, isAdmin, notifyHomebrewCountChanged, filterDocForReader } from './api.mjs';
+import { currentAccount, homebrewWriteError, isAdmin, notifyHomebrewCountChanged, filterDocForReader } from './api.mjs';
 import { isHiddenFromPlayers } from './homebrew-visibility.mjs';
 
 function enc(v){
@@ -44,18 +44,19 @@ function pathFromName(name){
 export async function handleFirestoreRest(req,res,url){
   const p=url.pathname.replace(/^\/__fb\/firestore/,'');
   const method=req.method.toUpperCase();
-  // Escrita exige sessão (leitura segue pública, como no /api/fs) e doc
-  // compartilhado dos livros (shared/uid sentinela) só o admin mexe —
-  // mesma guarda do /api/fs, senão esta rota furava a trava.
+  // Escrita exige sessão (leitura segue pública, como no /api/fs) e
+  // homebrew só dono ou admin cria/edita/deleta (compartilhado dos
+  // livros só admin) — mesma guarda do /api/fs (homebrewWriteError),
+  // senão esta rota furava a trava. PUT tratado como PATCH (antes era
+  // no-op com 200, o que mascarava escrita recusada).
   const acc=currentAccount(req);
   const isWrite=/(:commit$)/.test(p)?method==='POST'
-    : /\/documents\/.+$/.test(p) && ['PATCH','DELETE','POST'].includes(method);
+    : /\/documents\/.+$/.test(p) && ['PATCH','PUT','DELETE','POST'].includes(method);
   if(isWrite && !acc) return sendJson(res,401,{error:{code:401,message:'unauthorized',status:'UNAUTHENTICATED'}});
-  const blocked=(path,data)=>sharedWriteBlocked(acc,getDoc(path)?.data,data);
+  const blocked=(path,data,op)=>homebrewWriteError(acc,path,getDoc(path)?.data,data,op);
   // livro/elemento escondido pelo admin não vaza pra não-admin nesta rota também
   const hiddenFromMe=(path,data)=>!isAdmin(acc)&&isHiddenFromPlayers(path,data,acc&&acc.uid);
-  const createBlocked=(path)=>createHomebrewBlocked(acc,path,getDoc(path)?.data);
-  const forbidden=()=>sendJson(res,403,{error:{code:403,message:'forbidden-shared',status:'PERMISSION_DENIED'}});
+  const forbidden=(code)=>sendJson(res,403,{error:{code:403,message:code||'forbidden-not-owner',status:'PERMISSION_DENIED'}});
   // batchGet
   if(/:batchGet$/.test(p)&&method==='POST'){
     const body=await readJson(req).catch(()=>({}));
@@ -91,14 +92,14 @@ export async function handleFirestoreRest(req,res,url){
     for(const w of body.writes||[]){
       if(w.delete){
         const path=pathFromName(w.delete);
-        if(blocked(path,null)) return forbidden();
+        const err=blocked(path,null,'delete'); if(err) return forbidden(err);
         planned.push(()=>deleteDoc(path));
       } else if(w.update){
         const path=pathFromName(w.update.name);
         const data={}; for(const [k,v] of Object.entries(w.update.fields||{})) data[k]=dec(v);
         const mask=w.updateMask&&w.updateMask.fieldPaths;
         const effective=mask?Object.fromEntries(Object.entries(data).filter(([k])=>mask.includes(k))):data;
-        if(blocked(path,effective)||createBlocked(path)) return forbidden();
+        const err=blocked(path,effective,'set'); if(err) return forbidden(err);
         planned.push(()=>{
           if(mask&&getDoc(path)){ const part={}; for(const k of mask) if(k in data) part[k]=data[k]; updateDoc(path,part); }
           else setDoc(path,data,{merge:!!mask});
@@ -121,24 +122,24 @@ export async function handleFirestoreRest(req,res,url){
       if(!d) return sendJson(res,404,{error:{code:404,message:'Document not found',status:'NOT_FOUND'}});
       return sendJson(res,200,toDoc(path,d.data));
     }
-    if(method==='PATCH'){
+    if(method==='PATCH'||method==='PUT'){
       const body=await readJson(req).catch(()=>({}));
       const data={}; for(const [k,v] of Object.entries(body.fields||{})) data[k]=dec(v);
       const mask=url.searchParams.getAll('updateMask.fieldPaths');
       const effective=mask.length?Object.fromEntries(Object.entries(data).filter(([k])=>mask.includes(k))):data;
-      if(blocked(path,effective)||createBlocked(path)) return forbidden();
+      const err=blocked(path,effective,'set'); if(err) return forbidden(err);
       if(mask.length&&getDoc(path)){ const part={}; for(const k of mask) if(k in data) part[k]=data[k]; updateDoc(path,part); }
       else setDoc(path,data,{merge:mask.length>0});
       notifyHomebrewCountChanged(path); const d=getDoc(path); return sendJson(res,200,toDoc(path,d?d.data:data));
     }
-    if(method==='DELETE'){ if(blocked(path,null)) return forbidden(); deleteDoc(path); notifyHomebrewCountChanged(path); return sendJson(res,200,{}); }
+    if(method==='DELETE'){ const err=blocked(path,null,'delete'); if(err) return forbidden(err); deleteDoc(path); notifyHomebrewCountChanged(path); return sendJson(res,200,{}); }
     if(method==='POST'){
       // add em coleção: /documents/<colecao>?documentId=
       const body=await readJson(req).catch(()=>({}));
       const data={}; for(const [k,v] of Object.entries(body.fields||{})) data[k]=dec(v);
       const id=url.searchParams.get('documentId')||Math.random().toString(36).slice(2,22);
       const full=path+'/'+id;
-      if(blocked(full,data)||createBlocked(full)) return forbidden();
+      const err=blocked(full,data,'set'); if(err) return forbidden(err);
       setDoc(full,data); notifyHomebrewCountChanged(full);
       return sendJson(res,200,toDoc(full,data));
     }

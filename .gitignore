@@ -13,3 +13,10 @@ server/livros-capas/
 server/livros-thumbs/
 public/img/livros/
 livros-arquivos/
+
+# Artes oficiais extraidas dos livros comprados/fanart — copiar ao Codespace, nunca versionar
+public/img/oficial-itens/
+public/img/oficial-ameacas/
+public/img/oficial-poderes/
+public/img/fanart/
+public/img/fanart-itens/

@@ -1363,12 +1363,13 @@ async function bulkPlayer(uid,type,hidden){
  }catch(e){if(msg)msg.textContent='Erro ao salvar: '+e.message}
 }
 /* Permissões por player: chip marcado = acesso liberado.
- * Padrão tudo liberado; desmarcar nega só pra este player.
+ * PDFs são opt-in (conta nova nasce sem; marcar concede); o resto
+ * nasce liberado e desmarcar nega só pra este player.
  * Esconder global (aba Livros) continua valendo por cima. */
 var SEC_LABEL={'fichas':'Fichas','extras':'Extras','playtest':'Playtest','hqs':'HQs','guia-errata':'Guia & Errata'};
 function permHtml(u){
  if(u.isAdmin) return '<p><small>Conta admin — sempre tem acesso a tudo.</small></p>';
- var p=u.permissions||{deniedBooks:[],deniedSections:[],pdfs:true,galerias:true,criarHomebrew:true};
+ var p=u.permissions||{deniedBooks:[],deniedSections:[],pdfs:false,galerias:true,criarHomebrew:true};
  var cat=S.permissionCatalog||{books:[],sections:Object.keys(SEC_LABEL)};
  function chk(kind,key,label,checked){
   return '<label class="chip"><input type="checkbox" data-perm="'+kind+'" data-key="'+esc(key)+'" '+(checked?'checked':'')+' onchange="savePerm(\\''+u.uid+'\\')">'+esc(label)+'</label>';
@@ -1437,7 +1438,7 @@ async function togglePermEl(uid,path,visible){
 }
 async function savePerm(uid){
  var box=document.getElementById('perm-'+uid);if(!box)return;
- var deniedBooks=[],deniedSections=[],flags={pdfs:true,galerias:true,criarHomebrew:true};
+ var deniedBooks=[],deniedSections=[],flags={pdfs:false,galerias:true,criarHomebrew:true};
  box.querySelectorAll('input[data-perm]').forEach(function(i){
   if(i.dataset.perm==='book'&&!i.checked)deniedBooks.push(i.dataset.key);
   if(i.dataset.perm==='section'&&!i.checked)deniedSections.push(i.dataset.key);
