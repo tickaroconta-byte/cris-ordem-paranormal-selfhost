@@ -15105,9 +15105,9 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
      fonte unica p/ artePara() e p/ o bloco oficial do fim do shim.
      oficial-condicoes/oficial-sinais/oficial-capas = registro sem
      superficie propria ainda (pendente, nao inventar UI). */
-  var OFICIAL_FOTOS = {"oficial-itens": ["3-sois", "a-antena", "acacia", "agrupador-ritualistico", "agua", "algemas", "alianca-tragica", "ampulheta-tempo-sofrido", "amuleto-de-tenebris", "amuleto-sinalizador", "anel-invertido", "angulamina", "anotacoes-dos-passados", "aplicador-adrenalina", "ariete-portatil", "armadura-couraca", "arpao-do-pescador", "arreio-neural", "asas-impulsivas", "bandagem", "bandagem-suja", "bastao", "bastao-policial", "bestial", "binoculos", "binoculos-militares", "bloody-mary-batizada-no-sangue", "bordo-escarlate", "boroscopio-articulado", "bussola-antiga", "cabeca-petrificante", "caixa-de-ferramentas", "caixa-de-musica-perturbadoura", "caixa-de-vinhos", "cajado-cruz-de-sangue", "calice-do-discernimento", "camera-aura-paranormal", "camera-filmadora", "camera-modificada", "camera-obscura", "camiseta-psikolera", "capacete-ops-core", "carranca-cacadora", "cartuchos", "celular", "centrifugador-existencial", "chapeu-do-espantalho", "chave-sala-restrita", "chaveiro", "chaveiro-enferrujado", "chaves-da-caminhonete", "chaves-de-onibus", "chaves-de-sucata", "cobertores-termicos", "coldre-de-couro", "combustivel-de-sangue", "comida-enlatada", "compendio-da-ordem", "componente-ritualistico-conhecimento", "componente-ritualistico-energia", "componente-ritualistico-morte", "componente-ritualistico-sangue", "conciliadora", "conector-de-membros", "corda", "corta-membranas", "corvus-post-mortem", "cranio-dominador", "cranio-fulgido", "cutelo-carniceiro", "demon-duo", "demoportal", "diabreth", "dinamite", "discografia-psikolera", "distintivo", "dmr", "donut", "dose-da-praga", "dracopacto", "droga-rubra", "drone-militar-portatil", "emissor-pulsos-paranormais", "enxame-fantasmagorico", "escudo-balistico-led", "escuta-ruidos-paranormais", "esmaga-kraken", "espada-da-sabara", "espelho-refletor", "espingarda-cano-duplo", "espingarda-cano-serrado", "esqueleto-escondido", "estaca-vampirica", "estatueta-do-serafim", "estilha-alvo", "estojo-de-maquiagem", "faca", "faca-predadora", "faca-tatica", "faixas-da-videncia", "fermentado-de-umbu", "flip-phone", "florete-obsessivo", "fracktur", "frascolamina", "fuzil-assalto", "fuzil-caca", "fuzil-precisao", "gaiola-do-corvo", "galhada-carmesin", "garra-diabral", "garra-do-harpia", "garrafa-de-cerveja", "garrafa-de-vinho", "geoativa", "granada", "granada-ctrl-c-ctrl-v", "granada-de-lodo", "granada-de-tinta", "granada-gas-lacrimogeneo", "granadeira-portatil", "guarda-heroica", "incenso", "inga", "injecao-de-lodo", "insanigladius", "instantaneo-mortal", "ira-ancestral", "jerico-cruel", "joias-da-mente", "katana", "kit-de-arrombamento", "kit-de-escalada", "kit-ferramentas", "laboratorio-portatil", "lamina-pena-de-anjo", "lampada-delirante", "lanca-nitrogenio", "lancador-de-granadas", "lanterna-tatica", "lanterna-ultravioleta", "larva-da-furia", "laser-de-varredura", "leitor-infravermelho", "ligacao-direta-infernal", "lodo-etereo", "maca-obsessiva", "machado-hexatombe", "machado-tatico", "machete", "magmadaga", "mandibula-agonizante", "manivela", "manoplas", "marreta-transtornada", "materiais-de-enfermaria", "medidor-condicao-vertebral", "medidor-emf", "medidor-estabilidade-membrana", "mochila", "mochila-militar", "municao-cangaceira", "municao-de-rifle", "municao-pistola", "necroafetiva", "notebook", "oculos-de-caca", "ossada-arcaica", "pacoca", "parasita-do-abismo", "parte-galaxias", "pe-de-cabra", "pe-de-coelho", "pe-de-morto", "pedra-de-amolar", "pena-da-fenix", "picareta", "pistola", "pistola-de-pregos", "pistola-taser", "po-revelador", "pochete-de-perna", "presas-de-kharr", "primeira-adaga", "primeira-estrela", "projetil-de-lodo", "pulso-estatico", "punhal-x", "quebra-reinados", "radio-chiador", "radio-modificado", "repositorio-do-fracasso", "ressoar-estridente", "retalho-tenebroso", "revisiter", "rios-de-lodo", "rosario-reluzente", "rubra", "ruido-das-entidades", "ruinosa", "sal-exorcizado", "salgadinho", "sangue-ampliador", "scanner-manifestacao-paranormal", "sede-de-morte", "seis", "sem-escape", "shuriken", "skate-caotico", "sniper-da-kemi", "soba", "sopa-paraguaia", "sucata", "suco-de-caixinha", "tabula-saber-custoso", "tenis-lepidos", "terco-maculado", "terere", "termometro-diferencial", "tiranogume", "tomo-cinzento-do-amalgamar", "tordenv-aer", "tufo-de-cabelo", "valete-da-salvacao", "vazio-crescente", "vendetta", "veu-mesogleio", "vidabreve"], "fanart-itens": ["a-antena", "anel-invertido", "armadura-camelia-ana", "armadura-do-argano", "cabeca-do-espreitar", "camera-energizante", "capacete-do-labirinto", "capuz-de-x", "colar-banhado-em-sangue", "consolata-arcabuz-moretti", "contencao-obscura", "correntes-de-erika", "cranio-espiral", "cristal-lugubre", "cristal-preto-santo-berco", "cristal-vermelho-santo-berco", "dedo-decepado", "elmo-do-colosso", "elmo-sangrento", "ereshkigal", "faca-sanguinaria", "faixas-da-fantasma", "faixas-da-videncia", "folha-do-pavor", "fuzil-alheio", "grimorio-de-arnaldo-fritz", "jaqueta-de-verissimo", "joia-reflexiva", "joias-de-escudo-mental", "katana-erosiva", "larva-da-furia", "lentes-funebres", "leque-da-fatalidade", "livro-calisto", "machado-do-mutilador", "machado-lancinante", "manoplas-do-colosso", "mascara-da-cacadora-de-gente", "mascara-do-mutilador-noturno", "mascara-pessoas-nas-sombras-joui", "mascara-pessoas-nas-sombras-nathaniel", "mascara-psikolera-cindy", "medalhao-oxidado", "municao-potente", "pelucia-do-tempo-perdido", "polaroid-do-acaso", "punhal-x", "punho-do-leao", "radio-de-captacao-especial", "relicario-memorial", "reliquia-de-energia-katana", "relogio-de-arnaldo", "shi-no-kage", "skate-caotico", "sniper-fantasma", "tablet-maldito", "teclado-de-conexao-neural", "tenis-lepidos", "trono-reliquia-de-sangue", "vidro-marcado", "violao-colerico", "vislumbre-do-fim"], "oficial-ameacas": ["aeneas", "afogado", "afogado-1", "agatha", "aguiar", "alan", "ale", "alice-cruzes", "alvira", "amanda", "amigo-imaginario", "amphitruo", "ana", "anfitriao", "aniela-ukryty", "antonio", "anulado", "apostata", "apostolo", "arara", "argano", "arnold-strolley", "aughisk", "bilu", "bruna-sampaio", "caio", "caio-leal", "caito", "cao-de-guarda", "capanga", "capivara-de-sangue", "carrara", "cascavel", "cavan", "centomorfo", "chispa", "chloe-grey", "cientista", "cindy", "cleo", "colosso", "cormac", "coruja", "corvo", "cria-da-floresta", "cria-da-floresta-1", "cristino", "dalmo", "dama-de-sangue", "derretido", "doppelganger-1", "doppelganger-2", "doppelganger-3", "doppelganger-4", "dr-eduardo", "dr-neruda", "dr-nicacio", "dra-laura", "edgar", "eduarda-flom", "ellen-trechend", "eloisa", "eloy", "enfermeira-nivea", "enfermeiro-joaquim", "escarlata", "espectra", "espectro-inesquecido", "estimulo", "estrangeiro", "existido-de-morte", "fantasma", "fetilapo", "franco", "fummu", "giordano-argento", "giovanni", "guarda-costas", "gustavo-freezer", "harpia", "heitor", "helena-martins", "hikikomori", "hospedeiro-aflorado", "hospedeiro-parasitado", "incendiario", "infectado-1", "infectado-2", "interflorado", "jacare", "jae", "jaguatirica", "jaime-orthuga", "jason-bloom", "jasper", "jiro-yukami", "juan", "juliana-barbosa", "julieta", "karen-brown", "kemi", "kenia", "ketan-arjuna", "labirinto", "laila-verdante", "lampiao", "larissa-ribeiro", "larva-da-furia", "leandro-weiss", "lena", "liber", "limiantro", "livia-takeda", "low-alan", "low-amanda", "low-antonio", "low-edgar", "low-eloisa", "low-heitor", "low-kenia", "low-raven", "low-val", "low-victor", "macrobio", "malik", "manda-chuva", "marcapasso", "maria", "matheus-cardoso", "matheus-cardoso-normal", "mauro-nunes", "maya-shuzuri", "medusa", "melancolia", "memento-mori", "memofligico", "mescla", "miasma", "mosto", "muirenn", "mutilador", "nando", "naomi-akechi", "o-terminal", "ocultista-f", "ocultista-m", "olivia-lefleur", "omatideo", "onca-de-sangue", "papagaio", "plautus", "policial-1", "policial-2", "policial-federal-luis", "pomba", "prea", "producao-1", "producao-2", "producao-3", "profundo", "quibungo", "quimera-de-sangue", "ramiro", "rascunho", "rastropoda", "raven", "raziel", "regina-ferreira-da-cunha", "remi", "reptilidio", "rhionna", "roberto-ghular", "roberto-ghular-normal", "rowan", "roy-stevens", "ryder-staten", "sabara", "seguranca-1", "seguranca-2", "sepultado", "sereia-de-morte", "silenus", "simulacro", "sira", "solinico", "sorcha", "ssabaka", "stella-green", "strzyga", "suellen", "sussurro-enraizado", "tarrafa", "tatupeba", "torvo", "transtornado-apostolo-do-sangue", "transtornado-assecla", "transtornado-investido", "troy-walker", "tuco", "uivar", "val", "velho-geraldo", "velisar", "victor", "x", "zefero", "zumbi-de-sangue", "zumbi-de-sangue-1", "zumbi-de-sangue-3"], "fanart": ["agatha-volkomenn", "dalmo-magno-colosso", "jonas-aguiar-mutilador-noturno", "kemi", "kemi-fanart-vitor-rodrigues", "labirinto", "park-jae-yoon"], "oficial-poderes": ["classe-combatente-arma-de-fogo", "classe-combatente-espada", "classe-especialista-agente", "classe-especialista-investigador", "classe-ocultista", "classe-ocultista-2", "classe-sobrevivente", "elemento-conhecimento-abertura", "elemento-energia-abertura", "elemento-medo-abertura", "elemento-morte-abertura", "elemento-sangue-abertura", "origem-agente-de-saude", "origem-atleta", "origem-fanatico-por-criaturas", "origem-fotografo", "origem-inventor-paranormal", "origem-legista-turno-da-noite", "origem-policial", "origem-ti", "sanidade-insanidade", "trilha-agente-secreto", "trilha-bibliotecario", "trilha-cacador", "trilha-exorcista", "trilha-monstruoso-conhecimento", "trilha-monstruoso-energia", "trilha-monstruoso-morte", "trilha-monstruoso-sangue", "trilha-muambeiro", "trilha-parapsicologo", "trilha-perseverante", "trilha-possuido"], "oficial-rituais": ["apagar-as-luzes", "aurora-da-verdade", "convocar-o-algoz", "desfazer-sinapses", "deteccao-de-ameacas", "dissipar-ritual", "esfolar", "fedor-putrido", "hesitacao-forcada", "lingua-morta", "martirio-de-sangue", "milagre-ionizante", "mutar", "odor-da-cacada", "overclock", "poeira-da-podridao", "pronunciar-sigilo", "relembrar-fragmento", "sede-de-adrenalina", "singularidade-temporal", "transfigurar-terra", "tremeluzir", "vampirismo"], "oficial-condicoes": ["apaixonado", "caido", "cego", "confuso", "em-chamas", "fraco", "sangrando", "tremulo"], "oficial-sinais": ["absorver-estetica", "alguem-mais-importante", "comunicacao", "contencao-alguem-essencia-medo", "contencao-nova-forma", "emitir-nova-estetica", "enigma-nova-forma", "fazer-comunicacao", "fazer-dor", "fazer-nova-forma", "local-alguem-mais-importante", "logo-tv", "mais-voce", "medo-nova-forma", "mensagem", "mente-comunicacao-contida", "mudar-passagem", "negacao-nova-forma", "negar-essencia-sentimento", "nos-mudar-passagem", "nos-todos-somos-um", "objeto-circulo-z", "objeto-contem-alguem", "objeto-origem-comunicacao", "origem-comunicacao", "percepcao-nova-estetica", "sangue-nova-estetica", "sangue-objeto-alguem", "sentimento-medo", "tempo", "tempo-nova-estetica", "transformar-nova-forma", "voces-buscam-conhecimento"], "oficial-capas": ["hq-kemi", "hq-vampyre"]};
-  var ALIAS_ITEM_FOTOS = {"aplicador-de-adrenalina": "oficial-itens/aplicador-adrenalina", "ampulheta-do-tempo-sofrido": "oficial-itens/ampulheta-tempo-sofrido", "armadura-de-guevara": "oficial-itens/armadura-couraca", "armaduras-dos-couracas": "oficial-itens/armadura-couraca", "cajado-da-cruz-de-sangue": "oficial-itens/cajado-cruz-de-sangue", "camera-de-aura-paranormal": "oficial-itens/camera-aura-paranormal", "capacete-tatico": "oficial-itens/capacete-ops-core", "chave-da-sala-restrita": "oficial-itens/chave-sala-restrita", "componentes-ritualisticos-conhecimento": "oficial-itens/componente-ritualistico-conhecimento", "componentes-ritualisticos-energia": "oficial-itens/componente-ritualistico-energia", "componentes-ritualisticos-morte": "oficial-itens/componente-ritualistico-morte", "componentes-ritualisticos-sangue": "oficial-itens/componente-ritualistico-sangue", "dose-d-a-praga": "oficial-itens/dose-da-praga", "drone-de-combate-tatico": "oficial-itens/drone-militar-portatil", "emissor-de-pulsos-paranormais": "oficial-itens/emissor-pulsos-paranormais", "escuta-de-ruidos-paranormais": "oficial-itens/escuta-ruidos-paranormais", "espingarda-de-cano-duplo": "oficial-itens/espingarda-cano-duplo", "espingarda-de-cano-serrado": "oficial-itens/espingarda-cano-serrado", "espingarda-serrada": "oficial-itens/espingarda-cano-serrado", "frack-tur": "oficial-itens/fracktur", "fuzil-de-assalto": "oficial-itens/fuzil-assalto", "fuzil-de-caca": "oficial-itens/fuzil-caca", "fuzil-de-precisao": "oficial-itens/fuzil-precisao", "granada-de-gas-lacrimogeneo": "oficial-itens/granada-gas-lacrimogeneo", "granadeira": "oficial-itens/granadeira-portatil", "lancador-de-granadas-portatil": "oficial-itens/granadeira-portatil", "kit-de-ferramentas": "oficial-itens/kit-ferramentas", "lanterna-de-estouro-ultravioleta": "oficial-itens/lanterna-ultravioleta", "medidor-de-condicao-vertebral": "oficial-itens/medidor-condicao-vertebral", "medidor-de-estabilidade-da-membrana": "oficial-itens/medidor-estabilidade-membrana", "rifle-de-atirador-designado": "oficial-itens/dmr", "scanner-de-manifestacao-paranormal": "oficial-itens/scanner-manifestacao-paranormal", "tabula-do-saber-custoso": "oficial-itens/tabula-saber-custoso", "armadura-camelia": "fanart-itens/armadura-camelia-ana", "consolata": "fanart-itens/consolata-arcabuz-moretti", "consolata-arcabuz-da-familia-moretti": "fanart-itens/consolata-arcabuz-moretti", "cristais-pretos": "fanart-itens/cristal-preto-santo-berco", "cristais-pretos-santo-berco": "fanart-itens/cristal-preto-santo-berco", "cristais-vermelhos": "fanart-itens/cristal-vermelho-santo-berco", "cristais-vermelhos-santo-berco": "fanart-itens/cristal-vermelho-santo-berco", "mascara-das-pessoas-nas-sombras-joui": "fanart-itens/mascara-pessoas-nas-sombras-joui", "mascara-das-pessoas-nas-sombras-nathaniel": "fanart-itens/mascara-pessoas-nas-sombras-nathaniel", "reliquia-de-energia": "fanart-itens/reliquia-de-energia-katana", "trono": "fanart-itens/trono-reliquia-de-sangue", "balas-curtas": "oficial-itens/municao-pistola", "balas-longas": "oficial-itens/municao-de-rifle", "escudo-balistico": "oficial-itens/escudo-balistico-led"};
-  var ALIAS_AMEACA_FOTOS = {"policial": "oficial-ameacas/policial-1", "seguranca": "oficial-ameacas/seguranca-1", "producao": "oficial-ameacas/producao-1", "infectado": "oficial-ameacas/infectado-1", "doppelganger": "oficial-ameacas/doppelganger-1", "dalmo-magno": "fanart/dalmo-magno-colosso", "jonas-aguiar": "fanart/jonas-aguiar-mutilador-noturno", "mutilador-noturno": "fanart/jonas-aguiar-mutilador-noturno", "produtor": "oficial-ameacas/producao-1", "diretor": "oficial-ameacas/producao-2", "assistente-de-producao": "oficial-ameacas/producao-3", "doppelganger-combatente": "oficial-ameacas/doppelganger-3", "doppelganger-cultista": "oficial-ameacas/doppelganger-4", "lena-viegas": "oficial-ameacas/lena", "nando-salles": "oficial-ameacas/nando", "marca-passo": "oficial-ameacas/marcapasso"};
+  var OFICIAL_FOTOS = {"oficial-itens": ["3-sois", "a-antena", "acacia", "agrupador-ritualistico", "agua", "algemas", "alianca-tragica", "ampulheta-tempo-sofrido", "amuleto-de-tenebris", "amuleto-sinalizador", "anel-invertido", "angulamina", "anotacoes-dos-passados", "aplicador-adrenalina", "ariete-portatil", "armadura-couraca", "arpao-do-pescador", "arreio-neural", "asas-impulsivas", "bandagem", "bandagem-suja", "bastao", "bastao-policial", "bestial", "binoculos", "binoculos-militares", "bloody-mary-batizada-no-sangue", "bordo-escarlate", "boroscopio-articulado", "bussola-antiga", "cabeca-petrificante", "caixa-de-ferramentas", "caixa-de-musica-perturbadoura", "caixa-de-vinhos", "cajado-cruz-de-sangue", "calice-do-discernimento", "camera", "camera-aura-paranormal", "camera-filmadora", "camera-modificada", "camera-obscura", "camiseta-psikolera", "capacete-ops-core", "carranca-cacadora", "cartuchos", "celular", "centrifugador-existencial", "chapeu-do-espantalho", "chave-sala-restrita", "chaveiro", "chaveiro-enferrujado", "chaves-da-caminhonete", "chaves-de-onibus", "chaves-de-sucata", "cobertores-termicos", "coldre-de-couro", "combustivel-de-sangue", "comida-enlatada", "compendio-da-ordem", "componente-ritualistico-conhecimento", "componente-ritualistico-energia", "componente-ritualistico-morte", "componente-ritualistico-sangue", "conciliadora", "conector-de-membros", "corda", "corta-membranas", "corvus-post-mortem", "cranio-dominador", "cranio-fulgido", "cutelo-carniceiro", "demon-duo", "demoportal", "diabreth", "dinamite", "discografia-psikolera", "distintivo", "dmr", "donut", "dose-da-praga", "dracopacto", "droga-rubra", "drone-militar-portatil", "emissor-pulsos-paranormais", "enxame-fantasmagorico", "escudo-balistico-led", "escuta-ruidos-paranormais", "esmaga-kraken", "espada-da-sabara", "espelho-refletor", "espingarda-cano-duplo", "espingarda-cano-serrado", "esqueleto-escondido", "estaca-vampirica", "estatueta-do-serafim", "estilha-alvo", "estojo-de-maquiagem", "faca", "faca-predadora", "faca-tatica", "faixas-da-videncia", "fermentado-de-umbu", "flip-phone", "florete-obsessivo", "fracktur", "frascolamina", "fuzil-assalto", "fuzil-caca", "fuzil-precisao", "gaiola-do-corvo", "galhada-carmesin", "garra-diabral", "garra-do-harpia", "garrafa-de-cerveja", "garrafa-de-vinho", "geoativa", "granada", "granada-ctrl-c-ctrl-v", "granada-de-lodo", "granada-de-tinta", "granada-gas-lacrimogeneo", "granadeira-portatil", "guarda-heroica", "incenso", "inga", "injecao-de-lodo", "insanigladius", "instantaneo-mortal", "ira-ancestral", "jerico-cruel", "joias-da-mente", "katana", "kit-de-arrombamento", "kit-de-escalada", "kit-ferramentas", "kit-medico", "laboratorio-portatil", "lamina-pena-de-anjo", "lampada-delirante", "lanca-nitrogenio", "lancador-de-granadas", "lanterna-tatica", "lanterna-ultravioleta", "larva-da-furia", "laser-de-varredura", "leitor-infravermelho", "ligacao-direta-infernal", "lodo-etereo", "maca-obsessiva", "machado-hexatombe", "machado-tatico", "machete", "magmadaga", "mandibula-agonizante", "manivela", "manoplas", "marreta-transtornada", "materiais-de-enfermaria", "medidor-condicao-vertebral", "medidor-emf", "medidor-estabilidade-membrana", "mochila", "mochila-militar", "municao-cangaceira", "municao-de-rifle", "municao-pistola", "necroafetiva", "notebook", "oculos-de-caca", "ossada-arcaica", "pacoca", "parasita-do-abismo", "parte-galaxias", "pe-de-cabra", "pe-de-coelho", "pe-de-morto", "pedra-de-amolar", "pena-da-fenix", "picareta", "pistola", "pistola-de-pregos", "pistola-taser", "po-revelador", "pochete-de-perna", "presas-de-kharr", "primeira-adaga", "primeira-estrela", "projetil-de-lodo", "pulso-estatico", "punhal-x", "quebra-reinados", "radio-chiador", "radio-modificado", "repositorio-do-fracasso", "ressoar-estridente", "retalho-tenebroso", "revisiter", "rios-de-lodo", "rosario-reluzente", "rubra", "ruido-das-entidades", "ruinosa", "sal-exorcizado", "salgadinho", "sangue-ampliador", "scanner-manifestacao-paranormal", "sede-de-morte", "seis", "sem-escape", "shuriken", "skate-caotico", "sniper-da-kemi", "soba", "sopa-paraguaia", "sucata", "suco-de-caixinha", "tabula-saber-custoso", "tenis-lepidos", "terco-maculado", "terere", "termometro-diferencial", "tiranogume", "tomo-cinzento-do-amalgamar", "tordenv-aer", "tufo-de-cabelo", "valete-da-salvacao", "vazio-crescente", "vendetta", "veu-mesogleio", "vidabreve"], "fanart-itens": ["a-antena", "anel-invertido", "armadura-camelia-ana", "armadura-do-argano", "cabeca-do-espreitar", "camera-energizante", "capacete-do-labirinto", "capuz-de-x", "colar-banhado-em-sangue", "consolata-arcabuz-moretti", "contencao-obscura", "correntes-de-erika", "cranio-espiral", "cristal-lugubre", "cristal-preto-santo-berco", "cristal-vermelho-santo-berco", "dedo-decepado", "elmo-do-colosso", "elmo-sangrento", "ereshkigal", "faca-sanguinaria", "faixas-da-fantasma", "faixas-da-videncia", "folha-do-pavor", "fuzil-alheio", "grimorio-de-arnaldo-fritz", "jaqueta-de-verissimo", "joia-reflexiva", "joias-de-escudo-mental", "katana-erosiva", "larva-da-furia", "lentes-funebres", "leque-da-fatalidade", "livro-calisto", "machado-do-mutilador", "machado-lancinante", "manoplas-do-colosso", "mascara-da-cacadora-de-gente", "mascara-do-mutilador-noturno", "mascara-pessoas-nas-sombras-joui", "mascara-pessoas-nas-sombras-nathaniel", "mascara-psikolera-cindy", "medalhao-oxidado", "municao-potente", "pelucia-do-tempo-perdido", "polaroid-do-acaso", "punhal-x", "punho-do-leao", "radio-de-captacao-especial", "relicario-memorial", "reliquia-de-energia-katana", "relogio-de-arnaldo", "shi-no-kage", "skate-caotico", "sniper-fantasma", "tablet-maldito", "teclado-de-conexao-neural", "tenis-lepidos", "trono-reliquia-de-sangue", "vidro-marcado", "violao-colerico", "vislumbre-do-fim"], "oficial-ameacas": ["aberracao-de-carne", "abocanhador", "aeneas", "afogado", "afogado-1", "agatha", "aguiar", "alan", "ale", "alice-cruzes", "alvira", "amanda", "amigo-imaginario", "amphitruo", "ana", "anamnese", "anarquico", "anarquico-descontrolado", "anfitriao", "aniela-ukryty", "aniquilacao", "anjo", "anomalia", "anomiatico", "antonio", "anulado", "apostata", "apostolo", "aracnasita", "arara", "argano", "arnold-strolley", "aughisk", "avarento", "barata-gif", "bicho-papao", "bilu", "bruna-sampaio", "caio", "caio-leal", "caito", "cao-de-guarda", "capanga", "capivara-de-sangue", "carente", "carnical-preto-da-morte", "carrara", "cascavel", "cavan", "ceifador-espiral", "centomorfo", "chispa", "chloe-grey", "ciborgue", "cientista", "cindy", "cleo", "colosso", "combustao-carnifice", "cormac", "corpo-seco", "coruja", "corvo", "corvo-cruel", "cria-da-floresta", "cria-da-floresta-1", "cristino", "dalmo", "dama-de-sangue", "degolificada", "derretido", "discernido", "doppelganger-1", "doppelganger-2", "doppelganger-3", "doppelganger-4", "dr-eduardo", "dr-neruda", "dr-nicacio", "dra-laura", "edgar", "eduarda-flom", "ellen-trechend", "eloisa", "eloy", "enfermeira-nivea", "enfermeiro-joaquim", "enpap-x", "enraizado", "escarlata", "escutado", "espectra", "espectro-inesquecido", "espreitador", "esqueleto-de-lodo", "estimulo", "estrangeiro", "existido", "existido-de-morte", "fantasma", "fetilapo", "fetilho", "franco", "fummu", "giordano-argento", "giovanni", "guarda-costas", "gustavo-freezer", "hachishaku-sama", "harpia", "heitor", "helena-martins", "hikikomori", "hospedeiro-aflorado", "hospedeiro-parasitado", "ilusionista", "incendiario", "incinerado", "infectado-1", "infectado-2", "infecticidio", "interflorado", "jacare", "jae", "jaguatirica", "jaime-orthuga", "jason-bloom", "jasper", "jiro-yukami", "juan", "juliana-barbosa", "julieta", "kalamudae", "karen-brown", "kemi", "kenia", "kerberos", "ketan-arjuna", "kian", "krampus", "labirinto", "ladra-de-faces", "laila-verdante", "lampiao", "larissa-ribeiro", "larva-da-furia", "larva-de-lodo", "leandro-weiss", "lembrado", "lena", "liber", "limiantro", "livia-takeda", "low-alan", "low-amanda", "low-antonio", "low-edgar", "low-eloisa", "low-heitor", "low-kenia", "low-raven", "low-val", "low-victor", "macrobio", "malik", "manda-chuva", "marcapasso", "maria", "marionete", "mascara-do-desespero", "matheus-cardoso", "matheus-cardoso-normal", "mauro-nunes", "maya-shuzuri", "medusa", "melancolia", "memento-mori", "memofligico", "mescla", "miasma", "minotauro", "mosto", "muirenn", "mulher-afogada", "mumia-xipofaga", "mutilador", "nando", "naomi-akechi", "nidere", "o-deus-da-morte", "o-diabo", "o-terminal", "ocioso", "ocultista-f", "ocultista-m", "olivia-lefleur", "omatideo", "onca-de-sangue", "papagaio", "parasita-de-culpa", "perturbado-de-energia", "plautus", "policial-1", "policial-2", "policial-federal-luis", "pomba", "possessor", "prea", "preceptora", "producao-1", "producao-2", "producao-3", "profundo", "quibungo", "quimera-de-sangue", "ramiro", "rascunho", "rastejador-sombrio", "rastropoda", "raven", "raziel", "regina-ferreira-da-cunha", "remi", "reptilidio", "rhionna", "roberto-ghular", "roberto-ghular-normal", "rowan", "roy-stevens", "ryder-staten", "sabara", "seguranca-1", "seguranca-2", "sempiternal", "sepultado", "sereia-de-morte", "silenus", "silhueta", "simulacro", "sira", "solinico", "sorcha", "ssabaka", "stella-green", "strzyga", "succ", "suellen", "sukkalgir", "sussurro-enraizado", "tarrafa", "tatupeba", "telopsia", "tempestuoso", "tita-de-sangue", "torvo", "transtornado-apostolo-do-sangue", "transtornado-assecla", "transtornado-investido", "troy-walker", "tuco", "uivante", "uivar", "val", "vampiro", "velho-geraldo", "velisar", "viajante", "victor", "vulto", "wendigo", "x", "zefero", "zumbi-de-sangue", "zumbi-de-sangue-1", "zumbi-de-sangue-3", "zumbi-de-sangue-bestial", "zumbificado"], "fanart": ["agatha-volkomenn", "dalmo-magno-colosso", "jonas-aguiar-mutilador-noturno", "kemi", "kemi-fanart-vitor-rodrigues", "labirinto", "park-jae-yoon"], "oficial-poderes": ["cena-interludio", "cena-membrana", "cena-muambeiro", "cena-outro-lado", "cena-pericias", "cena-perseverante", "cena-poderes-gerais", "cena-sobrevivente-grupo", "cena-sobreviventes", "classe-combatente-arma-de-fogo", "classe-combatente-detalhe", "classe-combatente-espada", "classe-especialista-agente", "classe-especialista-detalhe", "classe-especialista-investigador", "classe-ocultista", "classe-ocultista-2", "classe-ocultista-detalhe", "classe-sobrevivente", "classe-sobrevivente-2", "elemento-conhecimento-abertura", "elemento-conhecimento-fundo", "elemento-energia-abertura", "elemento-energia-fundo", "elemento-medo-abertura", "elemento-medo-fundo", "elemento-medo-simbolo", "elemento-morte-abertura", "elemento-morte-fundo", "elemento-morte-simbolo", "elemento-sangue-abertura", "elemento-sangue-fundo", "elemento-sangue-simbolo", "origem-agente-de-saude", "origem-atleta", "origem-cosplayer", "origem-fanatico-por-criaturas", "origem-fotografo", "origem-inventor-paranormal", "origem-legista-turno-da-noite", "origem-policial", "origem-ti", "sanidade-insanidade", "trilha-agente-secreto", "trilha-bibliotecario", "trilha-cacador", "trilha-exorcista", "trilha-monstruoso-conhecimento", "trilha-monstruoso-energia", "trilha-monstruoso-morte", "trilha-monstruoso-sangue", "trilha-muambeiro", "trilha-parapsicologo", "trilha-perseverante", "trilha-possuido"], "oficial-rituais": ["apagar-as-luzes", "aurora-da-verdade", "convocar-o-algoz", "desfazer-sinapses", "deteccao-de-ameacas", "dissipar-ritual", "esfolar", "fedor-putrido", "hesitacao-forcada", "lingua-morta", "martirio-de-sangue", "milagre-ionizante", "mutar", "odor-da-cacada", "overclock", "poeira-da-podridao", "pronunciar-sigilo", "relembrar-fragmento", "sede-de-adrenalina", "singularidade-temporal", "transfigurar-terra", "tremeluzir", "vampirismo"], "oficial-condicoes": ["apaixonado", "caido", "cego", "confuso", "em-chamas", "fraco", "sangrando", "tremulo"], "oficial-sinais": ["absorver-estetica", "alguem-mais-importante", "comunicacao", "contencao-alguem-essencia-medo", "contencao-nova-forma", "emitir-nova-estetica", "enigma-nova-forma", "fazer-comunicacao", "fazer-dor", "fazer-nova-forma", "local-alguem-mais-importante", "logo-tv", "mais-voce", "medo-nova-forma", "mensagem", "mente-comunicacao-contida", "mudar-passagem", "negacao-nova-forma", "negar-essencia-sentimento", "nos-mudar-passagem", "nos-todos-somos-um", "objeto-circulo-z", "objeto-contem-alguem", "objeto-origem-comunicacao", "origem-comunicacao", "percepcao-nova-estetica", "sangue-nova-estetica", "sangue-objeto-alguem", "sentimento-medo", "tempo", "tempo-nova-estetica", "transformar-nova-forma", "voces-buscam-conhecimento"], "oficial-capas": ["hq-kemi", "hq-vampyre"]};
+  var ALIAS_ITEM_FOTOS = {"aplicador-de-adrenalina": "oficial-itens/aplicador-adrenalina", "ampulheta-do-tempo-sofrido": "oficial-itens/ampulheta-tempo-sofrido", "armadura-de-guevara": "oficial-itens/armadura-couraca", "armaduras-dos-couracas": "oficial-itens/armadura-couraca", "cajado-da-cruz-de-sangue": "oficial-itens/cajado-cruz-de-sangue", "camera-de-aura-paranormal": "oficial-itens/camera-aura-paranormal", "capacete-tatico": "oficial-itens/capacete-ops-core", "chave-da-sala-restrita": "oficial-itens/chave-sala-restrita", "componentes-ritualisticos-conhecimento": "oficial-itens/componente-ritualistico-conhecimento", "componentes-ritualisticos-energia": "oficial-itens/componente-ritualistico-energia", "componentes-ritualisticos-morte": "oficial-itens/componente-ritualistico-morte", "componentes-ritualisticos-sangue": "oficial-itens/componente-ritualistico-sangue", "dose-d-a-praga": "oficial-itens/dose-da-praga", "drone-de-combate-tatico": "oficial-itens/drone-militar-portatil", "emissor-de-pulsos-paranormais": "oficial-itens/emissor-pulsos-paranormais", "escuta-de-ruidos-paranormais": "oficial-itens/escuta-ruidos-paranormais", "espingarda-de-cano-duplo": "oficial-itens/espingarda-cano-duplo", "espingarda-de-cano-serrado": "oficial-itens/espingarda-cano-serrado", "espingarda-serrada": "oficial-itens/espingarda-cano-serrado", "frack-tur": "oficial-itens/fracktur", "fuzil-de-assalto": "oficial-itens/fuzil-assalto", "fuzil-de-caca": "oficial-itens/fuzil-caca", "fuzil-de-precisao": "oficial-itens/fuzil-precisao", "granada-de-gas-lacrimogeneo": "oficial-itens/granada-gas-lacrimogeneo", "granadeira": "oficial-itens/granadeira-portatil", "lancador-de-granadas-portatil": "oficial-itens/granadeira-portatil", "kit-de-ferramentas": "oficial-itens/kit-ferramentas", "lanterna-de-estouro-ultravioleta": "oficial-itens/lanterna-ultravioleta", "medidor-de-condicao-vertebral": "oficial-itens/medidor-condicao-vertebral", "medidor-de-estabilidade-da-membrana": "oficial-itens/medidor-estabilidade-membrana", "rifle-de-atirador-designado": "oficial-itens/dmr", "scanner-de-manifestacao-paranormal": "oficial-itens/scanner-manifestacao-paranormal", "tabula-do-saber-custoso": "oficial-itens/tabula-saber-custoso", "armadura-camelia": "fanart-itens/armadura-camelia-ana", "consolata": "fanart-itens/consolata-arcabuz-moretti", "consolata-arcabuz-da-familia-moretti": "fanart-itens/consolata-arcabuz-moretti", "cristais-pretos": "fanart-itens/cristal-preto-santo-berco", "cristais-pretos-santo-berco": "fanart-itens/cristal-preto-santo-berco", "cristais-vermelhos": "fanart-itens/cristal-vermelho-santo-berco", "cristais-vermelhos-santo-berco": "fanart-itens/cristal-vermelho-santo-berco", "mascara-das-pessoas-nas-sombras-joui": "fanart-itens/mascara-pessoas-nas-sombras-joui", "mascara-das-pessoas-nas-sombras-nathaniel": "fanart-itens/mascara-pessoas-nas-sombras-nathaniel", "reliquia-de-energia": "fanart-itens/reliquia-de-energia-katana", "trono": "fanart-itens/trono-reliquia-de-sangue", "balas-curtas": "oficial-itens/municao-pistola", "balas-longas": "oficial-itens/municao-de-rifle", "escudo-balistico": "oficial-itens/escudo-balistico-led", "a-primeira-adaga": "oficial-itens/primeira-adaga", "agrupador": "oficial-itens/agrupador-ritualistico", "ampulheta": "oficial-itens/ampulheta-tempo-sofrido", "capacete": "oficial-itens/capacete-ops-core", "coldre": "oficial-itens/coldre-de-couro", "gazuas": "oficial-itens/kit-de-arrombamento", "antitermico": "oficial-itens/cobertores-termicos", "cassetete": "oficial-itens/bastao-policial", "tonfa": "oficial-itens/bastao-policial", "cartuchos-espingarda": "oficial-itens/cartuchos", "sal-grosso": "oficial-itens/sal-exorcizado", "arma-escondida-coldre": "oficial-itens/coldre-de-couro"};
+  var ALIAS_AMEACA_FOTOS = {"policial": "oficial-ameacas/policial-1", "seguranca": "oficial-ameacas/seguranca-1", "producao": "oficial-ameacas/producao-1", "infectado": "oficial-ameacas/infectado-1", "doppelganger": "oficial-ameacas/doppelganger-1", "dalmo-magno": "fanart/dalmo-magno-colosso", "jonas-aguiar": "fanart/jonas-aguiar-mutilador-noturno", "mutilador-noturno": "fanart/jonas-aguiar-mutilador-noturno", "produtor": "oficial-ameacas/producao-1", "diretor": "oficial-ameacas/producao-2", "assistente-de-producao": "oficial-ameacas/producao-3", "doppelganger-combatente": "oficial-ameacas/doppelganger-3", "doppelganger-cultista": "oficial-ameacas/doppelganger-4", "lena-viegas": "oficial-ameacas/lena", "nando-salles": "oficial-ameacas/nando", "marca-passo": "oficial-ameacas/marcapasso", "barata": "oficial-ameacas/barata-gif"};
   window.__crisOficialListas = OFICIAL_FOTOS;
   window.__crisAliasItem = ALIAS_ITEM_FOTOS;
   window.__crisAliasAmeaca = ALIAS_AMEACA_FOTOS;
@@ -16638,7 +16638,6 @@ function logado(){
  }).catch(function(){});
 }
 logado();setInterval(logado,20000);
-var limite=60;
 function tick(){
  if(!document.body)return; /* shim no <head>: sem guard, tick() sincrono lancava e matava o resto do arquivo */
  /* blog tags coladas: separa texto */
@@ -16652,27 +16651,7 @@ function tick(){
   var h=[].slice.call(document.querySelectorAll('*')).find(function(e){return e.children.length===0&&/Helena Vasques/.test(e.textContent);});
   if(h){var s=document.createElement('span');s.className='cris-selo-exemplo';s.textContent='FICHA DE EXEMPLO';h.after(s);}
  }
- /* paginacao visual poderes/homebrew: 60 por vez POR GRADE.
-    Antes contava todas as abas juntas e escondia quase todos os
-    poderes (area vazia/travando no celular). */
- var grupos={};
- [].slice.call(document.querySelectorAll('.cris-c2-tarot')).forEach(function(c){
-  var g=c.closest('.class-abilities-content,.cris-c2-grade')||c.parentElement;
-  if(g&&!g.dataset.crisGradeId)g.dataset.crisGradeId='g'+(++window.__crisGradeSeq||(window.__crisGradeSeq=1));
-  var chave=g?g.dataset.crisGradeId:'x';
-  (grupos[chave]=grupos[chave]||{grade:g,cards:[]}).cards.push(c);
- });
- Object.keys(grupos).forEach(function(chave){
-  var grupo=grupos[chave],cards=grupo.cards;
-  if(cards.length<=limite)return;
-  cards.forEach(function(c,i){var w=c.closest('.class-abilitie-card')||c;
-   w.style.display=i<limite?'':'none';});
-  if(grupo.grade&&!grupo.grade.querySelector(':scope > .cris-mais')){
-   var b=document.createElement('button');b.className='cris-mais';b.textContent='MOSTRAR MAIS';
-   b.onclick=function(){limite+=60;b.remove();tick();};
-   grupo.grade.appendChild(b);
-  }
- });
+ /* paginacao: bloco final PAGINACAO REAL (detach 60/60) */
  /* 404 visivel */
  if(/404|nao encontrada|não encontrada/i.test(document.body.textContent||'')){
   document.body.style.opacity='1';document.body.style.visibility='visible';
@@ -17047,3 +17026,620 @@ setInterval(tick,1400);tick();
   new MutationObserver(agenda).observe(document.documentElement, { childList: true, subtree: true });
   agenda();
 })();
+
+/* ===== ZERO IA homebrew (2026-12-27, ordem do sunny) =====
+ * Nenhuma arte gerada/genérica entra em ameaça/item/poder.
+ * Oficial Drive/livros > fanart assinada > arte específica do site
+ * (creatures/items) > recorte de livro > silhueta linha fina do tipo
+ * exato (item sem ilustração nos livros) > banner oficial do elemento
+ * (placeholder honesto). Pools homebrew-ameacas/homebrew-gerado/
+ * poderes-ilustracoes são sobrescritos aqui, por último. Ritual:
+ * diagrama original intocado. Foto própria do usuário: intocada. */
+(function(){
+'use strict'; if(window.__crisZeroIa)return; window.__crisZeroIa=true;
+var L={"creatures": ["aberracao-de-carne", "abocanhador", "anamnese", "anarquico", "anarquico-descontrolado", "anfitriao", "aniquilacao", "anjo", "anomalia", "anomiatico", "aracnasita", "avarento", "bicho-papao", "cao-de-guarda", "carente", "carnical-preto-da-morte", "ceifador-espiral", "ciborgue", "combustao-carnifice", "corpo-seco", "corvo-cruel", "dama-de-sangue", "degolificada", "discernido", "enpap-x", "enraizado", "escutado", "espreitador", "esqueleto-de-lodo", "estrangeiro", "existido", "fetilho", "hachishaku-sama", "ilusionista", "incinerado", "infecticidio", "kalamudae", "kerberos", "kian", "krampus", "ladra-de-faces", "larva-de-lodo", "lembrado", "marionete", "mascara-do-desespero", "minotauro", "mulher-afogada", "mumia-xipofaga", "nidere", "o-deus-da-morte", "o-diabo", "ocioso", "parasita-de-culpa", "perturbado-de-energia", "possessor", "preceptora", "rastejador-sombrio", "sempiternal", "silhueta", "succ", "sukkalgir", "telopsia", "tempestuoso", "tita-de-sangue", "uivante", "vampiro", "viajante", "vulto", "wendigo", "zumbi-de-sangue", "zumbi-de-sangue-bestial", "zumbificado"], "items": ["3-sois", "acacia", "angulamina", "asas-impulsivas", "bestial", "bordo-escarlate", "cabeca-petrificante", "calice-do-discernimento", "chapeu-do-espantalho", "conciliadora", "corta-membranas", "corvus-post-mortem", "cranio-fulgido", "demon-duo", "demoportal", "diabreth", "dracopacto", "esmaga-kraken", "esqueleto-escondido", "estaca-vampirica", "estilha-alvo", "fracktur", "frascolamina", "galhada-carmesin", "garra-diabral", "geoativa", "granada-de-lodo", "guarda-heroica", "insanigladius", "ira-ancestral", "lodo-etereo", "magmadaga", "necroafetiva", "ossos-da-lingua", "parasita-do-abismo", "parte-galaxias", "pena-da-fenix", "presas-de-kharr", "primeira-estrela", "pulso-estatico", "quebra-reinados", "ressoar-estridente", "revisiter", "rios-de-lodo", "ruido-das-entidades", "ruinosa", "sede-de-morte", "seis", "sem-escape", "strega-mortale", "tiranogume", "tordenv-aer", "vazio-crescente", "vendetta", "veu-mesogleio", "vidabreve"], "real": ["algemas", "bastao", "bastao-policial", "binoculos", "camera", "cartuchos", "corda", "escudo", "espingarda", "espingarda-cano-duplo", "faca", "faca-tatica", "fuzil-assalto", "fuzil-caca", "fuzil-precisao", "granada", "granadeira", "katana", "kit", "lanterna", "machado", "machete", "mochila", "pe-de-cabra", "picareta", "pistola", "shuriken"], "livros": ["ameaca-kemi", "ameaca-ketan-arjuna", "ameaca-labirinto", "item-amarra-ritualistica", "item-amuleto-sinalizador", "item-arpao-do-pescador", "item-as07-cajado", "item-as07-carranca", "item-as07-pe-de-coelho", "item-as07-sal", "item-as07-terco", "item-as09-ariete", "item-as09-boroscopio", "item-as09-capacete", "item-as09-drone", "item-as09-escudo", "item-as09-espingarda", "item-as09-fuzil-precisao", "item-as09-granadeira", "item-as09-machado", "item-as09-taser", "item-bloody-mary-batizada-no-sangue", "item-caixa-de-musica-perturbadoura", "item-camiseta-psikolera", "item-combustivel-de-sangue", "item-cranio-dominador", "item-florete-obsessivo", "item-gaiola-do-corvo", "item-garra-do-harpia", "item-lamina-pena-de-anjo", "item-maca-obsessiva", "item-marreta-transtornada", "item-pacoca", "item-rubra", "item-tomo-cinzento-do-amalgamar", "wall-as01-agatha", "wall-as02-mascarados", "wall-as03-couracas", "wall-as03-psikolera", "wall-as04-anfitriao", "wall-as04-regras-caoticas", "wall-as06-abertura1", "wall-as06-capa", "wall-as07-abertura1", "wall-as07-abertura2", "wall-as09-2", "wall-as09-3"], "sil": ["acha", "algemas", "ameaca-generica", "arco", "arco-composto", "baioneta", "balas", "balestra", "bastao", "bastao-policial", "bazuca", "besta", "binoculos", "cajado", "camera", "cartuchos", "cassetete", "celular", "corda", "coronhada", "corrente", "dinamite", "escudo", "espada", "espingarda", "espingarda-cano-duplo", "estaca", "estilingue", "faca", "faca-tatica", "flechas", "florete", "foguete", "fuzil-assalto", "fuzil-caca", "fuzil-precisao", "gadanho", "gancho-de-carne", "granada", "granadeira", "item-generico", "katana", "kit", "lanca", "lanca-chamas", "lanterna", "maca", "machadinha", "machado", "machete", "marreta", "martelo", "mascara", "metralhadora", "mina", "mochila", "montante", "motosserra", "notebook", "nunchaku", "pe-de-cabra", "picareta", "pistola", "pregador-pneumatico", "protecao-leve", "protecao-pesada", "punhal", "revolver", "shuriken", "soqueira", "spray", "submetralhadora"]};
+var OF=window.__crisOficialListas||{}, AI=window.__crisAliasItem||{}, AA=window.__crisAliasAmeaca||{};
+var FAM=[{"pool": ["trilha-monstruoso-sangue", "elemento-sangue-abertura", "elemento-sangue-fundo", "elemento-sangue-simbolo"], "regex": "monstruoso-sangue|sangue|hemorrag|veia"}, {"pool": ["trilha-monstruoso-morte", "elemento-morte-abertura", "elemento-morte-fundo", "elemento-morte-simbolo"], "regex": "monstruoso-morte|morte|necrom|cadaver|espirito"}, {"pool": ["trilha-monstruoso-conhecimento", "elemento-conhecimento-abertura", "elemento-conhecimento-fundo", "trilha-bibliotecario"], "regex": "monstruoso-conhecimento|conhecimento|segredo|sigilo|runas"}, {"pool": ["trilha-monstruoso-energia", "elemento-energia-abertura", "elemento-energia-fundo", "cena-membrana"], "regex": "monstruoso-energia|energia|eletric|plasma|caos"}, {"pool": ["sanidade-insanidade", "elemento-medo-abertura", "elemento-medo-fundo", "elemento-medo-simbolo"], "regex": "medo|terror|sanidade|insanidade|pesadelo"}, {"pool": ["trilha-agente-secreto", "classe-especialista-agente", "classe-especialista-detalhe"], "regex": "agente-secreto|espiao|infiltr|furtiv"}, {"pool": ["trilha-cacador", "classe-combatente-arma-de-fogo", "classe-combatente-detalhe"], "regex": "cacador|atirador|pontaria|arma-de-fogo"}, {"pool": ["trilha-bibliotecario", "elemento-conhecimento-abertura", "elemento-conhecimento-fundo"], "regex": "bibliotecario|arquivista|erudito"}, {"pool": ["trilha-perseverante", "cena-perseverante", "classe-sobrevivente-2"], "regex": "perseverante|sorte|fuga"}, {"pool": ["trilha-muambeiro", "cena-muambeiro", "origem-inventor-paranormal"], "regex": "muambeiro|contrabando|equipamento"}, {"pool": ["trilha-exorcista", "classe-ocultista", "classe-ocultista-detalhe"], "regex": "exorcista|banimento|protecao.*paranormal"}, {"pool": ["trilha-possuido", "sanidade-insanidade", "elemento-medo-simbolo"], "regex": "possuido|possessao"}, {"pool": ["trilha-parapsicologo", "cena-interludio", "classe-especialista-agente"], "regex": "parapsicologo|psiqu|social|lideranca|voz|comando"}, {"pool": ["origem-legista-turno-da-noite", "elemento-morte-fundo", "origem-agente-de-saude"], "regex": "legista"}, {"pool": ["origem-fanatico-por-criaturas", "trilha-cacador", "cena-outro-lado"], "regex": "fanatico|criatura"}, {"pool": ["origem-fotografo", "classe-especialista-investigador", "cena-pericias"], "regex": "fotografo|fotografia|olhar|percepcao|sentidos"}, {"pool": ["origem-agente-de-saude", "cena-interludio", "origem-legista-turno-da-noite"], "regex": "agente-de-saude|medico|cura|medicina"}, {"pool": ["origem-policial", "classe-combatente-detalhe", "classe-combatente-arma-de-fogo"], "regex": "policial|tropa-de-choque|defesa|escudo"}, {"pool": ["origem-atleta", "classe-combatente-espada", "classe-combatente-detalhe"], "regex": "atleta|atletismo|agilidade|velocidade|forca|corpo"}, {"pool": ["origem-inventor-paranormal", "origem-ti", "cena-muambeiro"], "regex": "inventor|tecnico|tecnologia|hacker|programador|origem-ti"}, {"pool": ["origem-cosplayer", "cena-interludio", "classe-especialista-agente"], "regex": "cosplayer|artista|chef|diplomata|colegial"}, {"pool": ["classe-combatente-espada", "classe-combatente-arma-de-fogo", "classe-combatente-detalhe"], "regex": "combatente|guerreiro|espada|luta|golpe|brutal|furia"}, {"pool": ["classe-especialista-investigador", "classe-especialista-agente", "classe-especialista-detalhe", "cena-pericias"], "regex": "especialista|investigador|investigacao|pericia"}, {"pool": ["classe-ocultista", "classe-ocultista-2", "classe-ocultista-detalhe", "cena-outro-lado"], "regex": "ocultista|ocultismo|ritual|invocac|grimorio|paranormal"}, {"pool": ["classe-sobrevivente", "cena-sobrevivente-grupo", "cena-sobreviventes", "classe-sobrevivente-2"], "regex": "sobrevivente|sobrevivencia|instinto|resistencia|vigor"}, {"pool": ["cena-poderes-gerais", "cena-pericias", "cena-interludio"], "regex": "geral|habilidade|treinamento"}];
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;}
+function tem(pasta,slug){return !!(OF[pasta]&&OF[pasta].indexOf(slug)>=0);}
+function gerada(src){return /homebrew-ameacas|homebrew-gerado|poderes-ilustracoes|tipo-(arma|geral|protecao|municao|amaldicoado|medicamento|tecnologia|explosivo|ritual)\.webp|item-generico|ameaca-generica|generico\.(webp|svg)|placeholder/.test(src||'');}
+function propria(src){return /^(https?:|data:|blob:)/.test(src||'')||/\/uploads?\//.test(src||'');}
+function elemento(card){var m=norm(card.textContent).match(/sangue|morte|energia|conhecimento|medo/);return m?m[0]:'conhecimento';}
+function banner(card){return '/img/'+elemento(card)+'-banner.webp';}
+var ultimos=[];
+function variante(pool,slug){var v=pool[hash(slug)%pool.length],i=0;
+ while(ultimos.indexOf(v)>=0&&i<pool.length){v=pool[(hash(slug)+ ++i)%pool.length];}
+ ultimos.push(v); if(ultimos.length>6)ultimos.shift(); return '/img/oficial-poderes/'+v+'.webp';}
+function artePoder(nome,card){
+ var slug=norm(nome), busca=slug+' '+norm((card.textContent||'').slice(0,400));
+ if(/^110%$/.test(nome.trim()))return variante(['origem-atleta','classe-combatente-detalhe'],slug);
+ if(/habilidade/.test(slug))return variante(['cena-pericias','classe-especialista-detalhe'],slug);
+ if(/elemento/.test(slug))return variante(['cena-outro-lado','cena-membrana'],slug);
+ if(/forca-do-saber|intelecto|erudito/.test(slug))return variante(['trilha-bibliotecario','elemento-conhecimento-abertura'],slug);
+ if(/artista-marcial|marcial|desarmado/.test(slug))return variante(['classe-combatente-espada','classe-combatente-detalhe'],slug);
+ if(tem('oficial-poderes',slug))return '/img/oficial-poderes/'+slug+'.webp';
+ for(var i=0;i<FAM.length;i++){try{if(new RegExp(FAM[i].regex).test(slug))return variante(FAM[i].pool,slug);}catch(e){}}
+ for(var j=0;j<FAM.length;j++){try{if(new RegExp(FAM[j].regex).test(busca))return variante(FAM[j].pool,slug);}catch(e){}}
+ return variante(['cena-outro-lado','cena-membrana','cena-pericias'],slug);
+}
+var SIL=[[/balestra/,'balestra'],[/^besta/,'besta'],[/arco-composto/,'arco-composto'],[/^arco/,'arco'],
+[/bazuca|lanca-foguete/,'bazuca'],[/lanca-chamas/,'lanca-chamas'],[/submetralhadora/,'submetralhadora'],
+[/metralhadora/,'metralhadora'],[/machadinha/,'machadinha'],[/machado-guerra/,'machado'],
+[/martelo/,'martelo'],[/montante/,'montante'],[/espada/,'espada'],[/machete/,'machete'],
+[/gadanho|foice/,'gadanho'],[/^lanca/,'lanca'],[/nunchaku/,'nunchaku'],[/corrente/,'corrente'],
+[/motosserra/,'motosserra'],[/estilingue/,'estilingue'],[/shuriken/,'shuriken'],[/picareta/,'picareta'],
+[/pregador/,'pregador-pneumatico'],[/dinamite/,'dinamite'],[/^mina/,'mina'],[/flecha/,'flechas'],
+[/foguete/,'foguete'],[/baioneta/,'baioneta'],[/coronhada/,'coronhada'],[/spray/,'spray'],
+[/protecao-leve/,'protecao-leve'],[/granada-flash/,'granada'],[/chicote/,'corrente']];
+function arteItem(nome,card){
+ var slug=norm(nome), semArtigo=slug.replace(/^(o|a|os|as)-/,'');
+ var cands=[slug,semArtigo];
+ for(var i=0;i<cands.length;i++){var s=cands[i];
+  if(tem('oficial-itens',s))return '/img/oficial-itens/'+s+'.webp';
+  if(tem('fanart-itens',s))return '/img/fanart-itens/'+s+'.webp';
+  if(AI[s])return '/img/'+AI[s]+'.webp';
+  if(L.items.indexOf(s)>=0&&s!=='ossos-da-lingua'&&s!=='strega-mortale')return '/img/items/'+s+'.webp';
+  if(L.livros.indexOf('item-'+s)>=0)return '/img/livros/artes/item-'+s+'.webp';
+  if(L.real.indexOf(s)>=0)return '/img/homebrew-real/'+s+'.webp';
+ }
+ for(var j=0;j<SIL.length;j++)if(SIL[j][0].test(slug)&&L.sil.indexOf(SIL[j][1])>=0)
+  return '/img/homebrew-v2/'+SIL[j][1]+'.svg';
+ return banner(card);
+}
+function arteAmeaca(nome,card){
+ var slug=norm(nome), semArtigo=slug.replace(/^(o|a|os|as)-/,'');
+ var cands=[slug,semArtigo];
+ for(var i=0;i<cands.length;i++){var s=cands[i];
+  if(tem('oficial-ameacas',s))return '/img/oficial-ameacas/'+s+'.webp';
+  if(tem('fanart',s))return '/img/fanart/'+s+'.webp';
+  if(AA[s])return '/img/'+AA[s]+'.webp';
+  if(L.creatures.indexOf(s)>=0)return '/img/creatures/'+s+'.webp';
+ }
+ return banner(card);
+}
+function por(img,src){if(img&&src&&img.getAttribute('src')!==src){img.onerror=null;img.src=src;}
+ if(img&&/-banner\.webp$/.test(src||''))img.style.setProperty('object-fit','cover','important');}
+function tick(){
+ if(!document.body)return;
+ document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  var box=card.querySelector('.card-flex > .img-container'); if(!box)return;
+  var img=box.querySelector('img'); var src=img?img.getAttribute('src')||'':'';
+  if(img&&propria(src))return;
+  var nome=((card.querySelector('.name')||{}).textContent||'').trim();
+  if(!nome){var t=card.querySelector('.content-container h2,.title,h2,h3');nome=t?t.textContent.trim():'';}
+  if(!nome)return;
+  var novo=arteAmeaca(nome,card);
+  if(!img){img=document.createElement('img');img.className='card-img';box.appendChild(img);}
+  por(img,novo); img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+  card.dataset.zeroIa='1'; card.dataset.oficialArte='1'; /* trava pools gerados */
+ });
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  var tipo=card.dataset.hbTipo||''; if(tipo==='ritual')return;
+  var arte=card.querySelector('.cris-c2-tarot-arte'); if(!arte)return;
+  var tit=card.querySelector('.header .title,.title'); if(!tit)return;
+  var img=arte.querySelector('img'); var src=img?img.getAttribute('src')||'':'';
+  if(img&&propria(src)&&!gerada(src))return;
+  var nome=tit.textContent.trim();
+  var novo=(tipo==='poder'||/poder de origem|poder geral/i.test(card.textContent||''))
+    ? artePoder(nome,card) : arteItem(nome,card);
+  if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';arte.appendChild(img);}
+  por(img,novo); card.dataset.zeroIa='1'; card.dataset.oficialArte='1';
+ });
+}
+var ag=false;
+function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},60);}}
+new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,900); tick();
+})();
+
+/* ===== etiquetas/stats homebrew v2 (video sunny 2026-12-27) =====
+ * PowerCard com element renderiza .ritual-circle igual RitualCard ->
+ * poder virava RITUAL + VARIA/CONHECIMENTO; ehArma lia dano da
+ * descricao -> poder virava ARMA. Reclassifica cada tick por aba +
+ * prefixo descricao + stats SO de .item-info. */
+(function () {
+  'use strict';
+  if (window.__crisHbEtiquetas) return;
+  window.__crisHbEtiquetas = true;
+  var st = document.createElement('style');
+  st.id = 'cris-hb-etiquetas-css';
+  st.textContent = [
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info-container,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container{',
+    'display:grid!important;grid-template-columns:repeat(auto-fit,minmax(76px,1fr))!important;',
+    'gap:2px 10px!important;width:100%;min-width:0;box-sizing:border-box}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info{min-width:0!important;margin:0!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container h3{',
+    'white-space:nowrap!important;overflow:visible!important;overflow-wrap:normal!important;',
+    'font-size:.66rem!important;letter-spacing:-.01em!important;line-height:1.45!important;margin:0!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3 span{white-space:nowrap!important;font-size:.72rem!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description *{color:#5d4c2e!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description b,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description strong,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description span[style],',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description font{color:#8a6a35!important;font-weight:700}',
+    /* performance: card fora da tela nao pinta */
+    'html body.cris-v107c-homebrew .homebrew-page .card{content-visibility:auto;contain-intrinsic-size:auto 420px}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(st);
+  function norm(s) {
+    return String(s || '').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function abasAtivas() {
+    return Array.prototype.map.call(document.querySelectorAll(
+      '.homebrew-page .tab.active,.homebrew-page .secondary-tab-container .active,' +
+      '.homebrew-page [class*="tab"].active'),
+      function (t) { return norm(t.textContent); }).join(' | ');
+  }
+  function tick() {
+    if (!document.body || !document.body.classList.contains('cris-v107c-homebrew')) return;
+    var abas = abasAtivas();
+    document.querySelectorAll('.cris-c2-tarot').forEach(function (card) {
+      var tipoEl = card.querySelector('.cris-c2-tarot-topo .tipo');
+      var numEl = card.querySelector('.cris-c2-tarot-topo .num');
+      var rodapeEl = card.querySelector('.cris-c2-tarot-rodape');
+      if (!tipoEl) return;
+      var stats = {};
+      card.querySelectorAll('.item-info h3').forEach(function (h) {
+        var m = h.textContent.match(/^\s*([^:]+):\s*(.+?)\s*$/);
+        if (!m) return;
+        var rot = norm(m[1]), val = m[2].trim(), caixa = h.closest('.item-info');
+        stats[rot] = val;
+        if (/^(0|null|undefined|-|—)$/i.test(val) &&
+            /^(categoria|espacos|dano|defesa)$/.test(rot) && caixa)
+          caixa.style.display = 'none';
+        if (rot === 'espacos') {
+          var sv = h.querySelector('span');
+          if (sv && sv.textContent.trim() !== val.replace('.', ','))
+            sv.textContent = val.replace('.', ',');
+        }
+        if (rot === 'critico') {
+          var sc = h.querySelector('span'), v = sc ? sc.textContent.trim() : val;
+          if (/^\d{2}$/.test(v)) v = v + '/x2';
+          else if (/^x\d$/i.test(v)) v = '20/' + v.toLowerCase();
+          if (sc && sc.textContent.trim() !== v) sc.textContent = v;
+        }
+      });
+      var temStats = !!(stats.dano || stats.critico || stats.categoria ||
+                        stats.espacos || stats.defesa);
+      var desc = card.querySelector('.description');
+      var descN = norm(desc ? desc.textContent : '');
+      var ehPoderTxt = /^(poder (geral|de origem|de trilha|paranormal)|origem:|trilha:)/.test(descN);
+      var tipoN = norm(tipoEl.textContent);
+      var kind = null, rotulo = null, rodape = null;
+      if (/rituais/.test(abas) && !temStats) {
+        kind = 'ritual';
+      } else if ((/poderes|habilidades/.test(abas) || ehPoderTxt) && !temStats) {
+        kind = 'poder'; rotulo = 'Poder'; rodape = 'Habilidade';
+      } else if (/amaldicoados/.test(abas) || tipoN.indexOf('amaldicoado') >= 0) {
+        kind = 'amaldicoado';
+        var el = (norm(rodapeEl ? rodapeEl.textContent : '')
+          .match(/^(sangue|morte|energia|conhecimento|medo)\b/) || [])[1];
+        rotulo = 'Item amaldiçoado' + (el
+          ? ' · ' + (el === 'conhecimento' ? 'Conhec.'
+            : el.charAt(0).toUpperCase() + el.slice(1)) : '');
+        rodape = el ? el : 'Item amaldiçoado';
+        if (numEl && stats.categoria && numEl.textContent !== stats.categoria.toUpperCase())
+          numEl.textContent = stats.categoria.toUpperCase();
+      } else if (stats.dano || stats.critico) {
+        kind = 'arma'; rotulo = 'Arma'; rodape = 'Equipamento';
+      } else if (stats.defesa) {
+        kind = 'item'; rotulo = 'Proteção'; rodape = 'Equipamento';
+      } else if (/municoes/.test(abas) && temStats) {
+        kind = 'item'; rotulo = 'Munição'; rodape = 'Equipamento';
+      } else if (temStats) {
+        kind = 'item'; rotulo = 'Item geral'; rodape = 'Equipamento';
+      } else if (/^ritual/.test(tipoN) && !ehPoderTxt) {
+        kind = 'ritual';
+      } else {
+        kind = 'poder'; rotulo = 'Poder'; rodape = 'Habilidade';
+      }
+      if (card.dataset.hbTipo !== kind) card.dataset.hbTipo = kind;
+      if (rotulo && tipoEl.textContent !== rotulo) tipoEl.textContent = rotulo;
+      if (kind !== 'ritual' && kind !== 'amaldicoado' && numEl &&
+          numEl.textContent !== '◆') numEl.textContent = '◆';
+      if (rodapeEl) {
+        var rN = norm(rodapeEl.textContent);
+        if (rodape && rN !== norm(rodape)) rodapeEl.textContent = rodape;
+        else if (kind === 'ritual' && /^varia\b/.test(rN))
+          rodapeEl.textContent = 'Ritual';
+      }
+    });
+  }
+  var agendado = false;
+  function agenda() {
+    if (agendado) return; agendado = true;
+    setTimeout(function () { agendado = false; tick(); }, 120);
+  }
+  new MutationObserver(agenda)
+    .observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(tick, 1200);
+  tick();
+})();
+
+/* ===== PAGINACAO REAL homebrew 60/60 (proposta 2026-12-27) =====
+ * COLAR COMO BLOCO FINAL do shim.js.
+ * COMPANION EDIT OBRIGATORIO: remover a paginacao visual do bloco
+ * "auditoria completa lucifero" (var limite=60 ... grupos/cris-mais,
+ * ~linhas 16641-16677). Sem isso ela roda a cada 1,8s, ve 120 cards
+ * no DOM apos MOSTRAR MAIS, esconde 61-120 com display:none e injeta
+ * o botao dela: briga perdida. Manter logado/blog/404 daquele bloco.
+ *
+ * Como funciona:
+ * - Unidade = filho direto da grade que contem o card (wrapper de
+ *   poderes .class-abilitie-card, wrapper da ameaca, ou o proprio
+ *   .card.cris-c2-tarot em rituais/itens). Mesmo no, nunca clone:
+ *   listeners do Vue (Editar/Deletar) e o detalhe por delegacao
+ *   sobrevivem a detach/reattach.
+ * - >limite sai do DOM para um DocumentFragment por grade. O
+ *   fragmento e a fonte da verdade: se o Vue remover um card
+ *   detached, removeChild acerta o fragmento e ele some da fila.
+ * - MOSTRAR MAIS (por grade) anexa os proximos 60 antes do botao.
+ * - Limite por chave (aba+subaba+tipo+busca) em Map: troca de aba
+ *   descarta os nos (Vue desmonta) mas preserva o limite; busca
+ *   nova comeca em 60, voltar a busca antiga restaura o limite.
+ * - ANTES do Vue patchear a lista (busca/filtro/aba/ordenar/
+ *   editar/deletar/novo), listener em capture-phase restaura tudo
+ *   sincrono: patch do Vue com ancora detached lanca
+ *   NotFoundError e congela a lista. Depois de quieto (350ms sem
+ *   mutacao) ou modal fechado, pagina de novo.
+ * - Imagem de card detached: src guardado e removido (nao baixa);
+ *   volta sincrono no reattach, antes dos ticks de arte.
+ */
+(function () {
+  'use strict';
+  if (window.__crisPagReal) return;
+  window.__crisPagReal = true;
+  var PASSO = 60, QUIETO = 350, ESPERA_MAX = 1500;
+  var estados = new WeakMap();   /* grade -> estado */
+  var limites = new Map();       /* chave -> limite (cache entre abas) */
+  var gradesConhecidas = new Set();
+  var aplicando = false, timer = null, primeiroAgendamento = 0;
+  var suspensoAte = 0, viuModal = false, obsPagina = null;
+
+  var st = document.createElement('style');
+  st.id = 'cris-pag-real-css';
+  st.textContent = [
+    /* subfiltro de itens: grade ocupando metade (item de grid/flex
+       do pai) vira largura total; cards nunca na metade direita */
+    'html body.cris-v107c-homebrew [data-cris-pag-grade]{display:grid!important;',
+    'grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;',
+    'width:100%!important;max-width:100%!important;grid-column:1/-1!important;',
+    'flex:1 1 100%!important;align-self:stretch!important;justify-self:stretch!important;',
+    'margin-left:0!important;margin-right:0!important;box-sizing:border-box}',
+    'html body.cris-v107c-homebrew [data-cris-pag-unit]{min-width:0!important;',
+    'width:100%!important;max-width:100%!important;box-sizing:border-box}',
+    'html body.cris-v107c-homebrew .cris-mais[data-cris-pag-mais]{grid-column:1/-1!important;',
+    'width:100%!important;box-sizing:border-box;min-height:48px;margin:6px 0 0!important}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(st);
+
+  function norm(s) {
+    return String(s || '').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function naHomebrew() {
+    return document.body &&
+      document.body.classList.contains('cris-v107c-homebrew') &&
+      document.querySelector('.homebrew-page');
+  }
+
+  /* ---------- coleta grade/unidades ---------- */
+  function coletar() {
+    var page = document.querySelector('.homebrew-page');
+    if (!page) return [];
+    var porGrade = new Map();
+    page.querySelectorAll('.card').forEach(function (card) {
+      if (card.parentElement && card.parentElement.closest('.card')) return;
+      var ehTarot = card.classList.contains('cris-c2-tarot');
+      var ehAmeaca = !!card.querySelector(':scope > .card-flex');
+      var ehCru = !!card.querySelector(':scope > .header'); /* tarot ainda nao converteu */
+      if (!ehTarot && !ehAmeaca && !ehCru) return;
+      if (card.closest('.cris-hb-detalhe')) return;
+      var grade = card.closest(
+        '.cris-c2-grade,.class-abilities-content,.creature-cards-container');
+      if (!grade) {
+        grade = ehAmeaca && card.parentElement
+          ? card.parentElement.parentElement
+          : card.parentElement;
+      }
+      if (!grade || grade === card) return;
+      var unit = card;
+      while (unit.parentElement && unit.parentElement !== grade) {
+        unit = unit.parentElement;
+      }
+      if (unit.parentElement !== grade) return;
+      if (!porGrade.has(grade)) porGrade.set(grade, []);
+      var units = porGrade.get(grade);
+      if (units.indexOf(unit) < 0) units.push(unit);
+    });
+    var out = [];
+    porGrade.forEach(function (units, grade) {
+      out.push({ grade: grade, units: units });
+    });
+    return out;
+  }
+
+  function chaveDaGrade(units, idxGrade) {
+    var page = document.querySelector('.homebrew-page');
+    var principal = page.querySelector(
+      ':scope > .tab-nav-container .tab.active');
+    var subs = [];
+    page.querySelectorAll('.tab.active').forEach(function (t) {
+      if (t !== principal) subs.push(norm(t.textContent));
+    });
+    var busca = page.querySelector('.search-container input');
+    var q = busca ? norm(busca.value) : '';
+    var card0 = units.length
+      ? units[0].querySelector('.card') || units[0] : null;
+    var tipo = card0 && card0.dataset.hbTipo
+      ? card0.dataset.hbTipo
+      : (card0 && card0.querySelector(':scope > .card-flex')
+          ? 'ameaca' : 'tarot');
+    return norm(principal && principal.textContent) + '|' +
+      subs.join('+') + '|' + tipo + '|g' + idxGrade +
+      (q ? '|q=' + q : '');
+  }
+
+  /* ---------- imagens: detached nao baixa ---------- */
+  function segurarImagens(unit) {
+    unit.querySelectorAll('img').forEach(function (img) {
+      img.loading = 'lazy'; img.decoding = 'async';
+      var src = img.getAttribute('src');
+      if (src && !(img.complete && img.naturalWidth > 0)) {
+        img.dataset.crisPagSrc = src;
+        img.removeAttribute('src'); /* removeAttribute nao dispara onerror */
+        var ss = img.getAttribute('srcset');
+        if (ss) {
+          img.dataset.crisPagSrcset = ss;
+          img.removeAttribute('srcset');
+        }
+      }
+    });
+  }
+  function soltarImagens(unit) {
+    unit.querySelectorAll('img').forEach(function (img) {
+      img.loading = 'lazy'; img.decoding = 'async';
+      if (img.dataset.crisPagSrcset && !img.getAttribute('srcset')) {
+        img.setAttribute('srcset', img.dataset.crisPagSrcset);
+      }
+      delete img.dataset.crisPagSrcset;
+      if (img.dataset.crisPagSrc && !img.getAttribute('src')) {
+        img.src = img.dataset.crisPagSrc;
+      }
+      delete img.dataset.crisPagSrc;
+    });
+  }
+  function lazyVisiveis(units) {
+    units.forEach(function (unit, i) {
+      unit.querySelectorAll('img').forEach(function (img) {
+        if (i >= 4) img.loading = 'lazy';
+        img.decoding = 'async';
+      });
+    });
+  }
+
+  /* ---------- estado/botao ---------- */
+  function estadoDa(grade, chave) {
+    var e = estados.get(grade);
+    if (!e) {
+      e = { fragment: document.createDocumentFragment(),
+            btn: null, chave: chave, limite: limites.get(chave) || PASSO };
+      estados.set(grade, e);
+      gradesConhecidas.add(grade);
+    }
+    if (e.chave !== chave) { /* mesma grade, outra aba/busca */
+      e.chave = chave;
+      e.limite = limites.get(chave) || PASSO;
+    }
+    return e;
+  }
+  function guardarLimite(e) {
+    limites.set(e.chave, e.limite);
+    if (limites.size > 60) limites.delete(limites.keys().next().value);
+  }
+  function garantirBotao(grade, e) {
+    if (!e.btn) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cris-mais';
+      b.dataset.crisPagMais = '1';
+      b.textContent = 'MOSTRAR MAIS';
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var est = estados.get(grade);
+        if (!est || aplicando) return;
+        est.limite += PASSO;
+        guardarLimite(est);
+        paginarTudo();
+      });
+      e.btn = b;
+    }
+    if (e.btn.parentElement !== grade || grade.lastElementChild !== e.btn) {
+      grade.appendChild(e.btn);
+    }
+    var faltam = e.fragment.childElementCount;
+    e.btn.setAttribute('aria-label',
+      'Mostrar mais (' + faltam + ' restantes)');
+    e.btn.dataset.restantes = faltam;
+  }
+
+  /* ---------- reconciliador por grade (idempotente) ---------- */
+  function paginarGrade(grade, units, chave) {
+    var e = estadoDa(grade, chave);
+    grade.dataset.crisPagGrade = '1';
+    /* botao da paginacao antiga (auditoria) nao pode coexistir */
+    grade.querySelectorAll(':scope > .cris-mais:not([data-cris-pag-mais])')
+      .forEach(function (b) { b.remove(); });
+    units.forEach(function (u) {
+      u.dataset.crisPagUnit = '1';
+      if (u.style.display === 'none') u.style.display = '';
+    });
+    var total = units.length + e.fragment.childElementCount;
+    var desejado = Math.min(e.limite, total);
+    aplicando = true;
+    try {
+      /* excesso sai pelo fim, entra na frente do fragmento: ordem
+         original preservada, paridade nth-child (rotacao ameaca)
+         intacta porque PASSO e par e o botao fica por ultimo */
+      while (units.length > desejado) {
+        var unit = units.pop();
+        segurarImagens(unit);
+        e.fragment.insertBefore(unit, e.fragment.firstChild);
+      }
+      /* falta (deletou visivel, Vue moveu, limite de cache maior):
+         completa com os proximos da fila */
+      var maxOrder = -1;
+      units.forEach(function (u) {
+        var o = parseInt(u.style.order, 10);
+        if (!isNaN(o) && o > maxOrder) maxOrder = o;
+      });
+      while (units.length < desejado && e.fragment.firstChild) {
+        var prox = e.fragment.firstChild;
+        grade.insertBefore(prox, e.btn && e.btn.parentElement === grade
+          ? e.btn : null);
+        soltarImagens(prox);
+        /* poderes ordenados por CSS order: quem nao tem order
+           entraria na frente; continua a sequencia visivel */
+        if (maxOrder >= 0 && !prox.style.order) {
+          prox.style.order = ++maxOrder;
+        }
+        units.push(prox);
+      }
+      if (e.fragment.childElementCount > 0) garantirBotao(grade, e);
+      else if (e.btn) { e.btn.remove(); }
+    } finally {
+      aplicando = false;
+    }
+    lazyVisiveis(units);
+    return total;
+  }
+
+  /* ---------- registros: total real, nao so visiveis ---------- */
+  var obsRegistros = null, elRegistros = null, totalVisivel = 0;
+  function corrigirRegistros() {
+    var page = document.querySelector('.homebrew-page');
+    var el = page && page.querySelector('.cris-c2-registros');
+    if (!el || !totalVisivel) return;
+    var txt = totalVisivel + ' REGISTROS';
+    if (el.textContent !== txt) el.textContent = txt;
+    if (el !== elRegistros) { /* homebrew() reescreve a cada 900ms */
+      elRegistros = el;
+      if (obsRegistros) obsRegistros.disconnect();
+      obsRegistros = new MutationObserver(corrigirRegistros);
+      obsRegistros.observe(el, { childList: true, characterData: true,
+                                 subtree: true });
+    }
+  }
+
+  function modalAberto() {
+    var els = document.querySelectorAll(
+      '.modal,.modal-overlay,[role="dialog"],.swal2-container');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].classList.contains('cris-hb-detalhe')) continue;
+      if (els[i].getClientRects().length) return true;
+    }
+    return false;
+  }
+
+  function paginarTudo() {
+    if (!naHomebrew() || aplicando) return;
+    if (modalAberto()) { /* editar/deletar/novo em andamento */
+      viuModal = true; agendar(500); return;
+    }
+    if (viuModal) { /* refetch pos-save/delete pode vir apos fechar */
+      viuModal = false;
+      suspensoAte = Math.max(suspensoAte, Date.now() + 1000);
+      agendar(1000); return;
+    }
+    if (Date.now() < suspensoAte) { agendar(500); return; }
+    var grades = coletar();
+    totalVisivel = 0;
+    grades.forEach(function (g, i) {
+      var total = paginarGrade(g.grade, g.units, chaveDaGrade(g.units, i));
+      if (g.grade.getClientRects().length) totalVisivel += total;
+    });
+    window.__crisPagTotal = totalVisivel;
+    corrigirRegistros();
+    gradesConhecidas.forEach(function (g) {
+      if (!g.isConnected) gradesConhecidas.delete(g);
+    });
+    if (obsPagina) obsPagina.takeRecords(); /* mutacoes proprias */
+  }
+
+  /* ---------- restaurar antes do Vue patchear ---------- */
+  function restaurarTudo(espera) {
+    suspensoAte = Date.now() + (espera || 700);
+    gradesConhecidas.forEach(function (grade) {
+      var e = estados.get(grade);
+      if (!e || !e.fragment.childElementCount) return;
+      aplicando = true;
+      try {
+        while (e.fragment.firstChild) {
+          var unit = e.fragment.firstChild;
+          grade.insertBefore(unit,
+            e.btn && e.btn.parentElement === grade ? e.btn : null);
+          soltarImagens(unit);
+        }
+        if (e.btn) e.btn.remove();
+      } finally {
+        aplicando = false;
+      }
+    });
+    if (obsPagina) obsPagina.takeRecords(); /* mutacoes proprias */
+    agendar(QUIETO);
+  }
+  function intencao(ev) {
+    if (!naHomebrew()) return;
+    var t = ev.target;
+    if (!t || !t.closest || !t.closest('.homebrew-page')) return;
+    if (t.closest('[data-cris-pag-mais]')) return;
+    if (ev.type === 'click') {
+      var card = t.closest('.card');
+      /* toque no card = detalhe; .show-more = tarot() expandindo.
+         Restaurar aqui desfaria a paginacao a cada MOSTRAR MAIS. */
+      if (card && !t.closest(
+          '.card-footer,.settings-row,.buttons-row')) return;
+      if (!t.closest('.tab,button,a,select,input,label,' +
+          '[class*="filter"],[class*="filtro"]')) return;
+    }
+    /* busca pode ter debounce interno do Vue: espera maior */
+    restaurarTudo(ev.type === 'click' ? 700 : 1200);
+  }
+  /* capture: roda antes do handler do Vue no elemento alvo */
+  document.addEventListener('input', intencao, true);
+  document.addEventListener('change', intencao, true);
+  document.addEventListener('click', intencao, true);
+
+  /* ---------- agendamento: so pagina com a lista quieta ----------
+     Vue ainda inserindo (carga/troca de aba) + detach = ancora
+     detached no insertBefore dele. Espera QUIETO sem mutacao na
+     pagina, com teto ESPERA_MAX pra tick alheio nao adiar pra sempre. */
+  function agendar(espera) {
+    var agora = Date.now();
+    if (!primeiroAgendamento) primeiroAgendamento = agora;
+    if (timer) clearTimeout(timer);
+    var atraso = Math.min(espera || QUIETO,
+      Math.max(0, primeiroAgendamento + ESPERA_MAX - agora));
+    timer = setTimeout(function () {
+      timer = null; primeiroAgendamento = 0;
+      paginarTudo();
+    }, atraso);
+  }
+  obsPagina = new MutationObserver(function (muts) {
+    if (aplicando || !naHomebrew()) return;
+    for (var i = 0; i < muts.length; i++) {
+      var alvo = muts[i].target;
+      if (alvo && alvo.closest && alvo.closest('.homebrew-page')) {
+        agendar(QUIETO);
+        return;
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  agendar(QUIETO);
+})();
+
