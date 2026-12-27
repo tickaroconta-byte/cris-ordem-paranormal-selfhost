@@ -20,7 +20,7 @@ function page({ title, body, script = '' }) {
 <title>${esc(title)}</title>
 <link rel="icon" href="/assets/cris-icon-CsAI_VB6.png">
 <link rel="stylesheet" href="/fonts/google.css">
-<link rel="preload" as="script" href="/__cris/shim.js?v=103">
+<link rel="preload" as="script" href="/__cris/shim.js?v=104">
 <link rel="preload" as="script" href="/__cris/fs-client.js?v=94">
 <link rel="modulepreload" href="/assets/index-FKYNTR2V.js?v=tour94">
 <link rel="preload" as="style" href="/assets/index-JsIibfMf.css">
