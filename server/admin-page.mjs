@@ -169,22 +169,884 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--d-acento
  main{padding-top:24px}
  .logo{font-size:30px}
 }
+/* v107 admin */
+/* =====================================================================
+   C.R.I.S. v107 — FRENTE D: mesa virtual + dados 3D + admin + módulos
+   + P0 mapa/tokens invisíveis (colisão #cf-canvas)
+   + P0 ficha desktop: painel "Mesa do Agente" sobre NEX/PE
+   Base: v106 (working tree). Mockups aprovados: proposta-mesa,
+   proposta-dados3d, proposta-admin, proposta-modulos ("Gostei"/"Bonito").
+   Auditorias: v107/antes/relatorio-mesa-dados.md (P0–P3),
+   relatorio-livros-admin-modulos.md (P4 módulos, P6 admin),
+   relatorio-ficha.md (item 1). Sistema: v107/sistema-design.md.
+
+   COMO INTEGRAR (não editar shim.js nesta frente):
+   1) No fim do shim.js, um bloco só, padrão v104–v106:
+        (function(){ 'use strict';
+          if (document.getElementById('cris-v107-d-css')) return;
+          var st=document.createElement('style'); st.id='cris-v107-d-css';
+          st.textContent = /* template literal com este arquivo inteiro */;
+          (document.head||document.documentElement).appendChild(st);
+        })();
+      Este CSS não contém crase nem interpolação: cola direto no template.
+      Em seguida, colar frente-d.js (IIFE pronta, guard próprio).
+   2) ADMIN é página separada (server/admin-page.mjs, /__cris/admin) e NÃO
+      carrega o shim: a seção 8 abaixo também precisa ir para o <style>
+      de renderAdminPage(). Lá o escopo body:has(>header.top>#tabs) pode
+      ser mantido (casa igual) ou removido. Sem isso o admin não muda.
+   3) Correções de raiz recomendadas (1 linha cada, fora desta frente):
+      a) shim.js:7916  html body #cf-img,html body #cf-canvas{...}
+         -> html body #cris-foto-modal #cf-img,
+            html body #cris-foto-modal #cf-canvas{...}
+         (a seção 1 abaixo já blinda por CSS, mas a colisão de id segue).
+      b) painelMenu(): document.querySelector('.dropdown-container')
+         -> document.querySelector('header .dropdown-container,' +
+              '.header-content .dropdown-container,.nav-container .dropdown-container')
+         Causa do P0 da ficha: o dropdown do perfil só existe no DOM com o
+         menu aberto; fechado, o primeiro .dropdown-container da página é
+         o do NEX (.nex-container .dropdown-container) e o painel era
+         injetado nele, sobre NEX/PE/deslocamento. A seção 1 + o JS
+         escondem o painel fora do header/drawer até essa linha entrar.
+
+   Regras da casa respeitadas: símbolo de atributos intocado (nenhuma
+   regra em .att-image/.attr-image), barras medalhão/runas intocadas,
+   painel Mesa do Agente continua no drawer/menu de perfil (só some de
+   onde nunca devia estar), geometria funcional da mesa intocada
+   (navbar, zoom, trilho), sem asset/fonte nova, sem blur em área grande.
+   Especificidade: prefixo um nível acima do patch88/legado
+   (html body.cris-na-mesa .virtual-table-container .X); !important só
+   contra !important antigo ou style inline (módulos).
+   ===================================================================== */
+
+/* ---------- 0. Tokens que faltavam (sistema-design §2.2) ---------- */
+:root{
+  --d-sup3:#221d16; --d-sobre-acento:#171310; --d-acento-claro:#c39a5f;
+  --d-perigo-txt:#e0a49d; --d-ok-txt:#a8b394;
+  --d-sangue-txt:#d98a92; --d-morte-txt:#b9bec6; --d-energia-txt:#b79ad6;
+  --d-conhecimento-txt:#e3c878; --d-medo-txt:#8fb8b0;
+  --d-raio-selo:2px;
+}
+
+/* =====================================================================
+   1. P0s
+   ===================================================================== */
+/* P0 MESA: o canvas de grade/névoa/luz da mesa (mesa-foundry.js, filho
+   de .map-img, z-60 sobre mapa+tokens) herdava o fundo opaco do canvas
+   de crop de foto pelo id repetido #cf-canvas (shim:7916). Transparente
+   aqui, com especificidade acima da regra antiga; o crop de foto mantém
+   o fundo inset, agora escopado ao modal dele. */
+html body.cris-na-mesa .virtual-table-container .map-img canvas#cf-canvas{
+  background:transparent!important;border:0!important;box-shadow:none!important}
+html body #cris-foto-modal #cf-img,
+html body #cris-foto-modal #cf-canvas{
+  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important}
+
+/* P0 FICHA DESKTOP: painel fora do header/drawer = injetado no dropdown
+   errado (NEX). Some sem sair do DOM (o tick do painelMenu o move pro
+   menu de perfil quando ele abre; o JS da frente tira a classe lá).
+   A regra .dropdown-container:has(#cris-painel-agente){width:330px} da
+   v104 também não pode esticar o dropdown do NEX. */
+html body #cris-painel-agente.cris-v107-painel-oculto{display:none!important}
+html body .nex-container #cris-painel-agente{display:none!important}
+@media (min-width:1023px){
+  html body .nex-container .dropdown-container:has(#cris-painel-agente){
+    width:auto!important;height:auto!important;max-height:none;overflow:visible}
+}
+/* ficha desktop: campanha trunca com respiro, engrenagem não corta */
+@media (min-width:1023px){
+  html body .campaign-nav-link{min-width:0;max-width:100%}
+  html body .campaign-title{min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap}
+  /* ferramentas da ficha: quebra linha em vez de cortar na borda direita
+     (engrenagem/Exportar); Exportar JSON sai da pílula roxa inline */
+  html body .sheet-tools-container{
+    flex-wrap:wrap;justify-content:flex-end;padding-right:.8rem;box-sizing:border-box}
+  html body button#cris-exportar-ficha{
+    background:var(--d-sup2)!important;color:var(--d-txt)!important;
+    border:1px solid var(--d-borda-interativa)!important;
+    border-radius:var(--d-raio)!important;min-height:44px!important;
+    font-family:var(--d-rotulo);font-weight:700;letter-spacing:.07em;
+    text-transform:uppercase}
+}
+
+/* =====================================================================
+   2. MESA VIRTUAL — palco, mapa, tokens, navbar, ferramentas
+   Mockup: planta de evidência, fio vermelho, trilho com rótulo,
+   ativo marfim/latão, navbar dossiê. Sem inventar HUD novo: a cena
+   continua sendo o mapa do mestre, só emoldurada como evidência.
+   ===================================================================== */
+/* palco: vinheta quente + grade de arquivo discreta (não preto chapado
+   em volta do mapa 4:3 no mobile) */
+html body.cris-na-mesa .virtual-table-container{
+  background:
+    radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),
+    repeating-linear-gradient(0deg,transparent 0 43px,rgba(176,138,79,.035) 43px 44px),
+    repeating-linear-gradient(90deg,transparent 0 43px,rgba(176,138,79,.035) 43px 44px),
+    var(--d-bg)!important}
+/* mapa = planta de evidência: moldura latão fina + carimbo discreto.
+   O carimbo some em espectador/TV/foto (captura limpa). */
+html body.cris-na-mesa .virtual-table-container .map-img{
+  box-shadow:0 0 0 1px var(--d-linha2),0 18px 44px rgba(0,0,0,.5)!important;
+  border-radius:var(--d-raio-card)!important}
+html body.cris-na-mesa .virtual-table-container .map-img:has(>.token-component)::before{
+  content:"EVIDÊNCIA · PLANTA";position:absolute;left:10px;top:10px;z-index:62;
+  pointer-events:none;transform-origin:top left;
+  /* .map-img escala com o zoom: o JS põe --d-mapa-k=1/zoom p/ o carimbo
+     manter o tamanho de tela (sem isso ele vira outdoor a 170%) */
+  transform:rotate(-2deg) scale(var(--d-mapa-k,1));
+  font-family:var(--d-rotulo);font-size:10px;font-weight:700;letter-spacing:.18em;
+  color:var(--d-txt);background:rgba(13,11,9,.72);
+  border:1px solid rgba(236,229,216,.55);outline:1px solid rgba(236,229,216,.25);
+  outline-offset:2px;border-radius:var(--d-raio-selo);padding:3px 8px}
+html body.cm-espectador .map-img::before,
+html body.cm-tv .map-img::before{display:none!important}
+@media (max-width:700px){
+  /* no mobile o trilho de ferramentas cobre o canto do mapa:
+     empurra o carimbo p/ a direita em px de tela (via --d-mapa-k) */
+  html body.cris-na-mesa .virtual-table-container .map-img:has(>.token-component)::before{
+    left:calc(10px + 88px*var(--d-mapa-k,1))}}
+/* token ativo: anel marfim + latão (era lilás do patch88) */
+html body.cris-na-mesa .virtual-table-container .token-component-active{
+  border-color:var(--d-txt)!important;
+  box-shadow:0 0 0 2px var(--d-acento)!important}
+/* navbar: arte "selected" roxa dessaturada igual ao logo; o sinal de
+   ativo é rótulo latão + fundo sup2 + filete, não dois sistemas */
+html body.cris-na-mesa .virtual-table-container .navbar-container .button img{
+  filter:grayscale(.55) sepia(.28) brightness(1.08)}
+html body.cris-na-mesa .virtual-table-container .navbar-container
+  .button:has(.button-label-selected){
+  background:var(--d-sup2)!important;box-shadow:inset 0 2px 0 var(--d-acento)!important}
+html body.cris-na-mesa .virtual-table-container .navbar-container
+  .button:has(.button-label-selected) img{
+  filter:grayscale(1) brightness(1.65) sepia(.32)}
+/* trilho de ferramentas: rótulo Barlow visível também no desktop
+   (mockup MOVER/RÉGUA/PING/NÉVOA/LUZ), ativo marfim como no mockup */
+html body.cris-na-mesa div#cf-tools{
+  background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:var(--d-sombra)!important}
+html body.cris-na-mesa div#cf-tools button{
+  color:var(--d-mut)!important;border-radius:var(--d-raio)!important}
+html body.cris-na-mesa div#cf-tools button small{
+  display:block;font-family:var(--d-rotulo);font-size:8px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--d-faint)}
+html body.cris-na-mesa div#cf-tools button:hover{
+  background:var(--d-sup2)!important;color:var(--d-txt)!important}
+html body.cris-na-mesa div#cf-tools button.cf-ativa{
+  background:var(--d-txt)!important;color:var(--d-sobre-acento)!important;
+  border-color:var(--d-txt)!important;box-shadow:none!important}
+html body.cris-na-mesa div#cf-tools button.cf-ativa small{color:var(--d-sobre-acento)}
+/* painel de ferramentas (#cf-painel): mesma casca do Chat·Dados */
+html body.cris-na-mesa div#cf-painel{
+  background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;
+  border-top:2px solid var(--d-acento)!important;color:var(--d-txt)}
+html body.cris-na-mesa div#cf-painel h3{
+  font-family:var(--d-rotulo);font-size:.78rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--d-acento)!important}
+html body.cris-na-mesa div#cf-painel .cf-painel-topo{background:var(--d-sup)!important}
+html body.cris-na-mesa div#cf-painel .cf-painel-topo strong{
+  font-family:var(--d-serif);color:var(--d-txt)}
+/* cores de desenho já são os 5 elementos sóbrios (foundry CORES);
+   só o anel do ativo sai do branco puro pro latão */
+html body.cris-na-mesa div#cf-painel .cf-cores button.cf-ativa{
+  border-color:var(--d-txt)!important;box-shadow:0 0 0 2px var(--d-acento)!important}
+/* clima: tons crus dessaturados (chuva #7dd3fc -> marfim-azulado);
+   o JS confina a caixa à área do mapa */
+html body #cm-clima i{filter:saturate(.4) brightness(.92);opacity:.5!important}
+html body #cm-clima.cm-nevoa{opacity:.8}
+/* espectador/TV: módulos fecham (JS) e o botão de sair vira dossiê
+   discreto no canto inferior, sem pílula neon (inline vencido por
+   !important; o JS troca o texto e tira o emoji) */
+html body.cm-espectador #cm-modulos-aba,
+html body.cm-tv #cm-modulos-aba{display:none!important}
+html body button#cm-espectador-sair,html body button#cris-tv-sair{
+  position:fixed!important;right:.7rem!important;top:auto!important;
+  bottom:calc(.7rem + env(safe-area-inset-bottom))!important;z-index:100000;
+  background:rgba(21,18,15,.94)!important;color:var(--d-txt)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;
+  font-family:var(--d-rotulo);font-size:.78rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.6rem 1rem!important;min-height:44px;cursor:pointer;
+  box-shadow:var(--d-sombra);transition:opacity .3s ease}
+html body button#cm-espectador-sair.cris-v107-sair-quieto,
+html body button#cris-tv-sair.cris-v107-sair-quieto{opacity:.22}
+@media (prefers-reduced-motion:reduce){
+  html body button#cm-espectador-sair,html body button#cris-tv-sair{transition:none}
+}
+
+/* modais da navbar (Cenas/Tokens/Rolagens/Agentes): busca única inset,
+   vazio Inter mut (não itálico branco), título com filete */
+html body.cris-na-mesa .virtual-table-container .vtt-modal-content,
+html body.cris-na-mesa .virtual-table-container .modal-container,
+html body.cris-na-mesa .virtual-table-container .sheet-modal-container{
+  background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;
+  border-top:2px solid var(--d-acento)!important;
+  border-radius:var(--d-raio-card)!important;color:var(--d-txt)}
+html body.cris-na-mesa .virtual-table-container .vtt-modal-content input[type="search"],
+html body.cris-na-mesa .virtual-table-container .vtt-modal-content input[type="text"],
+html body.cris-na-mesa .virtual-table-container .modal-container input[type="search"],
+html body.cris-na-mesa .virtual-table-container .modal-container input[type="text"]{
+  background:var(--d-inset)!important;border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:44px}
+html body.cris-na-mesa .virtual-table-container .scene-card,
+html body.cris-na-mesa .virtual-table-container .token-card{
+  background:var(--d-sup2)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;color:var(--d-txt)}
+
+/* =====================================================================
+   3. PAINEL CHAT·DADOS — hierarquia (auditoria P2)
+   Um primário só (Rolar, marfim); aba ativa = filete latão; skin ativa
+   = borda latão sobre sup2. Bandeja alinhada, resultado compacto.
+   ===================================================================== */
+html body div#cris-mesa-painel{
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-acento)!important;
+  border-radius:var(--d-raio-card)!important;color:var(--d-txt);
+  box-shadow:var(--d-sombra-card)!important}
+html body div#cris-mesa-painel h3{
+  font-family:var(--d-rotulo);font-size:.72rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--d-mut)!important;
+  border-bottom:1px solid var(--d-linha);padding-bottom:.35rem}
+html body div#cris-mesa-painel .cm-abas{
+  border-bottom:1px solid var(--d-linha);gap:.15rem}
+html body div#cris-mesa-painel .cm-abas button{
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:0!important;color:var(--d-mut)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);letter-spacing:.08em;text-transform:uppercase}
+html body div#cris-mesa-painel .cm-abas button.cm-ativa{
+  background:var(--d-sup2)!important;color:var(--d-txt)!important;
+  border-bottom:2px solid var(--d-acento)!important}
+html body div#cris-mesa-painel .cm-abas button.cm-fechar{flex:0 0 44px;color:var(--d-mut)!important}
+/* dados rápidos: grade alinhada à largura do painel (mockup D4..D100) */
+html body div#cris-mesa-painel .cm-dados{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+html body div#cris-mesa-painel .cm-dados button{
+  min-width:0;min-height:48px;background:var(--d-inset)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-txt)!important;font-family:var(--d-rotulo);font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;box-shadow:none!important}
+html body div#cris-mesa-painel .cm-dados button:hover,
+html body div#cris-mesa-painel .cm-dados button:active{
+  background:var(--d-sup2)!important;border-color:var(--d-acento)!important}
+/* resultado: evidência compacta — número Georgia, carimbo, sem caixa vazia */
+html body div#cris-mesa-painel .cm-resultado{
+  position:relative;background:var(--d-inset)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-sangue)!important;
+  border-radius:var(--d-raio-card)!important;padding:.8rem .7rem .7rem}
+html body div#cris-mesa-painel .cm-resultado::before{
+  content:"EVIDÊNCIA";position:absolute;left:.6rem;top:.45rem;transform:rotate(-2deg);
+  font-family:var(--d-rotulo);font-size:9px;font-weight:700;letter-spacing:.2em;
+  color:var(--d-sangue-txt);border:1px solid var(--d-sangue);
+  border-radius:var(--d-raio-selo);padding:2px 6px}
+html body div#cris-mesa-painel .cm-resultado b{
+  font-family:var(--d-serif);font-size:2rem;font-weight:600;color:var(--d-txt)!important;
+  font-variant-numeric:tabular-nums}
+html body div#cris-mesa-painel .cm-resultado small{color:var(--d-mut)!important}
+/* bandeja: grade 2 colunas alinhada; Rolar bandeja secundário largura
+   total; o primário marfim é só o Rolar da notação */
+html body div#cris-mesa-painel .cm-tray{
+  display:grid;grid-template-columns:1fr 1fr;gap:.45rem;align-items:stretch}
+html body div#cris-mesa-painel .cm-tray .cm-tray-d{
+  display:flex;align-items:center;justify-content:space-between;gap:.2rem;
+  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;padding:.25rem}
+html body div#cris-mesa-painel .cm-tray button{
+  background:var(--d-sup2)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;
+  min-width:40px;min-height:44px;box-shadow:none!important}
+html body div#cris-mesa-painel .cm-tray b{font-variant-numeric:tabular-nums}
+html body div#cris-mesa-painel .cm-tray .cm-tray-rolar{
+  grid-column:1/-1;width:100%;min-height:48px;
+  background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-borda-interativa)!important;color:var(--d-txt)!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+html body div#cris-mesa-painel .cm-linha input,
+html body div#cris-mesa-painel .cm-linha select,
+html body div#cris-mesa-painel .cm-campo{
+  background:var(--d-inset)!important;border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:48px}
+html body div#cris-mesa-painel .cm-linha button{
+  background:var(--d-txt)!important;background-image:none!important;
+  border:1px solid var(--d-txt)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-sobre-acento)!important;min-height:48px;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* "Conheço" não compete com Enviar: secundário */
+html body div#cris-mesa-painel .cm-idioma-conhece{
+  background:var(--d-sup2)!important;border:1px solid var(--d-borda-interativa)!important;
+  color:var(--d-txt)!important}
+/* rolagem secreta: opção, não título */
+html body div#cris-mesa-painel label:has(.cm-secreta){
+  font-family:var(--d-sans);font-weight:400;letter-spacing:0;text-transform:none;
+  color:var(--d-mut)!important}
+html body div#cris-mesa-painel .cm-secreta{accent-color:var(--d-acento)!important}
+/* mapa e tokens: alturas iguais, texto cabe */
+html body div#cris-mesa-painel .cm-ferramentas{
+  display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+html body div#cris-mesa-painel .cm-ferramentas button{
+  min-height:48px;background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-txt)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-size:.76rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;line-height:1.25}
+html body div#cris-mesa-painel .cm-ferramentas button:hover{
+  border-color:var(--d-acento)!important}
+/* chat: respiro inferior (campo não cola na navbar), anel sem glow,
+   badge de elemento sóbrio, balão grafite */
+html body div#cris-mesa-painel .cm-chat{padding-bottom:.6rem;scroll-padding-bottom:.6rem}
+html body .cm-avatar{box-shadow:none!important;border-color:var(--cm-cor,var(--d-linha2))!important}
+html body .cm-el-badge,html body .cm-tag{
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-selo)!important;
+  background:transparent!important;color:var(--d-mut)!important;box-shadow:none!important}
+html body .cm-balao-caixa{
+  background:rgba(21,18,15,.97)!important;background-image:none!important;
+  border-color:var(--d-acento)!important;box-shadow:var(--d-sombra)!important;
+  color:var(--d-txt)!important}
+html body .cm-balao-caixa::after{
+  border-right-color:var(--d-acento)!important;border-bottom-color:var(--d-acento)!important}
+html body .cm-balao-nome{color:var(--d-acento)!important}
+/* iniciativa: gap avatar/nome, remover com alvo de 44, mestre sem roxo */
+html body div#cris-mesa-painel .cm-ini{
+  gap:.6rem;background:var(--d-inset)!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important}
+html body div#cris-mesa-painel .cm-ini.cm-turno{
+  background:var(--d-sup2)!important;border-color:var(--d-acento)!important;
+  box-shadow:inset 3px 0 0 var(--d-acento)!important}
+html body div#cris-mesa-painel .cm-ini button{
+  min-width:44px;min-height:44px;color:var(--d-mut)!important}
+html body div#cris-mesa-painel .cm-ini-foto{border-color:var(--d-linha2)!important}
+html body div#cris-mesa-painel .cm-avatar-inicial{
+  background:var(--d-sup2)!important;color:var(--d-acento)!important}
+
+/* =====================================================================
+   4. DADOS 3D — pele do dado por elemento (mockup proposta-dados3d)
+   O dado WebGL já está certo (dados3d.js); aqui: grade de skins com
+   filete do elemento, C.R.I.S. distinto de Energia (mesmo ícone-fonte:
+   filtro sépia/latão), legenda/toast dossiê, fallback sem neon.
+   data-cris-skin é posto pelo JS a partir do rótulo; nth-child é a
+   rede de segurança na ordem de SKINS (cris,sangue,morte,energia,
+   conhecimento,medo).
+   ===================================================================== */
+html body div#cris-mesa-painel .cm-skins{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+html body div#cris-mesa-painel .cm-skin{
+  position:relative;background:var(--d-inset)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;border-top:3px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio-card)!important;color:var(--d-mut)!important;
+  min-height:72px;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-size:.72rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase}
+html body div#cris-mesa-painel .cm-skin img{
+  width:34px;height:34px;object-fit:contain}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="cris"],
+html body div#cris-mesa-painel .cm-skin:nth-child(1){border-top-color:var(--d-acento)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="sangue"],
+html body div#cris-mesa-painel .cm-skin:nth-child(2){border-top-color:var(--d-sangue)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="morte"],
+html body div#cris-mesa-painel .cm-skin:nth-child(3){border-top-color:var(--d-morte)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="energia"],
+html body div#cris-mesa-painel .cm-skin:nth-child(4){border-top-color:var(--d-energia)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="conhecimento"],
+html body div#cris-mesa-painel .cm-skin:nth-child(5){border-top-color:var(--d-conhecimento)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="medo"],
+html body div#cris-mesa-painel .cm-skin:nth-child(6){border-top-color:var(--d-medo)!important}
+/* Símbolos originais (diretriz do usuário): as skins já usam os ícones
+   originais /img/skins/<elemento>-skin-dice-icon.webp — sem filtro que
+   descaracterize. A skin C.R.I.S. reusava o ícone de Energia na fonte;
+   o JS troca pelo logo original /icon-192.png. */
+html body div#cris-mesa-painel .cm-skin img{filter:none}
+html body .cris-el-original{
+  width:16px;height:16px;object-fit:contain;vertical-align:-3px;
+  border-radius:2px;flex:0 0 auto}
+html body .cm-balao-nome .cris-el-original{width:14px;height:14px}
+html body div#cm-modulos-aba [data-tema-elemento] .cris-el-original{
+  width:20px;height:20px;vertical-align:-5px;margin-right:.45rem}
+html body div#cris-mesa-painel .cm-skin.cm-ativa{
+  background:var(--d-sup2)!important;color:var(--d-txt)!important;
+  border-color:var(--d-acento)!important;box-shadow:inset 0 0 0 1px var(--d-acento)!important}
+/* legenda do dado fallback + toast da mesa: carimbo de transmissão */
+html body .cm-dado-legenda,html body div#cris-mesa-toast{
+  background:rgba(21,18,15,.96)!important;border:1px solid var(--d-linha2)!important;
+  border-left:2px solid var(--d-acento)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-txt)!important;box-shadow:var(--d-sombra)!important;
+  font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase}
+html body div#cris-dado-overlay{
+  background:radial-gradient(60% 50% at 50% 55%,rgba(176,138,79,.14),transparent 70%)!important}
+html body .cm-face{
+  background:linear-gradient(145deg,#2e251a,#120e0a)!important;
+  border:2px solid var(--d-acento)!important;border-radius:var(--d-raio-card)!important;
+  color:var(--d-txt)!important;font-family:var(--d-serif);font-weight:600;
+  box-shadow:inset 0 0 34px rgba(0,0,0,.65),0 24px 50px rgba(0,0,0,.6)!important}
+
+/* =====================================================================
+   5. MÓDULOS — setores da base (mockup proposta-modulos)
+   Eyebrow + título Georgia, busca com lupa, categorias com fade,
+   card com filete esquerdo da categoria + ícone em caixa + selo de
+   categoria no canto. Ícone lilás: stroke CSS vence o atributo de
+   apresentação stroke="#c4b5fd" do ico().
+   ===================================================================== */
+html body div#cm-modulos-aba{
+  background:radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),
+    var(--d-bg)!important;color:var(--d-txt)}
+html body div#cm-modulos-aba .cm-mod-topo{
+  background:var(--d-sup)!important;background-image:none!important;
+  border-bottom:1px solid var(--d-linha)!important;backdrop-filter:none!important}
+html body div#cm-modulos-aba .cm-mod-titulo::before{
+  content:"SALÃO OPERACIONAL · SETORES DA BASE";display:block;
+  font-family:var(--d-rotulo);font-size:.66rem;font-weight:700;
+  letter-spacing:.18em;color:var(--d-acento);margin-bottom:.15rem}
+html body div#cm-modulos-aba .cm-mod-titulo h2{
+  font-family:var(--d-serif);font-size:1.45rem;font-weight:600;
+  letter-spacing:.02em;text-transform:uppercase;color:var(--d-txt)}
+html body div#cm-modulos-aba .cm-mod-contagem{color:var(--d-mut)!important}
+html body div#cm-modulos-aba .cm-mod-fechar{
+  width:46px;height:46px;background:var(--d-sup2)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-txt)!important}
+html body div#cm-modulos-aba .cm-mod-busca{
+  background:var(--d-inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08a4f' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.8' cy='10.8' r='6.4'/%3E%3Cpath d='M15.6 15.4 21 20.8'/%3E%3C/svg%3E") no-repeat .8rem center/18px!important;
+  border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;
+  padding-left:2.6rem!important;min-height:48px}
+html body div#cm-modulos-aba .cm-mod-busca:focus{
+  border-color:var(--d-acento)!important;box-shadow:none!important;
+  outline:2px solid var(--d-acento);outline-offset:1px}
+html body div#cm-modulos-aba .cm-mod-cats{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);
+          mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}
+html body div#cm-modulos-aba .cm-mod-cat{
+  background:transparent!important;border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-mut)!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;min-height:44px;box-shadow:none!important}
+html body div#cm-modulos-aba .cm-mod-cat.cm-ativa{
+  background:var(--d-txt)!important;color:#171310!important;
+  -webkit-text-fill-color:#171310;
+  border-color:var(--d-txt)!important}
+/* cards de módulo */
+html body div#cm-modulos-aba details.cm-sec,
+html body div#cris-mesa-painel details.cm-sec{
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-left:3px solid var(--d-acento)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:none!important;overflow:hidden}
+html body div#cm-modulos-aba details.cm-sec[data-cat="investigacao"]{border-left-color:var(--d-sangue)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="mundo"]{border-left-color:var(--d-medo)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="combate"]{border-left-color:var(--d-conhecimento)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="mestre"]{border-left-color:var(--d-energia)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="ferramentas"]{border-left-color:var(--d-acento)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="cena"]{border-left-color:var(--d-energia)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="campanha"]{border-left-color:var(--d-morte)!important}
+html body div#cm-modulos-aba details.cm-sec[open]{
+  border-color:var(--d-linha2)!important;box-shadow:none!important}
+html body div#cm-modulos-aba .cm-sec>summary,
+html body div#cris-mesa-painel .cm-sec>summary{
+  position:relative;align-items:center;gap:.65rem;min-height:56px;
+  padding:.6rem .8rem;box-sizing:border-box;
+  font-family:var(--d-rotulo);font-size:.86rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--d-txt)!important}
+/* ícone em caixa dossiê, traço latão (não lilás) */
+html body div#cm-modulos-aba .cm-sec>summary>svg,
+html body div#cris-mesa-painel .cm-sec>summary>svg{
+  flex:0 0 auto;width:38px;height:38px;padding:8px;box-sizing:border-box;
+  background:var(--d-inset);border:1px solid var(--d-linha2);
+  border-radius:var(--d-raio);stroke:var(--d-acento)}
+html body div#cm-modulos-aba .cm-sec>summary>span{
+  flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+/* selo de categoria: canto superior direito, cor da categoria dessaturada */
+html body div#cm-modulos-aba .cm-sec-cat{
+  display:inline-block;margin-left:.5rem;vertical-align:2px;
+  font-family:var(--d-rotulo);font-size:.6rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--d-mut)!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-selo)!important;
+  background:var(--d-sup2)!important;padding:.12rem .45rem;white-space:nowrap}
+html body div#cm-modulos-aba details[data-cat="investigacao"] .cm-sec-cat{color:var(--d-sangue-txt)!important;border-color:var(--d-sangue)!important}
+html body div#cm-modulos-aba details[data-cat="mundo"] .cm-sec-cat{color:var(--d-medo-txt)!important;border-color:var(--d-medo)!important}
+html body div#cm-modulos-aba details[data-cat="combate"] .cm-sec-cat{color:var(--d-conhecimento-txt)!important;border-color:var(--d-conhecimento)!important}
+html body div#cm-modulos-aba details[data-cat="mestre"] .cm-sec-cat,
+html body div#cm-modulos-aba details[data-cat="cena"] .cm-sec-cat{color:var(--d-energia-txt)!important;border-color:var(--d-energia)!important}
+html body div#cm-modulos-aba .cris-fav-mod{
+  flex:0 0 44px;min-width:44px;min-height:44px;margin-left:auto;
+  background:transparent;border:0;color:var(--d-acento);font-size:1.05rem;cursor:pointer}
+html body div#cm-modulos-aba .cm-sec>summary::after{color:var(--d-mut)!important}
+html body div#cm-modulos-aba .cm-mod-vazio{
+  color:var(--d-mut)!important;border:1px dashed var(--d-linha2);
+  border-radius:var(--d-raio-card);padding:1.4rem 1rem}
+/* miolo dos módulos: itens/campos/botões dossiê */
+html body div#cm-modulos-aba .cm-item,
+html body div#cris-mesa-painel .cm-item{
+  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;color:var(--d-txt)}
+html body div#cm-modulos-aba .cm-item small,
+html body div#cris-mesa-painel .cm-item small{color:var(--d-mut)!important}
+html body div#cm-modulos-aba .cm-campo,
+html body div#cm-modulos-aba .cm-linha input,
+html body div#cm-modulos-aba .cm-linha select{
+  background:var(--d-inset)!important;border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:48px}
+html body div#cm-modulos-aba .cm-wide,
+html body div#cm-modulos-aba .cm-grid2 button,
+html body div#cm-modulos-aba .cm-item button{
+  background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-txt)!important;box-shadow:none!important;min-height:44px;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+html body div#cm-modulos-aba .cm-wide.cm-ativa,
+html body div#cm-modulos-aba .cm-grid2 button.cm-ativa{
+  background:var(--d-sup3,#221d16)!important;border-color:var(--d-acento)!important;
+  color:var(--d-txt)!important;box-shadow:inset 0 0 0 1px var(--d-acento)!important}
+html body div#cm-modulos-aba .cm-linha button{
+  background:var(--d-txt)!important;border:1px solid var(--d-txt)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-sobre-acento)!important;
+  min-height:48px;font-family:var(--d-rotulo);font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- 6. Inline roxo dos módulos (style= vencido por !important) --
+   Quadro de pistas, tarô, mural, avatar 3D, editor, voz, tensão:
+   cartão de arquivo (sup2, linha2, raio 4, filete latão), sem neon.
+   Seletores pelo valor inline porque esses nós não têm classe. */
+html body div#cm-modulos-aba [style*="124,58,237"],
+html body div#cris-mesa-painel [style*="124,58,237"]{
+  background:radial-gradient(80% 80% at 50% 20%,rgba(176,138,79,.10),var(--d-inset))!important;
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important}
+html body div#cm-modulos-aba [style*="#17102a"],
+html body div#cm-modulos-aba [style*="#241a3d"],
+html body div#cm-modulos-aba [style*="#2a1450"]{
+  background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-acento)!important;
+  border-radius:var(--d-raio-card)!important;color:var(--d-txt)!important;
+  box-shadow:var(--d-sombra)!important}
+/* quadro de pistas: grade de cartões de evidência em vez de absoluto
+   que sobrepõe e corta título (auditoria P1); fio fica como fundo */
+html body div#cm-modulos-aba [style*="124,58,237"]{
+  display:flex!important;flex-wrap:wrap;gap:.5rem;padding:.6rem;
+  min-height:0!important;align-content:flex-start}
+html body div#cm-modulos-aba [style*="124,58,237"]>svg{opacity:.35}
+html body div#cm-modulos-aba [style*="124,58,237"]>div{
+  position:static!important;transform:none!important;
+  flex:1 1 42%;max-width:none!important;text-align:left!important;
+  padding:.55rem .65rem!important}
+html body div#cm-modulos-aba [style*="#a992d6"],
+html body div#cm-modulos-aba [style*="#e9d5ff"],
+html body div#cm-modulos-aba [style*="#c4b5fd"]{color:var(--d-mut)!important}
+html body div#cm-avatar3d-card{
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-acento)!important;
+  border-radius:var(--d-raio-card)!important;box-shadow:var(--d-sombra-card)!important}
+html body div#cm-avatar3d-card img{border-color:var(--d-acento)!important}
+html body canvas#cm-editor{
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;
+  background:var(--d-inset)!important}
+html body div#cm-voz-status{
+  background:var(--d-sup2)!important;border:1px solid var(--d-linha2)!important;
+  border-left:2px solid var(--d-acento)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-txt)!important}
+html body div#cm-modulos-aba [data-tensao]{
+  border-radius:var(--d-raio)!important;border:1px solid var(--d-linha2)!important;
+  background:var(--d-inset)!important;color:var(--d-mut)!important;min-height:46px}
+html body div#cm-modulos-aba [data-tensao][style*="#e11d48"]{
+  background:linear-gradient(180deg,var(--d-sangue),#7e1a22)!important;
+  border-color:var(--d-sangue)!important;color:var(--d-txt)!important}
+html body .cris-exposicao-barra{
+  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;overflow:hidden}
+html body .cris-exposicao-barra i{
+  background:linear-gradient(180deg,var(--d-energia),#4c3a66)!important}
+html body .cm-tela-cheia{
+  background:var(--d-bg)!important;color:var(--d-txt)!important}
+html body .cm-tela-cheia img{
+  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;
+  box-shadow:var(--d-sombra-card)!important}
+html body .cm-tela-cheia p{color:var(--d-mut)!important}
+html body .cm-tela-cheia button{
+  background:var(--d-txt)!important;background-image:none!important;
+  border:1px solid var(--d-txt)!important;border-radius:var(--d-raio)!important;
+  color:var(--d-sobre-acento)!important;min-height:48px;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* primário marfim: o bundle fixa -webkit-text-fill-color branco e o
+   rótulo some (visto em TODOS/ROLAR nas fotos) — trava nos dois */
+html body.cris-na-mesa div#cf-tools button.cf-ativa,
+html body div#cris-mesa-painel .cm-linha button,
+html body div#cm-modulos-aba .cm-linha button,
+html body .cm-tela-cheia button,
+body:has(>header.top>#tabs) .tab.on,
+body:has(>header.top>#tabs) .btn.primary{
+  color:#171310!important;-webkit-text-fill-color:#171310}
+
+/* =====================================================================
+   7. Foco visível nas superfícies da frente (sistema §2.7)
+   ===================================================================== */
+html body div#cris-mesa-painel :focus-visible,
+html body div#cm-modulos-aba :focus-visible,
+html body div#cf-tools button:focus-visible,
+html body div#cf-painel :focus-visible{
+  outline:2px solid var(--d-acento);outline-offset:2px}
+
+/* =====================================================================
+   8. ADMIN — sala de operações (mockup proposta-admin)
+   Página separada: colar também no <style> de admin-page.mjs.
+   Escopo body:has(>header.top>#tabs) só existe lá; no shim é inerte.
+   Eyebrow, números Georgia com filete de elemento, abas/botões Barlow
+   uppercase, atalhos como ordens de serviço, avatar quadrado, arquivo
+   customizado, switch latão, tag só latão (fim dos dois dourados).
+   ===================================================================== */
+body:has(>header.top>#tabs){
+  background:radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),
+    var(--d-bg)}
+body:has(>header.top>#tabs) .logo small{letter-spacing:.18em}
+body:has(>header.top>#tabs) .carimbo{letter-spacing:.18em;transform:rotate(-2deg)}
+body:has(>header.top>#tabs) .back{
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+body:has(>header.top>#tabs) .tab{
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border-color:var(--d-linha2)}
+body:has(>header.top>#tabs) .tab.on{
+  background:var(--d-txt);border-color:var(--d-txt);color:var(--d-sobre-acento,#171310)}
+body:has(>header.top>#tabs) main{padding-top:22px}
+body:has(>header.top>#tabs) h2.sec{
+  font-size:1.75rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+body:has(>header.top>#tabs) h2.sec::before{
+  content:"BASE DA ORDO · ACESSO RESTRITO";display:block;
+  font-family:var(--d-rotulo);font-size:.66rem;font-weight:700;
+  letter-spacing:.18em;color:var(--d-acento);margin-bottom:.35rem}
+body:has(>header.top>#tabs) p.sub{color:var(--d-mut)}
+body:has(>header.top>#tabs) .card{
+  background:var(--d-sup);border:1px solid var(--d-linha);
+  border-radius:var(--d-raio-card);box-shadow:none}
+body:has(>header.top>#tabs) .card h3{
+  font-family:var(--d-rotulo);font-size:.78rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--d-acento)}
+/* resumo: evidências numeradas, número Georgia, filete por elemento */
+body:has(>header.top>#tabs) .stat{
+  position:relative;background:var(--d-sup);border:1px solid var(--d-linha2);
+  border-top:3px solid var(--d-acento);border-radius:var(--d-raio-card)}
+body:has(>header.top>#tabs) .stat:nth-child(2){border-top-color:var(--d-sangue)}
+body:has(>header.top>#tabs) .stat:nth-child(3){border-top-color:var(--d-energia)}
+body:has(>header.top>#tabs) .stat:nth-child(4){border-top-color:var(--d-medo)}
+body:has(>header.top>#tabs) .stat b{
+  font-family:var(--d-serif);font-size:2.4rem;font-weight:600;
+  font-variant-numeric:tabular-nums}
+body:has(>header.top>#tabs) .stat span{
+  font-family:var(--d-rotulo);letter-spacing:.14em;color:var(--d-mut)}
+/* switch latão (mockup), trilho pill só aqui */
+body:has(>header.top>#tabs) .sw i{border-radius:999px;background:var(--d-inset);
+  border:1px solid var(--d-linha2)}
+body:has(>header.top>#tabs) .sw i:after{border-radius:50%;background:var(--d-mut)}
+body:has(>header.top>#tabs) .sw input:checked+i{
+  background:var(--d-acento);border-color:var(--d-acento);box-shadow:none}
+body:has(>header.top>#tabs) .sw input:checked+i:after{background:var(--d-sobre-acento,#171310)}
+/* atalhos = ordens de serviço: linhas com divisória e seta latão */
+body:has(>header.top>#tabs) .atalhos{grid-template-columns:1fr;gap:0}
+body:has(>header.top>#tabs) .atalho{
+  min-height:56px;padding:12px 4px;background:transparent;border:0;
+  border-top:1px solid var(--d-linha);border-radius:0;
+  font-family:var(--d-sans);font-weight:600}
+body:has(>header.top>#tabs) .atalho:first-child{border-top:0}
+body:has(>header.top>#tabs) .atalho span{color:var(--d-acento)}
+body:has(>header.top>#tabs) .atalho:hover{background:var(--d-sup2)}
+@media (min-width:720px){
+  body:has(>header.top>#tabs) .atalhos{grid-template-columns:1fr 1fr;column-gap:28px}
+}
+/* botões e segmentado na voz Barlow uppercase do resto do site */
+body:has(>header.top>#tabs) .btn,
+body:has(>header.top>#tabs) .seg button{
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+body:has(>header.top>#tabs) .btn.primary{
+  background:var(--d-txt);color:var(--d-sobre-acento,#171310);box-shadow:none}
+body:has(>header.top>#tabs) .btn.primary:hover{background:#d9cfba}
+body:has(>header.top>#tabs) .seg button:disabled{opacity:1;color:var(--d-faint)}
+/* avatar quadrado raio 4 com inicial Georgia (fim do único círculo) */
+body:has(>header.top>#tabs) .avatar{
+  border-radius:var(--d-raio-card);font-family:var(--d-serif);font-weight:600;
+  background:var(--d-sup2);color:var(--d-acento);
+  border:1px solid var(--d-linha2);box-shadow:none}
+body:has(>header.top>#tabs) .avatar.banned{
+  background:var(--d-inset);color:var(--d-perigo-txt);border-color:var(--d-perigo)}
+/* tags: um dourado só (latão); selo raio 2 */
+body:has(>header.top>#tabs) .tag{border-radius:var(--d-raio-selo,2px)}
+body:has(>header.top>#tabs) .tag.acento{
+  background:rgba(176,138,79,.16);color:var(--d-acento)}
+body:has(>header.top>#tabs) a{color:var(--d-acento)}
+body:has(>header.top>#tabs) :focus-visible{outline-color:var(--d-acento)}
+/* arquivo de backup: botão dossiê, sem "Choose File" nativo cinza */
+body:has(>header.top>#tabs) input[type="file"]{
+  width:100%;min-height:48px;padding:8px;border:1px dashed var(--d-linha2);
+  border-radius:var(--d-raio);background:var(--d-inset);color:var(--d-mut);
+  font-family:var(--d-sans);font-size:.9rem;margin:0 0 12px}
+/* nota: o texto nativo "Choose File/No file chosen" é do navegador e
+   CSS não traduz; p/ PT-BR o integrador troca o input por label+input
+   oculto no admin-page.mjs (snippet no relatório da frente) */
+body:has(>header.top>#tabs) input[type="file"]::file-selector-button{
+  min-height:40px;margin-right:12px;padding:8px 14px;cursor:pointer;
+  background:var(--d-sup2);border:1px solid var(--d-borda-interativa);
+  border-radius:var(--d-raio);color:var(--d-txt);
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+body:has(>header.top>#tabs) .empty{color:var(--d-mut);font-style:normal}
+body:has(>header.top>#tabs) .denied .big{
+  font-family:var(--d-serif);color:var(--d-acento)}
+body:has(>header.top>#tabs) #toast{
+  border-left:2px solid var(--d-acento);font-family:var(--d-rotulo);
+  letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){
+  body:has(>header.top>#tabs) .panel{animation:none}
+  body:has(>header.top>#tabs) .tab,
+  body:has(>header.top>#tabs) .btn{transition:none}
+}
+
+
+/* v107 correcao grupo D — admin literal a proposta-admin */
+.head-meta{margin-left:auto;text-align:right;font-family:var(--d-rotulo);font-size:9.5px;
+ font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--d-mut);line-height:1.55}
+.head-meta b{color:#dcbd82}
+.top-in .back{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;
+ border:1px solid #574a36;border-radius:3px;background:#171310;color:#ece5d8;font-size:17px}
+.logo{font-size:19px;letter-spacing:.16em}.logo b{color:#dcbd82;font-weight:600}
+.logo small{font-size:8px;letter-spacing:.24em;color:var(--d-faint);margin-top:2px}
+.tabs{gap:7px;padding:14px 16px 2px}
+.tab{flex:0 0 auto;height:42px;min-height:42px;padding:0 12px;display:flex;align-items:center;
+ justify-content:center;gap:7px;font-size:11px;letter-spacing:.1em;background:#171310;
+ border-color:#574a36}
+.tab.on{background:#f0e5cb;border-color:#f0e5cb;color:#241c12}
+.tab .n{margin-left:0;padding:0 5px;font-size:10px;line-height:16px}
+main{padding-top:14px}
+h2.sec{font-size:38px;font-weight:600;line-height:1.04;letter-spacing:.015em;margin:4px 0 0}
+.sinal{display:flex;align-items:center;gap:8px;margin:10px 0 14px;
+ font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.14em;color:#7ee2a0}
+.sinal i{width:8px;height:8px;border-radius:50%;background:#3ddc74;box-shadow:0 0 10px #3ddc74}
+.stats{gap:10px;margin-bottom:12px}
+.stat{position:relative;padding:12px 14px 11px;overflow:hidden;
+ background:linear-gradient(165deg,#1e1913,#171310);border-color:#332b20;border-top:3px solid #b08a4f}
+body:has(>header.top>#tabs) .stat:nth-child(2){border-top-color:#e5323e}
+body:has(>header.top>#tabs) .stat:nth-child(3){border-top-color:#8b4dff}
+body:has(>header.top>#tabs) .stat:nth-child(4){border-top-color:#3ddc74}
+.stat .cod{position:absolute;top:9px;right:11px;font-family:'Courier New',monospace;
+ font-size:9px;color:#8d7f68;letter-spacing:.08em}
+.stat b{font-size:36px;font-weight:600;line-height:1}
+.stat span{font-size:10px;letter-spacing:.2em;margin-top:5px;display:block}
+.switch-row{padding:13px 15px;background:#171310}
+.switch-row .t b{font-size:15.5px}.switch-row .t small{font-size:12.5px;line-height:1.45}
+.sw{width:56px;height:44px}.sw i{top:6px;bottom:6px;border-radius:16px;
+ background:linear-gradient(180deg,#cda25f,#a37c40);border:1px solid #e3c58c}
+.sw i:after{top:3px;left:auto;right:3px;width:23px;height:23px;border-radius:50%;background:#171310}
+.sw input:checked+i{background:linear-gradient(180deg,#cda25f,#a37c40);border-color:#e3c58c}
+.sw input:checked+i:after{background:#171310;left:auto;right:3px}
+.sw input:not(:checked)+i{background:#090807;border-color:#574a36}
+.sw input:not(:checked)+i:after{right:auto;left:3px;background:#a99d88}
+.atalhos-card{margin-top:16px;border:1px solid #332b20;border-radius:4px;overflow:hidden;
+ background:rgba(22,19,16,.9)}
+.atalhos-card .cab{display:flex;justify-content:space-between;padding:9px 14px;background:#0a0908;
+ border-bottom:1px solid #574a36;font-family:var(--d-rotulo);font-size:10px;font-weight:700;
+ letter-spacing:.2em;text-transform:uppercase;color:#dcbd82}
+.atalhos-card .atalhos{display:block}
+.atalhos-card .atalho{display:flex;width:100%;align-items:center;gap:12px;min-height:0;
+ padding:11px 14px;background:transparent;border:0;border-top:1px solid #332b20;
+ border-radius:0;font-weight:400;text-align:left;color:#ece5d8}
+.atalhos-card .atalho:first-child{border-top:0}
+.atalhos-card .atalho .ic{color:#ece5d8;flex:none}
+.atalhos-card .atalho .nm{flex:1;min-width:0;font-size:14.5px;color:#ece5d8}
+.atalhos-card .atalho .st{margin-left:auto;font-family:var(--d-rotulo);font-size:8.5px;
+ font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid #574a36;
+ color:#a99d88;border-radius:2px;padding:3px 6px;transform:rotate(-1.5deg);white-space:nowrap}
+.atalhos-card .atalho .st.ok{border-color:#2e7d4f;color:#7ee2a0}
+.atalhos-card .atalho .seta{color:#dcbd82;display:flex}
+.registro-nota{margin:14px 2px 0;font-family:'Courier New',monospace;font-size:9.5px;
+ letter-spacing:.14em;text-transform:uppercase;color:#8d7f68;text-align:center}
+@media(min-width:720px){.atalhos-card .atalhos{display:grid;grid-template-columns:1fr 1fr}}
+
+/* v107 correcao grupo D3 — admin literal a proposta-admin (valores do
+   proposta-admin.html): header 56/burger 38, kicker c/ filete, abas
+   abaixo do sinal (3 primeiras = proposta, resto com scroll), stats,
+   cadastro 1 linha, ordens brancas 42px, rodape MENU, marca d'agua. */
+body:has(>header.top>#tabs),body:has(>header.top){
+ background:radial-gradient(120% 60% at 50% -10%,#241c13 0%,transparent 55%),
+  radial-gradient(90% 50% at 110% 110%,#1c1410 0%,transparent 60%),#0d0b09;
+ overflow-x:hidden}
+.filete-elementos{height:4px;background:linear-gradient(90deg,#b3121f 0 20%,#9aa0a8 20% 40%,#7b2ff7 40% 60%,#c9a227 60% 80%,#4f8f86 80% 100%)}
+header.top{background:rgba(16,14,11,.92);border-bottom:1px solid #2e2a23}
+.top-in{height:56px;padding:0 14px;gap:11px;max-width:980px}
+.top-in .back{width:38px;height:38px;min-height:38px;border:1px solid #4a4133;
+ border-radius:3px;background:#161310;color:#ece5d8;display:flex;
+ align-items:center;justify-content:center;flex:none}
+.logo{font-size:20px;font-weight:400;letter-spacing:.16em;line-height:1}
+.logo b{color:#d9b877;font-weight:600}
+.logo small{font-size:8px;letter-spacing:.34em;color:#a99d88;margin-top:4px}
+.head-meta{font-size:9.5px;letter-spacing:.18em;color:#a99d88;line-height:1.6;white-space:nowrap}
+.head-meta b{color:#d9b877}
+.marca{position:fixed;right:-180px;top:90px;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;padding:16px 18px 84px}
+body:has(>header.top) main{padding-top:16px}
+.kicker{font-family:var(--d-rotulo);font-size:10.5px;font-weight:700;
+ letter-spacing:.26em;text-transform:uppercase;color:#b08a4f;
+ display:flex;align-items:center;gap:10px}
+.kicker::after{content:"";flex:1;height:1px;
+ background:linear-gradient(90deg,#4a4133,transparent)}
+h2.sec.operacoes{font-size:38px;letter-spacing:.06em;line-height:1.02;
+ text-transform:uppercase;margin-top:8px}
+body:has(>header.top) h2.sec.operacoes::before{content:none}
+.sinal{margin:10px 0 0}
+.tabs{display:flex;gap:7px;margin-top:14px;padding:0;overflow-x:auto;
+ scrollbar-width:none;max-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 calc((100% - 14px)/3);height:42px;min-height:42px;padding:0 6px;
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ border:1px solid #4a4133;border-radius:3px;background:#161310;color:#a99d88;
+ font-family:var(--d-rotulo);font-size:11px;font-weight:700;
+ letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tab.on{background:#f4efe4;border-color:#f4efe4;color:#1a1712}
+.tab .n{border:1px solid currentColor;border-radius:2px;padding:0 5px;
+ font-size:10px;line-height:15px;margin:0;min-width:0}
+.stats{margin-top:14px;gap:10px;margin-bottom:0}
+.stat{border:1px solid #2e2a23;border-top:3px solid #b08a4f;border-radius:4px;
+ background:linear-gradient(165deg,#1d1914,#161310);padding:12px 14px 11px}
+body:has(>header.top) .stat:nth-child(2){border-top-color:#d7263d}
+body:has(>header.top) .stat:nth-child(3){border-top-color:#8b5cf6}
+body:has(>header.top) .stat:nth-child(4){border-top-color:#3ddc74}
+.stat .cod{color:#8d8172;letter-spacing:0}
+.stat b{font-size:36px;line-height:1;display:block}
+.stat span{font-size:10px;letter-spacing:.2em;color:#a99d88;margin-top:5px;line-height:1.2}
+.card.switch-row{margin-top:12px;margin-bottom:0;border:1px solid #2e2a23;
+ border-radius:4px;background:#161310;padding:13px 15px;gap:12px;box-shadow:none}
+.switch-row .t{flex:1;min-width:0}
+.switch-row .t b{font-size:15.5px;font-weight:600;line-height:1.25}
+.switch-row .t small{font-size:12.5px;color:#a99d88;margin-top:2px;line-height:1.45;white-space:nowrap;letter-spacing:-.015em}
+.sw{width:56px;height:31px}
+.sw i{top:0;bottom:0;border-radius:16px}
+.atalhos-card{margin-top:16px;border-color:#2e2a23}
+.atalhos-card .cab{border-bottom-color:#4a4133;color:#d9b877}
+body:has(>header.top) .atalhos-card .atalho{min-height:0;padding:11px 14px;
+ gap:12px;font-weight:400;line-height:1.25}
+body:has(>header.top) .atalhos-card .atalho .nm{color:#ece5d8;font-size:14.5px}
+body:has(>header.top) .atalhos-card .atalho .st{color:#a99d88;border-color:#4a4133}
+body:has(>header.top) .atalhos-card .atalho .st.ok{color:#7ee2a0;border-color:#2e7d4f}
+.atalhos-card .atalho .seta{color:#d9b877}
+.registro-nota{margin-top:11px;font-size:10.5px;letter-spacing:.08em;color:#8d8172}
+.rodape{position:fixed;left:0;right:0;bottom:0;height:62px;z-index:40;
+ background:rgba(16,14,11,.96);border-top:1px solid #2e2a23;display:flex}
+.rodape a{flex:1;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:3px;font-family:var(--d-rotulo);font-size:9px;
+ font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+ color:#a99d88;text-decoration:none}
+.rodape a.on{color:#d9b877}
+.rodape svg{fill:none;stroke:currentColor;stroke-width:1.5;
+ stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:720px){.rodape{display:none}main{padding-bottom:64px}}
 </style></head>
 <body>
 <header class="top">
  <div class="filete-elementos" aria-hidden="true"></div>
  <div class="top-in">
-  <div class="logo">C.R.I.S.<small>PAINEL ADMIN</small></div>
-  <span class="carimbo" aria-hidden="true">Ordo Realitas</span>
-  <a class="back" href="/">← Site</a>
+  <a class="back" href="/" aria-label="Voltar pro site"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  <div class="logo">C.R.I.S<b>.</b><small>ARQUIVO DA ORDO REALITAS</small></div>
+  <div class="head-meta">Painel admin<br><b>Sala de operações</b></div>
  </div>
  <nav class="tabs" id="tabs" aria-label="Seções do admin"></nav>
 </header>
+<div class="marca" aria-hidden="true"><svg width="380" height="380" viewBox="0 0 400 400" fill="none" stroke="#ece5d8" stroke-width="2" opacity="0.05"><polygon points="200,72 322,160 275,304 125,304 78,160"/><polygon points="200,72 275,304 78,160 322,160 125,304 200,72"/><circle cx="200" cy="200" r="46"/><circle cx="200" cy="200" r="150" stroke-dasharray="3 7"/><circle cx="200" cy="72" r="34"/><circle cx="322" cy="160" r="34"/><circle cx="275" cy="304" r="34"/><circle cx="125" cy="304" r="34"/><circle cx="78" cy="160" r="34"/></svg></div>
 <main id="app"><div class="loading"><div class="spin"></div>Carregando o painel…</div></main>
+<nav class="rodape" aria-label="Navegação"><a href="/"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>Início</a><a href="/agentes"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/></svg>Agentes</a><a href="/campanhas"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>Mesa</a><a href="/livros"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 17a1 1 0 0 1 1-1h13"/></svg>Livros</a><a href="/" class="on"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</a></nav>
 <div id="toast" role="status"></div>
 <script>
 const app=document.getElementById('app');let S=null,V=null;
-const TABS=[['resumo','Resumo'],['notificacoes','Notificações'],['usuarios','Usuários'],['livros','Livros'],['avisos','Avisos'],['config','Config'],['backup','Backup'],['conteudo','Conteúdo'],['registro','Registro']];
+const TABS=[['resumo','Resumo'],['notificacoes','Avisos'],['usuarios','Usuários'],['livros','Livros'],['avisos','Tela inicial'],['config','Config'],['backup','Backup'],['conteudo','Conteúdo'],['registro','Registro']];
 let TAB=(location.hash||'').replace('#','');
 if(!TABS.some(t=>t[0]===TAB))TAB='resumo';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -196,8 +1058,14 @@ function renderTabs(){
  const c=counts();
  document.getElementById('tabs').innerHTML=TABS.map(([k,label])=>'<button type="button" class="tab'+(TAB===k?' on':'')+'" data-tab="'+k+'" onclick="setTab(\\''+k+'\\')">'+label+(c[k]?'<span class="n">'+c[k]+'</span>':'')+'</button>').join('');
 }
+function placeTabs(){
+ const tabs=document.getElementById('tabs');
+ const sinal=document.querySelector('[data-panel="resumo"] .sinal');
+ if(TAB==='resumo'&&sinal)sinal.after(tabs);
+ else if(app.firstChild)app.insertBefore(tabs,app.firstChild);
+}
 function setTab(k,scroll=true){
- TAB=k;renderTabs();
+ TAB=k;renderTabs();placeTabs();
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===k));
  history.replaceState(null,'','#'+k);
  const chip=document.querySelector('.tab[data-tab="'+k+'"]');
@@ -217,18 +1085,18 @@ function head(t,sub){return '<h2 class="sec">'+t+'</h2><p class="sub">'+sub+'</p
 function render(){
  renderTabs();
  app.innerHTML=
- panel('resumo',head('Resumo','Visão geral da mesa e atalhos pras seções.')
+ panel('resumo','<div class="kicker">Base da Ordo · Acesso restrito</div><h2 class="sec operacoes">Operações</h2><div class="sinal"><i></i>TRANSMISSÃO ESTÁVEL · CANAL 07 · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</div>'
   +'<div class="stats">'
-  +'<div class="stat"><b>'+S.users.length+'</b><span>Usuários</span></div>'
-  +'<div class="stat"><b>'+S.stats.characters+'</b><span>Agentes</span></div>'
-  +'<div class="stat"><b>'+S.stats.campaigns+'</b><span>Campanhas</span></div>'
-  +'<div class="stat"><b>'+S.stats.homebrews+'</b><span>Homebrews</span></div></div>'
-  +'<div class="card switch-row"><div class="t"><b>Cadastro aberto</b><small>Contas novas podem se cadastrar no site.</small></div>'
+  +'<div class="stat"><span class="cod">EV.01</span><b>'+S.users.length+'</b><span>Usuários</span></div>'
+  +'<div class="stat"><span class="cod">EV.02</span><b>'+S.stats.characters+'</b><span>Agentes</span></div>'
+  +'<div class="stat"><span class="cod">EV.03</span><b>'+S.stats.campaigns+'</b><span>Campanhas</span></div>'
+  +'<div class="stat"><span class="cod">EV.04</span><b>'+S.stats.homebrews+'</b><span>Homebrews</span></div></div>'
+  +'<div class="card switch-row"><div class="t"><b>Cadastro aberto</b><small>Contas novas podem se alistar no arquivo.</small></div>'
   +'<label class="sw"><input type="checkbox" id="reg" '+(S.registrationOpen?'checked':'')+'><i></i></label></div>'
-  +'<div class="card"><h3>Atalhos</h3><div class="atalhos">'
-  +[['notificacoes','Mandar notificação'],['usuarios','Gerenciar usuários'],['livros','Visibilidade dos livros'],['avisos','Avisos da tela inicial'],['config','Senha do grupo'],['backup','Baixar backup'],['conteudo','Conteúdo'],['registro','Registro de ações']]
-    .map(([k,l])=>'<button type="button" class="atalho" onclick="setTab(\\''+k+'\\')">'+l+'<span>›</span></button>').join('')
-  +'</div></div>')
+  +'<div class="atalhos-card"><div class="cab"><span>Ordens de serviço</span><span>Estado</span></div><div class="atalhos">'
+  +[['notificacoes','Mandar notificação','Pronto','ok','<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/>'],['usuarios','Gerenciar usuários',S.users.length+' contas','','<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/>'],['livros','Visibilidade dos livros',(V&&V.books?V.books.length:0)+' títulos','','<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 17a1 1 0 0 1 1-1h13"/>'],['config','Senha do grupo','Selada','','<path d="M12 3l7 2.5V11c0 5-3 8.5-7 10-4-1.5-7-5-7-10V5.5z"/>'],['backup','Baixar backup','Arquivo','','<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>']]
+    .map(([k,l,st,ok,ic])=>'<button type="button" class="atalho" onclick="setTab(\\''+k+'\\')"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span class="nm">'+l+'</span><span class="st '+ok+'">'+st+'</span><span class="seta"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>').join('')
+  +'</div></div><p class="registro-nota">Registro de operações · toda ação fica arquivada</p>')
  +panel('notificacoes',head('Notificações','Aviso que aparece pra mesa toda dentro do site.')
   +'<div class="card"><h3>Nova notificação</h3>'
   +'<label class="f" for="nt">Título</label><input id="nt" placeholder="Ex.: Sessão sábado às 19h">'
@@ -251,7 +1119,7 @@ function render(){
   +'<p class="sub" style="margin-bottom:12px">Quem já entrou continua dentro; a nova vale pros próximos acessos.</p>'
   +'<label class="f" for="gate">Nova senha do grupo</label><input id="gate" type="text" autocomplete="off" placeholder="Mínimo 4 caracteres">'
   +'<button type="button" class="btn primary" onclick="saveGate()">Trocar senha do grupo</button></div>'
-  +'<div class="card switch-row"><div class="t"><b>Cadastro aberto</b><small>Contas novas podem se cadastrar no site.</small></div>'
+  +'<div class="card switch-row"><div class="t"><b>Cadastro aberto</b><small>Contas novas podem se alistar no arquivo.</small></div>'
   +'<label class="sw"><input type="checkbox" id="reg2" '+(S.registrationOpen?'checked':'')+'><i></i></label></div>')
  +panel('backup',head('Backup','Cópia completa dos dados do site.')
   +'<div class="card"><h3>Backup completo (JSON)</h3>'

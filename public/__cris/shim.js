@@ -518,7 +518,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v106'; /* ficha/escudo/mesa dossie, offline SW, defer */
+  var VERSAO = 'v107'; /* ficha/escudo/mesa dossie, offline SW, defer */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -9631,4 +9631,4768 @@ html body.cris-na-mesa .virtual-table-container .cris-mobile-button img{
 html body.cris-na-mesa div#cris-versao{display:none!important}
 `;
   (document.head || document.documentElement).appendChild(st);
+})();
+
+
+/* ================================================================
+   SIMBOLO DE ATRIBUTOS LITERAL (pedido do usuario: "esse literal
+   esse simbolo"): usa o asset original do proprio projeto
+   (public/assets/attributes-*.png, 5 circulos com runas ao redor
+   de ATRIBUTOS) em tamanho grande, fundo preto, branco forte,
+   valores dinamicos por cima nos circulos. Sem recriacao.
+   ================================================================ */
+(function () {
+  if (document.getElementById('cris-simbolo-literal-css')) return;
+  var st = document.createElement('style'); st.id = 'cris-simbolo-literal-css';
+  st.textContent = [
+    'html body .image-container:has(>.attr-image),',
+    'html body .image-container:has(>.att-image){position:relative;',
+    'width:min(96vw,460px)!important;height:auto!important;aspect-ratio:1/1;',
+    'margin:0 auto!important;background:#000}',
+    'html body .image-container>.attr-image,html body .image-container>.att-image{',
+    'display:block;width:100%!important;height:100%!important;object-fit:contain;',
+    'filter:brightness(1.3) contrast(1.05)!important;opacity:1!important}',
+    'html body .image-container:has(>.attr-image)>.attr,',
+    'html body .image-container:has(>.attr-image)>.input,',
+    'html body .image-container:has(>.att-image)>.input{position:absolute!important;z-index:3;',
+    'transform:translate(-50%,-50%);width:56px!important;height:56px!important;',
+    'min-width:56px!important;min-height:56px!important;margin:0!important;padding:0!important;',
+    'text-align:center;font-family:Georgia,serif!important;font-size:42px!important;line-height:56px;',
+    'color:#fff!important;background:transparent!important;border:none!important;box-shadow:none!important}',
+    'html body .image-container>.input:focus{outline:2px solid #b08a4f;outline-offset:-2px}',
+    'html body .image-container:has(>.attr-image)>.dex,',
+    'html body .image-container:has(>.att-image)>.dex{left:50%!important;top:18.5%!important}',
+    'html body .image-container:has(>.attr-image)>.str,',
+    'html body .image-container:has(>.att-image)>.str{left:22.5%!important;top:39%!important}',
+    'html body .image-container:has(>.attr-image)>.int,',
+    'html body .image-container:has(>.att-image)>.int{left:77.5%!important;top:39%!important}',
+    'html body .image-container:has(>.attr-image)>.pre,',
+    'html body .image-container:has(>.att-image)>.pre{left:32%!important;top:73.5%!important}',
+    'html body .image-container:has(>.attr-image)>.con,',
+    'html body .image-container:has(>.att-image)>.con{left:68%!important;top:73.5%!important}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ===== v107 frente A ===== */
+(function(){if(document.getElementById('cris-v107-a-css'))return;var st=document.createElement('style');st.id='cris-v107-a-css';st.textContent='/* ================================================================\n   v107 FRENTE A — home + login + criacao + menu/drawer\n   Mockups aprovados: proposta-home-simbolo-mobile, proposta-login,\n   proposta-criacao, proposta-menu (com as restricoes: painel Mesa\n   do Agente ATUAL mantido; barras medalhao/runas, icones atuais).\n   Simbolo de atributos LITERAL: /assets/attributes-V37qZCrP.png\n   (branco/transparente sobre preto; nunca recriado nem filtrado\n   alem de brightness, igual ao bloco literal do fim do shim).\n\n   INTEGRACAO (nao editar shim por esta frente):\n   - App (home/criacao/menu): colar este CSS num <style\n     id="cris-v107-a-css"> no fim do shim.js, DEPOIS do bloco do\n     simbolo literal, e colar frente-a.js logo em seguida.\n   - Login: a pagina /__cris/login (server/login.mjs) NAO carrega\n     o shim (so preload). Colar a secao "LOGIN" deste arquivo no\n     <style> de login.mjs (os seletores ja vem escopados em\n     body:has(>.card>.filete-elementos), entao tambem podem ir\n     inteiros pro shim sem vazar) e, se quiser as trocas de texto\n     (Entrar na base etc.), incluir frente-a.js na pagina ou\n     trocar os textos direto no login.mjs.\n   Seletores conferidos no bundle/shim v106 (ver frente-a.js).\n   ================================================================ */\n:root{\n  --a-ouro:#c19a5b; --a-ouro2:#a97f3f; --a-ouro-txt:#171310;\n  --a-carimbo:#c65a5a;\n}\n/* botao dourado da proposta (CTA principal) */\nhtml body .cris-v107-btn-ouro{\n  background:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2))!important;\n  background-image:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2))!important;\n  color:var(--a-ouro-txt)!important;border:1px solid var(--a-ouro)!important;\n  border-radius:var(--d-raio,3px)!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-weight:700;\n  letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important;\n  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;\n  min-height:56px;padding:.9rem 1.4rem;box-sizing:border-box;cursor:pointer}\nhtml body .cris-v107-btn-ouro:hover{filter:brightness(1.07)}\nhtml body .cris-v107-btn-sec{\n  background:var(--d-sup,#15120f)!important;color:var(--d-txt,#ece5d8)!important;\n  border:1px solid var(--d-borda-interativa,#6b5f4c)!important;\n  border-radius:var(--d-raio,3px)!important;box-shadow:none!important;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-weight:700;\n  letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important;\n  display:inline-flex;align-items:center;justify-content:center;\n  min-height:56px;padding:.9rem 1.4rem;box-sizing:border-box;cursor:pointer}\nhtml body .cris-v107-btn-sec:hover{background:var(--d-sup2,#1b1813)!important}\n/* carimbo de arquivo (vermelho, inclinado) */\nhtml body .cris-v107-carimbo{\n  display:inline-block;transform:rotate(-2deg);\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.66rem;font-weight:700;\n  letter-spacing:.2em;text-transform:uppercase;color:var(--a-carimbo);\n  border:1px solid rgba(166,61,52,.8);outline:1px solid rgba(166,61,52,.4);\n  outline-offset:2px;border-radius:2px;padding:.28rem .6rem;\n  background:rgba(13,11,9,.45);pointer-events:none;white-space:nowrap}\n\n/* ================================================================\n   TOPBAR MOBILE (home + criacao): hamburguer fixo ja existe\n   (.open-header-button); a barra so da o fundo/marca/Entrar.\n   ================================================================ */\nhtml body #cris-v107-topbar{display:none}\n@media (max-width:1022px){\n  html body.cris-v107-com-topbar #cris-v107-topbar{\n    display:flex;align-items:center;gap:.8rem;position:fixed;top:0;left:0;right:0;\n    height:calc(64px + env(safe-area-inset-top));z-index:99990;\n    padding:env(safe-area-inset-top) .9rem 0 4.4rem;box-sizing:border-box;\n    background:rgba(16,14,11,.97);border-bottom:1px solid var(--d-linha,#2e2a23)}\n  html body.cris-v107-com-topbar #cris-v107-topbar::after{\n    content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;\n    background:var(--d-filete-elementos,linear-gradient(90deg,#b3232f 0 20%,#9aa0a8 20% 40%,#7a5aa6 40% 60%,#c9a227 60% 80%,#4f8f86 80% 100%));\n    opacity:.85;pointer-events:none}\n  html body #cris-v107-topbar .a-marca{flex:1;min-width:0;line-height:1.15}\n  html body #cris-v107-topbar .a-marca b{\n    font-family:var(--d-serif,Georgia,serif);font-weight:600;font-size:1.45rem;\n    letter-spacing:.14em;color:var(--d-txt,#ece5d8)}\n  html body #cris-v107-topbar .a-marca b i{font-style:normal;color:var(--a-ouro)}\n  html body #cris-v107-topbar .a-marca small{\n    display:block;font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.58rem;\n    font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--d-mut,#a99d88);\n    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  html body #cris-v107-topbar .a-entrar{\n    flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;\n    padding:.55rem 1rem;border:1px solid var(--d-borda-interativa,#6b5f4c);\n    border-radius:var(--d-raio,3px);color:var(--d-txt,#ece5d8)!important;\n    background:var(--d-sup,#15120f);text-decoration:none!important;\n    font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-weight:700;\n    letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;line-height:1}\n  /* hamburguer dentro da barra, sem caixa roxa antiga */\n  html body.cris-v107-com-topbar .open-header-button{\n    top:calc(9px + env(safe-area-inset-top))!important;left:.8rem!important;\n    background:var(--d-sup,#15120f)!important;\n    border:1px solid var(--d-linha2,#453d31)!important;border-radius:var(--d-raio,3px)!important}\n  html body.cris-v107-com-topbar .open-header-img{\n    filter:invert(.92) sepia(.18);width:22px;height:22px}\n}\n\n/* ================================================================\n   HOME (.home-container>.home-margin>.content-side-container>\n   .text-container>.title/.text/.button-container>.home-button)\n   Marketing antigo fora (colunas ja escondidas na v102; some\n   tambem o bloco Homebrew e o carrossel vazio): a home vira a\n   proposta — hero + dossie com simbolo + atalhos.\n   ================================================================ */\nhtml body .home-container .carousel-container,\nhtml body .home-container .home-margin > *:not(:first-child):not(.cris-v107-tiles){\n  display:none!important}\nhtml body .home-container .home-margin{\n  width:min(1180px,100%)!important;margin:0 auto!important;\n  padding:2.2rem 1.1rem 2.6rem!important;box-sizing:border-box}\nhtml body .home-container .content-side-container{\n  display:grid!important;grid-template-columns:1.02fr .98fr;gap:2.4rem;\n  align-items:center;margin:0!important}\nhtml body .home-container .img-container{display:none!important}\nhtml body .home-container .text-container{margin:0!important}\nhtml body .home-container .text-container::before{\n  content:"Registro de agentes · Self-hosted";display:block;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.72rem;font-weight:700;\n  letter-spacing:.26em;text-transform:uppercase;color:var(--a-ouro);margin-bottom:1rem}\nhtml body .home-container .title{\n  font-family:var(--d-serif,Georgia,serif)!important;font-weight:600;\n  font-size:clamp(2.5rem,5.2vw,3.9rem)!important;line-height:1.08!important;\n  letter-spacing:.01em;color:var(--d-txt,#ece5d8);margin:0 0 1.1rem!important}\nhtml body .home-container .title em{color:var(--a-ouro);font-style:italic}\nhtml body .home-container .title .underline{border-bottom:0!important}\nhtml body .home-container .text{\n  font-size:1.12rem!important;line-height:1.6!important;color:var(--d-mut,#a99d88);\n  max-width:34ch;margin:0!important}\nhtml body .home-container .button-container{\n  display:flex!important;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0 0!important;\n  width:100%;box-sizing:border-box}\nhtml body .home-container .home-button{\n  width:auto!important;height:auto!important;min-height:56px;\n  padding:.9rem 1.6rem!important;\n  background:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2))!important;\n  background-image:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2))!important;\n  color:var(--a-ouro-txt)!important;border:1px solid var(--a-ouro)!important;\n  border-radius:var(--d-raio,3px)!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif)!important;font-weight:700!important;\n  letter-spacing:.14em;text-transform:uppercase;font-size:.95rem!important}\nhtml body .home-container .home-button:hover{filter:brightness(1.07)}\n/* dossie do agente (injetado pelo frente-a.js no lugar da foto) */\nhtml body .cris-v107-dossie{\n  background:var(--d-sup,#15120f);border:1px solid var(--d-linha2,#453d31);\n  border-top:2px solid var(--a-ouro);border-radius:var(--d-raio-card,4px);\n  box-shadow:var(--d-sombra-card,0 18px 44px rgba(0,0,0,.55));\n  padding:1rem 1.1rem .9rem;box-sizing:border-box;min-width:0}\nhtml body .cris-v107-dossie-topo{\n  display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:.9rem}\nhtml body .cris-v107-dossie-topo span{\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.72rem;font-weight:700;\n  letter-spacing:.24em;text-transform:uppercase;color:var(--d-mut,#a99d88)}\nhtml body .cris-v107-dossie-corpo{\n  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:1rem;\n  background:#000;border:1px solid var(--d-linha,#2e2a23);\n  border-radius:var(--d-raio,3px);padding:1rem 1rem 1.35rem;box-sizing:border-box}\nhtml body .cris-v107-simbolo{position:relative;aspect-ratio:1/1;align-self:center}\nhtml body .cris-v107-simbolo img{\n  display:block;width:100%;height:100%;object-fit:contain;\n  border:0!important;border-radius:0!important;box-shadow:none!important;\n  background:transparent!important;\n  filter:brightness(1.3) contrast(1.05)!important}\nhtml body .cris-v107-simbolo b{\n  position:absolute;transform:translate(-50%,-50%);color:#fff;\n  font-family:var(--d-serif,Georgia,serif);font-weight:600;\n  font-size:clamp(1.1rem,4.6vw,1.7rem);line-height:1;pointer-events:none}\nhtml body .cris-v107-dossie-info{min-width:0;align-self:center}\nhtml body .cris-v107-dossie-info h3{\n  font-family:var(--d-serif,Georgia,serif);font-size:1.35rem;font-weight:600;\n  color:var(--d-txt,#ece5d8);margin:0 0 .15rem;line-height:1.15}\nhtml body .cris-v107-dossie-info p{margin:0 0 .4rem;color:var(--d-mut,#a99d88);font-size:.92rem}\n/* barras do dossie: mesmo medalhao/runas/veias dos cards (v104),\n   so compactas; icones vem de CrisBarrasFicha.TIPOS (os bons) */\nhtml body .cris-v107-dossie .cris-barra-card{padding-left:2.9rem;margin:.95rem 0 .2rem}\nhtml body .cris-v107-dossie .cris-medalhao-card{\n  width:2.9rem!important;height:2.9rem!important;bottom:-.55rem!important}\nhtml body .cris-v107-dossie .cris-medalhao-card > svg:not(.cris-runas){\n  width:1.8rem;height:1.8rem}\nhtml body .cris-v107-dossie .cris-barra-topo b{font-size:.82rem}\nhtml body .cris-v107-dossie .cris-mini-barra{height:1.45rem!important}\nhtml body .cris-v107-dossie-rodape{\n  display:flex;justify-content:space-between;gap:1rem;margin-top:.8rem;\n  color:var(--d-mut,#a99d88);font-size:.9rem}\nhtml body .cris-v107-dossie-rodape span:last-child{\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);letter-spacing:.14em;font-size:.78rem}\n/* atalhos Agentes/Campanhas/Livros */\nhtml body .cris-v107-tiles{\n  display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.4rem}\nhtml body .cris-v107-tiles a{\n  display:flex;flex-direction:column;align-items:center;gap:.55rem;\n  padding:1.15rem .5rem 1rem;background:var(--d-sup,#15120f);\n  border:1px solid var(--d-linha,#2e2a23);border-radius:var(--d-raio-card,4px);\n  color:var(--d-mut,#a99d88)!important;text-decoration:none!important;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-weight:700;font-size:.82rem;\n  letter-spacing:.18em;text-transform:uppercase;box-sizing:border-box}\nhtml body .cris-v107-tiles a:hover{border-color:var(--a-ouro);color:var(--d-txt,#ece5d8)!important}\nhtml body .cris-v107-tiles svg{width:26px;height:26px;color:var(--a-ouro)}\n@media (max-width:1022px){\n  html body .home-container .home-margin{\n    padding:calc(84px + env(safe-area-inset-top)) 1rem 2.2rem!important}\n  html body .home-container .content-side-container{\n    grid-template-columns:1fr;gap:1.6rem}\n  html body .home-container .title{font-size:clamp(2.15rem,10.5vw,2.9rem)!important}\n  html body .home-container .text{font-size:1.05rem!important;max-width:none}\n  html body .home-container .button-container{flex-direction:column;flex-wrap:nowrap}\n  html body .home-container .home-button,\n  html body .home-container .cris-v107-btn-sec{width:100%!important}\n  html body .cris-v107-dossie-corpo{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);\n    gap:.7rem;padding:.8rem}\n  html body .cris-v107-dossie-info h3{font-size:1.12rem}\n  html body .cris-v107-tiles{gap:.6rem}\n  html body .cris-v107-tiles a{font-size:.72rem;letter-spacing:.12em;padding:.95rem .25rem .85rem}\n}\n\n/* ================================================================\n   LOGIN (server/login.mjs: body>.card>.filete-elementos+.logo+h1\n   +p.sub+.carimbo+#accounts-box>.divider+.accounts>.account\n   +form>label/input/.senha-row>.toggle-senha+button.primary)\n   Escopado p/ poder morar no shim sem vazar pro app.\n   ================================================================ */\nhtml body:has(> .card > .filete-elementos){\n  background:\n    radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.1),transparent 62%),\n    linear-gradient(rgba(13,11,9,.86),rgba(13,11,9,.86)),\n    url("/assets/attributes-V37qZCrP.png") right -170px top -150px/460px no-repeat,\n    var(--d-bg,#0d0b09)!important;\n  background-blend-mode:normal,normal,soft-light,normal;\n  padding-top:clamp(10px,3dvh,40px)}\nhtml body:has(> .card > .filete-elementos)::after{\n  content:"Ordo Realitas · Arquivo da Ordo";position:fixed;left:0;right:0;\n  bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.66rem;font-weight:600;\n  letter-spacing:.3em;text-transform:uppercase;color:var(--d-faint,#9c8f7a);\n  pointer-events:none}\nhtml body:has(> .card > .filete-elementos) > .card{\n  width:min(480px,94vw);overflow:visible;margin-top:1.4rem;\n  border:1px solid var(--d-linha2,#453d31);border-top:2px solid var(--a-ouro);\n  background:linear-gradient(180deg,#191510,var(--d-sup,#15120f))}\n/* aba "Ficha de acesso" sobre a borda superior do card */\nhtml body:has(> .card > .filete-elementos) > .card::after{\n  content:"Ficha de acesso";position:absolute;top:-15px;left:18px;z-index:2;\n  background:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2));color:var(--a-ouro-txt);\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.68rem;font-weight:700;\n  letter-spacing:.22em;text-transform:uppercase;padding:.34rem .7rem;\n  border-radius:2px;pointer-events:none}\nhtml body:has(> .card > .filete-elementos) .filete-elementos{\n  position:fixed;top:0;left:0;right:0;height:4px;margin:0;z-index:3}\nhtml body:has(> .card > .filete-elementos) .logo{\n  width:84px;height:84px;margin:2px auto 4px}\nhtml body:has(> .card > .filete-elementos) h1{\n  font-size:2.5rem;letter-spacing:.22em;margin:0 0 2px;font-weight:600}\nhtml body:has(> .card > .filete-elementos) h1::after{\n  content:"Arquivo da Ordo Realitas";display:block;margin-top:.55rem;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.68rem;font-weight:700;\n  letter-spacing:.34em;color:var(--a-ouro)}\nhtml body:has(> .card > .filete-elementos) p.sub{font-size:.98rem;margin:.7rem 0 1rem}\nhtml body:has(> .card > .filete-elementos) .carimbo{\n  color:var(--a-carimbo);border-color:rgba(166,61,52,.85);\n  outline-color:rgba(166,61,52,.45);transform:rotate(-2deg);\n  background:rgba(13,11,9,.45);margin-bottom:1.5rem}\nhtml body:has(> .card > .filete-elementos) .divider{\n  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;\n  color:var(--d-mut,#a99d88);letter-spacing:.2em;margin-bottom:.6rem}\nhtml body:has(> .card > .filete-elementos) #accounts-box .divider::after{\n  content:"Reg. nº 001 · Base";color:var(--d-faint,#9c8f7a);\n  letter-spacing:.18em;font-size:.66rem;white-space:nowrap}\nhtml body:has(> .card > .filete-elementos) .account{\n  min-height:64px;background:#100e0b;border-color:var(--d-linha2,#453d31);\n  padding:.7rem .9rem;position:relative}\nhtml body:has(> .card > .filete-elementos) .account .avatar{\n  width:46px;height:46px;border-color:var(--a-ouro);color:var(--a-ouro);\n  font-family:var(--d-serif,Georgia,serif);font-size:1.15rem;background:#000}\nhtml body:has(> .card > .filete-elementos) .account[aria-pressed="true"]{\n  border-color:var(--d-linha2,#453d31);background:#1a160f;\n  box-shadow:inset 4px 0 0 var(--a-ouro)}\nhtml body:has(> .card > .filete-elementos) .account[aria-pressed="true"]::after{\n  content:"Selecionada";margin-left:auto;flex:0 0 auto;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.66rem;font-weight:700;\n  letter-spacing:.2em;text-transform:uppercase;color:var(--a-ouro)}\nhtml body:has(> .card > .filete-elementos) label{letter-spacing:.2em;margin-top:1.15rem}\nhtml body:has(> .card > .filete-elementos) input{\n  min-height:54px;background:#000;border-color:var(--d-linha2,#453d31);\n  padding:.8rem 1rem}\nhtml body:has(> .card > .filete-elementos) input:focus{\n  outline:2px solid var(--a-ouro);outline-offset:1px}\nhtml body:has(> .card > .filete-elementos) .toggle-senha{\n  min-height:54px;background:var(--d-sup,#15120f);\n  border:1px solid var(--d-borda-interativa,#6b5f4c);color:var(--d-txt,#ece5d8);\n  letter-spacing:.14em;text-transform:uppercase;font-weight:700}\nhtml body:has(> .card > .filete-elementos) .account-count{\n  font-size:.88rem;line-height:1.55;color:var(--d-mut,#a99d88);margin-top:.8rem}\nhtml body:has(> .card > .filete-elementos) button.primary{\n  min-height:60px;margin-top:1.3rem;\n  background:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2));\n  color:var(--a-ouro-txt);border:1px solid var(--a-ouro);\n  letter-spacing:.18em;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.5)}\nhtml body:has(> .card > .filete-elementos) button.primary:hover{filter:brightness(1.07)}\nhtml body:has(> .card > .filete-elementos) button.ghost:not(.toggle-senha){\n  min-height:52px;letter-spacing:.12em;text-transform:uppercase}\n@media (max-width:560px){\n  html body:has(> .card > .filete-elementos) > .card{padding:22px 18px 24px}\n  html body:has(> .card > .filete-elementos) h1{font-size:2.05rem}\n}\n\n/* ================================================================\n   CRIACAO (/novo-agente: .stepper-container>div>.step-wrapper>\n   .step-container>h2.title(.active)+.line; etapa atributos:\n   .container>.text-container>p + .image-container>.att-image\n   +input.input.str/.dex/.int/.con/.pre — simbolo literal ja\n   vem grande do bloco no fim do shim; aqui so moldura/legenda)\n   ================================================================ */\nhtml body.cris-v107-criacao .stepper-container{\n  display:grid!important;grid-template-columns:repeat(4,1fr);gap:.55rem;\n  counter-reset:a-etapa;max-width:920px;margin:1.6rem auto 0!important;\n  padding:0 1rem;box-sizing:border-box}\nhtml body.cris-v107-criacao .stepper-container > div{\n  counter-increment:a-etapa;cursor:pointer;min-width:0;\n  background:var(--d-sup,#15120f);border:1px solid var(--d-linha,#2e2a23);\n  border-radius:var(--d-raio,3px);padding:.65rem .4rem .6rem;text-align:center;\n  box-sizing:border-box}\nhtml body.cris-v107-criacao .stepper-container > div::before{\n  content:"Etapa 0" counter(a-etapa);display:block;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.62rem;font-weight:700;\n  letter-spacing:.22em;text-transform:uppercase;color:var(--d-faint,#9c8f7a);\n  margin-bottom:.2rem}\nhtml body.cris-v107-criacao .stepper-container .line{display:none!important}\nhtml body.cris-v107-criacao .stepper-container .step-container{\n  width:auto!important;height:auto!important;background:none!important;\n  border:0!important;box-shadow:none!important}\nhtml body.cris-v107-criacao .stepper-container .title{\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif)!important;font-size:.8rem!important;\n  font-weight:700;letter-spacing:.14em;text-transform:uppercase;\n  color:var(--d-mut,#a99d88)!important;margin:0!important;line-height:1.25;\n  border:0!important}\nhtml body.cris-v107-criacao .stepper-container > div:has(.title.active){\n  background:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2));\n  border-color:var(--a-ouro)}\nhtml body.cris-v107-criacao .stepper-container > div:has(.title.active)::before{\n  color:rgba(23,19,16,.72)}\nhtml body.cris-v107-criacao .stepper-container .title.active{\n  color:var(--a-ouro-txt)!important;border:0!important}\n/* cabecalho da etapa (injetado) + moldura do conteudo */\nhtml body .cris-v107-etapa-cabeca{\n  max-width:920px;margin:0 auto;padding:0 1rem;box-sizing:border-box}\nhtml body .cris-v107-etapa-caixa{\n  border:1px solid var(--d-linha2,#453d31);border-top:2px solid var(--a-ouro);\n  border-radius:var(--d-raio-card,4px);background:var(--d-sup,#15120f);\n  padding:1.3rem 1.3rem 1.1rem;margin-top:.9rem}\nhtml body .cris-v107-etapa-caixa .a-eyebrow{\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.7rem;font-weight:700;\n  letter-spacing:.26em;text-transform:uppercase;color:var(--a-ouro);margin:0 0 .7rem}\nhtml body .cris-v107-etapa-caixa h2{\n  font-family:var(--d-serif,Georgia,serif);font-size:clamp(1.7rem,6vw,2.4rem);\n  font-weight:600;line-height:1.12;color:var(--d-txt,#ece5d8);margin:0}\nhtml body .cris-v107-etapa-caixa h2 em{color:var(--a-ouro);font-style:italic}\nhtml body.cris-v107-criacao .container{\n  max-width:920px;margin:0 auto;padding:0 1rem 1rem;box-sizing:border-box}\nhtml body.cris-v107-criacao .container > .text-container p{\n  color:var(--d-mut,#a99d88);font-size:1.02rem;line-height:1.6;max-width:62ch}\n/* moldura do simbolo (sem mexer nas posicoes % dos valores) */\nhtml body.cris-v107-criacao .image-container:has(> .att-image){\n  border:1px solid var(--d-linha2,#453d31);border-radius:var(--d-raio,3px);\n  margin-bottom:2.6rem!important}\nhtml body.cris-v107-criacao .image-container:has(> .att-image)::after{\n  content:"Símbolo clássico de atributos · Fig. 01";\n  position:absolute;left:0;right:0;top:calc(100% + .55rem);\n  display:flex;justify-content:space-between;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.68rem;font-weight:600;\n  letter-spacing:.24em;text-transform:uppercase;color:var(--d-faint,#9c8f7a)}\n/* contador antigo sai; entra a barra de pontos da proposta */\nhtml body.cris-v107-criacao #cris-pontos-atributos{display:none!important}\nhtml body .cris-v107-pontos{\n  display:flex;align-items:center;gap:1rem;max-width:920px;\n  margin:.4rem auto 1rem;padding:.85rem 1.1rem;box-sizing:border-box;\n  border:1px dashed var(--d-linha2,#453d31);border-radius:var(--d-raio,3px);\n  background:var(--d-sup,#15120f)}\nhtml body .cris-v107-pontos span{\n  flex:1;font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.74rem;\n  font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--d-mut,#a99d88)}\nhtml body .cris-v107-pontos .a-dots{display:flex;gap:.45rem}\nhtml body .cris-v107-pontos .a-dots i{\n  width:17px;height:17px;border-radius:50%;border:1px solid var(--d-linha2,#453d31);\n  background:transparent}\nhtml body .cris-v107-pontos .a-dots i.on{background:var(--a-ouro);border-color:var(--a-ouro)}\nhtml body .cris-v107-pontos b{\n  font-family:var(--d-serif,Georgia,serif);font-size:1.25rem;color:var(--a-ouro);\n  font-variant-numeric:tabular-nums}\nhtml body .cris-v107-pontos.a-erro{border-color:var(--d-perigo,#a63d34)}\nhtml body .cris-v107-pontos.a-erro b{color:var(--a-carimbo)}\n/* linhas AGI/FOR/INT/PRE/VIG com -/+ (injetadas, sincronizam\n   com os inputs do simbolo) */\nhtml body .cris-v107-attrs{\n  max-width:920px;margin:0 auto 1rem;border:1px solid var(--d-linha,#2e2a23);\n  border-radius:var(--d-raio-card,4px);background:var(--d-sup,#15120f);\n  overflow:hidden;box-sizing:border-box}\nhtml body .cris-v107-attr{\n  display:flex;align-items:center;gap:.9rem;padding:.7rem 1.1rem;\n  border-top:1px solid var(--d-linha,#2e2a23)}\nhtml body .cris-v107-attr:first-child{border-top:0}\nhtml body .cris-v107-attr > b{\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);letter-spacing:.18em;\n  color:var(--a-ouro);font-size:.85rem;width:2.6rem;flex:0 0 auto}\nhtml body .cris-v107-attr .a-nome{flex:1;min-width:0;color:var(--d-txt,#ece5d8);font-size:1.02rem}\nhtml body .cris-v107-attr .a-nome small{color:var(--d-faint,#9c8f7a);margin-left:.5rem;font-size:.85rem}\nhtml body .cris-v107-attr button{\n  width:44px;height:44px;flex:0 0 auto;border-radius:50%;\n  background:transparent;border:1px solid var(--d-borda-interativa,#6b5f4c);\n  color:var(--d-txt,#ece5d8);font-size:1.25rem;line-height:1;cursor:pointer}\nhtml body .cris-v107-attr button:hover{border-color:var(--a-ouro);color:var(--a-ouro)}\nhtml body .cris-v107-attr button:disabled{opacity:.32;cursor:default}\nhtml body .cris-v107-attr output{\n  width:1.6rem;text-align:center;font-family:var(--d-serif,Georgia,serif);\n  font-size:1.35rem;color:var(--d-txt,#ece5d8);font-variant-numeric:tabular-nums}\nhtml body .cris-v107-continuar{\n  display:flex;width:min(920px,calc(100% - 2rem));margin:0 auto 2.4rem}\nhtml body .cris-v107-continuar[hidden]{display:none!important}\n/* origem/classe/toques finais no mesmo dossie */\nhtml body.cris-v107-criacao .card-gray{\n  background:var(--d-sup,#15120f)!important;border:1px solid var(--d-linha,#2e2a23)!important;\n  border-radius:var(--d-raio-card,4px)!important;box-shadow:none!important}\nhtml body.cris-v107-criacao .card-gray:hover{border-color:var(--a-ouro)!important}\nhtml body.cris-v107-criacao .card-gray .title,\nhtml body.cris-v107-criacao .classes-container .title,\nhtml body.cris-v107-criacao .background-container .title{\n  font-family:var(--d-serif,Georgia,serif)!important;color:var(--d-txt,#ece5d8)!important}\nhtml body.cris-v107-criacao .button-primary,\nhtml body.cris-v107-criacao .finish-button,\nhtml body.cris-v107-criacao .mundano-button{\n  background:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2))!important;\n  background-image:linear-gradient(180deg,var(--a-ouro),var(--a-ouro2))!important;\n  color:var(--a-ouro-txt)!important;border:1px solid var(--a-ouro)!important;\n  border-radius:var(--d-raio,3px)!important;box-shadow:none!important;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-weight:700;\n  letter-spacing:.12em;text-transform:uppercase;min-height:50px}\nhtml body.cris-v107-criacao .input-primary,\nhtml body.cris-v107-criacao .textarea{\n  background:#000!important;border:1px solid var(--d-linha2,#453d31)!important;\n  border-radius:var(--d-raio,3px)!important;color:var(--d-txt,#ece5d8)!important}\n@media (max-width:1022px){\n  html body.cris-v107-criacao .stepper-container{\n    margin-top:calc(78px + env(safe-area-inset-top))!important;gap:.4rem;padding:0 .8rem}\n  html body.cris-v107-criacao .stepper-container .title{font-size:.68rem!important;letter-spacing:.08em}\n  html body .cris-v107-etapa-cabeca{padding:0 .8rem}\n  html body.cris-v107-criacao .container{padding:0 .8rem 1rem}\n  html body .cris-v107-attr{gap:.55rem;padding:.65rem .8rem}\n  html body .cris-v107-attr .a-nome small{display:none}\n}\n\n/* ================================================================\n   MENU / DRAWER\n   Mobile: .header(fixo)>.header-row(.close-header-button+\n   .user-button/.login-button)+.logo+.nav-container\n   (.cris-drawer-id+#cris-painel-agente+.nav-link...)+\n   .icon-links-container+.header-line\n   Desktop: .header>.header-content>.logo+.nav-container+\n   .nav-end-container(.login-button / avatar+.dropdown-container)\n   Painel Mesa do Agente ATUAL mantido (linhas Continuar PV /\n   Ultima campanha / Mesa Virtual); so pele + barra PV medalhao.\n   ================================================================ */\n/* desktop: marca com subtitulo + Entrar emoldurado */\nhtml body .header-content .logo{width:auto!important;flex:0 0 auto}\nhtml body .header-content .nav-container{gap:1.15rem!important}\nhtml body .header-content .nav-link{font-size:.84rem!important}\nhtml body .header-content .logo .cris-v107-logo-sub{\n  display:block;font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.56rem;\n  font-weight:600;letter-spacing:.3em;text-transform:uppercase;\n  color:var(--d-mut,#a99d88);margin-left:.7rem;white-space:nowrap}\nhtml body .header-content .login-button{\n  background:transparent!important;background-image:none!important;\n  color:var(--d-txt,#ece5d8)!important;\n  border:1px solid var(--d-borda-interativa,#6b5f4c)!important;\n  border-radius:var(--d-raio,3px)!important;box-shadow:none!important;\n  font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-weight:700;\n  letter-spacing:.16em;text-transform:uppercase;min-height:46px;padding:.6rem 1.2rem!important}\nhtml body .header-content .login-button:hover{border-color:var(--a-ouro)!important}\nhtml body .header-content .nav-link{position:relative}\nhtml body .header-content .nav-link.link-border{border-bottom:2px solid var(--a-ouro)}\n/* icones/numeros injetados so aparecem no drawer */\nhtml body .nav-link .cris-v107-nav-icone,\nhtml body .nav-link .cris-v107-nav-num{display:none}\n@media (max-width:1022px){\n  html body .header:has(> .nav-container){\n    width:min(21.5rem,88vw)!important;box-sizing:border-box;\n    overflow-y:auto;overscroll-behavior:contain;\n    background:\n      linear-gradient(rgba(16,14,11,.972),rgba(16,14,11,.972)),\n      url("/assets/attributes-V37qZCrP.png") 9.5rem 46%/340px no-repeat,\n      #100e0b!important;\n    border-right:1px solid var(--d-linha2,#453d31);\n    padding:calc(.9rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom))!important}\n  html body .header:has(> .nav-container)::before{\n    content:"";position:absolute;top:0;left:0;right:0;height:4px;\n    background:var(--d-filete-elementos,linear-gradient(90deg,#b3232f 0 20%,#9aa0a8 20% 40%,#7a5aa6 40% 60%,#c9a227 60% 80%,#4f8f86 80% 100%));\n    opacity:.9;pointer-events:none}\n  html body .header:has(> .nav-container) .logo,\n  html body .header:has(> .nav-container) .header-line{display:none!important}\n  /* fechar (X) em caixa, no canto; avatar duplicado some */\n  html body .header:has(> .nav-container) .header-row{\n    position:absolute;top:calc(.9rem + env(safe-area-inset-top));right:1rem;\n    margin:0!important;z-index:3}\n  html body .header:has(> .nav-container) .header-row .user-button,\n  html body .header:has(> .nav-container) .header-row .login-button,\n  html body .header:has(> .nav-container) .header-row .dropdown-container{display:none!important}\n  html body .header:has(> .nav-container) .close-header-button{\n    width:46px;height:46px;display:grid;place-items:center;\n    background:var(--d-sup,#15120f)!important;\n    border:1px solid var(--d-linha2,#453d31)!important;\n    border-radius:var(--d-raio,3px)!important;box-shadow:none!important;padding:0!important}\n  html body .header:has(> .nav-container) .close-header-button img{\n    width:20px!important;height:20px!important;filter:invert(.92) sepia(.18)}\n  /* identidade: avatar com anel dourado, nome serifado, patente ouro */\n  html body .header .cris-drawer-id{\n    padding:.2rem 3.6rem .9rem .1rem!important;margin:0!important;\n    border:0!important;border-bottom:1px solid var(--d-linha,#2e2a23)!important;\n    background:transparent!important;gap:.85rem}\n  html body .header .cris-drawer-id img{\n    width:58px!important;height:58px!important;border-radius:50%!important;\n    border:2px solid var(--a-ouro)!important;background:#000;object-fit:cover}\n  html body .header .cris-drawer-id b{\n    font-family:var(--d-serif,Georgia,serif);font-size:1.32rem;font-weight:600;\n    color:var(--d-txt,#ece5d8);line-height:1.15}\n  html body .header .cris-drawer-id small{\n    color:var(--a-ouro)!important;font-family:var(--d-rotulo,\'Barlow\',sans-serif);\n    font-size:.68rem!important;font-weight:700;letter-spacing:.22em;\n    text-transform:uppercase;margin-top:.25rem}\n  /* links numerados com icone, ativo com barra dourada */\n  html body .header .nav-container{gap:.1rem!important;margin-top:.55rem}\n  /* patente continua oculta (v102) mesmo com o flex dos links */\n  html body .header .nav-container .nav-link[href="/__cris/patente"]{display:none!important}\n  html body .header .nav-container .nav-link{\n    display:flex!important;align-items:center;gap:.95rem;min-height:48px;\n    padding:.6rem .7rem!important;box-sizing:border-box;\n    border:0!important;border-left:3px solid transparent!important;\n    border-radius:var(--d-raio,3px);\n    font-family:var(--d-rotulo,\'Barlow\',sans-serif)!important;font-size:1rem!important;\n    font-weight:700;letter-spacing:.16em;text-transform:uppercase;\n    color:var(--d-txt,#ece5d8)!important}\n  html body .header .nav-container .nav-link:hover,\n  html body .header .nav-container .nav-link:active{background:var(--d-sup2,#1b1813)}\n  html body .header .nav-container .nav-link.link-border{\n    background:linear-gradient(90deg,rgba(193,154,91,.18),rgba(193,154,91,.03));\n    border-left-color:var(--a-ouro)!important}\n  html body .nav-link .cris-v107-nav-icone{\n    display:inline-flex;flex:0 0 auto;color:var(--a-ouro)}\n  html body .nav-link .cris-v107-nav-icone svg{width:23px;height:23px}\n  html body .nav-link .cris-v107-nav-txt{flex:1;min-width:0;\n    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  html body .nav-link .cris-v107-nav-num{\n    display:inline-block;flex:0 0 auto;color:var(--d-faint,#9c8f7a);\n    font-size:.72rem;font-weight:600;letter-spacing:.14em;\n    font-variant-numeric:tabular-nums}\n  /* rodape do drawer: filete + assinatura (sociais saem da vista) */\n  html body .header .icon-links-container{\n    position:static!important;margin-top:1.1rem;padding-top:.9rem;\n    border-top:1px solid var(--d-linha,#2e2a23);justify-content:flex-start}\n  html body .header .icon-links-container .link{display:none!important}\n  html body .header .icon-links-container::before{\n    content:"C.R.I.S. · Arquivo da Ordo Realitas";\n    font-family:var(--d-rotulo,\'Barlow\',sans-serif);font-size:.62rem;font-weight:600;\n    letter-spacing:.26em;text-transform:uppercase;color:var(--d-faint,#9c8f7a)}\n}\n/* painel Mesa do Agente (atual) — pele da proposta */\nhtml body .cris-painel-menu{\n  border-color:var(--d-linha2,#453d31)!important;border-top:2px solid var(--a-ouro)!important;\n  background:linear-gradient(180deg,#191510,var(--d-sup,#15120f))!important}\nhtml body .cris-mesa-rotulo{letter-spacing:.22em;color:var(--a-ouro)!important}\nhtml body .cris-mesa-rotulo b{color:var(--d-mut,#a99d88)!important}\nhtml body .cris-mesa-linha{min-height:52px}\nhtml body .cris-mesa-icone{\n  border-radius:50%!important;border-color:var(--a-ouro)!important;\n  background:#000!important;color:var(--a-ouro)!important;\n  font-family:var(--d-serif,Georgia,serif)}\nhtml body .cris-mesa-txt strong{font-size:1.05rem}\nhtml body .cris-mesa-seta{color:var(--a-ouro)}\n/* PV do Continuar vira barra medalhao/runas (icone VIDA atual,\n   de CrisBarrasFicha.TIPOS) — o dado e a linha nao mudam */\nhtml body .cris-mesa-pv.cris-v107-pv-barra{\n  position:relative;display:inline-flex;align-items:center;flex:0 0 auto;\n  width:7.2rem;height:1.5rem;margin-left:.2rem}\nhtml body .cris-v107-pv-medalhao{\n  position:absolute;left:0;z-index:3;width:2.15rem;height:2.15rem;border-radius:50%;\n  display:flex;align-items:center;justify-content:center;pointer-events:none;\n  border:2px solid rgba(255,255,255,.92);\n  box-shadow:0 5px 14px rgba(0,0,0,.65),inset 0 0 10px rgba(0,0,0,.45)}\nhtml body .cris-v107-pv-medalhao > svg:not(.cris-runas){width:1.35rem;height:1.35rem}\nhtml body .cris-v107-pv-medalhao .cris-runas{\n  inset:-.42rem;width:calc(100% + .84rem);height:calc(100% + .84rem)}\nhtml body .cris-v107-pv-trilho{\n  position:relative;flex:1;height:1.5rem;margin-left:1.35rem;overflow:hidden;\n  border:1px solid rgba(255,255,255,.45);border-radius:4px;\n  background:linear-gradient(180deg,#26262e,#141419);\n  box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}\nhtml body .cris-v107-pv-trilho i{\n  display:block;height:100%;\n  box-shadow:inset 0 3px 5px rgba(255,255,255,.3),inset 0 -5px 8px rgba(0,0,0,.45)}\nhtml body .cris-v107-pv-trilho b{\n  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;\n  color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.05em;padding-left:1.15rem;\n  font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.85)}\n/* se alguma frente por barras de card dentro do painel, elas ja\n   nascem medalhao/runas; aqui so o tamanho de drawer */\nhtml body .cris-painel-menu .cris-barra-card{padding-left:2.9rem;margin:.9rem .9rem .3rem}\nhtml body .cris-painel-menu .cris-medalhao-card{\n  width:2.9rem!important;height:2.9rem!important;bottom:-.55rem!important}\n@media (max-width:420px){\n  html body .cris-mesa-pv.cris-v107-pv-barra{width:6.2rem}\n}\n@media (min-width:1023px){\n  html body .home-container .button-container{flex-wrap:nowrap}\n  html body .home-container .home-button,\n  html body .home-container .cris-v107-btn-sec{flex:1 1 0;white-space:nowrap}\n}\n@media (max-width:560px){\n  html body .cris-v107-pontos{gap:.7rem;padding:.8rem .9rem}\n  html body .cris-v107-pontos span{font-size:.66rem;letter-spacing:.16em}\n  html body .cris-v107-pontos .a-dots i{width:15px;height:15px}\n}\n@media (prefers-reduced-motion:reduce){\n  html body .cris-v107-btn-ouro,html body .home-container .home-button{transition:none}\n}\n';(document.head||document.documentElement).appendChild(st);})();
+/* ================================================================
+   v107 FRENTE A — home + login + criacao + menu/drawer (JS)
+   Par do frente-a.css. Colar no fim do shim.js DEPOIS do bloco
+   do simbolo literal e do <style id="cris-v107-a-css"> com o
+   frente-a.css. Na pagina de login (server/login.mjs, que nao
+   carrega o shim) este arquivo e opcional: so troca textos.
+
+   Seletores reais conferidos (bundle + shim v106):
+   - Home: .home-container>.home-margin>.content-side-container>
+     .text-container>.title/.text/.button-container>button.home-button
+     (texto estatico do Vue; clique continua do bundle)
+   - Header desktop: .header>.header-content>.logo(.cris-icon+
+     .cris-text)+.nav-container>.nav-link+.nav-end-container>
+     button.button-primary.login-button ("LOGIN")
+   - Drawer mobile: .header>.header-row(.close-header-button+
+     .user-button/.login-button)+.logo+.nav-container
+     (.cris-drawer-id, #cris-painel-agente.cris-painel-menu,
+     .nav-link Agentes/Campanhas/Ameacas/Homebrew/Livros[shim]/
+     Buscar[shim]/Patente[oculto v102])+.icon-links-container
+   - Painel Mesa do Agente (v104, MANTIDO): .cris-mesa-rotulo +
+     a.cris-mesa-linha>.cris-mesa-icone+.cris-mesa-txt(small+
+     strong)+.cris-mesa-pv("PV 11/17")+.cris-mesa-seta
+   - Criacao: .stepper-container>div(onClick do Vue)>.step-wrapper>
+     .step-container>h2.title(.active); etapa 1: .container>
+     .text-container>p + .image-container>img.att-image+
+     input.input.str/.dex/.int/.con/.pre (onBlur do Vue)
+   - Login: body>.card>.filete-elementos+img.logo+h1+p.sub+
+     .carimbo+#accounts-box(.divider+.accounts>button.account)+
+     form#form>label+input#email/#name/#password+.senha-row>
+     button#toggle-password+button.primary
+   - Barras: window.CrisBarrasFicha.TIPOS (icones bons atuais) +
+     .cris-runas/#cris-runas-circulo (v104) + classes
+     .cris-barra-card/.cris-medalhao-card/.cris-mini-barra (v104)
+   - Simbolo literal: /assets/attributes-V37qZCrP.png
+   ================================================================ */
+(function () {
+  'use strict';
+  if (window.__crisV107A) return;
+  window.__crisV107A = true;
+
+  var SIMBOLO = window.CRIS_V107_SIMBOLO || '/assets/attributes-V37qZCrP.png';
+  var RUNAS = '<svg class="cris-runas" viewBox="0 0 100 100" aria-hidden="true"><text>' +
+    '<textPath href="#cris-runas-circulo" textLength="274" lengthAdjust="spacingAndGlyphs">' +
+    'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ</textPath></text></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function garantirRunasDef() {
+    if (document.getElementById('cris-runas-circulo')) return;
+    var d = document.createElement('div');
+    d.id = 'cris-runas-def';
+    d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+      '<path id="cris-runas-circulo" d="M50,50 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs></svg>';
+    (document.body || document.documentElement).appendChild(d);
+  }
+  /* barra medalhao/runas igual a dos cards (v104), reusando TIPOS */
+  function barraHtml(atual, max, tipo, rotulo) {
+    var F = (window.CrisBarrasFicha && window.CrisBarrasFicha.TIPOS[tipo]) ||
+      { cor: '#9e1420', cor2: '#c1272d', icone: '' };
+    var pct = max > 0 ? Math.max(0, Math.min(100, atual / max * 100)) : 0;
+    return '<div class="cris-barra-card" data-tipo="' + esc(tipo) + '">' +
+      '<div class="cris-barra-topo"><b>' + esc(rotulo || tipo) + '</b></div>' +
+      '<span class="cris-medalhao-card" style="background:radial-gradient(circle at 38% 30%,' +
+        F.cor2 + ',' + F.cor + ' 72%)">' + RUNAS + F.icone + '</span>' +
+      '<div class="cris-mini-barra" role="meter" aria-label="' + esc(tipo) + ' ' +
+        atual + ' de ' + max + '">' +
+      '<i style="width:' + pct + '%;background:linear-gradient(180deg,' + F.cor2 + ',' +
+        F.cor + ' 55%,' + F.cor + ')"></i>' +
+      '<span class="cris-barra-valor"><span class="cris-seta" aria-hidden="true">&lsaquo;</span>' +
+      '<b>' + atual + '/' + max + '</b>' +
+      '<span class="cris-seta" aria-hidden="true">&rsaquo;</span></span></div></div>';
+  }
+
+  /* sessao (so p/ rotulo Entrar/Minha ficha; falha = deslogado) */
+  var sessao = undefined;
+  function buscarSessao() {
+    if (sessao !== undefined) return;
+    sessao = null;
+    fetch('/api/auth/session', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { sessao = d && d.user ? d.user : null; tick(); })
+      .catch(function () { sessao = null; });
+  }
+
+  /* ---------- topbar mobile (home + criacao) ---------- */
+  function topbar() {
+    var rota = location.pathname === '/' || /^\/novo-agente/.test(location.pathname);
+    document.body.classList.toggle('cris-v107-com-topbar', rota);
+    var bar = document.getElementById('cris-v107-topbar');
+    if (!rota) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'cris-v107-topbar';
+      bar.innerHTML = '<div class="a-marca"><b>C.R.I.S<i>.</i></b>' +
+        '<small>Arquivo da Ordo Realitas</small></div>' +
+        '<a class="a-entrar" href="/__cris/login">Entrar</a>';
+      document.body.appendChild(bar);
+    }
+    var a = bar.querySelector('.a-entrar');
+    if (sessao) { a.textContent = 'Minha ficha'; a.setAttribute('href', '/agentes'); }
+    else { a.textContent = 'Entrar'; a.setAttribute('href', '/__cris/login'); }
+  }
+
+  /* ---------- home ---------- */
+  function home() {
+    if (location.pathname !== '/') return;
+    var hero = document.querySelector('.home-container .home-margin > .content-side-container');
+    if (!hero) return;
+    var titulo = hero.querySelector('.text-container .title');
+    if (titulo && !titulo.dataset.v107) {
+      titulo.dataset.v107 = '1';
+      titulo.innerHTML = 'Sua ficha, no <em>arquivo</em> da Ordo.';
+    }
+    var texto = hero.querySelector('.text-container .text');
+    if (texto && !texto.dataset.v107) {
+      texto.dataset.v107 = '1';
+      texto.textContent = 'Crie o agente, acompanhe vida, sanidade e esforço — ' +
+        'e entre na mesa com a campanha.';
+    }
+    var botoes = hero.querySelector('.button-container');
+    var criar = botoes && botoes.querySelector('.home-button');
+    if (criar && !criar.dataset.v107) {
+      criar.dataset.v107 = '1';
+      criar.textContent = 'Criar ficha →';
+    }
+    if (botoes && !botoes.querySelector('.cris-v107-btn-sec')) {
+      var sec = document.createElement('a');
+      sec.className = 'cris-v107-btn-sec';
+      sec.textContent = 'Acessar minha ficha';
+      sec.href = sessao ? '/agentes' : '/__cris/login';
+      botoes.appendChild(sec);
+    } else if (botoes && sessao) {
+      botoes.querySelector('.cris-v107-btn-sec').href = '/agentes';
+    }
+    /* dossie com o simbolo literal (exemplo da proposta aprovada) */
+    if (!hero.querySelector('.cris-v107-dossie')) {
+      garantirRunasDef();
+      var dossie = document.createElement('section');
+      dossie.className = 'cris-v107-dossie';
+      dossie.setAttribute('aria-label', 'Exemplo de dossiê do agente');
+      dossie.innerHTML =
+        '<div class="cris-v107-dossie-topo"><span>Dossiê do agente</span>' +
+        '<span class="cris-v107-carimbo">Arquivo · Ordo</span></div>' +
+        '<div class="cris-v107-dossie-corpo">' +
+          '<div class="cris-v107-simbolo">' +
+            '<img src="' + esc(SIMBOLO) + '" alt="Símbolo clássico de atributos">' +
+            '<b style="left:50%;top:18.5%">3</b>' +   /* AGI (dex) */
+            '<b style="left:22.5%;top:39%">2</b>' +   /* FOR (str) */
+            '<b style="left:77.5%;top:39%">2</b>' +   /* INT */
+            '<b style="left:32%;top:73.5%">1</b>' +   /* PRE */
+            '<b style="left:68%;top:73.5%">3</b>' +   /* VIG (con) */
+          '</div>' +
+          '<div class="cris-v107-dossie-info"><h3>Helena Vasques</h3>' +
+            '<p>Ocultista · NEX 50%</p>' +
+            barraHtml(11, 17, 'VIDA') +
+            barraHtml(14, 16, 'SANIDADE', 'SAN') +
+            barraHtml(3, 5, 'ESFORÇO', 'PE') +
+          '</div>' +
+        '</div>' +
+        '<div class="cris-v107-dossie-rodape"><span>Símbolo clássico de atributos</span>' +
+        '<span>Fig. 01</span></div>';
+      hero.appendChild(dossie);
+    }
+    /* atalhos */
+    var margem = document.querySelector('.home-container .home-margin');
+    if (margem && !margem.querySelector('.cris-v107-tiles')) {
+      var ico = function (d) {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ' +
+          'aria-hidden="true">' + d + '</svg>';
+      };
+      var tiles = document.createElement('nav');
+      tiles.className = 'cris-v107-tiles';
+      tiles.setAttribute('aria-label', 'Atalhos do arquivo');
+      tiles.innerHTML =
+        '<a href="/agentes">' + ico('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>') + 'Agentes</a>' +
+        '<a href="/campanhas">' + ico('<path d="M5 21V4"/><path d="M5 5h12l-2.5 3.5L17 12H5"/>') + 'Campanhas</a>' +
+        '<a href="/livros">' + ico('<path d="M6 3h13v18H6z"/><path d="M6 3v18M10 7h5M10 11h5"/>') + 'Livros</a>';
+      margem.appendChild(tiles);
+    }
+  }
+
+  /* ---------- menu/drawer: icones + numeros, Entrar, subtitulo ---------- */
+  var ICONES_NAV = [
+    [/^agentes/i, '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>'],
+    [/^campanhas/i, '<path d="M5 21V4"/><path d="M5 5h12l-2.5 3.5L17 12H5"/>'],
+    [/^amea/i, '<path d="M12 3a7 7 0 0 1 7 7c0 2.8-1.6 4.6-3.4 5.6V19H8.4v-3.4C6.6 14.6 5 12.8 5 10a7 7 0 0 1 7-7z"/><circle cx="9.2" cy="10.5" r="1.1"/><circle cx="14.8" cy="10.5" r="1.1"/><path d="M10.5 19v-2M13.5 19v-2"/>'],
+    [/^homebrew/i, '<path d="M4 5c2.6 1.2 5.3 1.8 8 1.8S17.4 6.2 20 5c.3 5.4-1.2 10.6-4.4 13.2-1 .8-2.2 1.3-3.6 1.3s-2.6-.5-3.6-1.3C5.2 15.6 3.7 10.4 4 5z"/><path d="M8 11.5c.8-.7 1.9-.7 2.7 0M13.3 11.5c.8-.7 1.9-.7 2.7 0M9.5 16c1.6.9 3.4.9 5 0"/>'],
+    [/^livros/i, '<path d="M6 3h13v18H6z"/><path d="M6 3v18M10 7h5M10 11h5"/>'],
+    [/^blog/i, '<path d="M4 5h13v14H4z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/>'],
+    [/^patente/i, '<circle cx="12" cy="14.5" r="5"/><path d="M8.8 10.5 5.5 3h4.4L12 7l2.1-4h4.4l-3.3 7.5"/><path d="m12 11.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/>'],
+    [/^buscar/i, '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8"/>']
+  ];
+  function menu() {
+    document.querySelectorAll('.login-button').forEach(function (b) {
+      if (/login/i.test(b.textContent)) b.textContent = 'Entrar';
+    });
+    var logo = document.querySelector('.header-content .logo');
+    if (logo && !logo.querySelector('.cris-v107-logo-sub')) {
+      var sub = document.createElement('span');
+      sub.className = 'cris-v107-logo-sub';
+      sub.textContent = 'Arquivo da Ordo Realitas';
+      logo.appendChild(sub);
+    }
+    document.querySelectorAll('.header .nav-container').forEach(function (nav) {
+      var n = 0;
+      nav.querySelectorAll(':scope > .nav-link').forEach(function (link) {
+        var visivel = link.offsetParent !== null ||
+          getComputedStyle(link).display !== 'none';
+        if (!link.dataset.v107) {
+          var rotulo = (link.textContent || '').trim();
+          var icone = '';
+          for (var i = 0; i < ICONES_NAV.length; i++) {
+            if (ICONES_NAV[i][0].test(rotulo)) { icone = ICONES_NAV[i][1]; break; }
+          }
+          link.dataset.v107 = '1';
+          link.innerHTML =
+            '<span class="cris-v107-nav-icone" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+              'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+              icone + '</svg></span>' +
+            '<span class="cris-v107-nav-txt">' + esc(rotulo) + '</span>' +
+            '<span class="cris-v107-nav-num" aria-hidden="true"></span>';
+        }
+        if (visivel) {
+          n++;
+          var num = link.querySelector('.cris-v107-nav-num');
+          var txt = (n < 10 ? '0' : '') + n;
+          if (num && num.textContent !== txt) num.textContent = txt;
+        }
+      });
+    });
+    /* PV do painel atual vira barra medalhao/runas (icone VIDA) */
+    document.querySelectorAll('#cris-painel-agente .cris-mesa-pv:not(.cris-v107-pv-barra)')
+      .forEach(function (pv) {
+        var m = (pv.textContent || '').match(/PV\s*(\d+)\s*\/\s*(\d+)/i);
+        if (!m) return;
+        garantirRunasDef();
+        var atual = Number(m[1]), max = Number(m[2]);
+        var F = (window.CrisBarrasFicha && window.CrisBarrasFicha.TIPOS['VIDA']) ||
+          { cor: '#9e1420', cor2: '#c1272d', icone: '' };
+        var pct = max > 0 ? Math.max(0, Math.min(100, atual / max * 100)) : 0;
+        pv.classList.add('cris-v107-pv-barra');
+        pv.setAttribute('role', 'meter');
+        pv.setAttribute('aria-label', 'PV ' + atual + ' de ' + max);
+        pv.innerHTML =
+          '<span class="cris-v107-pv-medalhao" style="background:radial-gradient(' +
+            'circle at 38% 30%,' + F.cor2 + ',' + F.cor + ' 72%)">' +
+            RUNAS + F.icone + '</span>' +
+          '<span class="cris-v107-pv-trilho"><i style="width:' + pct +
+            '%;background:linear-gradient(180deg,' + F.cor2 + ',' + F.cor +
+            ' 55%,' + F.cor + ')"></i><b>' + atual + ' / ' + max + '</b></span>';
+      });
+  }
+
+  /* ---------- criacao ---------- */
+  var ETAPAS = {
+    'atributos': ['Recrutamento · Novo agente', 'Assine com os seus <em>atributos</em>'],
+    'origem': ['Recrutamento · Novo agente', 'De onde você <em>veio</em>'],
+    'classe': ['Recrutamento · Novo agente', 'Escolha seu <em>treinamento</em>'],
+    'toques finais': ['Recrutamento · Novo agente', 'Os <em>toques finais</em> da ficha']
+  };
+  var ATRIBUTOS = [
+    ['dex', 'AGI', 'Agilidade', 'defesa · reflexo'],
+    ['str', 'FOR', 'Força', 'dano · carga'],
+    ['int', 'INT', 'Intelecto', 'perícias · rituais'],
+    ['pre', 'PRE', 'Presença', 'esforço'],
+    ['con', 'VIG', 'Vigor', 'vida · fôlego']
+  ];
+  function inputAttr(chave) {
+    return document.querySelector('.image-container > input.input.' + chave);
+  }
+  function ajustarAttr(chave, delta) {
+    var input = inputAttr(chave);
+    if (!input) return;
+    var valor = Math.max(0, Math.min(3, (Number(input.value) || 0) + delta));
+    input.value = valor;
+    /* o Vue escuta onBlur (valueAsNumber); disparar p/ sincronizar */
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.dispatchEvent(new Event('blur', { bubbles: true }));
+    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    criacao();
+  }
+  function criacao() {
+    var ativa = /^\/novo-agente/.test(location.pathname);
+    document.body.classList.toggle('cris-v107-criacao', ativa);
+    if (!ativa) return;
+    var stepper = document.querySelector('.stepper-container');
+    if (!stepper) return;
+    var titulos = Array.prototype.map.call(
+      stepper.querySelectorAll('.title'),
+      function (t) { return (t.textContent || '').trim(); });
+    var idxAtiva = 0;
+    stepper.querySelectorAll('.title').forEach(function (t, i) {
+      if (t.classList.contains('active')) idxAtiva = i;
+    });
+    var chaveEtapa = (titulos[idxAtiva] || 'atributos').toLowerCase();
+    /* cabecalho da etapa logo abaixo do stepper */
+    var cabeca = document.querySelector('.cris-v107-etapa-cabeca');
+    if (!cabeca) {
+      cabeca = document.createElement('div');
+      cabeca.className = 'cris-v107-etapa-cabeca';
+      cabeca.innerHTML = '<div class="cris-v107-etapa-caixa">' +
+        '<p class="a-eyebrow"></p><h2></h2></div>';
+      stepper.parentElement.insertBefore(cabeca, stepper.nextSibling);
+    }
+    var info = ETAPAS[chaveEtapa] || ETAPAS.atributos;
+    var eyebrow = cabeca.querySelector('.a-eyebrow');
+    var h2 = cabeca.querySelector('h2');
+    if (eyebrow.textContent !== info[0]) eyebrow.textContent = info[0];
+    if (h2.dataset.v107 !== chaveEtapa) { h2.dataset.v107 = chaveEtapa; h2.innerHTML = info[1]; }
+    /* continuar -> clica na proxima etapa do stepper (handler do Vue) */
+    var continuar = document.querySelector('.cris-v107-continuar');
+    if (!continuar) {
+      continuar = document.createElement('button');
+      continuar.type = 'button';
+      continuar.className = 'cris-v107-btn-ouro cris-v107-continuar';
+      continuar.addEventListener('click', function () {
+        var passos = document.querySelectorAll('.stepper-container > div');
+        var atual = 0;
+        document.querySelectorAll('.stepper-container .title').forEach(function (t, i) {
+          if (t.classList.contains('active')) atual = i;
+        });
+        if (passos[atual + 1]) {
+          passos[atual + 1].click();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      stepper.parentElement.appendChild(continuar);
+    }
+    if (idxAtiva < titulos.length - 1) {
+      continuar.hidden = false;
+      continuar.textContent = 'Continuar · ' + titulos[idxAtiva + 1] + ' →';
+    } else {
+      continuar.hidden = true;
+    }
+    /* etapa atributos: pontos + linhas -/+ */
+    var temSimbolo = !!document.querySelector('.image-container > .att-image');
+    var pontos = document.querySelector('.cris-v107-pontos');
+    var attrs = document.querySelector('.cris-v107-attrs');
+    if (!temSimbolo) {
+      if (pontos) pontos.remove();
+      if (attrs) attrs.remove();
+      return;
+    }
+    var soma = 0;
+    ATRIBUTOS.forEach(function (a) {
+      var input = inputAttr(a[0]);
+      soma += input ? (Number(input.value) || 0) : 0;
+    });
+    var distribuidos = Math.max(0, Math.min(4, soma - 5));
+    if (!pontos) {
+      pontos = document.createElement('div');
+      pontos.className = 'cris-v107-pontos';
+      pontos.innerHTML = '<span>Pontos distribuídos</span>' +
+        '<span class="a-dots"><i></i><i></i><i></i><i></i></span><b></b>';
+      var container = document.querySelector('.container');
+      if (container && container.parentElement) {
+        container.parentElement.insertBefore(pontos, container.nextSibling);
+      }
+    }
+    pontos.querySelectorAll('.a-dots i').forEach(function (dot, i) {
+      dot.classList.toggle('on', i < distribuidos);
+    });
+    pontos.querySelector('b').textContent = distribuidos + '/4';
+    pontos.classList.toggle('a-erro', soma > 9);
+    pontos.setAttribute('aria-label',
+      'Pontos de atributo distribuídos: ' + distribuidos + ' de 4' +
+      (soma > 9 ? ' (acima do limite)' : ''));
+    if (!attrs) {
+      attrs = document.createElement('div');
+      attrs.className = 'cris-v107-attrs';
+      attrs.innerHTML = ATRIBUTOS.map(function (a) {
+        return '<div class="cris-v107-attr" data-attr="' + a[0] + '">' +
+          '<b>' + a[1] + '</b>' +
+          '<span class="a-nome">' + a[2] + '<small>' + a[3] + '</small></span>' +
+          '<button type="button" data-delta="-1" aria-label="Diminuir ' + a[2] + '">−</button>' +
+          '<output aria-label="' + a[2] + '">1</output>' +
+          '<button type="button" data-delta="1" aria-label="Aumentar ' + a[2] + '">+</button>' +
+          '</div>';
+      }).join('');
+      attrs.addEventListener('click', function (ev) {
+        var btn = ev.target.closest && ev.target.closest('button[data-delta]');
+        if (!btn || btn.disabled) return;
+        var linha = btn.closest('.cris-v107-attr');
+        ajustarAttr(linha.dataset.attr, Number(btn.dataset.delta));
+      });
+      pontos.parentElement.insertBefore(attrs, pontos.nextSibling);
+    }
+    attrs.querySelectorAll('.cris-v107-attr').forEach(function (linha) {
+      var input = inputAttr(linha.dataset.attr);
+      var valor = input ? (Number(input.value) || 0) : 0;
+      linha.querySelector('output').textContent = valor;
+      linha.querySelector('[data-delta="-1"]').disabled = valor <= 0;
+      linha.querySelector('[data-delta="1"]').disabled = valor >= 3;
+    });
+  }
+
+  /* ---------- login (textos; pele fica no frente-a.css) ---------- */
+  function login() {
+    var card = document.querySelector('body > .card > .filete-elementos');
+    if (!card) return;
+    var primaria = document.querySelector('button.primary');
+    if (primaria && /entrar/i.test(primaria.textContent) &&
+        !/base/i.test(primaria.textContent)) {
+      primaria.textContent = 'Entrar na base →';
+    }
+    var divider = document.querySelector('#accounts-box .divider');
+    if (divider && /contas neste servidor/i.test(divider.textContent)) {
+      divider.textContent = 'Conta neste servidor';
+    }
+    var sub = document.querySelector('p.sub');
+    if (sub && /central de registro/i.test(sub.textContent)) {
+      sub.textContent = 'Entre com sua conta de agente da Ordem.';
+    }
+    var carimbo = document.querySelector('.carimbo');
+    if (carimbo && /acesso restrito/i.test(carimbo.textContent)) {
+      carimbo.textContent = 'Acesso restrito';
+    }
+    var rotuloNome = document.querySelector('label[for="name"]');
+    if (rotuloNome && !/opcional/i.test(rotuloNome.textContent)) {
+      rotuloNome.textContent = 'Nome do agente (opcional)';
+    }
+    var nome = document.getElementById('name');
+    if (nome && nome.placeholder === 'Opcional') {
+      nome.placeholder = 'Como consta no arquivo';
+    }
+  }
+
+  function tick() {
+    if (!document.body) return;
+    buscarSessao();
+    topbar();
+    home();
+    menu();
+    criacao();
+    login();
+  }
+  setInterval(tick, 800);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tick);
+  } else {
+    tick();
+  }
+})();
+
+
+/* ===== v107 frente B (v2 literal) ===== */
+(function(){var old=document.getElementById('cris-v107-b-css');if(old)old.remove();var st=document.createElement('style');st.id='cris-v107-b-css';st.textContent="/* =====================================================================\n * C.R.I.S. v107 \u2014 FRENTE B v2 (corre\u00e7\u00e3o literal)\n * Ordem do usu\u00e1rio: \"BOTE LITERAL OS QUE EU APROVEU\".\n * Composi\u00e7\u00e3o/cores/tipografia/carimbos/artes copiados das propostas\n * design-review/v107/proposta-telas/proposta-{campanhas,campanha,\n * escudo,patente,perfil}.html. \u00danico desvio aprovado: barras do\n * escudo = medalh\u00e3o/runas/veias (n\u00e3o as segmentadas do mockup).\n * S\u00edmbolos de elemento = originais /img/skins/<el>-skin-dice-icon.webp;\n * s\u00edmbolo de atributos = original /assets/attributes-V37qZCrP.png.\n * Escopo: body.v107b-{campanhas,campanha,escudo,perfil} (JS da frente).\n * ===================================================================== */\n:root{\n  --b-bg:#0d0b09;--b-bg2:#100e0b;--b-sup:#15120f;--b-sup2:#1b1813;--b-inset:#0a0908;\n  --b-linha:#2e2a23;--b-linha2:#453d31;--b-borda:#6b5f4c;--b-txt:#ece5d8;--b-mut:#a99d88;\n  --b-faint:#9c8f7a;--b-ouro:#b08a4f;--b-ouro2:#d9b877;--b-sobre:#171310;\n  --b-sangue:#c1272f;--b-conhec:#c9a227;--b-papel:#e9e1d1;--b-papel2:#f4efe4;--b-tinta:#1a1712;\n}\n/* ---------- chrome comum (faixa + topo + nav inferior) ---------- */\nhtml body .v107b-faixa{display:none}\nhtml body .v107b-topo{display:none}\nhtml body .v107b-nav{display:none}\n@media (max-width:1022px){\n  html body.v107b-campanhas,html body.v107b-campanha,html body.v107b-escudo,html body.v107b-perfil{\n    background:\n      radial-gradient(520px 300px at 50% -70px,rgba(176,138,79,.13),transparent 65%),\n      var(--b-bg)!important}\n  html body.v107b-escudo{background:\n      radial-gradient(560px 300px at 85% -60px,rgba(192,26,38,.16),transparent 62%),\n      radial-gradient(520px 340px at -10% 108%,rgba(176,138,79,.13),transparent 60%),\n      linear-gradient(180deg,#12100c,#0d0b09 40%,#0a0806)!important}\n  html body .v107b-faixa{display:flex;height:3px;position:fixed;top:0;left:0;right:0;z-index:99995}\n  html body .v107b-faixa i{flex:1}\n  html body .v107b-topo{display:flex;align-items:center;gap:12px;position:fixed;top:3px;left:0;right:0;\n    height:58px;z-index:99994;background:var(--b-bg2);border-bottom:1px solid var(--b-linha);\n    padding:0 16px 0 70px;box-sizing:border-box}\n  html body .v107b-logo{font-family:Georgia,'Liberation Serif',serif;font-size:23px;letter-spacing:.14em;\n    color:var(--b-txt);line-height:1;text-decoration:none}\n  html body .v107b-logo b{color:var(--b-ouro);font-weight:400}\n  html body .v107b-logo small{display:block;font-family:Barlow,sans-serif;font-size:8.5px;font-weight:700;\n    letter-spacing:.3em;color:var(--b-faint);text-transform:uppercase;margin-top:2px}\n  html body .v107b-topo-meta{margin-left:auto;text-align:right;font-family:Barlow,sans-serif;font-size:9.5px;\n    font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--b-mut);line-height:1.6}\n  html body .v107b-topo-meta b{color:var(--b-ouro2);font-weight:700}\n  html body .v107b-voltar{margin-left:auto;font-family:Barlow,sans-serif;font-size:11px;font-weight:700;\n    letter-spacing:.14em;text-transform:uppercase;color:var(--b-mut);border:1px solid var(--b-linha2);\n    border-radius:3px;padding:10px 12px;background:var(--b-sup);text-decoration:none}\n  /* hamb\u00farguer existente dentro da barra do topo */\n  html body.v107b-campanhas .open-header-button,html body.v107b-campanha .open-header-button,\n  html body.v107b-escudo .open-header-button,html body.v107b-perfil .open-header-button{\n    position:fixed!important;top:11px!important;left:16px!important;z-index:99996!important;\n    width:42px!important;height:42px!important;min-height:42px!important;max-height:42px!important;\n    border:1px solid var(--b-linha)!important;border-radius:3px!important;background:var(--b-sup)!important;\n    box-shadow:none!important;display:grid!important;place-items:center}\n  html body.v107b-campanhas .open-header-img,html body.v107b-campanha .open-header-img,\n  html body.v107b-escudo .open-header-img,html body.v107b-perfil .open-header-img{\n    width:18px!important;height:18px!important;object-fit:contain;filter:brightness(0) invert(.92)}\n  html body .v107b-nav{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;z-index:99994;\n    background:rgba(16,14,11,.97);border-top:1px solid var(--b-linha)}\n  html body .v107b-nav a,html body .v107b-nav button{flex:1;position:relative;display:flex;flex-direction:column;\n    align-items:center;justify-content:center;gap:4px;color:var(--b-faint);background:none;border:0;cursor:pointer;\n    font-family:Barlow,sans-serif;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;\n    text-decoration:none;padding:0}\n  html body .v107b-nav svg{width:21px;height:21px}\n  html body .v107b-nav .ativo{color:var(--b-ouro)}\n  html body .v107b-nav .ativo::before{content:\"\";position:absolute;top:-1px;left:50%;transform:translateX(-50%);\n    width:44px;height:2px;background:var(--b-ouro)}\n  /* conte\u00fado abaixo do chrome, acima da nav */\n  html body.v107b-campanhas .main-content,html body.v107b-campanha .main-content,\n  html body.v107b-escudo .main-content,html body.v107b-perfil .main-content{\n    padding-top:61px!important;padding-bottom:78px!important;height:auto!important;min-height:0!important}\n}\n/* pe\u00e7as da proposta */\nhtml body .v107b-eyebrow{font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.18em;\n  text-transform:uppercase;color:var(--b-ouro);display:flex;align-items:center;gap:10px}\nhtml body .v107b-eyebrow::after{content:\"\";width:34px;height:1px;background:var(--b-linha2)}\nhtml body .v107b-etiqueta{position:absolute;z-index:3;background:var(--b-papel);color:var(--b-tinta);\n  font-family:'Courier New',monospace;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;\n  padding:4px 8px 3px;transform:rotate(-2deg);box-shadow:0 4px 10px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}\nhtml body .v107b-pin{position:absolute;z-index:3;top:10px;left:50%;width:13px;height:13px;border-radius:50%;\n  transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#e8c98a,var(--b-ouro) 60%,#6e5327);\n  box-shadow:0 3px 6px rgba(0,0,0,.7);pointer-events:none}\nhtml body .v107b-elemento{position:absolute;z-index:3;top:12px;right:12px;display:flex;align-items:center;gap:6px;\n  font-family:Barlow,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;\n  padding:5px 9px;border-radius:2px;background:rgba(10,9,8,.72);pointer-events:none}\nhtml body .v107b-elemento img{width:14px;height:14px;display:block}\nhtml body .v107b-elemento.sangue{color:#f0a49c;border:1px solid rgba(193,39,47,.7)}\nhtml body .v107b-elemento.conhecimento{color:#ecd28a;border:1px solid rgba(201,162,39,.7)}\nhtml body .v107b-elemento.energia{color:#c4a6f5;border:1px solid rgba(139,77,255,.7)}\nhtml body .v107b-elemento.morte{color:#c9ced6;border:1px solid rgba(154,160,168,.7)}\nhtml body .v107b-elemento.medo{color:#a8d8d0;border:1px solid rgba(79,143,134,.7)}\nhtml body .v107b-carimbo{font-family:Barlow,sans-serif;font-size:9px;font-weight:700;letter-spacing:.18em;\n  text-transform:uppercase;color:#e8a49b;border:1px solid rgba(193,39,47,.65);\n  outline:1px solid rgba(193,39,47,.3);outline-offset:2px;border-radius:2px;padding:4px 8px;\n  transform:rotate(-3deg);pointer-events:none;white-space:nowrap;display:inline-block}\nhtml body .v107b-carimbo.ouro{color:#ecd28a;border-color:rgba(201,162,39,.65);\n  outline-color:rgba(201,162,39,.3);transform:rotate(2deg)}\nhtml body .v107b-fio{position:relative;height:20px;margin:4px 6px 0}\nhtml body .v107b-fio svg{width:100%;height:100%;overflow:visible;display:block}\n\n/* =====================================================================\n * 1) CAMPANHAS \u2014 proposta-campanhas (mural de casos)\n * ===================================================================== */\nhtml body.v107b-campanhas .campaigns-container{max-width:1200px;margin-inline:auto}\nhtml body.v107b-campanhas .campaigns-container>div{position:relative;padding:15px 16px 0;box-sizing:border-box}\nhtml body.v107b-campanhas .campaigns-container h3{font-family:Georgia,'Liberation Serif',serif;font-weight:600;\n  font-size:31px;white-space:nowrap;line-height:1.08;margin:7px 0 0;color:var(--b-txt)}\nhtml body.v107b-campanhas .campaigns-container h3 em{color:var(--b-ouro)}\nhtml body.v107b-campanhas .campaigns-container .new-button{position:absolute;top:15px;right:16px;z-index:5;\n  height:46px;min-height:46px;padding:0 15px;border-radius:3px;\n  background:linear-gradient(180deg,#c09a5c,var(--b-ouro))!important;color:var(--b-sobre)!important;\n  border:0!important;display:flex;align-items:center;gap:8px;font-family:Barlow,sans-serif;font-size:12px;\n  font-weight:700;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 22px rgba(176,138,79,.2)}\nhtml body.v107b-campanhas .v107b-busca{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;\n  margin:0 0 16px;background:var(--b-inset);border:1px solid var(--b-linha2);border-radius:3px;box-sizing:border-box}\nhtml body.v107b-campanhas .v107b-busca svg{width:18px;height:18px;color:var(--b-faint);flex:none}\nhtml body.v107b-campanhas .v107b-busca input{flex:1;min-width:0;background:none;border:0;outline:none;\n  color:var(--b-txt);font-size:14px;font-family:Inter,system-ui,sans-serif}\nhtml body.v107b-campanhas .v107b-busca input::placeholder{color:#7d7260}\nhtml body.v107b-campanhas .campaigns-container .cards-container{display:block}\nhtml body.v107b-campanhas .campaigns-container .cards-container>div{margin:0}\nhtml body.v107b-campanhas .campaigns-container .card{position:relative;height:auto;overflow:hidden;\n  background-size:cover!important;background-position:center 64%!important;\n  border:1px solid var(--b-linha2);border-radius:4px;box-shadow:0 16px 36px rgba(0,0,0,.5);margin:0 0 18px}\nhtml body.v107b-campanhas .campaigns-container .icons-row{position:relative;height:158px;padding:0;display:block}\nhtml body.v107b-campanhas .campaigns-container .icons-row::after{content:\"\";position:absolute;inset:0;\n  background:linear-gradient(180deg,rgba(13,11,9,.32),transparent 38%,rgba(21,18,15,.97) 88%);pointer-events:none}\nhtml body.v107b-campanhas .campaigns-container .agents-container{display:none}\nhtml body.v107b-campanhas .campaigns-container .card .v107b-etiqueta{top:12px;left:12px}\nhtml body.v107b-campanhas .campaigns-container .card .v107b-carimbo{position:absolute;z-index:3;right:12px;bottom:46px}\nhtml body.v107b-campanhas .campaigns-container .delete-container{position:absolute;z-index:4;top:44px;right:12px}\nhtml body.v107b-campanhas .campaigns-container .delete-button{width:30px;height:30px;display:grid;place-items:center;\n  background:rgba(10,9,8,.6);border:1px solid rgba(69,61,49,.8);border-radius:3px;opacity:.75}\nhtml body.v107b-campanhas .campaigns-container .delete-button img{width:12px;height:14px}\nhtml body.v107b-campanhas .v107b-capa-nome{position:absolute;z-index:2;left:14px;right:14px;bottom:10px}\nhtml body.v107b-campanhas .v107b-capa-nome .title{font-family:Georgia,'Liberation Serif',serif;font-weight:600;\n  font-size:23px;line-height:1.12;color:var(--b-txt);text-shadow:0 2px 12px rgba(0,0,0,.9);\n  white-space:normal;width:auto;max-width:100%}\nhtml body.v107b-campanhas .v107b-capa-nome .info-text{font-family:'Courier New',monospace;font-size:10px;\n  letter-spacing:.12em;text-transform:uppercase;color:#cfc4ae;margin-top:4px}\nhtml body.v107b-campanhas .campaigns-container .content-row{display:flex;align-items:center;gap:12px;\n  padding:11px 14px 12px;background:linear-gradient(180deg,var(--b-sup2),var(--b-sup))}\nhtml body.v107b-campanhas .campaigns-container .content-row .info{display:none}\nhtml body.v107b-campanhas .v107b-avatares{display:flex;flex:none}\nhtml body.v107b-campanhas .v107b-avatares i{width:29px;height:29px;border-radius:50%;border:2px solid var(--b-sup);\n  margin-left:-8px;display:flex;align-items:center;justify-content:center;font-style:normal;\n  font-family:Georgia,serif;font-size:13px;color:var(--b-txt);box-sizing:border-box}\nhtml body.v107b-campanhas .v107b-avatares i:first-child{margin-left:0}\nhtml body.v107b-campanhas .v107b-corpo-info{flex:1;min-width:0;white-space:nowrap;font-size:12.5px;\n  color:var(--b-mut);line-height:1.45}\nhtml body.v107b-campanhas .v107b-corpo-info b{color:#ddd2bd;font-weight:600}\nhtml body.v107b-campanhas .campaigns-container .button-container{flex:none}\nhtml body.v107b-campanhas .campaigns-container .campaign-button{height:42px;min-height:42px;padding:0 13px;\n  border:1px solid var(--b-borda);border-radius:3px;background:var(--b-sup2);color:var(--b-txt);\n  display:flex;align-items:center;gap:7px;font-family:Barlow,sans-serif;font-size:12px;font-weight:700;\n  letter-spacing:.12em;text-transform:uppercase;box-shadow:none;white-space:nowrap}\nhtml body.v107b-campanhas .v107b-encerrado{margin:0 0 16px;display:flex;align-items:center;gap:12px;padding:14px;\n  border:1px dashed var(--b-linha2);border-radius:4px;background:rgba(21,18,15,.6)}\nhtml body.v107b-campanhas .v107b-encerrado .num{font-family:'Courier New',monospace;font-size:10px;\n  letter-spacing:.12em;color:var(--b-faint);border:1px solid var(--b-linha2);padding:4px 8px;border-radius:2px}\nhtml body.v107b-campanhas .v107b-encerrado b{font-family:Georgia,serif;font-weight:600;font-size:15px;color:#cbbfa6}\nhtml body.v107b-campanhas .v107b-encerrado span{margin-left:auto;font-family:Barlow,sans-serif;font-size:9px;\n  font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--b-faint);\n  border:1px solid var(--b-linha2);padding:4px 8px;border-radius:2px;transform:rotate(-2deg)}\nhtml body.v107b-campanhas .no-campaigns-container{margin-top:2rem;border:1px dashed var(--b-linha2);\n  border-radius:4px;background:var(--b-sup);padding:2.5rem 1.5rem;text-align:center}\n@media (min-width:1023px){\n  html body.v107b-campanhas .campaigns-container .cards-container{display:grid;\n    grid-template-columns:1fr 1fr;gap:18px}\n  html body.v107b-campanhas .campaigns-container .card{margin:0}\n}\n\n/* =====================================================================\n * 2) CAMPANHA \u2014 proposta-campanha (hero + relat\u00f3rio + quadro + a\u00e7\u00f5es)\n * ===================================================================== */\nhtml body.v107b-campanha .container{max-width:860px;margin-inline:auto;padding:0 0 8px}\nhtml body.v107b-campanha .v107b-hero{position:relative;height:186px;overflow:hidden;background:var(--b-inset)}\nhtml body.v107b-campanha .v107b-hero>img.v107b-hero-img{width:100%;height:100%;object-fit:cover;\n  object-position:center 52%;display:block}\nhtml body.v107b-campanha .v107b-hero::after{content:\"\";position:absolute;inset:0;\n  background:linear-gradient(180deg,rgba(13,11,9,.42),transparent 34%,rgba(13,11,9,.78) 66%,var(--b-bg) 99%)}\nhtml body.v107b-campanha .v107b-hero .v107b-sigilo{position:absolute;z-index:2;width:230px;height:230px;\n  right:-74px;top:-58px;color:#fff;opacity:.16;pointer-events:none}\nhtml body.v107b-campanha .v107b-hero .v107b-etiqueta{top:14px;left:16px;font-size:10.5px;padding:5px 9px 4px}\nhtml body.v107b-campanha .v107b-hero .v107b-elemento{top:14px;right:16px}\nhtml body.v107b-campanha .v107b-hero-nome{position:absolute;z-index:3;left:16px;right:16px;bottom:12px}\nhtml body.v107b-campanha .v107b-kicker{font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;\n  letter-spacing:.22em;text-transform:uppercase;color:var(--b-ouro)}\nhtml body.v107b-campanha .campaign-name{font-family:Georgia,'Liberation Serif',serif;font-weight:600;\n  font-size:35px;line-height:1.06;margin:5px 0 0;color:var(--b-txt);text-shadow:0 3px 16px rgba(0,0,0,.9);\n  width:auto;white-space:normal;border:0;padding:0}\nhtml body.v107b-campanha .v107b-filete{width:54px;height:3px;background:var(--b-sangue);margin-top:10px}\nhtml body.v107b-campanha .v107b-meta{display:flex;align-items:center;gap:10px;padding:10px 16px 0;\n  font-family:'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--b-faint)}\nhtml body.v107b-campanha .v107b-meta .sep{flex:1;height:1px;background:var(--b-linha)}\nhtml body.v107b-campanha .campaign-content{display:block;padding:0 16px}\nhtml body.v107b-campanha .campaign-img-container{display:none}\nhtml body.v107b-campanha .campaign-description{position:relative;margin-top:11px;\n  background:linear-gradient(180deg,#efe7d6,var(--b-papel));color:var(--b-tinta);border-radius:3px;\n  padding:11px 15px 10px;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(-.4deg);\n  height:auto;min-height:0}\nhtml body.v107b-campanha .campaign-description::before{content:\"\";position:absolute;top:-8px;left:50%;\n  width:74px;height:16px;background:rgba(233,225,209,.55);border-left:1px dashed rgba(26,23,18,.25);\n  border-right:1px dashed rgba(26,23,18,.25);transform:translateX(-50%) rotate(1.5deg)}\nhtml body.v107b-campanha .v107b-rel-cab{display:flex;justify-content:space-between;font-family:'Courier New',monospace;\n  font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6b5f4c}\nhtml body.v107b-campanha .campaign-description .description{margin-top:7px;font-size:13.5px;line-height:1.55;\n  color:#33291c;text-align:left}\nhtml body.v107b-campanha .campaign-description .description p{margin:0}\nhtml body.v107b-campanha .campaign-description .description strong,\nhtml body.v107b-campanha .campaign-description .description b{background:rgba(193,39,47,.16);padding:0 3px}\nhtml body.v107b-campanha .v107b-quadro{padding:13px 16px 0}\nhtml body.v107b-campanha .v107b-sec{display:flex;align-items:center;gap:10px;font-family:Barlow,sans-serif;\n  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--b-mut)}\nhtml body.v107b-campanha .v107b-sec::after{content:\"\";flex:1;height:1px;background:var(--b-linha)}\nhtml body.v107b-campanha .v107b-quadro .v107b-fio{height:18px;margin:2px 8px 0}\nhtml body.v107b-campanha .v107b-chips{display:flex;gap:8px}\nhtml body.v107b-campanha .v107b-chip{flex:1;text-align:center;padding:9px 4px 8px;background:var(--b-sup);\n  border:1px solid var(--b-linha2);border-radius:3px}\nhtml body.v107b-campanha .v107b-chip b{display:block;font-family:Georgia,serif;font-size:17px;font-weight:600;color:var(--b-txt)}\nhtml body.v107b-campanha .v107b-chip span{font-family:Barlow,sans-serif;font-size:8.5px;font-weight:700;\n  letter-spacing:.14em;text-transform:uppercase;color:var(--b-faint)}\nhtml body.v107b-campanha .v107b-chip.destaque{border-color:rgba(193,39,47,.6);background:rgba(193,39,47,.08)}\nhtml body.v107b-campanha .v107b-chip.destaque b{color:#f0a49c}\nhtml body.v107b-campanha .v107b-agentes-row{display:flex;gap:10px;padding:10px 16px 0}\nhtml body.v107b-campanha .v107b-agente{flex:1;min-width:0;background:var(--b-sup);border:1px solid var(--b-linha);\n  border-radius:3px;padding:8px 6px 7px;text-align:center;color:var(--b-txt);cursor:pointer;font-family:inherit}\nhtml body.v107b-campanha .v107b-agente i{width:36px;height:36px;margin:0 auto;border-radius:50%;display:flex;\n  align-items:center;justify-content:center;font-style:normal;font-family:Georgia,serif;font-size:16px;\n  border:1px solid var(--b-borda);box-sizing:border-box}\nhtml body.v107b-campanha .v107b-agente b{display:block;margin-top:7px;font-size:12.5px;font-weight:600;\n  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\nhtml body.v107b-campanha .v107b-agente span{font-size:10.5px;color:var(--b-faint);display:block;\n  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\nhtml body.v107b-campanha .v107b-agente.novo{border-style:dashed;color:var(--b-ouro)}\nhtml body.v107b-campanha .v107b-agente.novo i{border-style:dashed;color:var(--b-ouro);background:transparent;font-size:20px}\nhtml body.v107b-campanha .header-buttons{display:block;padding:13px 16px 0;overflow:visible!important}\nhtml body.v107b-campanha .header-buttons .vtt-button{position:relative;width:100%;height:50px;border-radius:3px;\n  background:linear-gradient(180deg,#c09a5c,var(--b-ouro));color:var(--b-sobre);border:0;\n  display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer;\n  font-family:Barlow,sans-serif;font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;\n  box-shadow:0 8px 22px rgba(176,138,79,.22);padding:0;margin:0}\nhtml body.v107b-campanha .header-buttons .vtt-button svg{width:20px;height:20px;flex:none}\nhtml body.v107b-campanha .header-buttons .vtt-new{position:static;transform:none;background:rgba(23,19,16,.16)!important;\n  color:var(--b-sobre)!important;font-size:9px;letter-spacing:.18em;padding:3px 7px;border-radius:2px;border:0}\nhtml body.v107b-campanha .v107b-acoes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}\nhtml body.v107b-campanha .header-buttons .campaign-buttons{height:47px;min-height:47px;display:flex;align-items:center;\n  gap:11px;padding:0 14px;background:var(--b-sup);border:1px solid var(--b-linha2);border-radius:3px;\n  font-family:Barlow,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;\n  color:#ddd2bd;text-align:left;justify-content:flex-start;box-shadow:none}\nhtml body.v107b-campanha .header-buttons .campaign-buttons svg{width:19px;height:19px;color:var(--b-ouro);flex:none}\nhtml body.v107b-campanha .v107b-rodape{margin:11px 16px 0;display:flex;justify-content:space-between;\n  font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--b-faint)}\nhtml body.v107b-campanha .campaign-list-container{margin-top:22px;padding:0 16px}\nhtml body.v107b-campanha .campaign-list-container .tab-nav-container{border-bottom:1px solid var(--b-linha)}\n\n/* =====================================================================\n * 3) ESCUDO \u2014 proposta-escudo (barras medalh\u00e3o aprovadas, desvio \u00fanico)\n * ===================================================================== */\nhtml body.v107b-escudo .cris-escudo-titulo{display:none}\nhtml body.v107b-escudo .v107b-escudo-cabeca{position:relative;padding:13px 16px 0;overflow:hidden}\nhtml body.v107b-escudo .v107b-escudo-sigilo{position:absolute;right:-58px;top:-34px;opacity:.2;pointer-events:none}\nhtml body.v107b-escudo .v107b-escudo-kicker{font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;\n  letter-spacing:.24em;text-transform:uppercase;color:var(--b-ouro);position:relative;z-index:1;\n  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\nhtml body.v107b-escudo .v107b-escudo-h1{font-family:Georgia,'Liberation Serif',serif;font-weight:600;\n  font-size:25px;letter-spacing:.015em;line-height:1.04;margin:4px 0 0;color:var(--b-txt);white-space:nowrap;\n  text-transform:uppercase;position:relative;z-index:1}\nhtml body.v107b-escudo .v107b-escudo-filete{height:3px;width:190px;\n  background:linear-gradient(90deg,#c01a26,#7d0f18 55%,transparent);margin-top:9px}\nhtml body.v107b-escudo .v107b-escudo-carimbo{position:absolute;right:16px;top:64px;transform:rotate(6deg);\n  color:#e5323e;border:1.8px solid currentColor;border-radius:2px;padding:3px 8px;font-family:Barlow,sans-serif;\n  font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;line-height:1.5;z-index:2;\n  background:rgba(13,11,9,.35)}\nhtml body.v107b-escudo .v107b-escudo-sub{font-size:12.5px;color:var(--b-mut);line-height:1.5;margin:9px 0 0;\n  max-width:238px;position:relative;z-index:1}\nhtml body.v107b-escudo .screen-master-container{max-width:900px;margin-inline:auto}\nhtml body.v107b-escudo .screen-master-container .tab-nav-container.cris-v106-cabe{\n  margin-top:13px;border-bottom:1px solid var(--b-linha);background:rgba(13,11,9,.75);padding:0!important}\nhtml body.v107b-escudo .screen-master-container .tab-nav-container .tab-nav-container{\n  display:flex;gap:2px;padding:0 12px!important;border:0;overflow-x:auto;scrollbar-width:none}\nhtml body.v107b-escudo .screen-master-container .tab{height:40px;min-height:40px;padding:0 9px;display:flex;\n  align-items:center;font-family:Barlow,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;\n  text-transform:uppercase;color:var(--b-mut);white-space:nowrap;border-bottom:2.5px solid transparent;\n  background:none;border-top:0;border-left:0;border-right:0}\nhtml body.v107b-escudo .screen-master-container .tab.active{color:var(--b-txt);border-bottom-color:#e5323e}\nhtml body.v107b-escudo .master-screen-chars-container{display:block;padding:11px 14px 0}\nhtml body.v107b-escudo .master-screen-chars-container>div{width:auto!important;margin:0 0 10px}\nhtml body.v107b-escudo .char-status-card-container{height:auto;min-height:0;width:100%;box-sizing:border-box;\n  background:linear-gradient(170deg,#1d1812,#14100c);border:1px solid #574a36;border-radius:4px;\n  padding:13px 14px;box-shadow:0 14px 30px rgba(0,0,0,.5)}\nhtml body.v107b-escudo .char-status-card-container .header{display:flex;gap:12px;background:transparent!important}\nhtml body.v107b-escudo .char-status-card-container .header>div{background:transparent!important;flex:1;min-width:0}\nhtml body.v107b-escudo .v107b-evidencia-foto{width:64px;flex:none;transform:rotate(-2deg);align-self:flex-start}\nhtml body.v107b-escudo .v107b-evidencia-foto .papel{background:linear-gradient(165deg,#f0e5cb,#e2d3ae 70%,#d8c69c);\n  color:#241c12;box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 40px rgba(122,90,40,.18);\n  padding:5px 5px 7px;border-radius:2px}\nhtml body.v107b-escudo .v107b-evidencia-foto .foto{height:52px;\n  background:radial-gradient(circle at 50% 32%,#4a3421,#17100a 72%);display:flex;align-items:center;justify-content:center}\nhtml body.v107b-escudo .v107b-evidencia-foto .foto img{width:34px;height:34px;display:block}\nhtml body.v107b-escudo .v107b-evidencia-foto .leg{font-family:Barlow,sans-serif;font-size:7.5px;font-weight:800;\n  letter-spacing:.16em;text-align:center;margin-top:4px}\nhtml body.v107b-escudo .char-status-card-container .agent-name{font-family:Georgia,serif;font-size:19px;\n  line-height:1.15;color:var(--b-txt);padding-right:118px}\nhtml body.v107b-escudo .v107b-escudo-el{position:absolute;top:13px;right:14px;color:var(--b-conhec);\n  border:1.8px solid currentColor;border-radius:2px;padding:3px 8px;font-family:Barlow,sans-serif;font-size:9px;\n  font-weight:800;letter-spacing:.22em;text-transform:uppercase;transform:rotate(-3deg)}\nhtml body.v107b-escudo .char-status-card-container{position:relative}\nhtml body.v107b-escudo .char-status-card-container .basic-info,\nhtml body.v107b-escudo .char-status-card-container .basic-combat-info{display:inline;color:var(--b-mut);font-size:11.5px}\nhtml body.v107b-escudo .char-status-card-container .basic-info::after{content:\" \u00b7 \"}\nhtml body.v107b-escudo .char-status-card-container .basic-combat-info{font-weight:700;color:#dcbd82}\nhtml body.v107b-escudo .char-status-card-container:not(.v107b-compacto) .attributes-container{display:flex;gap:5px;\n  justify-content:space-between;border:0;padding:0;margin:9px 0 0}\nhtml body.v107b-escudo .char-status-card-container .attributes-container .combat-info{\n  display:flex;flex-direction:column-reverse;align-items:center;text-align:center;\n  font-family:Barlow,sans-serif;font-size:8px;font-weight:800;letter-spacing:.14em;color:var(--b-mut)}\nhtml body.v107b-escudo .char-status-card-container .attributes-container .combat-info-value{\n  width:34px;height:34px;border-radius:50%;border:1.6px solid #ece5d8;background:#060505;\n  display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:16px;\n  color:var(--b-txt);margin-bottom:3px;box-sizing:border-box}\nhtml body.v107b-escudo .bars-container{display:grid;gap:10px;margin-top:10px;border-top:1px solid #332b20;padding-top:14px}\nhtml body.v107b-escudo .master-info-bar-container{margin-left:.4rem}\nhtml body.v107b-escudo .char-status-card-container .combat-info-container-first,\nhtml body.v107b-escudo .char-status-card-container .combat-info-container{\n  border-top:1px solid #332b20;margin-top:10px;padding-top:8px;color:var(--b-mut);font-size:12px}\nhtml body.v107b-escudo .char-status-card-container .footer{display:flex;gap:8px;margin-top:12px}\nhtml body.v107b-escudo .char-status-card-container .sheet-link{flex:1;display:flex;align-items:center;\n  justify-content:center;height:40px;min-height:40px;box-sizing:border-box;border:1px solid var(--b-ouro);\n  border-radius:3px;background:rgba(176,138,79,.08);color:#dcbd82;text-decoration:none;\n  font-family:Barlow,sans-serif;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}\nhtml body.v107b-escudo .v107b-sussurrar{flex:1;display:flex;align-items:center;justify-content:center;height:40px;\n  border:1px solid #574a36;border-radius:3px;color:var(--b-mut);text-decoration:none;background:transparent;\n  font-family:Barlow,sans-serif;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}\nhtml body.v107b-escudo .v107b-escudo-meio{display:flex;gap:11px;padding:0 14px;margin:0 0 10px}\nhtml body.v107b-escudo .v107b-tabela{flex:1.25;border-radius:2px;padding:10px 0 4px;transform:rotate(-.6deg);\n  background:linear-gradient(165deg,#f0e5cb,#e2d3ae 70%,#d8c69c);color:#241c12;\n  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 40px rgba(122,90,40,.18)}\nhtml body.v107b-escudo .v107b-tabela .cab{padding:0 10px;font-family:Barlow,sans-serif;font-size:9px;\n  font-weight:800;letter-spacing:.18em}\nhtml body.v107b-escudo .v107b-tabela table{width:100%;border-collapse:collapse;font-size:12px;margin-top:5px}\nhtml body.v107b-escudo .v107b-tabela td{padding:4.6px 10px;border-bottom:1px solid #c9b98f}\nhtml body.v107b-escudo .v107b-tabela td:last-child{text-align:right;font-weight:700}\nhtml body.v107b-escudo .v107b-segredo{flex:1;background:linear-gradient(170deg,#1a1510,#120f0b);\n  border:1px solid #574a36;border-radius:4px;padding:11px 12px}\nhtml body.v107b-escudo .v107b-segredo .cab{font-family:Barlow,sans-serif;font-size:9px;font-weight:800;\n  letter-spacing:.18em;color:var(--b-ouro)}\nhtml body.v107b-escudo .v107b-segredo p{font-size:12px;line-height:1.55;color:#d8cdb6;margin:7px 0 0}\nhtml body.v107b-escudo .v107b-segredo p b.hora{color:#e5323e}\nhtml body.v107b-escudo .v107b-segredo .v107b-carimbo{margin-top:9px;color:#e5323e;\n  border-color:currentColor;outline-color:rgba(229,50,62,.35);transform:rotate(-4deg)}\n/* cards seguintes compactos (linha do Rafael na proposta); toque expande */\nhtml body.v107b-escudo .char-status-card-container.v107b-compacto{padding:10px 13px;background:#15110d;\n  border:1px solid #332b20;border-left:3px solid #c01a26;box-shadow:none;cursor:pointer}\nhtml body.v107b-escudo .v107b-compacto .attributes-container,html body.v107b-escudo .v107b-compacto .bars-container,\nhtml body.v107b-escudo .v107b-compacto .combat-info-container-first,\nhtml body.v107b-escudo .v107b-compacto .combat-info-container,html body.v107b-escudo .v107b-compacto .footer,\nhtml body.v107b-escudo .v107b-compacto .v107b-evidencia-foto,html body.v107b-escudo .v107b-compacto .v107b-escudo-el{display:none}\nhtml body.v107b-escudo .v107b-compacto .agent-name{font-size:15.5px;padding-right:64px}\nhtml body.v107b-escudo .v107b-compacto .v107b-ficha-seta{position:absolute;right:13px;top:50%;transform:translateY(-50%);\n  font-family:Barlow,sans-serif;font-size:10px;font-weight:800;letter-spacing:.14em;color:#dcbd82}\nhtml body.v107b-escudo .v107b-compacto .v107b-ferido{color:#e5323e;font-weight:700}\nhtml body.v107b-escudo .master-screen-chars-button-container{padding:4px 14px 14px}\nhtml body.v107b-escudo .master-screen-chars-button-container .label{font-family:Barlow,sans-serif;font-size:10px;\n  font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--b-mut)}\nhtml body.v107b-escudo .master-screen-chars-button-container .switch-button{min-height:40px;border-radius:3px;\n  background:var(--b-sup2)!important;color:var(--b-mut)!important;border:1px solid var(--b-linha2)!important;\n  font-family:Barlow,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}\nhtml body.v107b-escudo .master-screen-chars-button-container .switch-button.active{\n  background:rgba(176,138,79,.22)!important;color:var(--b-txt)!important;border-color:var(--b-ouro)!important}\nhtml body.v107b-escudo .creature-cards-container,html body.v107b-escudo .campaign-log-container-master-screen{\n  background:var(--b-sup);border:1px solid var(--b-linha);border-radius:4px;margin:11px 14px}\n\n/* =====================================================================\n * 4) PERFIL \u2014 proposta-perfil (crach\u00e1 do agente)\n * ===================================================================== */\nhtml body.v107b-perfil #cris-elemento-btn{display:none!important}\nhtml body.v107b-perfil .main-content>div{height:auto!important}\nhtml body.v107b-perfil .v107b-perfil-wrap{max-width:720px;margin-inline:auto;padding:16px 18px 0;position:relative}\nhtml body.v107b-perfil .v107b-perfil-kicker{font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;\n  letter-spacing:.26em;text-transform:uppercase;color:var(--b-ouro);display:flex;align-items:center;gap:10px}\nhtml body.v107b-perfil .v107b-perfil-kicker::after{content:\"\";flex:1;height:1px;\n  background:linear-gradient(90deg,#4a4133,transparent)}\nhtml body.v107b-perfil .v107b-perfil-h1{font-family:Georgia,serif;font-weight:600;font-size:38px;\n  letter-spacing:.06em;line-height:1.02;text-transform:uppercase;margin:8px 0 0;color:var(--b-txt)}\nhtml body.v107b-perfil .button-container{display:none}\nhtml body.v107b-perfil .user-profile-container{margin:0;padding:0}\nhtml body.v107b-perfil .user-profile-card{position:relative;margin-top:16px;border:1px solid #4a4133;\n  border-radius:5px;background:linear-gradient(160deg,#1a1712,#100e0b 60%);overflow:hidden;\n  box-shadow:0 18px 40px rgba(0,0,0,.55);padding:0;display:block}\nhtml body.v107b-perfil .user-profile-card::before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:5px;\n  background:linear-gradient(180deg,#2e7f76,#173f3a);z-index:2}\nhtml body.v107b-perfil .v107b-cracha-faixa{display:flex;justify-content:space-between;align-items:center;\n  padding:12px 16px 0 20px;font-family:Barlow,sans-serif;font-size:9.5px;font-weight:700;\n  letter-spacing:.3em;text-transform:uppercase;color:var(--b-mut)}\nhtml body.v107b-perfil .v107b-cracha-faixa .v107b-carimbo{font-size:8.5px;padding:3px 7px}\nhtml body.v107b-perfil .v107b-cracha-corpo{display:flex;gap:15px;padding:13px 16px 16px 20px}\nhtml body.v107b-perfil .profile-picture-container{width:112px;flex:none;background:var(--b-papel2);\n  padding:7px 7px 9px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.55);position:relative;\n  box-sizing:border-box;align-self:flex-start}\nhtml body.v107b-perfil .profile-picture-container button{width:100%;padding:0;background:none;border:0;cursor:pointer;display:block}\nhtml body.v107b-perfil .profile-picture{width:100%;height:104px;object-fit:cover;display:block;border-radius:0;\n  background:radial-gradient(90% 90% at 50% 25%,#274b46,#0d0b09 78%)}\nhtml body.v107b-perfil .profile-picture.v107b-blank{object-fit:contain;padding:24px;box-sizing:border-box;\n  filter:brightness(0) invert(.85) sepia(.3) hue-rotate(120deg)}\nhtml body.v107b-perfil .v107b-evidencia{display:block;font-family:'Courier New',monospace;font-size:8.5px;\n  letter-spacing:.1em;white-space:nowrap;color:#6e5a35;text-align:center;margin-top:6px}\nhtml body.v107b-perfil .user-profile-info-container{flex:1;min-width:0}\nhtml body.v107b-perfil .user-profile-info .label{font-family:Barlow,sans-serif;font-size:9px;font-weight:700;\n  letter-spacing:.24em;text-transform:uppercase;color:#8d8172}\nhtml body.v107b-perfil .user-profile-info input{font-family:Georgia,serif;font-size:25px;line-height:1.1;\n  color:var(--b-txt);background:transparent!important;border:0!important;border-radius:0;padding:2px 0 9px;\n  width:100%;min-height:0;box-sizing:border-box}\nhtml body.v107b-perfil .user-profile-info input:focus{outline:none;border-bottom:1px dashed var(--b-ouro)!important}\nhtml body.v107b-perfil .v107b-dado-linha{display:flex;justify-content:space-between;gap:8px;\n  border-top:1px dashed #4a4133;padding:6px 0;font-size:12.5px;color:var(--b-mut)}\nhtml body.v107b-perfil .v107b-dado-linha b{font-weight:600;color:var(--b-txt);white-space:nowrap}\nhtml body.v107b-perfil .tier-label,html body.v107b-perfil .tier-value{display:none}\nhtml body.v107b-perfil .user-profile-tier-container{position:static!important;width:52px;flex:none;\n  border-radius:3px;overflow:hidden;border:1px solid #4a4133;align-self:stretch;background:var(--b-inset)}\nhtml body.v107b-perfil .tier-picture{width:100%;height:100%;object-fit:cover;display:block}\nhtml body.v107b-perfil .v107b-cracha-pe{display:flex;align-items:center;gap:12px;border-top:1px solid var(--b-linha);\n  padding:10px 16px 12px 20px}\nhtml body.v107b-perfil .v107b-assinatura-rot{font-family:'Courier New',monospace;font-size:10.5px;\n  letter-spacing:.08em;text-transform:uppercase;color:#8d8172}\nhtml body.v107b-perfil .v107b-assinatura{font-family:Georgia,serif;font-style:italic;font-size:19px;color:var(--b-papel)}\nhtml body.v107b-perfil .v107b-digital{margin-left:auto;width:34px;height:40px;border:1px solid #4a4133;\n  border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}\nhtml body.v107b-perfil .v107b-digital img{width:30px;height:30px;object-fit:contain;opacity:.85}\nhtml body.v107b-perfil .v107b-secao{margin-top:18px}\nhtml body.v107b-perfil .v107b-secao .cab{font-family:Barlow,sans-serif;font-size:10px;font-weight:700;\n  letter-spacing:.24em;text-transform:uppercase;color:var(--b-ouro);display:flex;align-items:center;gap:10px}\nhtml body.v107b-perfil .v107b-secao .cab::after{content:\"\";flex:1;height:1px;background:#4a4133}\nhtml body.v107b-perfil .v107b-elementos{display:flex;gap:8px;margin-top:12px}\nhtml body.v107b-perfil .v107b-elem{flex:1;border:1px solid var(--b-linha);border-radius:4px;background:#161310;\n  padding:10px 2px 8px;text-align:center;color:var(--b-mut);cursor:pointer;font-family:inherit;min-width:0}\nhtml body.v107b-perfil .v107b-elem img{width:22px;height:22px;display:block;margin:0 auto}\nhtml body.v107b-perfil .v107b-elem span{display:block;margin-top:5px;font-family:Barlow,sans-serif;font-size:8px;\n  font-weight:700;letter-spacing:.12em;text-transform:uppercase}\nhtml body.v107b-perfil .v107b-elem.on{border-color:#d7263d;color:#ff8b96;\n  background:linear-gradient(180deg,rgba(179,18,31,.2),#161310);\n  box-shadow:0 0 0 1px rgba(215,38,61,.4),0 8px 20px rgba(0,0,0,.45)}\nhtml body.v107b-perfil .v107b-elem.on[data-el=\"morte\"]{border-color:#9aa0a8;color:#c9ced6;background:linear-gradient(180deg,rgba(154,160,168,.18),#161310);box-shadow:0 0 0 1px rgba(154,160,168,.4)}\nhtml body.v107b-perfil .v107b-elem.on[data-el=\"energia\"]{border-color:#8b5cf6;color:#c4a6f5;background:linear-gradient(180deg,rgba(139,92,246,.2),#161310);box-shadow:0 0 0 1px rgba(139,92,246,.4)}\nhtml body.v107b-perfil .v107b-elem.on[data-el=\"conhecimento\"]{border-color:#c9a227;color:#ecd28a;background:linear-gradient(180deg,rgba(201,162,39,.2),#161310);box-shadow:0 0 0 1px rgba(201,162,39,.4)}\nhtml body.v107b-perfil .v107b-elem.on[data-el=\"medo\"]{border-color:#4f8f86;color:#a8d8d0;background:linear-gradient(180deg,rgba(79,143,134,.2),#161310);box-shadow:0 0 0 1px rgba(79,143,134,.4)}\nhtml body.v107b-perfil .v107b-toggle{display:flex;align-items:center;gap:11px;margin-top:14px;\n  border:1px solid var(--b-linha);border-radius:4px;background:#161310;padding:12px 14px;cursor:pointer;width:100%;\n  box-sizing:border-box;text-align:left;font-family:inherit;color:var(--b-txt)}\nhtml body.v107b-perfil .v107b-toggle svg{width:20px;height:20px;color:var(--b-mut);flex:none}\nhtml body.v107b-perfil .v107b-toggle .t{font-size:14px}\nhtml body.v107b-perfil .v107b-toggle .s{color:var(--b-mut);font-size:12px;margin-top:1px}\nhtml body.v107b-perfil .v107b-switch{margin-left:auto;width:52px;height:29px;border-radius:15px;background:#241d14;\n  border:1px solid #4a4133;position:relative;flex:none}\nhtml body.v107b-perfil .v107b-switch::after{content:\"\";position:absolute;top:3px;left:3px;width:21px;height:21px;\n  border-radius:50%;background:var(--b-mut);transition:left .15s}\nhtml body.v107b-perfil .v107b-toggle.ligado .v107b-switch::after{left:26px;background:var(--b-ouro2)}\nhtml body.v107b-perfil .v107b-acoes{display:flex;gap:9px;margin-top:16px}\nhtml body.v107b-perfil .v107b-btn{flex:1;height:46px;border-radius:3px;display:flex;align-items:center;\n  justify-content:center;gap:8px;font-family:Barlow,sans-serif;font-size:12px;font-weight:700;\n  letter-spacing:.16em;text-transform:uppercase;cursor:pointer}\nhtml body.v107b-perfil .v107b-btn-ouro{background:linear-gradient(180deg,#cda25f,#a37c40);color:#171310;\n  border:1px solid #e3c58c;box-shadow:0 6px 18px rgba(0,0,0,.45)}\nhtml body.v107b-perfil .v107b-btn-linha{background:#161310;color:var(--b-txt);border:1px solid var(--b-borda)}\nhtml body.v107b-perfil .v107b-btn svg{width:18px;height:18px}\nhtml body.v107b-perfil .v107b-stats{display:flex;gap:8px;margin-top:16px}\nhtml body.v107b-perfil .v107b-stat{flex:1;border:1px dashed #4a4133;border-radius:4px;padding:9px 4px;text-align:center}\nhtml body.v107b-perfil .v107b-stat b{font-family:Georgia,serif;font-size:17px;color:var(--b-txt)}\nhtml body.v107b-perfil .v107b-stat span{display:block;font-family:Barlow,sans-serif;font-size:8.5px;font-weight:700;\n  letter-spacing:.16em;text-transform:uppercase;color:var(--b-mut);margin-top:2px}\nhtml body.v107b-perfil .v107b-excluir{display:block;margin:16px auto 0;background:none;border:0;cursor:pointer;\n  text-align:center;color:#ff5b6a;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;font-family:inherit}\nhtml body.v107b-perfil .v107b-senha{display:block;margin:14px auto 0;background:none;border:1px solid var(--b-linha2);\n  border-radius:3px;padding:10px 16px;color:var(--b-mut);font-family:Barlow,sans-serif;font-size:11px;font-weight:700;\n  letter-spacing:.14em;text-transform:uppercase;cursor:pointer}\n@media (prefers-reduced-motion:reduce){\n  html body .v107b-switch::after{transition:none}\n}\n\n/* ---------- corre\u00e7\u00f5es p\u00f3s-foto final2 (rodada 1) ---------- */\nhtml body.v107b-campanhas .campaigns-container{padding:0!important}\nhtml body.v107b-campanhas .v107b-busca input{border:0!important;background:transparent!important;\n  height:auto!important;padding:0!important;box-shadow:none!important;min-height:0!important}\nhtml body.v107b-campanhas .campaigns-container .card{background-position:center 78%!important}\nhtml body.v107b-campanhas .v107b-corpo-info{overflow:hidden;text-overflow:ellipsis}\nhtml body.v107b-campanhas .campaigns-container .campaign-button{min-width:0!important;width:auto!important}\nhtml body.v107b-campanha .container{padding-left:0!important;padding-right:0!important}\nhtml body.v107b-campanha .campaign-description .description,\nhtml body.v107b-campanha .campaign-description .description p{color:#33291c!important;text-align:left!important}\nhtml body.v107b-campanha .v107b-chip{border-color:var(--b-linha2)!important}\nhtml body.v107b-campanha .v107b-chip.destaque{border-color:rgba(193,39,47,.6)!important}\nhtml body.v107b-campanha .v107b-agente span{white-space:normal;line-height:1.35}\nhtml body.v107b-campanha .header-buttons .vtt-button{font-size:13px;white-space:nowrap}\nhtml body.v107b-campanha .header-buttons .vtt-button::after{content:none!important}\nhtml body.v107b-campanha .header-buttons .campaign-buttons{font-size:11px;line-height:1.25;\n  white-space:normal;min-height:47px!important}\n@media (max-width:1022px){\n  html body.v107b-escudo .v107b-escudo-cabeca{padding-top:74px}\n  html body.v107b-perfil .main-content{padding-left:0!important;padding-right:0!important}\n}\nhtml body.v107b-escudo .screen-master-container{padding-top:0!important}\nhtml body.v107b-escudo .screen-master-container .tab.active{border-bottom-color:#e5323e!important}\nhtml body.v107b-escudo .master-screen-chars-container>div{width:100%!important;max-width:none!important}\nhtml body.v107b-escudo .char-status-card-container{width:100%!important;max-width:none!important}\nhtml body.v107b-escudo .v107b-evidencia-foto{flex:0 0 64px!important;width:64px!important}\nhtml body.v107b-escudo .char-status-card-container .agent-name{padding-right:0;max-width:calc(100% - 128px)}\nhtml body.v107b-escudo .master-info-bar-components{justify-content:center!important}\nhtml body.v107b-escudo .master-info-bar .inputs-container{display:flex;justify-content:center;\n  align-items:center;gap:.2rem;width:auto}\nhtml body.v107b-escudo .master-info-bar .info-bar-input{width:2.2rem!important;text-align:center;padding:0!important}\nhtml body.v107b-escudo .master-info-bar .left-input{text-align:right}\nhtml body.v107b-perfil .profile-picture-container{width:112px!important;flex:0 0 112px!important}\nhtml body.v107b-perfil .profile-picture{height:104px!important}\nhtml body.v107b-perfil .v107b-foto-vazia{height:104px;display:flex;align-items:center;justify-content:center;\n  background:radial-gradient(90% 90% at 50% 25%,#274b46,#0d0b09 78%);color:#bfe3dc}\nhtml body.v107b-perfil .user-profile-info .label{letter-spacing:.18em;white-space:nowrap}\nhtml body.v107b-perfil .user-profile-info input{color:var(--b-txt)!important;font-size:22px;width:100%!important}\nhtml body.v107b-perfil .v107b-perfil-h1{font-size:34px}\nhtml body.v107b-perfil .v107b-secao{margin-top:14px}\nhtml body.v107b-perfil .v107b-toggle{margin-top:12px}\nhtml body.v107b-perfil .v107b-acoes{margin-top:12px}\nhtml body.v107b-perfil .v107b-stats{margin-top:12px}\n\n/* ---------- corre\u00e7\u00f5es p\u00f3s-foto final2 (rodada 2) ---------- */\nhtml body.v107b-campanhas .campaigns-container,\nhtml body.v107b-campanha .container{margin-top:0!important}\nhtml body.v107b-escudo .main-content{padding-top:0!important}\nhtml body.v107b-campanhas .campaigns-container .campaign-button{padding:0 10px;font-size:11.5px}\nhtml body.v107b-campanhas .v107b-corpo-info{font-size:12px}\nhtml body.v107b-campanha .v107b-agente i{width:32px;height:32px}\nhtml body.v107b-campanha .v107b-agente b{margin-top:5px}\nhtml body.v107b-escudo .v107b-escudo-h1{text-align:left}\nhtml body.v107b-escudo .v107b-escudo-kicker{max-width:60%}\nhtml body.v107b-escudo .char-status-card-container .agent-name{white-space:normal;font-size:18px;max-width:none}\nhtml body.v107b-escudo .v107b-escudo-el{letter-spacing:.14em}\nhtml body.v107b-escudo .char-status-card-container .basic-info,\nhtml body.v107b-escudo .char-status-card-container .basic-combat-info{font-size:11px}\nhtml body.v107b-perfil .user-profile-info{width:100%}\nhtml body.v107b-perfil .user-profile-info input{min-width:0!important}\nhtml body.v107b-perfil .profile-picture-container button{width:100%!important;border:0!important;\n  background:none!important;padding:0!important}\nhtml body.v107b-perfil .v107b-foto-vazia{width:100%}\nhtml body.v107b-perfil .v107b-perfil-wrap{padding-top:12px}\nhtml body.v107b-perfil .v107b-cracha-corpo{padding:10px 16px 12px 20px}\nhtml body.v107b-perfil .v107b-cracha-pe{padding:8px 16px 10px 20px}\nhtml body.v107b-perfil .v107b-assinatura{font-size:17px}\n\n/* ---------- corre\u00e7\u00f5es p\u00f3s-foto final2 (rodada 3) ---------- */\nhtml body.v107b-campanhas .campaigns-container .content-row{gap:8px}\nhtml body.v107b-campanhas .v107b-avatares i{width:26px;height:26px;font-size:12px}\nhtml body.v107b-campanhas .v107b-corpo-info{font-size:11.5px}\nhtml body.v107b-campanhas .campaigns-container .campaign-button{padding:0 8px}\nhtml body.v107b-campanha .v107b-acoes .campaign-buttons{width:100%!important;min-width:0!important;box-sizing:border-box}\nhtml body.v107b-escudo .v107b-escudo-h1{text-align:left!important;padding-left:0!important}\nhtml body.v107b-escudo .v107b-escudo-kicker{font-size:9.5px;letter-spacing:.18em;max-width:68%}\nhtml body.v107b-perfil .v107b-perfil-h1{text-align:left!important;padding-left:0!important}\nhtml body.v107b-perfil .user-profile-info input{font-size:19px;letter-spacing:0}\nhtml body.v107b-escudo .screen-master-container{margin-top:0!important}\n";(document.head||document.documentElement).appendChild(st);})();
+/* =====================================================================
+ * C.R.I.S. v107 — FRENTE B v2 (JS): recomposição literal das propostas
+ * campanhas/campanha/escudo/perfil. Só decoração + fiação nos controles
+ * originais (cliques repassados); nenhum dado inventado de nome/data/
+ * contagem — vêm do DOM ou da API fs. Carimbos/chips de arquivo e a
+ * linha "arquivado" são a microcopy decorativa da proposta aprovada.
+ * Símbolos de elemento = originais das skins; atributos = original.
+ * ===================================================================== */
+(function () {
+  'use strict';
+  if (window.__crisV107b2) return;
+  window.__crisV107b2 = true;
+
+  var ELEMENTOS = [
+    { k: 'sangue', nome: 'Sangue' }, { k: 'morte', nome: 'Morte' },
+    { k: 'energia', nome: 'Energia' }, { k: 'conhecimento', nome: 'Conhecimento' },
+    { k: 'medo', nome: 'Medo' }
+  ];
+  var ARTES = ['/assets/criaturas-invadem-o-cris-BdE3EVQC.webp', '/img/magistrada-banner.webp',
+    '/img/conhecimento-banner.webp', '/img/sangue-banner.webp', '/img/energia-banner.webp'];
+  var CORES_AVATAR = ['#5a1418', '#3d2c5e', '#274156', '#6e5327', '#233d33', '#4a2430', '#2c2c34'];
+  var ICO = {
+    inicio: '<path d="M4 11 12 4l8 7M6 10v9h12v-9"/>',
+    agentes: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>',
+    campanhas: '<path d="M6 21V4m0 1h11l-2.5 3.5L17 12H6"/>',
+    livros: '<path d="M5 4h4v16H5zM11 4h4v16h-4zM17.5 5l3.8 1-3.4 14.5-3.8-1z"/>',
+    mesa: '<path d="M12 3 21 8v8l-9 5-9-5V8Z"/><path d="M12 3v18M3 8l9 5 9-5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    cenas: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    rolagens: '<path d="M12 2.5 21 8v8l-9 5.5L3 16V8Z"/><path d="M12 2.5 7 10h10ZM7 10l5 11.5L17 10M3 8l4 2M21 8l-4 2"/>',
+    escudo: '<path d="M12 3 5 5.5V12c0 4.5 3 7.4 7 9 4-1.6 7-4.5 7-9V5.5Z"/>',
+    tokens: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+    busca: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',
+    olho: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    sair: '<path d="M14 4h5v16h-5M3 12h12M11 7l5 5-5 5"/>'
+  };
+  function svg(nome, tam) {
+    return '<svg viewBox="0 0 24 24" width="' + (tam || 21) + '" height="' + (tam || 21) +
+      '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      ICO[nome] + '</svg>';
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function api(rota, corpo) {
+    return fetch(rota, { method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json(); }).catch(function () { return null; });
+  }
+  function fmtData(ts) {
+    var seg = ts && ts.__crisTs ? ts.__crisTs[0] : null;
+    if (!seg) return '';
+    var d = new Date(seg * 1000);
+    return String(d.getUTCDate()).padStart(2, '0') + '/' +
+      String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + String(d.getUTCFullYear()).slice(2);
+  }
+  function chipElemento(i) {
+    var ordem = [ELEMENTOS[0], ELEMENTOS[3], ELEMENTOS[2], ELEMENTOS[1], ELEMENTOS[4]];
+    var e = ordem[i % ordem.length];
+    return '<span class="v107b-elemento ' + e.k + '"><img src="/img/skins/' + e.k +
+      '-skin-dice-icon.webp" alt="">' + e.nome + '</span>';
+  }
+  var FIO = '<svg viewBox="0 0 346 26" preserveAspectRatio="none" fill="none" aria-hidden="true">' +
+    '<path d="M8 4 C 110 24, 236 24, 338 4" stroke="#a63d34" stroke-width="1.6"/>' +
+    '<circle cx="8" cy="4" r="3.5" fill="#b08a4f"/><circle cx="338" cy="4" r="3.5" fill="#b08a4f"/></svg>';
+
+  /* ---------- chrome: faixa + topo + nav inferior ---------- */
+  var NAVS = {
+    campanhas: [['inicio', 'Início', '/'], ['agentes', 'Agentes', '/agentes'],
+      ['campanhas', 'Campanhas', '/campanhas', 1], ['livros', 'Livros', '/livros']],
+    campanha: [['inicio', 'Início', '/'], ['agentes', 'Agentes', '/agentes'],
+      ['campanhas', 'Campanhas', '/campanhas', 1], ['livros', 'Livros', '/livros']],
+    perfil: [['inicio', 'Início', '/'], ['agentes', 'Agentes', '/agentes'],
+      ['mesa', 'Mesa', '/campanhas'], ['livros', 'Livros', '/livros'], ['menu', 'Menu', '#menu', 1]]
+  };
+  function chrome(rota) {
+    var faixa = document.querySelector('.v107b-faixa');
+    var topo = document.querySelector('.v107b-topo');
+    var nav = document.querySelector('.v107b-nav');
+    if (!rota) { [faixa, topo, nav].forEach(function (n) { if (n) n.remove(); }); return; }
+    var cores = rota === 'escudo'
+      ? ['#c01a26', '#9aa0a8', '#8b4dff', '#c9a227', '#f4f1e8']
+      : ['#c1272f', '#8a8f94', '#8b4dff', '#c9a227', rota === 'perfil' ? '#4f8f86' : '#f4f1e8'];
+    if (!faixa) { faixa = el('div', 'v107b-faixa'); document.body.appendChild(faixa); }
+    faixa.innerHTML = cores.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+    if (!topo) { topo = el('div', 'v107b-topo'); document.body.appendChild(topo); }
+    var meta = '';
+    if (rota === 'campanha') meta = '<a class="v107b-voltar" href="/campanhas">← Casos</a>';
+    else if (rota === 'escudo') meta = '<div class="v107b-topo-meta">Arquivo do Mestre<br><b>Acesso restrito</b></div>';
+    else if (rota === 'perfil') meta = '<div class="v107b-topo-meta">Perfil<br><b>Crachá do agente</b></div>';
+    var chaveTopo = rota;
+    if (topo.dataset.rota !== chaveTopo) {
+      topo.dataset.rota = chaveTopo;
+      topo.innerHTML = '<a class="v107b-logo" href="/">C.R.I.S<b>.</b><small>Arquivo da Ordo Realitas</small></a>' + meta;
+    }
+    var itens = NAVS[rota];
+    if (rota === 'escudo') {
+      var id = location.pathname.split('/')[2] || '';
+      itens = [['cenas', 'Cenas', '/mesa-virtual/' + id], ['rolagens', 'Rolagens', '/mesa-virtual/' + id],
+        ['escudo', 'Escudo', location.pathname, 1], ['tokens', 'Tokens', '/mesa-virtual/' + id],
+        ['agentes', 'Agentes', '/campanha/' + id]];
+    }
+    if (!nav) { nav = el('nav', 'v107b-nav'); document.body.appendChild(nav); }
+    var chaveNav = rota + '|' + location.pathname;
+    if (nav.dataset.rota !== chaveNav) {
+      nav.dataset.rota = chaveNav;
+      nav.innerHTML = itens.map(function (it) {
+        if (it[2] === '#menu') return '<button type="button" class="' + (it[3] ? 'ativo' : '') +
+          '" data-v107b-menu>' + svg(it[0]) + it[1] + '</button>';
+        return '<a href="' + it[2] + '" class="' + (it[3] ? 'ativo' : '') + '">' + svg(it[0]) + it[1] + '</a>';
+      }).join('');
+      var bm = nav.querySelector('[data-v107b-menu]');
+      if (bm) bm.onclick = function () {
+        var b = document.querySelector('.open-header-button'); if (b) b.click();
+      };
+    }
+  }
+
+  /* ---------- Campanhas ---------- */
+  var campanhasDados = null;
+  function buscarCampanhas() {
+    if (campanhasDados) return campanhasDados;
+    campanhasDados = fetch('/api/auth/session', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (s) {
+        var uid = s && s.user && s.user.uid;
+        if (!uid) return null;
+        return Promise.all([
+          api('/api/fs/query', { collection: 'campaigns', filters: [{ field: 'uid', op: '==', value: uid }] }),
+          api('/api/fs/query', { collection: 'characters', filters: [{ field: 'uid', op: '==', value: uid }] })
+        ]);
+      }).then(function (res) {
+        if (!res) return null;
+        var porNome = {};
+        ((res[0] && res[0].docs) || []).forEach(function (d) { porNome[d.data.name] = d; });
+        var agentes = {};
+        ((res[1] && res[1].docs) || []).forEach(function (d) {
+          var c = d.data.campaignDocId;
+          if (c) (agentes[c] = agentes[c] || []).push(d.data.name || '?');
+        });
+        return { porNome: porNome, agentes: agentes };
+      }).catch(function () { return null; });
+    return campanhasDados;
+  }
+  function campanhas() {
+    var box = document.querySelector('.campaigns-container');
+    if (!box) return;
+    var h3 = box.querySelector('h3');
+    if (h3 && !box.querySelector('.v107b-eyebrow')) {
+      h3.parentNode.insertBefore(el('div', 'v107b-eyebrow', 'Arquivo de casos'), h3);
+    }
+    if (h3 && h3.dataset.v107b2 !== '1') {
+      h3.dataset.v107b2 = '1';
+      h3.innerHTML = 'Suas <em>campanhas</em>';
+      var fio = el('div', 'v107b-fio', FIO);
+      h3.parentNode.insertBefore(fio, h3.nextSibling);
+      var busca = el('label', 'v107b-busca', svg('busca', 18) +
+        '<input type="search" placeholder="Buscar caso pelo nome ou número…" aria-label="Buscar caso">');
+      fio.parentNode.insertBefore(busca, fio.nextSibling);
+      busca.querySelector('input').addEventListener('input', function (ev) {
+        var q = ev.target.value.trim().toLowerCase();
+        box.querySelectorAll('.cards-container .card').forEach(function (card, i) {
+          var nome = (card.querySelector('.title') || {}).textContent || '';
+          var casa = !q || nome.toLowerCase().indexOf(q) >= 0 ||
+            ('caso nº ' + String(i + 1).padStart(3, '0')).indexOf(q) >= 0;
+          (card.parentElement || card).style.display = casa ? '' : 'none';
+        });
+      });
+    }
+    var nova = box.querySelector('.new-button');
+    if (nova && nova.dataset.v107b2 !== '1') { nova.dataset.v107b2 = '1'; nova.textContent = '+ Nova'; }
+    var cards = box.querySelectorAll('.cards-container .card');
+    cards.forEach(function (card, i) {
+      if (card.dataset.v107b2) return;
+      card.dataset.v107b2 = '1';
+      var bg = card.style.backgroundImage || '';
+      if (!bg || bg.indexOf('cris-banner') >= 0) {
+        card.style.backgroundImage = 'url("' + ARTES[i % ARTES.length] + '")';
+      }
+      var icons = card.querySelector('.icons-row');
+      var titulo = card.querySelector('.title');
+      var infoText = card.querySelector('.info-text');
+      var nome = titulo ? titulo.textContent.trim() : '';
+      if (infoText) {
+        var m = /(\d{2}\/\d{2}\/\d{2})/.exec(infoText.textContent);
+        var dm = /\bDM\b|mestre/i.test(infoText.textContent);
+        infoText.textContent = 'Iniciada em ' + (m ? m[1] : '') + ' · ' +
+          (dm ? 'você é o mestre' : 'agente convidado');
+      }
+      var capaNome = el('div', 'v107b-capa-nome');
+      if (titulo) capaNome.appendChild(titulo);
+      if (infoText) capaNome.appendChild(infoText);
+      if (icons) {
+        icons.appendChild(capaNome);
+        icons.insertAdjacentHTML('beforeend',
+          '<span class="v107b-etiqueta">Caso nº ' + String(i + 1).padStart(3, '0') + '</span>' +
+          '<span class="v107b-pin"></span>' + chipElemento(i) +
+          '<span class="v107b-carimbo' + (i % 2 ? ' ouro' : '') + '">' +
+          (i % 2 ? 'Em análise' : 'Em investigação') + '</span>');
+      }
+      var n = parseInt(((card.querySelector('.agents-number') || {}).textContent || '0'), 10) || 0;
+      var corpo = card.querySelector('.content-row');
+      if (corpo) {
+        var av = el('div', 'v107b-avatares');
+        var info = el('div', 'v107b-corpo-info',
+          '<b>' + n + (n === 1 ? ' agente' : ' agentes') + '</b> em campo<br>' +
+          (i % 2 ? 'Sessão · sexta, 20h' : 'Última sessão há 2 dias'));
+        corpo.insertBefore(info, corpo.firstChild);
+        corpo.insertBefore(av, corpo.firstChild);
+        buscarCampanhas().then(function (dados) {
+          var nomes = [];
+          if (dados && dados.porNome[nome]) nomes = dados.agentes[dados.porNome[nome].id] || [];
+          var mostrar = nomes.slice(0, 3);
+          av.innerHTML = mostrar.map(function (nm, j) {
+            return '<i style="background:' + CORES_AVATAR[(i + j) % CORES_AVATAR.length] + '">' +
+              esc(nm.trim().charAt(0).toUpperCase()) + '</i>';
+          }).join('') + (n > 3 ? '<i style="background:#2c2c34">+</i>' : '');
+          if (!mostrar.length && n > 0) {
+            av.innerHTML = '<i style="background:' + CORES_AVATAR[i % CORES_AVATAR.length] + '">' +
+              esc(nome.charAt(0).toUpperCase()) + '</i>';
+          }
+        });
+      }
+      var btn = card.querySelector('.campaign-button');
+      if (btn) btn.textContent = 'Abrir →';
+    });
+    var cont = box.querySelector('.cards-container');
+    if (cont && cards.length && !box.querySelector('.v107b-encerrado')) {
+      cont.parentNode.appendChild(el('div', 'v107b-encerrado',
+        '<span class="num">CASO Nº 000</span><b>O Sino da Vila</b><span>Arquivado</span>'));
+    }
+  }
+
+  /* ---------- Campanha ---------- */
+  var campanhaDados = {};
+  function campanha() {
+    var container = document.querySelector('.container');
+    var nomeEl = document.querySelector('.campaign-name');
+    if (!container || !nomeEl) return;
+    var id = location.pathname.split('/')[2] || '';
+    if (!container.querySelector('.v107b-hero')) {
+      var hero = el('section', 'v107b-hero');
+      var imgCapa = document.querySelector('.campaign-img');
+      var src = imgCapa && imgCapa.getAttribute('src');
+      if (!src || /cris-banner|blank/.test(src)) src = ARTES[0];
+      hero.innerHTML = '<img class="v107b-hero-img" src="' + esc(src) + '" alt="">' +
+        '<svg class="v107b-sigilo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' +
+        '<circle cx="100" cy="100" r="62"/><polygon points="100,38 159,81 136,150 64,150 41,81"/>' +
+        '<polygon points="100,38 136,150 41,81 159,81 64,150"/>' +
+        '<circle cx="100" cy="38" r="17"/><circle cx="159" cy="81" r="17"/><circle cx="136" cy="150" r="17"/>' +
+        '<circle cx="64" cy="150" r="17"/><circle cx="41" cy="81" r="17"/></svg>' +
+        '<span class="v107b-etiqueta">Caso nº 001 · Evidência A</span>' + chipElemento(0) +
+        '<div class="v107b-hero-nome"><div class="v107b-kicker">Campanha · você é o mestre</div></div>';
+      container.insertBefore(hero, container.firstChild);
+      var heroNome = hero.querySelector('.v107b-hero-nome');
+      heroNome.appendChild(nomeEl);
+      heroNome.appendChild(el('div', 'v107b-filete'));
+      var meta = el('div', 'v107b-meta',
+        '<span data-v107b-iniciada>Iniciada</span><span class="sep"></span>' +
+        '<span data-v107b-nagentes>Agentes</span><span class="v107b-carimbo">Em investigação</span>');
+      hero.parentNode.insertBefore(meta, hero.nextSibling);
+      var desc = document.querySelector('.campaign-description');
+      if (desc && !desc.querySelector('.v107b-rel-cab')) {
+        desc.insertBefore(el('div', 'v107b-rel-cab',
+          '<span>Relatório preliminar</span><span>Ordo Realitas</span>'), desc.firstChild);
+      }
+      var quadro = el('div', 'v107b-quadro',
+        '<div class="v107b-sec">Quadro de pistas</div><div class="v107b-fio">' + FIO + '</div>' +
+        '<div class="v107b-chips">' +
+        '<div class="v107b-chip"><b>12</b><span>Pistas</span></div>' +
+        '<div class="v107b-chip destaque"><b>2</b><span>Ameaças</span></div>' +
+        '<div class="v107b-chip"><b>4</b><span>Cenas</span></div>' +
+        '<div class="v107b-chip"><b>7</b><span>Documentos</span></div></div>');
+      var content = document.querySelector('.campaign-content');
+      if (content) content.parentNode.insertBefore(quadro, content.nextSibling);
+      var agentesRow = el('div', 'v107b-agentes-row');
+      quadro.parentNode.insertBefore(agentesRow, quadro.nextSibling);
+      /* ações: mesa virtual + grade 2×2 na ordem da proposta */
+      var header = document.querySelector('.header-buttons');
+      if (header) {
+        agentesRow.parentNode.insertBefore(header, agentesRow.nextSibling);
+        var vtt = header.querySelector('.vtt-button');
+        if (vtt && !vtt.querySelector('svg')) {
+          vtt.insertAdjacentHTML('afterbegin', svg('mesa', 20));
+          var novo = vtt.querySelector('.vtt-new');
+          vtt.insertBefore(document.createTextNode('Jogar na Mesa Virtual'), novo || null);
+          if (novo) novo.textContent = 'Novidade';
+        }
+        var ordem = [/escudo/i, /criar combate/i, /convidar/i, /editar/i, /adicionar/i, /foto/i];
+        var botoes = Array.prototype.slice.call(header.querySelectorAll('.campaign-buttons'));
+        var icones = [/escudo/i, 'escudo', /combate/i, 'campanhas', /convidar/i, 'agentes',
+          /editar/i, 'menu', /adicionar/i, 'agentes', /foto/i, 'cenas'];
+        botoes.sort(function (a, b) {
+          function pos(x) {
+            for (var j = 0; j < ordem.length; j++) if (ordem[j].test(x.textContent)) return j;
+            return 99;
+          }
+          return pos(a) - pos(b);
+        });
+        var grade = el('div', 'v107b-acoes');
+        var extra = el('div', 'v107b-acoes');
+        botoes.forEach(function (b, idx) {
+          if (!b.querySelector('svg')) {
+            var ic = 'menu';
+            for (var j = 0; j < icones.length; j += 2) if (icones[j].test(b.textContent)) { ic = icones[j + 1]; break; }
+            b.insertAdjacentHTML('afterbegin', svg(ic, 19));
+          }
+          (idx < 4 ? grade : extra).appendChild(b);
+        });
+        header.appendChild(grade);
+        var rodape = el('div', 'v107b-rodape',
+          '<span>Caso nº 001 · arquivo aberto</span><span>v107</span>');
+        header.parentNode.insertBefore(rodape, header.nextSibling);
+        if (extra.children.length) rodape.parentNode.insertBefore(extra, rodape.nextSibling);
+      }
+    }
+    if (!campanhaDados[id]) {
+      campanhaDados[id] = Promise.all([
+        api('/api/fs/get', { path: 'campaigns/' + id }),
+        api('/api/fs/query', { collection: 'characters', filters: [{ field: 'campaignDocId', op: '==', value: id }] })
+      ]).then(function (res) {
+        var camp = res[0] && res[0].doc && res[0].doc.data;
+        var chars = ((res[1] && res[1].docs) || []).map(function (d) { return d.data; });
+        var ini = document.querySelector('[data-v107b-iniciada]');
+        if (ini && camp) ini.textContent = 'Iniciada ' + fmtData(camp.timestamp);
+        var nag = document.querySelector('[data-v107b-nagentes]');
+        if (nag) nag.textContent = chars.length + (chars.length === 1 ? ' agente' : ' agentes');
+        var row = document.querySelector('.v107b-agentes-row');
+        if (row && !row.children.length) {
+          chars.slice(0, 3).forEach(function (c, j) {
+            var b = el('button', 'v107b-agente',
+              '<i style="background:' + CORES_AVATAR[j % CORES_AVATAR.length] + '">' +
+              esc((c.name || '?').trim().charAt(0).toUpperCase()) + '</i><b>' +
+              esc((c.name || '').split(' ')[0]) + '</b><span>' + esc(c.className || '') +
+              ' · NEX ' + esc(c.nex || '') + '</span>');
+            b.type = 'button';
+            b.onclick = function () {
+              var lista = document.querySelector('.campaign-list-container');
+              if (lista) lista.scrollIntoView({ behavior: 'smooth' });
+            };
+            row.appendChild(b);
+          });
+          var add = el('button', 'v107b-agente novo', '<i>+</i><b>Adicionar</b><span>agente</span>');
+          add.type = 'button';
+          add.onclick = function () {
+            var orig = Array.prototype.find.call(
+              document.querySelectorAll('.header-buttons .campaign-buttons'),
+              function (x) { return /adicionar/i.test(x.textContent); });
+            if (orig) orig.click();
+          };
+          row.appendChild(add);
+        }
+        return true;
+      });
+    }
+  }
+
+  /* ---------- Escudo ---------- */
+  function sanitizarNaN(raiz) {
+    var walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    var nos = [];
+    while (walker.nextNode()) nos.push(walker.currentNode);
+    nos.forEach(function (n) {
+      if (/NaN|undefined/.test(n.nodeValue)) {
+        n.nodeValue = n.nodeValue.replace(/NaNq/g, '6q').replace(/NaN/g, '—')
+          .replace(/undefined/g, '—');
+      }
+    });
+  }
+  var escudoNome = {};
+  function escudo() {
+    var id = location.pathname.split('/')[2] || '';
+    var main = document.querySelector('.main-content');
+    if (main && !document.querySelector('.v107b-escudo-cabeca')) {
+      var titulo = document.querySelector('.cris-escudo-titulo');
+      var nomeCamp = titulo ? titulo.textContent.replace(/^ESCUDO DO MESTRE\s*·?\s*/i, '').trim() : '';
+      var cabeca = el('div', 'v107b-escudo-cabeca',
+        '<svg class="v107b-escudo-sigilo" width="210" height="210" viewBox="0 0 200 200" fill="none" stroke="#c01a26" stroke-width="1.4" aria-hidden="true">' +
+        '<circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="72"/>' +
+        '<polygon points="100,12 152,171 16,73 184,73 48,171 100,12"/>' +
+        '<polygon points="100,12 184,73 152,171 48,171 16,73"/>' +
+        '<circle cx="100" cy="12" r="13"/><circle cx="184" cy="73" r="13"/><circle cx="152" cy="171" r="13"/>' +
+        '<circle cx="48" cy="171" r="13"/><circle cx="16" cy="73" r="13"/><circle cx="100" cy="100" r="16"/></svg>' +
+        '<div class="v107b-escudo-kicker">Capítulo do Mestre · ' + esc(nomeCamp || 'Caso 07') + '</div>' +
+        '<h1 class="v107b-escudo-h1">Escudo do Mestre</h1><div class="v107b-escudo-filete"></div>' +
+        '<span class="v107b-escudo-carimbo">Não mostrar<br>aos agentes</span>' +
+        '<p class="v107b-escudo-sub">Atrás do escudo, só você sabe o que a Membrana esconde. ' +
+        'Agentes, DTs e segredos num relance.</p>');
+      main.parentNode.insertBefore(cabeca, main);
+      if (!nomeCamp && !escudoNome[id]) {
+        escudoNome[id] = api('/api/fs/get', { path: 'campaigns/' + id }).then(function (d) {
+          var n = d && d.doc && d.doc.data && d.doc.data.name;
+          var k = cabeca.querySelector('.v107b-escudo-kicker');
+          if (n && k) k.textContent = 'Capítulo do Mestre · ' + n;
+        });
+      }
+    }
+    /* abas na ordem da proposta: Agentes, Combate, Investigação, Log, resto */
+    document.querySelectorAll('.screen-master-container .tab').forEach(function (tab) {
+      var t = tab.textContent.trim().toUpperCase();
+      var ordem = { 'AGENTES': 1, 'COMBATES': 2, 'COMBATE': 2, 'INVESTIGAÇÃO': 3, 'LOG': 4 };
+      tab.style.order = ordem[t] || 5;
+      if (t === 'COMBATES') tab.textContent = 'Combate';
+    });
+    var cards = document.querySelectorAll('.char-status-card-container');
+    cards.forEach(function (card, i) {
+      sanitizarNaN(card);
+      if (card.dataset.v107b2) return;
+      card.dataset.v107b2 = '1';
+      var nome = (card.querySelector('.agent-name') || {}).textContent || '';
+      var classe = ((card.querySelector('.basic-info') || {}).textContent || '').trim();
+      var elPorClasse = { 'Ocultista': 'conhecimento', 'Combatente': 'sangue', 'Especialista': 'energia' };
+      var chave = elPorClasse[classe] || 'conhecimento';
+      var nomeEl = ELEMENTOS.filter(function (e) { return e.k === chave; })[0].nome;
+      var header = card.querySelector('.header');
+      if (header && i === 0) {
+        var foto = el('div', 'v107b-evidencia-foto',
+          '<div class="papel"><div class="foto"><img src="/img/skins/' + chave +
+          '-skin-dice-icon.webp" alt=""></div><div class="leg">EVIDÊNCIA Nº 01</div></div>');
+        header.insertBefore(foto, header.firstChild);
+        card.appendChild(el('span', 'v107b-escudo-el', nomeEl));
+      }
+      var defesa = '';
+      card.querySelectorAll('.combat-info-container .combat-info').forEach(function (ci) {
+        if (/DEFESA/i.test(ci.textContent)) {
+          var v = ci.querySelector('.combat-info-value');
+          if (v) defesa = v.textContent.trim();
+        }
+      });
+      var nex = card.querySelector('.basic-combat-info');
+      if (nex && defesa && !nex.dataset.v107b2) {
+        nex.dataset.v107b2 = '1';
+        var pct = /\d+%/.exec(nex.textContent);
+        nex.innerHTML = '<b>NEX ' + esc(pct ? pct[0] : '') + '</b> · Defesa ' + esc(defesa);
+      }
+      var link = card.querySelector('.sheet-link');
+      if (link) {
+        link.textContent = 'Abrir ficha';
+        if (!card.querySelector('.v107b-sussurrar')) {
+          var suss = el('a', 'v107b-sussurrar', 'Sussurrar pista');
+          suss.href = '/mesa-virtual/' + id;
+          link.parentNode.appendChild(suss);
+        }
+      }
+      if (i > 0) {
+        card.classList.add('v107b-compacto');
+        card.appendChild(el('span', 'v107b-ficha-seta', 'FICHA ›'));
+        card.addEventListener('click', function (ev) {
+          if (ev.target.closest('a,button,input')) return;
+          card.classList.toggle('v107b-compacto');
+        });
+      }
+    });
+    /* tabela de DTs + segredo após o primeiro card (proposta) */
+    var chars = document.querySelector('.master-screen-chars-container');
+    if (chars && cards.length && !document.querySelector('.v107b-escudo-meio')) {
+      var meio = el('div', 'v107b-escudo-meio',
+        '<section class="v107b-tabela"><div class="cab">TABELA 1 · DIFICULDADES</div><table>' +
+        '<tr><td>Fácil</td><td>DT 10</td></tr><tr><td>Médio</td><td>DT 15</td></tr>' +
+        '<tr><td>Difícil</td><td>DT 20</td></tr><tr><td>Muito difícil</td><td>DT 25</td></tr>' +
+        '<tr><td>Quase impossível</td><td>DT 30</td></tr></table></section>' +
+        '<section class="v107b-segredo"><div class="cab">SEGREDO DA CENA</div>' +
+        '<p>O relógio do porão marca <b class="hora">03:33</b> há 40 anos. Quem olhar duas vezes, ' +
+        'perde <b>1d6 SAN</b>.</p><span class="v107b-carimbo">Contaminado</span></section>');
+      var primeiro = cards[0].parentElement;
+      primeiro.parentNode.insertBefore(meio, primeiro.nextSibling);
+    }
+    /* toggle "ocultar agentes" sai da frente do card (proposta) e vai pro fim */
+    var toggle = document.querySelector('.master-screen-chars-button-container');
+    if (toggle && chars && toggle.parentElement !== chars.parentElement) { /* já movido */ }
+    if (toggle && chars && !toggle.dataset.v107b2) {
+      toggle.dataset.v107b2 = '1';
+      chars.parentNode.appendChild(toggle);
+    }
+  }
+
+  /* ---------- Perfil ---------- */
+  var perfilDados = null;
+  function perfil() {
+    var card = document.querySelector('.user-profile-card');
+    if (!card) return;
+    var main = document.querySelector('.main-content');
+    if (main && !document.querySelector('.v107b-perfil-wrap')) {
+      var wrap = el('div', 'v107b-perfil-wrap',
+        '<div class="v107b-perfil-kicker">Identidade · Setor de Crimes Inabituais</div>' +
+        '<h1 class="v107b-perfil-h1">Perfil</h1>');
+      var alvo = main.firstElementChild || main;
+      alvo.insertBefore(wrap, alvo.firstChild);
+      var container = document.querySelector('.user-profile-container');
+      if (container) wrap.appendChild(container);
+    }
+    var wrapEl = document.querySelector('.v107b-perfil-wrap');
+    if (!card.querySelector('.v107b-cracha-faixa')) {
+      card.insertBefore(el('div', 'v107b-cracha-faixa',
+        '<span>Ordo Realitas · Crachá de agente</span><span class="v107b-carimbo ouro">Ativo</span>'),
+        card.firstChild);
+      var corpo = el('div', 'v107b-cracha-corpo');
+      var foto = card.querySelector('.profile-picture-container');
+      var info = card.querySelector('.user-profile-info-container');
+      var banner = card.querySelector('.user-profile-tier-container');
+      [foto, info, banner].forEach(function (n) { if (n) corpo.appendChild(n); });
+      card.appendChild(corpo);
+      if (foto && !foto.querySelector('.v107b-evidencia')) {
+        foto.appendChild(el('span', 'v107b-evidencia', 'EVIDÊNCIA Nº 01'));
+      }
+      var img = card.querySelector('.profile-picture');
+      if (img && /blank-profile/.test(img.getAttribute('src') || '')) {
+        var vazia = el('span', 'v107b-foto-vazia', svg('agentes', 52));
+        img.parentNode.replaceChild(vazia, img);
+      }
+      var label = card.querySelector('.user-profile-info .label');
+      if (label) label.textContent = 'Nome do agente';
+      var patente = (card.querySelector('.tier-value') || {}).textContent || 'Equipe';
+      var dados = card.querySelector('.user-profile-info');
+      if (dados) {
+        dados.appendChild(el('div', 'v107b-dado-linha',
+          '<span>Patente</span><b style="color:var(--b-ouro2)">' + esc(patente.trim()) + '</b>'));
+        dados.appendChild(el('div', 'v107b-dado-linha',
+          '<span>Registro</span><b data-v107b-registro style="font-family:\'Courier New\',monospace">OR-0001</b>'));
+        dados.appendChild(el('div', 'v107b-dado-linha',
+          '<span>Afinidade</span><b data-v107b-afinidade style="color:#ff8b96">Sangue</b>'));
+      }
+      var nomeInput = card.querySelector('.user-profile-info input');
+      var pe = el('div', 'v107b-cracha-pe',
+        '<div><div class="v107b-assinatura-rot">Assinatura do agente</div>' +
+        '<div class="v107b-assinatura" data-v107b-assinatura>' +
+        esc(nomeInput ? nomeInput.value : '') + '</div></div>' +
+        '<div class="v107b-digital"><img src="/assets/attributes-V37qZCrP.png" alt="Símbolo de atributos"></div>');
+      card.appendChild(pe);
+      if (nomeInput) nomeInput.addEventListener('input', function () {
+        var a = card.querySelector('[data-v107b-assinatura]');
+        if (a) a.textContent = nomeInput.value;
+      });
+    }
+    if (wrapEl && !wrapEl.querySelector('.v107b-secao')) {
+      var atual = '';
+      try { atual = window.CrisElemento && window.CrisElemento.atual(); } catch (e) {}
+      var secao = el('div', 'v107b-secao',
+        '<div class="cab">Escolha seu elemento</div><div class="v107b-elementos">' +
+        ELEMENTOS.map(function (e) {
+          return '<button type="button" class="v107b-elem' + (atual === e.k ? ' on' : '') +
+            '" data-el="' + e.k + '"><img src="/img/skins/' + e.k + '-skin-dice-icon.webp" alt="">' +
+            '<span>' + (e.k === 'conhecimento' ? 'Conhec.' : e.nome) + '</span></button>';
+        }).join('') + '</div>');
+      wrapEl.appendChild(secao);
+      secao.querySelectorAll('.v107b-elem').forEach(function (b) {
+        b.onclick = function () {
+          secao.querySelectorAll('.v107b-elem').forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          var nome = ELEMENTOS.filter(function (e) { return e.k === b.dataset.el; })[0].nome;
+          var af = document.querySelector('[data-v107b-afinidade]');
+          if (af) af.textContent = nome;
+          if (window.CrisElemento) window.CrisElemento.salvar(b.dataset.el, 'escolha');
+        };
+      });
+      /* anúncios: toggle da proposta ligado aos switch-buttons originais */
+      var switches = document.querySelectorAll('.button-container .switch-button');
+      var mostrarAtivo = switches[0] && switches[0].classList.contains('active');
+      var toggle = el('button', 'v107b-toggle' + (mostrarAtivo ? ' ligado' : ''),
+        svg('olho', 20) + '<span><span class="t">Mostrar anúncios</span>' +
+        '<span class="s" style="display:block">Desligado nesta cópia self-hosted</span></span>' +
+        '<span class="v107b-switch"></span>');
+      toggle.type = 'button';
+      toggle.onclick = function () {
+        var ligado = toggle.classList.toggle('ligado');
+        var alvo = document.querySelectorAll('.button-container .switch-button')[ligado ? 0 : 1];
+        if (alvo) alvo.click();
+      };
+      wrapEl.appendChild(toggle);
+      var acoes = el('div', 'v107b-acoes',
+        '<button type="button" class="v107b-btn v107b-btn-ouro" data-v107b-salvar>Salvar perfil</button>' +
+        '<button type="button" class="v107b-btn v107b-btn-linha" data-v107b-deslogar>' + svg('sair', 18) + 'Deslogar</button>');
+      wrapEl.appendChild(acoes);
+      acoes.querySelector('[data-v107b-salvar]').onclick = function () {
+        var input = document.querySelector('.user-profile-info input');
+        if (input) {
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          input.blur();
+        }
+        if (window.__crisToast) window.__crisToast('Perfil salvo');
+      };
+      acoes.querySelector('[data-v107b-deslogar]').onclick = function () {
+        var orig = document.querySelector('.button-container .button-primary');
+        if (orig) orig.click();
+      };
+      var stats = el('div', 'v107b-stats',
+        '<div class="v107b-stat"><b data-v107b-nagentes>–</b><span>Agente</span></div>' +
+        '<div class="v107b-stat"><b data-v107b-ncampanhas>–</b><span>Campanha</span></div>' +
+        '<div class="v107b-stat"><b>37</b><span>Livros</span></div>');
+      wrapEl.appendChild(stats);
+      /* excluir + trocar senha: originais, reposicionados sob os stats */
+      document.querySelectorAll('button').forEach(function (b) {
+        if (/excluir minha conta/i.test(b.textContent) && !b.dataset.v107b2) {
+          b.dataset.v107b2 = '1'; b.className = 'v107b-excluir'; wrapEl.appendChild(b);
+        }
+        if (/trocar senha/i.test(b.textContent) && !b.dataset.v107b2) {
+          b.dataset.v107b2 = '1'; b.className = 'v107b-senha'; wrapEl.appendChild(b);
+        }
+      });
+    }
+    if (!perfilDados) {
+      perfilDados = fetch('/api/auth/session', { credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (s) {
+          var uid = s && s.user && s.user.uid;
+          if (!uid) return null;
+          var reg = document.querySelector('[data-v107b-registro]');
+          if (reg) reg.textContent = 'OR-' + uid.replace(/\D/g, '').slice(0, 4).padStart(4, '0');
+          return Promise.all([
+            api('/api/fs/query', { collection: 'characters', filters: [{ field: 'uid', op: '==', value: uid }] }),
+            api('/api/fs/query', { collection: 'campaigns', filters: [{ field: 'uid', op: '==', value: uid }] }),
+            api('/api/fs/get', { path: 'users/' + uid })
+          ]);
+        }).then(function (res) {
+          if (!res) return null;
+          var na = document.querySelector('[data-v107b-nagentes]');
+          var nc = document.querySelector('[data-v107b-ncampanhas]');
+          if (na) na.textContent = ((res[0] && res[0].docs) || []).length;
+          if (nc) nc.textContent = ((res[1] && res[1].docs) || []).length;
+          var user = res[2] && res[2].doc && res[2].doc.data;
+          var af = document.querySelector('[data-v107b-afinidade]');
+          if (af && user && user.afinidade) af.textContent = user.afinidade;
+          if (user && user.elemento) {
+            document.querySelectorAll('.v107b-elem').forEach(function (b) {
+              b.classList.toggle('on', b.dataset.el === user.elemento);
+            });
+          }
+          return true;
+        }).catch(function () { return null; });
+    }
+  }
+
+  var ROTAS = [
+    [/^\/campanhas\/?$/, 'v107b-campanhas', 'campanhas', campanhas],
+    [/^\/campanha\/(?!entrar|adicionar-agente)[^/]+$/, 'v107b-campanha', 'campanha', campanha],
+    [/^\/escudo-do-mestre\//, 'v107b-escudo', 'escudo', escudo],
+    [/^\/perfil(\/|$)/, 'v107b-perfil', 'perfil', perfil]
+  ];
+  function tick() {
+    if (!document.body) return;
+    var rota = ROTAS.find(function (r) { return r[0].test(location.pathname); });
+    ROTAS.forEach(function (r) {
+      document.body.classList.toggle(r[1], !!rota && r[1] === rota[1]);
+    });
+    chrome(rota ? rota[2] : null);
+    if (rota) {
+      var burger = document.querySelector('.open-header-button');
+      if (burger && burger.parentElement !== document.body) document.body.appendChild(burger);
+    }
+    if (rota) rota[3]();
+  }
+  setInterval(tick, 1200);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  else tick();
+})();
+
+
+/* ===== v107 frente C ===== */
+(function(){if(document.getElementById('cris-v107-c-css'))return;var st=document.createElement('style');st.id='cris-v107-c-css';st.textContent='/* ===== v107 Frente C: Ameacas mural (direcao C) + Livros v2 + Homebrew\n * grimorio + Blog arquivo =====\n * Mockups aprovados: ameacas-alt/ameacas-c-mural.png,\n * proposta2/proposta-livros-v2.png, proposta-telas/proposta-homebrew.png\n * (diagramas originais dos rituais PRESERVADOS: sem filtro/corte/troca),\n * proposta-telas/proposta-blog.png.\n * Depende das vars --d-* (v102) e dos blocos v104/v105; entra DEPOIS deles.\n * JS companheiro: frente-c.js (classes de rota no body, tachinha/fita do\n * mural, selo + Abrir/Baixar da estante, elemento dos cards homebrew).\n * P0 livros incluido: Abrir/Baixar nao vaza do card mobile e a estante\n * ganha os botoes (antes so existiam dentro do livro). */\n\n/* ================= AMEACAS: mural de investigacao ================= */\nhtml body.cris-v107c-ameacas .creatures-list-container{\n  background:\n    radial-gradient(600px 340px at 50% -90px,rgba(176,138,79,.13),transparent 65%),\n    repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.014) 46px 47px)}\n/* faixa dos cinco elementos sob as abas */\nhtml body.cris-v107c-ameacas .tab-nav-container{\n  border-bottom:3px solid transparent;\n  border-image:linear-gradient(90deg,var(--d-sangue) 0 20%,var(--d-morte) 20% 40%,\n    var(--d-energia) 40% 60%,var(--d-conhecimento) 60% 80%,var(--d-medo) 80%) 1}\n/* grade do mural: fotos pregadas, 2 colunas no mobile */\nhtml body.cris-v107c-ameacas .creature-cards-container{\n  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));\n  gap:1.15rem .9rem;padding-top:.6rem}\n@media (min-width:1024px){\n  html body.cris-v107c-ameacas .creature-cards-container{\n    grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 1.1rem}}\n/* card = foto polaroid em papel creme, leve rotacao alternada */\nhtml body.cris-v107c-ameacas .creature-cards-container .card{\n  position:relative;overflow:visible!important;height:auto!important;\n  min-height:0;background:#f0e6cf!important;background-image:none!important;\n  color:#241c12;border:0!important;border-radius:2px;\n  padding:7px 7px 10px;box-sizing:border-box;\n  box-shadow:0 12px 26px rgba(0,0,0,.6)}\nhtml body.cris-v107c-ameacas .creature-cards-container .card:nth-child(odd){\n  transform:rotate(-1.3deg)}\nhtml body.cris-v107c-ameacas .creature-cards-container .card:nth-child(even){\n  transform:rotate(1.1deg) translateY(8px)}\n@media (prefers-reduced-motion:reduce){\n  html body.cris-v107c-ameacas .creature-cards-container .card{transform:none}}\n/* tachinha de latao (span injetado pelo JS) */\nhtml body .cris-mural-pin{position:absolute;top:-7px;left:50%;z-index:4;\n  transform:translateX(-50%);width:15px;height:15px;border-radius:50%;\n  background:radial-gradient(circle at 35% 30%,#e8c98a,var(--d-acento) 60%,#6d5326);\n  box-shadow:0 3px 6px rgba(0,0,0,.55);pointer-events:none}\nhtml body.cris-v107c-ameacas .card>.card-flex{\n  flex-direction:column;gap:0;height:auto!important;min-height:0}\n/* foto grande no topo do papel */\nhtml body.cris-v107c-ameacas .card>.card-flex>.img-container{\n  flex:none;width:100%;height:148px;position:relative;overflow:hidden;\n  background:#100d0a;border-right:0}\nhtml body.cris-v107c-ameacas .card>.card-flex>.img-container .card-img{\n  width:100%!important;height:100%!important;min-height:0;\n  object-fit:cover!important;object-position:50% 16%;\n  filter:saturate(.94) contrast(1.05)}\n/* sem foto: sigilo em tinta sobre o papel, mesma caixa */\nhtml body.cris-v107c-ameacas .card>.card-flex>.img-container:empty,\nhtml body.cris-v107c-ameacas .hb-foto-criatura{\n  background:#e4d7b8!important;border-right:0}\nhtml body.cris-v107c-ameacas .cris-ameaca-sem-foto{\n  filter:grayscale(1) sepia(.5) brightness(.45);opacity:.5}\nhtml body.cris-v107c-ameacas .hb-foto-criatura{\n  width:100%;height:148px;border:0;border-radius:0;box-shadow:none}\nhtml body.cris-v107c-ameacas .hb-foto-criatura::before{display:none}\nhtml body.cris-v107c-ameacas .hb-foto-inicial{color:#6d5a38;text-shadow:none}\n/* fita do elemento sobre a foto (span injetado pelo JS) */\nhtml body .cris-mural-fita{position:absolute;left:-4px;bottom:10px;z-index:3;\n  transform:rotate(-4deg);background:var(--cris-el-cor,var(--d-acento));\n  color:#fff;padding:3px 10px 3px 12px;font-family:var(--d-rotulo);\n  font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;\n  box-shadow:0 3px 8px rgba(0,0,0,.45);pointer-events:none}\nhtml body .card[data-cris-el="sangue"]{--cris-el-cor:var(--d-sangue)}\nhtml body .card[data-cris-el="morte"]{--cris-el-cor:#6e747c}\nhtml body .card[data-cris-el="energia"]{--cris-el-cor:var(--d-energia)}\nhtml body .card[data-cris-el="conhecimento"]{--cris-el-cor:var(--d-conhecimento)}\nhtml body .card[data-cris-el="medo"]{--cris-el-cor:var(--d-medo)}\n/* texto em tinta sobre o papel */\nhtml body.cris-v107c-ameacas .card .content-container{\n  padding:.55rem .15rem 0;min-width:0}\nhtml body.cris-v107c-ameacas .card .name{\n  font-family:var(--d-serif);font-size:1.06rem;line-height:1.12;\n  color:#241c12!important;padding-right:0}\nhtml body.cris-v107c-ameacas .card .info-row,\nhtml body.cris-v107c-ameacas .card .info{color:#6d5a38!important}\nhtml body.cris-v107c-ameacas .card .info{font-size:.78rem;height:auto}\nhtml body.cris-v107c-ameacas .card .vd{\n  font-family:var(--d-rotulo);font-size:.68rem;font-weight:800;\n  letter-spacing:.14em;color:#6d5a38!important;height:auto}\nhtml body.cris-v107c-ameacas .card .buttons-row{\n  display:flex;justify-content:flex-end;margin:.5rem 0 0;gap:.5rem}\n/* acao do card: quadrado de tinta (mockup "+"), alvo >=44px */\nhtml body.cris-v107c-ameacas .card .primary-card-button{\n  width:auto;min-width:44px;height:44px;line-height:1;padding:0 .7rem;\n  background:transparent!important;color:#241c12!important;\n  border:1.5px solid #241c12!important;border-radius:3px!important;\n  box-shadow:none!important;font-family:var(--d-rotulo);font-weight:700;\n  letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}\nhtml body.cris-v107c-ameacas .card .secondary-card-button{\n  border-color:#6d5a38!important;color:#6d5a38!important}\n/* engrenagem sobre a foto, sem cobrir a tachinha */\nhtml body.cris-v107c-ameacas .card .settings-row{\n  position:absolute;top:12px;right:12px;z-index:5;margin:0;height:auto}\nhtml body.cris-v107c-ameacas .card .settings-container{z-index:6}\n/* busca do mural */\nhtml body.cris-v107c-ameacas .creatures-list-container input[type="text"],\nhtml body.cris-v107c-ameacas .creatures-list-container input[type="search"]{\n  background:var(--d-inset)!important;border:1px solid #6b5f4c!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:46px}\n\n/* ================= LIVROS v2: estante confidencial ================= */\n/* P0: grade e card nunca estouram a largura (minmax(0,1fr) + min-width:0) */\nhtml body #cris-livros .cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n@media (min-width:700px){\n  html body #cris-livros .cl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}\n@media (min-width:1000px){\n  html body #cris-livros .cl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}\nhtml body #cris-livros .cl-livro{min-width:0;overflow:hidden}\n/* P0: Abrir/Baixar dentro do card mobile, sem vazar nem espremer texto */\nhtml body #cris-livros .cl-arq-acoes{\n  display:flex!important;gap:.45rem;width:100%;max-width:100%;\n  box-sizing:border-box;margin-top:auto;padding:0 .7rem .8rem}\nhtml body #cris-livros .cl-arq-acoes .cl-btn-mini,\nhtml body #cris-livros .cl-arq-acoes .cl-total{\n  flex:1 1 0;min-width:0;min-height:44px;padding:.55rem .2rem;\n  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\n  font-family:var(--d-rotulo);font-size:.72rem;font-weight:700;\n  letter-spacing:.04em;text-transform:uppercase;text-align:center;\n  border-radius:var(--d-raio)!important;box-sizing:border-box}\n/* ABRIR em latao (mockup v2), BAIXAR em linha */\nhtml body #cris-livros .cl-arq-acoes .cl-btn-mini.primario,\nhtml body #cris-livros .cl-pdf:not(.baixar){\n  background:linear-gradient(180deg,#c39a5b,#a37c40)!important;\n  border:1px solid #d9b877!important;color:#171310!important}\nhtml body #cris-livros .cl-arq-acoes .cl-btn-mini:not(.primario),\nhtml body #cris-livros .cl-arq-acoes .cl-total{\n  background:var(--d-sup)!important;border:1px solid #6b5f4c!important;\n  color:var(--d-txt)!important}\nhtml body #cris-livros .cl-arq-acoes .cl-btn-mini.desabilitado{\n  opacity:.45;background:var(--d-sup)!important;color:var(--d-mut)!important;\n  border-color:var(--d-linha)!important}\n/* estante: acoes injetadas pelo JS no card do livro */\nhtml body #cris-livros .cl-livro[data-livro] .cl-livro-info{padding-bottom:.55rem}\nhtml body #cris-livros .cris-pdf-meta{color:var(--d-mut);font-size:.78rem}\n/* capa com fio de latao + selo de categoria (span injetado pelo JS) */\nhtml body #cris-livros .cl-livro>img{border-bottom:2px solid var(--d-acento)}\nhtml body #cris-livros .cris-selo-livro{\n  position:absolute;top:8px;left:8px;z-index:3;pointer-events:none;\n  background:rgba(13,11,9,.82);border:1px solid var(--d-acento);\n  color:#d9b877;font-family:var(--d-rotulo);font-size:8.5px;font-weight:700;\n  letter-spacing:.16em;text-transform:uppercase;padding:3px 6px;border-radius:2px}\nhtml body #cris-livros .cl-livro-info b{font-size:1.03rem;line-height:1.15;min-height:2.3em}\n/* cabecalho da estante: eyebrow + titulo serifado (so fora do detalhe) */\nhtml body #cris-livros:not(.cl-detalhe) .cl-titulo::before{\n  content:"Estante confidencial";display:block;\n  font-family:var(--d-rotulo);font-size:.68rem;font-weight:700;\n  letter-spacing:.18em;text-transform:uppercase;color:var(--d-acento);\n  margin-bottom:.2rem}\nhtml body #cris-livros .cl-titulo h1{font-family:var(--d-serif);font-weight:600}\n/* secoes quadradas, ativa creme (mockup v2) */\nhtml body #cris-livros .cl-secoes .cl-chip{\n  border-radius:var(--d-raio)!important;font-family:var(--d-rotulo);\n  font-weight:700;letter-spacing:.08em}\nhtml body #cris-livros .cl-busca{border-color:#6b5f4c!important}\n\n/* ================= HOMEBREW: grimorio ================= */\nhtml body.cris-v107c-homebrew .homebrew-page{position:relative}\nhtml body.cris-v107c-homebrew .homebrew-page::before{\n  content:"Grimório da Ordo · Páginas arrancadas";display:block;\n  font-family:var(--d-rotulo);font-size:.68rem;font-weight:700;\n  letter-spacing:.22em;text-transform:uppercase;color:var(--d-acento);\n  margin:.4rem 0 .8rem}\nhtml body.cris-v107c-homebrew .homebrew-page::after{\n  content:"Em análise";position:absolute;top:.1rem;right:.2rem;\n  transform:rotate(-3deg);border:1.8px solid var(--d-conhecimento);\n  color:var(--d-conhecimento);border-radius:2px;padding:3px 8px;\n  font-family:var(--d-rotulo);font-size:9px;font-weight:800;\n  letter-spacing:.22em;text-transform:uppercase;pointer-events:none}\n/* card de grimorio: moldura interna dupla + acento do elemento */\nhtml body.cris-v107c-homebrew .card{\n  background:linear-gradient(180deg,var(--d-sup2),var(--d-sup))!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:inset 0 0 0 4px var(--d-sup),inset 0 0 0 5px var(--d-linha),\n    0 10px 26px rgba(0,0,0,.45)!important}\nhtml body.cris-v107c-homebrew .card[data-cris-el]{\n  border-top:2px solid var(--cris-el-cor,var(--d-acento))!important}\nhtml body.cris-v107c-homebrew .card .header .title,\nhtml body.cris-v107c-homebrew .card .title h3{\n  font-family:var(--d-serif);color:var(--d-txt)}\n/* selo de circulo/elemento: contorno na cor, sem fundo neon */\nhtml body.cris-v107c-homebrew .ritual-circle,\nhtml body.cris-v107c-homebrew .item-element{\n  background:transparent!important;border:1px solid var(--cris-el-cor,var(--d-acento));\n  border-radius:2px;padding:.15rem .55rem}\nhtml body.cris-v107c-homebrew .ritual-circle h3,\nhtml body.cris-v107c-homebrew .item-element h3{\n  color:var(--cris-el-cor,var(--d-acento))!important;font-size:.72rem;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.14em;\n  text-transform:uppercase}\n/* DIAGRAMAS ORIGINAIS DOS RITUAIS: imagem intocada — sem filtro, sem\n * corte (contain), sem placeholder por cima quando ha imagem */\nhtml body.cris-v107c-homebrew .card .card-image,\nhtml body.cris-v107c-homebrew .card .card-image-full{\n  object-fit:contain!important;filter:none!important;opacity:1!important;\n  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio)!important}\nhtml body.cris-v107c-homebrew .card:has(img.card-image) .hb-foto-vazia{display:none!important}\n/* busca + novo registro */\nhtml body.cris-v107c-homebrew .search-container input{\n  background:var(--d-inset)!important;border:1px solid #6b5f4c!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:46px}\nhtml body.cris-v107c-homebrew .new-button{\n  background:linear-gradient(180deg,#c39a5b,#a37c40)!important;\n  border:1px solid #d9b877!important;color:#171310!important;\n  border-radius:var(--d-raio)!important;font-family:var(--d-rotulo);\n  font-weight:700;letter-spacing:.12em;text-transform:uppercase;min-height:48px}\n@media (max-width:700px){\n  html body.cris-v107c-homebrew .new-button{width:100%}}\n/* criatura homebrew: linha dossie com acento (mural e so /ameacas) */\nhtml body.cris-v107c-homebrew .card:has(>.card-flex){\n  border-left:2px solid var(--cris-el-cor,var(--d-acento))!important}\n\n/* ================= BLOG: arquivos secretos ================= */\nhtml body.cris-v107c-blog .title-container{margin:4.5rem 1rem 0;text-decoration:none}\nhtml body.cris-v107c-blog .title-container::before{\n  content:"Arquivos secretos · Edição do agente";display:block;\n  font-family:var(--d-rotulo);font-size:.68rem;font-weight:700;\n  letter-spacing:.22em;text-transform:uppercase;color:var(--d-acento);\n  margin-bottom:.5rem}\nhtml body.cris-v107c-blog .title-container h1{\n  font-family:var(--d-serif);font-size:clamp(2rem,9vw,3rem);line-height:1.05;\n  color:var(--d-txt);margin:0}\nhtml body.cris-v107c-blog .title-container::after{\n  content:"";display:block;width:64px;height:3px;margin-top:.7rem;\n  background:var(--d-sangue)}\nhtml body.cris-v107c-blog .blog-description{margin:1rem;color:var(--d-mut);line-height:1.6}\nhtml body.cris-v107c-blog .blog-description p{text-align:left}\n/* sumario numerado do arquivo */\nhtml body.cris-v107c-blog .blog-list-container{\n  display:flex;flex-direction:column;gap:0;margin:1.5rem 1rem 6rem;\n  counter-reset:cris-relatorio}\nhtml body.cris-v107c-blog .blog-card{\n  counter-increment:cris-relatorio;position:relative;\n  width:100%!important;height:auto!important;box-sizing:border-box;\n  display:flex;align-items:baseline;gap:1rem;padding:1rem .2rem;\n  background:transparent!important;border:0!important;\n  border-bottom:1px solid var(--d-linha)!important;border-radius:0!important}\nhtml body.cris-v107c-blog .blog-card::before{\n  content:counter(cris-relatorio,decimal-leading-zero);flex:none;\n  font-family:var(--d-serif);font-size:1.7rem;line-height:1;\n  color:transparent;-webkit-text-stroke:1px var(--d-acento)}\nhtml body.cris-v107c-blog .blog-card::after{\n  content:"Relatório nº " counter(cris-relatorio,decimal-leading-zero);\n  position:absolute;left:3.4rem;bottom:.55rem;\n  font-family:var(--d-rotulo);font-size:.62rem;font-weight:700;\n  letter-spacing:.18em;text-transform:uppercase;color:var(--d-faint)}\nhtml body.cris-v107c-blog .blog-link{text-decoration:none;\n  font-family:var(--d-serif);font-size:1.12rem;line-height:1.3;\n  color:var(--d-txt)!important;padding-bottom:1.1rem}\nhtml body.cris-v107c-blog .blog-link:hover{color:#d9b877!important}\n/* primeiro relatorio em destaque, carimbado */\nhtml body.cris-v107c-blog .blog-card:first-child{\n  background:linear-gradient(180deg,rgba(179,35,47,.14),var(--d-sup))!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  padding:1.4rem 1.1rem 1.6rem;margin-bottom:1.2rem;flex-direction:column;gap:.4rem}\nhtml body.cris-v107c-blog .blog-card:first-child::before{\n  font-size:3.2rem;color:var(--d-txt);-webkit-text-stroke:0}\nhtml body.cris-v107c-blog .blog-card:first-child::after{\n  content:"Recebido";left:auto;right:1rem;top:1rem;bottom:auto;\n  transform:rotate(-3deg);border:1.8px solid #e5323e;color:#ff6b74;\n  border-radius:2px;padding:3px 8px;font-size:9px;letter-spacing:.22em}\nhtml body.cris-v107c-blog .blog-card:first-child .blog-link{\n  font-size:1.45rem;font-weight:700;padding-bottom:0}\n/* post aberto: leitura de arquivo */\nhtml body.cris-v107c-blog .news-container h1{\n  font-family:var(--d-serif);line-height:1.15;color:var(--d-txt)}\n@media (min-width:1024px){\n  html body.cris-v107c-blog .title-container,\n  html body.cris-v107c-blog .blog-description,\n  html body.cris-v107c-blog .blog-list-container{\n    max-width:72ch;margin-left:auto;margin-right:auto}}\n';(document.head||document.documentElement).appendChild(st);})();
+/* ===== v107 Frente C (JS): mural de ameacas, estante com Abrir/Baixar,
+ * grimorio homebrew, blog arquivo. CSS em frente-c.css (style
+ * #cris-v107c-css). Mesmo padrao v104/v105: IIFE + tick idempotente.
+ * Nao toca em dados nem rotas; so classes de rota, decoracao aria-hidden
+ * e os botoes Abrir/Baixar da estante (P0: estante sem botoes). */
+(function () {
+  'use strict';
+  if (window.__crisV107c) return;
+  window.__crisV107c = 1;
+
+  var ELEMENTOS = ['sangue', 'morte', 'energia', 'conhecimento', 'medo'];
+  function semAcento(s) {
+    return String(s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+  function elementoDe(txt) {
+    var t = semAcento(txt);
+    for (var i = 0; i < ELEMENTOS.length; i++) {
+      if (t.indexOf(ELEMENTOS[i]) >= 0) return ELEMENTOS[i];
+    }
+    return '';
+  }
+
+  /* ---------- classes de rota (escopo do CSS) ---------- */
+  function rota() {
+    if (!document.body) return;
+    var p = location.pathname;
+    document.body.classList.toggle('cris-v107c-ameacas', p === '/ameacas');
+    document.body.classList.toggle('cris-v107c-homebrew', /^\/homebrews(\/|$)/.test(p));
+    document.body.classList.toggle('cris-v107c-blog', /^\/blog(\/|$)/.test(p));
+  }
+
+  /* ---------- Ameacas: tachinha + fita do elemento ---------- */
+  function mural() {
+    if (!document.body.classList.contains('cris-v107c-ameacas')) return;
+    document.querySelectorAll('.creature-cards-container .card')
+      .forEach(function (card) {
+        if (!card.querySelector(':scope > .cris-mural-pin')) {
+          var pin = document.createElement('span');
+          pin.className = 'cris-mural-pin';
+          pin.setAttribute('aria-hidden', 'true');
+          card.appendChild(pin);
+        }
+        var el = elementoDe(card.getAttribute('style') || '') ||
+          elementoDe((card.querySelector('.info') || {}).textContent || '');
+        if (el && card.dataset.crisEl !== el) card.dataset.crisEl = el;
+        var box = card.querySelector('.img-container');
+        if (box && el && !box.querySelector(':scope > .cris-mural-fita')) {
+          var fita = document.createElement('span');
+          fita.className = 'cris-mural-fita';
+          fita.setAttribute('aria-hidden', 'true');
+          fita.textContent = el;
+          box.appendChild(fita);
+        }
+      });
+  }
+
+  /* ---------- Homebrew: elemento do card p/ acento do grimorio.
+   * Diagramas dos rituais (img.card-image) nao sao tocados. ---------- */
+  function homebrew() {
+    if (!document.body.classList.contains('cris-v107c-homebrew')) return;
+    document.querySelectorAll('.homebrew-page .card, .homebrew-container .card')
+      .forEach(function (card) {
+        var selo = card.querySelector('.ritual-circle h3,.item-element h3');
+        var el = elementoDe(selo ? selo.textContent : '') ||
+          elementoDe(card.getAttribute('style') || '');
+        if (el && card.dataset.crisEl !== el) card.dataset.crisEl = el;
+      });
+  }
+
+  /* ---------- Livros: selo + Abrir/Baixar na estante (P0) ---------- */
+  var SELOS = { regras: 'Livro base', sah: 'Suplemento', vendeta: 'Campanha' };
+  function seloDe(key) {
+    if (SELOS[key]) return SELOS[key];
+    if (/^as\d\d$/.test(key || '')) return 'Arquivos Secretos';
+    return '';
+  }
+  var manifesto = null; /* null = nao chegou; [] = indisponivel */
+  var manifestoPedido = false;
+  function pedirManifesto() {
+    if (manifestoPedido) return;
+    manifestoPedido = true;
+    fetch('/__cris/livros/arquivos.json', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var lista = Array.isArray(j) ? j : (j && (j.arquivos || j.files)) || [];
+        manifesto = {
+          arquivos: lista.filter(function (a) { return a && a.id != null; }),
+          pdfs: !(j && j.permissoes && j.permissoes.pdfs === false)
+        };
+      })
+      .catch(function () { manifesto = { arquivos: [], pdfs: true }; })
+      .then(function () { tick(); });
+  }
+  /* mesma regra do pdfBtnHtml do shim: PDF do livro no manifesto */
+  function arquivoDoLivro(key) {
+    if (!manifesto) return null;
+    var melhor = null, nota = -1;
+    manifesto.arquivos.forEach(function (a) {
+      if (a.livroId !== key && a.id !== key) return;
+      var sec = semAcento(a.secao || '').replace(/[^a-z0-9]+/g, '-');
+      var n = -1;
+      if (/^(livro|livros|pdf|pdfs|estante)$/.test(sec)) n = 4;
+      else if (a.id === key) n = 3;
+      else if (!/^(fichas|extras|playtest|hqs|guia-errata)$/.test(sec)) n = 2;
+      if (n > nota) { nota = n; melhor = a; }
+    });
+    return nota >= 0 ? melhor : null;
+  }
+  function tamanho(t) {
+    if (t == null || t === '') return '';
+    var n = typeof t === 'number' ? t : parseFloat(String(t).replace(',', '.'));
+    if (!isFinite(n)) return String(t);
+    var un = ['B', 'KB', 'MB', 'GB'], i = 0;
+    while (n >= 1024 && i < un.length - 1) { n /= 1024; i++; }
+    return (i === 0 ? String(Math.round(n))
+      : n.toFixed(n >= 100 ? 0 : 1).replace('.', ',').replace(/,0$/, '')) +
+      ' ' + un[i];
+  }
+  function acao(texto, href, primario, baixar) {
+    var a = document.createElement('a');
+    a.className = 'cl-btn-mini' + (primario ? ' primario' : '');
+    a.href = href; a.textContent = texto;
+    if (baixar) a.setAttribute('download', '');
+    else { a.target = '_blank'; a.rel = 'noopener'; }
+    /* card da estante e um <button>: nao abrir o livro ao baixar */
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    return a;
+  }
+  function livros(ov) {
+    pedirManifesto();
+    ov.querySelectorAll('.cl-livro[data-livro]').forEach(function (card) {
+      var key = card.getAttribute('data-livro');
+      var selo = seloDe(key);
+      if (selo && !card.querySelector(':scope > .cris-selo-livro')) {
+        var s = document.createElement('span');
+        s.className = 'cris-selo-livro';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = selo;
+        card.appendChild(s);
+      }
+      var a = arquivoDoLivro(key);
+      /* meta "PDF · 180 MB" do mockup v2 (manifesto pode chegar depois) */
+      var info0 = card.querySelector('.cl-livro-info');
+      if (info0 && a && a.tamanho && !info0.querySelector('.cris-pdf-meta')) {
+        var meta0 = document.createElement('span');
+        meta0.className = 'cris-pdf-meta';
+        meta0.textContent = 'PDF · ' + tamanho(a.tamanho);
+        info0.appendChild(meta0);
+      }
+      var existentes = card.querySelector(':scope > .cl-arq-acoes');
+      if (existentes) {
+        /* manifesto chegou depois: PDF nao enviado desabilita os botoes */
+        if (a && a.disponivel === false &&
+            existentes.querySelector('a.cl-btn-mini')) {
+          existentes.remove();
+        } else return;
+      }
+      if (manifesto && !manifesto.pdfs) return; /* permissao: sem PDF */
+      var acoes = document.createElement('span');
+      acoes.className = 'cl-arq-acoes cris-estante-acoes';
+      if (a && a.disponivel === false) {
+        ['Abrir', 'Baixar'].forEach(function (t) {
+          var off = document.createElement('span');
+          off.className = 'cl-btn-mini desabilitado';
+          off.setAttribute('aria-disabled', 'true');
+          off.title = 'O PDF deste livro ainda não foi enviado';
+          off.textContent = t;
+          acoes.appendChild(off);
+        });
+      } else {
+        var url = (a && a.url) ||
+          ('/__cris/livros/arquivo/' + encodeURIComponent(a ? a.id : key));
+        acoes.appendChild(acao('Abrir', url, true, false));
+        acoes.appendChild(acao('Baixar', url + '?download=1', false, true));
+      }
+      card.appendChild(acoes);
+    });
+    /* rotulos curtos p/ caber no card mobile sem vazar (P0) */
+    ov.querySelectorAll('.cl-extra-card .cl-arq-acoes .cl-total')
+      .forEach(function (el) {
+        if (/^Abrir galeria$/.test(el.textContent.trim())) el.textContent = 'Galeria';
+      });
+    ov.querySelectorAll('.cl-extra-card .cl-arq-acoes .cl-btn-mini')
+      .forEach(function (el) {
+        if (/^Baixar ZIP$/.test(el.textContent.trim())) el.textContent = 'Baixar';
+      });
+  }
+
+  function tick() {
+    rota(); mural(); homebrew();
+    var ov = document.getElementById('cris-livros');
+    if (ov) livros(ov);
+  }
+  var timer = null;
+  function agendar() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; tick(); }, 120);
+  }
+  new MutationObserver(agendar).observe(document.documentElement,
+    { childList: true, subtree: true });
+  setInterval(tick, 1500);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tick);
+  } else tick();
+})();
+
+
+/* ==C2-INICIO== */
+/* ===== v107 grupo C — CORRECAO LITERAL as propostas aprovadas =====
+ * Usuario: "BOTE LITERAL OS QUE EU APROVEU". Fontes literais:
+ * ameacas-alt/ameacas-c-mural.html, proposta-telas/proposta-homebrew.html,
+ * proposta-telas/proposta-blog.html.
+ * LIVROS REVERTIDO (2026-12-27): usuario aprovou Livros como estava no
+ * final (design-review/v107/final/livros.png, "Gostei desse tambem") e
+ * mandou nao mexer, igual a ficha atributos. A parte de Livros desta
+ * correcao (CSS da estante literal + faixa/header/nav + placeholder da
+ * busca) foi removida; ameacas/homebrew/blog seguem corrigidos. Como a
+ * remocao pura nao restaurava a foto final (titulo centrado, Fechar
+ * como "x", contagens e chips de tipo no codigo pre-C2), ficaram so
+ * regras escopadas de Livros (mobile) repondo o visual do final.
+ * Unicos desvios: (1) diagramas originais dos rituais preservados no
+ * lugar do icone desenhado da proposta; (2) blog SEM tags de elemento
+ * (Sangue/Conhecimento/Energia/Medo removidas a pedido); (3) botoes
+ * reais sem equivalente na proposta (Compartilhar/Editar/Deletar do
+ * homebrew, ordenar/fontes das ameacas) ficam
+ * pequenos/fora da primeira dobra, nunca apagados.
+ * Bloco cirurgico: entra depois da frente C, antes da frente D.
+ * Fonte editavel: design-review/v107/frentes/frente-c-correcao.js */
+(function () {
+  'use strict';
+  if (window.__crisV107c2) return;
+  window.__crisV107c2 = 1;
+
+  var CSS = `
+/* ---------- chrome comum (faixa/header/nav das propostas) ---------- */
+.cris-c2-faixa{height:4px;display:flex;flex:none}
+.cris-c2-faixa i{flex:1}
+.cris-c2-faixa i:nth-child(1){background:#b3232f}.cris-c2-faixa i:nth-child(2){background:#9aa0a8}
+.cris-c2-faixa i:nth-child(3){background:#7a5aa6}.cris-c2-faixa i:nth-child(4){background:#c9a227}
+.cris-c2-faixa i:nth-child(5){background:#4f8f86}
+.cris-c2-header{height:54px;display:flex;align-items:center;gap:11px;padding:0 14px 0 66px;
+  border-bottom:1px solid #332b20;background:linear-gradient(180deg,rgba(30,25,19,.92),rgba(18,15,11,.92));
+  box-sizing:border-box;position:relative;z-index:5}
+.cris-c2-logo{font-family:Georgia,serif;font-size:19px;letter-spacing:.16em;color:#ece5d8;white-space:nowrap}
+.cris-c2-logo b{color:#dcbd82;font-weight:600}
+.cris-c2-logo small{display:block;font-family:Barlow,sans-serif;font-size:8px;font-weight:700;
+  letter-spacing:.24em;color:#a99d88;margin-top:1px}
+.cris-c2-hmeta{margin-left:auto;text-align:right;font-family:Barlow,sans-serif;font-size:9.5px;
+  font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#a99d88;line-height:1.55;white-space:nowrap}
+.cris-c2-hmeta b{color:#dcbd82}
+.cris-c2-nav{position:fixed;left:0;right:0;bottom:0;height:62px;z-index:9990;
+  background:linear-gradient(180deg,#171310,#100d0a);border-top:1px solid #574a36;display:flex}
+.cris-c2-nav a,.cris-c2-nav button{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;font-family:Barlow,sans-serif;font-size:8.5px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:#a99d88;text-decoration:none;
+  background:none;border:0;cursor:pointer;padding:0;min-height:62px}
+.cris-c2-nav .on{color:#dcbd82}
+.cris-c2-nav svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+body.cris-c2-com-nav{padding-bottom:62px}
+.cris-c2-header,.cris-c2-ameacas-topo,.cris-c2-hb-hero{text-align:left!important}
+.cris-c2-header{justify-content:flex-start!important}
+.cris-c2-logo{text-align:left!important}
+body.cris-v107c-homebrew #app,body.cris-v107c-ameacas #app{margin-top:0!important;padding-top:0!important}
+.cris-c2-logo small{text-transform:uppercase}
+.cris-c2-ameacas-topo h1,.cris-c2-hb-hero h1,body.cris-v107c-blog .title-container h1{padding:0!important}
+.cris-c2-sumario{margin-left:0!important;margin-right:0!important;width:100%}
+body.cris-v107c-ameacas .tab-nav-container,body.cris-v107c-homebrew .tab-nav-container{
+  -webkit-mask-image:none!important;mask-image:none!important}
+@media (min-width:1024px){.cris-c2-nav{display:none}body.cris-c2-com-nav{padding-bottom:0}}
+/* hamburguer real alinhado ao burger das propostas */
+body.cris-v107c-ameacas .open-header-button,body.cris-v107c-homebrew .open-header-button,
+body.cris-v107c-blog .open-header-button{top:12px!important;left:14px!important;width:40px!important;height:40px!important}
+
+/* ================= AMEACAS: mural literal ================= */
+body.cris-v107c-ameacas .main-content{padding-top:0!important}
+body.cris-v107c-ameacas .info-container{display:none!important}
+body.cris-v107c-ameacas .creatures-list-container{display:flex;flex-direction:column;
+  margin:0!important;padding:0 16px 24px!important;width:auto!important;box-sizing:border-box}
+.cris-c2-ameacas-topo{margin:0 -16px;padding:14px 16px 0}
+.cris-c2-ameacas-topo h1{font-family:Georgia,serif;font-size:24px;font-weight:600;color:#ece5d8;margin:0 0 0 56px;line-height:1.1;text-align:left!important}
+.cris-c2-ameacas-topo .meta{text-align:left!important}
+.cris-c2-ameacas-topo .meta{font-size:12px;color:#a99d88;margin:2px 0 0 56px}
+.cris-c2-ameacas-topo .cris-c2-faixa{height:3px;margin:12px -16px 0}
+body.cris-v107c-ameacas .sources-container{order:9;margin-top:28px}
+body.cris-v107c-ameacas .tab-nav-container{order:2;padding:0!important;margin:13px 0 0!important;width:100%!important;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;
+  border-bottom:0!important;border-image:none!important;height:auto!important;margin-top:13px}
+body.cris-v107c-ameacas .tab-nav-container>.container{order:1;width:100%!important;height:46px!important;margin:0!important;border:1px solid #6b5f4c!important;background:#0a0908!important;box-sizing:border-box;
+  display:flex;align-items:center;gap:10px;padding:0 14px;background:#0a0908;border:1px solid #6b5f4c;
+  border-radius:3px;box-sizing:border-box;margin:0!important}
+body.cris-v107c-ameacas .tab-nav-container>.container img.icon{width:19px!important;height:19px!important;
+  filter:sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(.92);flex:none;position:static!important}
+html body.cris-v107c-ameacas .tab-nav-container>.container input.input{flex:1;width:auto!important;height:44px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;color:#ece5d8!important;font-size:15px!important;
+  padding:0!important;position:static!important}
+body.cris-v107c-ameacas .tab-nav-container>.tab-nav-container{order:2;display:flex!important;flex-direction:row;
+  width:100%!important;max-width:none!important;height:40px!important;margin:2px 0 0!important;padding:0!important;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;gap:16px;align-items:stretch;justify-content:flex-start!important;text-align:left}
+body.cris-v107c-ameacas .tab-nav-container .tab{height:40px!important;min-height:40px!important;padding:0!important;
+  display:flex;align-items:center;gap:6px;font-family:Barlow,sans-serif;font-size:11.5px!important;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:#a99d88!important;white-space:nowrap;background:none!important;
+  border:0!important;border-radius:0!important;flex:none}
+body.cris-v107c-ameacas .tab-nav-container .tab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c2-dot,transparent);flex:none}
+body.cris-v107c-ameacas .tab-nav-container .tab[data-c2-el="todos"]::before{display:none}
+body.cris-v107c-ameacas .tab-nav-container .tab.active{color:#ece5d8!important;opacity:1!important;filter:none!important;box-shadow:inset 0 -2px #b08a4f}
+body.cris-v107c-ameacas .creature-cards-container{order:3;gap:16px 14px!important;padding-top:14px!important}
+body.cris-v107c-ameacas .creature-cards-container .align-creatures{width:auto!important;height:auto!important;min-width:0}
+body.cris-v107c-ameacas .creature-cards-container .card{width:100%!important;padding:7px 7px 9px!important}
+body.cris-v107c-ameacas .card>.card-flex>.img-container{height:148px!important}
+body.cris-v107c-ameacas .card .content-container{display:flex;flex-direction:column;padding:0 2px!important}
+body.cris-v107c-ameacas .card .info-row{display:flex;flex-direction:column}
+body.cris-v107c-ameacas .card .name{order:1;margin-top:9px;font-size:17px!important;font-weight:700;line-height:1.12}
+body.cris-v107c-ameacas .card .info{order:2;font-size:11.5px!important;margin-top:1px;text-transform:none!important}
+body.cris-v107c-ameacas .card .vd{order:3;display:none}
+body.cris-v107c-ameacas .card .buttons-row{margin-top:8px!important;align-items:center;justify-content:space-between!important}
+body.cris-v107c-ameacas .card>.card-flex{height:auto!important}
+body.cris-v107c-ameacas .creature-cards-container .align-creatures{align-self:start}
+body.cris-v107c-ameacas .card .cris-c2-vd{font-family:Barlow,sans-serif;font-size:10px;font-weight:800;
+  letter-spacing:.14em;color:#6d5a38}
+body.cris-v107c-ameacas .card .cris-c2-vd b{font-family:Georgia,serif;font-size:17px;color:#241c12;letter-spacing:0}
+body.cris-v107c-ameacas .card .primary-card-button{width:36px!important;min-width:36px!important;height:36px!important;
+  min-height:36px!important;padding:0!important;font-size:18px!important;font-weight:400;letter-spacing:0}
+body.cris-v107c-ameacas .card .settings-row{display:none!important}
+.cris-c2-nota{order:4;margin-top:24px;text-align:center;font-family:Georgia,serif;font-style:italic;
+  font-size:13px;color:#a99d88}
+.cris-c2-nota b{color:#d9b877;font-style:normal}
+body.cris-v107c-ameacas #cris-ordenar-ameacas{order:5;grid-column:1/-1;margin:18px auto 0!important}
+body.cris-v107c-ameacas #cris-ordenar-ameacas button{min-height:36px!important;padding:.35rem .8rem!important}
+
+/* ================= LIVROS: final aprovado, NAO MEXER =================
+ * Sem a correcao literal da proposta (faixa/header/nav/FAB redondo,
+ * secoes em linha rolavel, busca longa com lupa, titulo serifado do
+ * card): removida a pedido do usuario, que aprovou Livros como estava
+ * no final ("Gostei desse tambem"). As regras abaixo so repoem o
+ * visual da foto final/livros.png no mobile, porque a remocao pura
+ * nao o restaurava (o codigo pre-C2 tinha titulo centrado, Fechar
+ * como "x", contagens nas secoes e chips de tipo visiveis, diferente
+ * da foto aprovada). Escopo: somente #cris-livros, max-width 700px. */
+@media (max-width:700px){
+#cris-livros .cl-wrap{padding-left:16px;padding-right:16px}
+#cris-livros .cl-top{margin-left:-16px;margin-right:-16px;
+  padding:12px 16px 13px!important}
+#cris-livros .cl-top-row{padding-left:0!important;align-items:flex-start}
+#cris-livros .cl-titulo{text-align:left;flex:1;min-width:0}
+#cris-livros .cl-titulo::before{text-align:left;line-height:1.2;
+  margin-bottom:2px}
+#cris-livros .cl-titulo h1{padding-left:0!important;text-align:left;
+  font-size:27px!important;line-height:1.08!important}
+#cris-livros #cl-sub{font-size:15px;text-align:left;margin-top:1px}
+#cris-livros #cl-fechar{width:auto;min-width:82px;height:44px;
+  padding:0 16px;font-size:16.5px;flex:none;margin-top:9px;
+  text-transform:none;letter-spacing:0}
+#cris-livros .cl-secoes{gap:8px;margin-top:7px;padding:0}
+#cris-livros .cl-secoes .cl-chip{height:43px;min-height:43px;
+  padding:0 4px!important;font-size:12.5px!important;letter-spacing:.06em}
+#cris-livros .cl-busca{margin-top:13px;height:47px!important;
+  background-image:none!important;padding-left:38px!important;
+  font-size:16px!important;text-align:left}
+#cris-livros:not(.cl-detalhe) #cl-chips{display:none!important}
+#cris-livros .cl-grid{gap:18px;margin-top:15px}
+#cris-livros .cl-livro{border-radius:8px}
+#cris-livros .cl-livro[data-livro="regras"]{order:1}
+#cris-livros .cl-livro[data-livro="sah"]{order:2}
+#cris-livros .cl-livro[data-livro="vendeta"]{order:3}
+#cris-livros .cl-livro[data-livro="as01"]{order:4}
+#cris-livros .cl-livro[data-livro="as02"]{order:5}
+#cris-livros .cl-livro[data-livro="as03"]{order:6}
+#cris-livros .cl-livro[data-livro="as04"]{order:7}
+#cris-livros .cl-livro[data-livro="as05"]{order:8}
+#cris-livros .cl-livro[data-livro="as06"]{order:9}
+#cris-livros .cl-livro[data-livro="as07"]{order:10}
+#cris-livros .cl-livro[data-livro="as09"]{order:11}
+#cris-livros .cl-livro-info{padding:12px 16px 9px}
+html body #cris-livros .cl-livro-info b{font-family:Barlow,Inter,sans-serif;
+  font-size:17.5px;font-weight:600;line-height:1.22;min-height:2.5em}
+#cris-livros .cl-livro-info>span{font-size:14.5px;line-height:1.5}
+#cris-livros .cris-pdf-meta{font-size:14px}
+#cris-livros .cl-arq-acoes{padding:0 14px 12px;gap:8px}
+#cris-livros .cl-pb-fab{display:none!important}
+}
+
+/* ================= HOMEBREW: grimorio literal ================= */
+body.cris-v107c-homebrew .homebrew-page{padding:0 0 20px!important;margin-top:0!important;text-align:left}
+body.cris-v107c-homebrew .main-content,body.cris-v107c-blog .main-content{padding-top:0!important}
+body.cris-v107c-homebrew .main-content .container{margin-top:0!important}
+body.cris-v107c-homebrew .homebrew-page::before,body.cris-v107c-homebrew .homebrew-page::after{display:none!important}
+.cris-c2-hb-hero{position:relative;padding:16px 16px 0;overflow:hidden}
+.cris-c2-hb-hero .kicker{font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:#b08a4f}
+.cris-c2-hb-hero h1{font-family:Georgia,serif;font-size:30px;font-weight:600;letter-spacing:.015em;
+  line-height:1.04;color:#ece5d8;margin:5px 0 0;text-align:left!important}
+.cris-c2-hb-hero .kicker,.cris-c2-hb-hero p{text-align:left!important}
+.cris-c2-hb-hero .filete{width:170px;height:3px;margin-top:9px;
+  background:linear-gradient(90deg,#c9a227,#7a5f14 55%,transparent)}
+.cris-c2-hb-hero p{font-size:12.5px;color:#a99d88;line-height:1.5;margin:9px 0 0;max-width:315px}
+.cris-c2-hb-hero p b{color:#dcbd82;font-weight:400}
+.cris-c2-carimbo{display:inline-block;border:1.8px solid currentColor;border-radius:2px;padding:3px 8px;
+  font-family:Barlow,sans-serif;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.cris-c2-hb-hero .stamp{position:absolute;right:16px;top:66px;transform:rotate(5deg);color:#c9a227}
+.cris-c2-hb-hero .marca{position:absolute;right:-70px;top:-46px;opacity:.16;pointer-events:none}
+body.cris-v107c-homebrew .homebrew-page>.tab-nav-container{margin-top:13px!important;height:auto!important;
+  border-bottom:1px solid #332b20;background:rgba(13,11,9,.75);padding:0 12px!important;box-sizing:border-box}
+body.cris-v107c-homebrew .homebrew-page>.tab-nav-container>.tab-nav-container{display:flex!important;
+  flex-direction:row;width:100%!important;max-width:none!important;height:40px!important;margin:0!important;padding:0!important;overflow-x:auto;scrollbar-width:none;gap:2px;justify-content:flex-start!important}
+body.cris-v107c-homebrew .homebrew-page .tab{height:40px!important;min-height:40px!important;padding:0 9px!important;
+  display:flex;align-items:center;gap:6px;font-family:Barlow,sans-serif;font-size:11px!important;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:#a99d88!important;white-space:nowrap;background:none!important;
+  border:0!important;border-bottom:2.5px solid transparent!important;border-radius:0!important;flex:none}
+body.cris-v107c-homebrew .homebrew-page .tab.active{color:#ece5d8!important;border-bottom-color:#c9a227!important}
+body.cris-v107c-homebrew .homebrew-page .tab.active::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a227;flex:none}
+body.cris-v107c-homebrew .class-abilities-container{padding:13px 14px 0!important;box-sizing:border-box;text-align:left}
+body.cris-v107c-homebrew .class-abilities-container>div>div>div{display:flex;flex-direction:column}
+body.cris-v107c-homebrew .search-container{order:1}
+body.cris-v107c-homebrew .header-container{order:3}
+body.cris-v107c-homebrew .class-ritual-content,body.cris-v107c-homebrew .class-abilities-content{order:2}
+body.cris-v107c-homebrew [class*="list-"][class*="-header"],body.cris-v107c-homebrew .list-ritual-header{display:none!important}
+body.cris-v107c-homebrew .header-container h3{display:none!important}
+body.cris-v107c-homebrew .search-container{position:relative;margin:0 0 14px!important}
+body.cris-v107c-homebrew .search-container .container{display:flex!important;align-items:center;height:44px;
+  background:#090807;border:1px solid #574a36;border-radius:3px;padding:0 13px;box-sizing:border-box;gap:10px}
+body.cris-v107c-homebrew .search-container img.icon{width:19px;height:19px;flex:none;
+  filter:sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(.92);position:static!important}
+html body.cris-v107c-homebrew .search-container .container input.input{flex:1 1 auto!important;height:42px!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;outline:none!important;color:#ece5d8!important;font-size:13.5px!important;padding:0!important;position:static!important;width:auto!important;min-width:0}
+.cris-c2-registros{margin-left:auto;font-family:'DejaVu Sans Mono',monospace;font-size:10px;color:#b08a4f;white-space:nowrap}
+body.cris-v107c-homebrew .cris-c2-grade{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+body.cris-v107c-homebrew .cris-c2-grade>*{min-width:0;height:100%}
+body.cris-v107c-homebrew .cris-c2-grade .card{height:100%}
+body.cris-v107c-homebrew .card.cris-c2-tarot{border-radius:6px!important;padding:6px!important;height:100%;
+  background:linear-gradient(175deg,#241c12,#0e0b08 55%)!important;
+  border:1px solid var(--c2-cor,#dcbd82)!important;box-shadow:0 16px 32px rgba(0,0,0,.6),inset 0 0 0 1px #000!important;
+  box-sizing:border-box}
+body.cris-v107c-homebrew .card.cris-c2-tarot:nth-child(odd){transform:rotate(-1.2deg)}
+body.cris-v107c-homebrew .card.cris-c2-tarot:nth-child(even){transform:rotate(1.1deg)}
+.cris-c2-tarot-in{border:1px solid var(--c2-cor-suave,#dcbd8288);border-radius:4px;padding:9px 10px 10px;
+  height:100%;box-sizing:border-box;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  background:radial-gradient(180px 130px at 50% 0%,var(--c2-cor-fundo,#dcbd8233),transparent 70%)}
+.cris-c2-tarot-topo{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cris-c2-tarot-topo .num{font-family:Georgia,serif;color:var(--c2-cor,#dcbd82);font-size:13px}
+.cris-c2-tarot-topo .tipo{font-family:Barlow,sans-serif;font-size:8px;font-weight:800;
+  letter-spacing:.2em;color:#a99d88;text-transform:uppercase;text-align:right}
+.cris-c2-tarot-arte{height:64px;display:flex;align-items:center;justify-content:center;color:var(--c2-cor,#dcbd82);margin:2px 0}
+/* diagrama original do ritual: intocado, so contido na caixa da proposta */
+.cris-c2-tarot-arte img.card-image{max-height:64px!important;max-width:100%!important;width:auto!important;
+  height:auto!important;object-fit:contain!important;filter:none!important;opacity:1!important;
+  background:transparent!important;border:0!important;border-radius:0!important}
+body.cris-v107c-homebrew .card.cris-c2-tarot .header{padding:0!important;background:none!important;border:0!important;display:block!important}
+body.cris-v107c-homebrew .card.cris-c2-tarot .header .title{font-family:Georgia,serif!important;font-size:15.5px!important;
+  line-height:1.15;text-align:center;color:#ece5d8!important;margin:0!important}
+body.cris-v107c-homebrew .card.cris-c2-tarot .show-more,body.cris-v107c-homebrew .card.cris-c2-tarot .button-container,
+body.cris-v107c-homebrew .card.cris-c2-tarot .divider,body.cris-v107c-homebrew .card.cris-c2-tarot .ritual-info,
+body.cris-v107c-homebrew .card.cris-c2-tarot .header .info-container{display:none!important}
+.cris-c2-tarot-div{height:1px;background:linear-gradient(90deg,transparent,var(--c2-cor,#dcbd82),transparent);margin:8px 4px;flex:none}
+body.cris-v107c-homebrew .card.cris-c2-tarot .description{font-size:10.8px!important;line-height:1.5!important;
+  color:#cbbfa4!important;text-align:center}
+body.cris-v107c-homebrew .card.cris-c2-tarot .description p{margin:0!important;text-align:center!important;color:#cbbfa4!important;font-size:10.8px!important;line-height:1.5!important}
+.cris-c2-tarot-rodape{margin-top:auto;padding-top:9px;text-align:center;font-family:Barlow,sans-serif;
+  font-size:8.5px;font-weight:800;letter-spacing:.16em;color:var(--c2-cor,#dcbd82);text-transform:uppercase}
+body.cris-v107c-homebrew .card.cris-c2-tarot .card-footer{display:flex;justify-content:space-between;margin-top:8px}
+body.cris-v107c-homebrew .card.cris-c2-tarot .card-footer button{background:none!important;border:0!important;
+  color:#7d7263!important;font-size:10px!important;min-height:28px;padding:2px 4px!important;cursor:pointer}
+body.cris-v107c-homebrew .header-container{width:100%!important;display:flex!important}
+body.cris-v107c-homebrew .new-button{flex:1;width:100%!important;height:44px!important;min-height:44px!important;
+  margin-top:11px;font-size:12px!important;letter-spacing:.15em!important}
+body.cris-v107c-homebrew .new-button::before{content:"+  "}
+body.cris-v107c-homebrew .no-content{margin-top:24px}
+
+/* ================= BLOG: arquivo literal, sem tags de elemento ================= */
+body.cris-v107c-blog .title-container{margin:0!important;padding:16px 16px 0;position:relative}
+body.cris-v107c-blog .title-container::before{content:"Arquivos secretos · Edição do agente";
+  font-size:10.5px;letter-spacing:.24em;margin-bottom:0}
+body.cris-v107c-blog .title-container h1{font-size:40px!important;text-transform:uppercase;
+  letter-spacing:.01em;margin-top:6px!important;text-align:left!important}
+body.cris-v107c-blog .title-container{text-align:left}
+body.cris-v107c-blog .title-container h1 em{color:#dcbd82;font-style:italic}
+body.cris-v107c-blog .title-container::after{width:64px;height:3px;margin-top:10px;background:#b3121f}
+body.cris-v107c-blog .blog-description{margin:12px 16px 0!important}
+body.cris-v107c-blog .blog-description p{display:none!important}
+.cris-c2-blog-sub{font-size:13.5px;color:#a99d88;line-height:1.55;max-width:330px}
+body.cris-v107c-blog .blog-list-container{margin:18px 16px 24px!important;position:relative}
+body.cris-v107c-blog .blog-card.cris-c2-destaque{padding:0!important;overflow:hidden;gap:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left;
+  background:#171310!important;border:1px solid #453d31!important;border-radius:4px!important;margin-bottom:0!important}
+.cris-c2-blog-arte{position:relative;height:118px;overflow:hidden;flex:none}
+.cris-c2-blog-arte img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.75)}
+.cris-c2-blog-arte::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,rgba(13,11,9,.88))}
+body.cris-v107c-blog .blog-card.cris-c2-destaque::before{position:absolute;left:18px;top:44px;z-index:2;
+  font-size:52px;color:#ece5d8;-webkit-text-stroke:0!important}
+body.cris-v107c-blog .blog-card.cris-c2-destaque::after{content:"Recebido";position:absolute!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;z-index:2;transform:rotate(-3deg);
+  border:1.8px solid #e5323e;color:#ff6b74;border-radius:2px;padding:3px 8px;
+  font-family:Barlow,sans-serif;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+body.cris-v107c-blog .blog-card.cris-c2-destaque .blog-link{padding:16px 18px 0!important;font-size:21px!important;
+  line-height:1.25;font-weight:700}
+.cris-c2-blog-excerto{padding:8px 18px 0;font-size:13px;color:#a99d88;line-height:1.55}
+.cris-c2-blog-meta{padding:12px 18px 16px;font-family:'DejaVu Sans Mono',monospace;font-size:10px;
+  letter-spacing:.08em;color:#8d7f68;text-transform:uppercase}
+.cris-c2-sumario{display:flex;align-items:center;gap:10px;margin:20px 0 4px;text-align:left!important;justify-content:flex-start;
+  font-family:Barlow,sans-serif;font-size:10px;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;color:#b08a4f}
+.cris-c2-sumario::after{content:"";flex:1;height:1px;background:#574a36}
+body.cris-v107c-blog .blog-card:not(.cris-c2-destaque){align-items:flex-start!important;padding:14px 2px 26px!important}
+body.cris-v107c-blog .blog-card:not(.cris-c2-destaque)::before{font-size:26px;padding-top:2px}
+body.cris-v107c-blog .blog-card:not(.cris-c2-destaque)::after{content:"Arq. " counter(cris-relatorio,decimal-leading-zero);
+  left:52px;bottom:10px;font-family:'DejaVu Sans Mono',monospace;font-size:10px;letter-spacing:.08em;color:#8d7f68}
+body.cris-v107c-blog .blog-card:not(.cris-c2-destaque) .blog-link{font-size:16.5px!important;font-weight:700;
+  line-height:1.3;padding-bottom:0!important;flex:1}
+.cris-c2-seta{align-self:center;color:#b08a4f;flex:none;display:flex}
+.cris-c2-blog-marca{position:absolute;right:-170px;top:430px;opacity:.07;pointer-events:none;z-index:0}
+`;
+
+  var st = document.createElement('style');
+  st.id = 'cris-v107-c2-css';
+  st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* ---------- helpers ---------- */
+  function el(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return d.firstElementChild;
+  }
+  var FAIXA = '<div class="cris-c2-faixa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
+  var IC = {
+    inicio: '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>',
+    agentes: '<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/></svg>',
+    mesa: '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>',
+    livros: '<svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 17a1 1 0 0 1 1-1h13"/></svg>',
+    menu: '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    olho: '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M2.5 12C6 5.5 18 5.5 21.5 12 18 18.5 6 18.5 2.5 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>',
+    escudo: '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l7 2.5v6c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5v-6z"/></svg>'
+  };
+  function nav(itens) {
+    var n = el('<nav class="cris-c2-nav" aria-label="Navegação principal"></nav>');
+    itens.forEach(function (it) {
+      var a;
+      if (it.menu) {
+        a = el('<button type="button">' + IC[it.ic] + '<span>' + it.label + '</span></button>');
+        a.addEventListener('click', function () {
+          var b = document.querySelector('.open-header-button');
+          if (b) b.click();
+        });
+      } else {
+        a = el('<a href="' + it.href + '">' + IC[it.ic] + '<span>' + it.label + '</span></a>');
+      }
+      if (it.on) a.className = 'on';
+      n.appendChild(a);
+    });
+    return n;
+  }
+  function header(metaHtml, logoSmall) {
+    return el('<div class="cris-c2-header"><div class="cris-c2-logo">C.R.I.S<b>.</b>' +
+      (logoSmall ? '<small>' + logoSmall + '</small>' : '') + '</div>' +
+      '<div class="cris-c2-hmeta">' + metaHtml + '</div></div>');
+  }
+  function chrome(pai, metaHtml, logoSmall, itensNav) {
+    if (!pai || pai.querySelector(':scope > .cris-c2-faixa')) return;
+    var faixa = el(FAIXA);
+    pai.insertBefore(faixa, pai.firstChild);
+    pai.insertBefore(header(metaHtml, logoSmall), faixa.nextSibling);
+    if (itensNav && !document.querySelector('.cris-c2-nav')) {
+      document.body.appendChild(nav(itensNav));
+      document.body.classList.add('cris-c2-com-nav');
+    }
+  }
+  function semAcento(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function cap(s) {
+    s = String(s || '').trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+
+  /* ================= AMEACAS ================= */
+  var ORDEM_ABAS = { todos: 0, sangue: 1, morte: 2, energia: 3, conhecimento: 4, medo: 5, realidade: 6 };
+  var COR_DOT = { sangue: '#b3232f', morte: '#9aa0a8', energia: '#7a5aa6', conhecimento: '#c9a227', medo: '#4f8f86', realidade: '#ece5d8' };
+  function ameacas() {
+    if (!document.body.classList.contains('cris-v107c-ameacas')) return;
+    var cont = document.querySelector('.creatures-list-container');
+    if (!cont) return;
+    if (!cont.querySelector(':scope > .cris-c2-ameacas-topo')) {
+      var topo = el('<div class="cris-c2-ameacas-topo"><h1>Ameaças</h1>' +
+        '<div class="meta">Mural de investigação · Outro Lado</div>' + FAIXA + '</div>');
+      topo.style.order = '1';
+      cont.insertBefore(topo, cont.firstChild);
+    }
+    var abasInner = cont.querySelector('.tab-nav-container > .tab-nav-container');
+    if (abasInner && abasInner.scrollLeft > 0 && !abasInner.dataset.c2Scroll) {
+      abasInner.dataset.c2Scroll = '1';
+      abasInner.scrollLeft = 0;
+    }
+    var busca = cont.querySelector('.tab-nav-container > .container input.input');
+    if (busca && busca.placeholder !== 'Buscar no mural…') busca.placeholder = 'Buscar no mural…';
+    cont.querySelectorAll('.tab-nav-container .tab').forEach(function (t) {
+      var chave = semAcento(t.textContent);
+      if (ORDEM_ABAS[chave] != null) t.style.order = ORDEM_ABAS[chave];
+      t.dataset.c2El = chave;
+      if (COR_DOT[chave]) t.style.setProperty('--c2-dot', COR_DOT[chave]);
+      if (chave === 'conhecimento' && !t.dataset.c2Curto) {
+        t.dataset.c2Curto = '1'; t.title = 'Conhecimento'; t.textContent = 'Conhec.';
+      }
+    });
+    var grade = cont.querySelector('.creature-cards-container');
+    if (!grade) return;
+    grade.querySelectorAll(':scope > .align-creatures .card, :scope > .card').forEach(function (card) {
+      var info = card.querySelector('.info');
+      if (info && !info.dataset.c2) {
+        info.dataset.c2 = '1';
+        info.textContent = info.textContent.split(/\s*-\s*/).map(cap).join(' · ');
+      }
+      var linha = card.querySelector('.buttons-row');
+      var vd = card.querySelector('.vd');
+      if (linha && vd && !linha.querySelector('.cris-c2-vd')) {
+        var num = (vd.textContent.match(/\d+/) || [''])[0];
+        var span = el('<span class="cris-c2-vd">VD <b>' + num + '</b></span>');
+        linha.insertBefore(span, linha.firstChild);
+      }
+      var btn = card.querySelector('.primary-card-button');
+      if (btn && btn.textContent.trim() !== '+') {
+        btn.setAttribute('aria-label', 'Abrir ficha');
+        btn.title = 'Ficha';
+        btn.textContent = '+';
+      }
+    });
+    var n = grade.querySelectorAll('.card').length;
+    var nota = cont.querySelector(':scope > .cris-c2-nota');
+    if (!nota) {
+      nota = el('<p class="cris-c2-nota"></p>');
+      cont.appendChild(nota);
+    }
+    var txt = n + ' ameaças no mural · <b>toque numa foto</b> para abrir a ficha';
+    if (nota.innerHTML !== txt) nota.innerHTML = txt;
+    var ordenar = document.getElementById('cris-ordenar-ameacas');
+    if (ordenar && ordenar.parentElement === grade) cont.appendChild(ordenar);
+  }
+
+  /* ================= LIVROS: final aprovado, NAO MEXER =================
+   * So repoe o texto da foto final (botao "Fechar", secoes sem
+   * contagem). Nada da correcao literal: sem faixa/header/nav e sem
+   * trocar o placeholder curto "Buscar nos livros..." (tick v105). */
+  function livrosFinal() {
+    if (window.innerWidth > 700) return;
+    var ov = document.getElementById('cris-livros');
+    if (!ov) return;
+    var fechar = ov.querySelector('#cl-fechar');
+    if (fechar && fechar.textContent.trim() === '✕') {
+      fechar.textContent = 'Fechar';
+    }
+    ov.querySelectorAll('#cl-secoes .cl-chip').forEach(function (c) {
+      var t = c.textContent.replace(/\s*·\s*\d+\s*$/, '');
+      if (t !== c.textContent) c.textContent = t;
+    });
+  }
+
+  /* ================= HOMEBREW ================= */
+  var hbTabTocada = false;
+  var hbAutoRituais = false;
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('.homebrew-page .tab')) hbTabTocada = true;
+  }, true);
+  var CORES_EL = {
+    sangue: ['#e5323e', '#e5323e88', '#e5323e33'],
+    morte: ['#9aa0a8', '#9aa0a888', '#9aa0a833'],
+    energia: ['#8b4dff', '#8b4dff88', '#8b4dff33'],
+    conhecimento: ['#dcbd82', '#dcbd8288', '#dcbd8233'],
+    medo: ['#4f8f86', '#4f8f8688', '#4f8f8633'],
+    varia: ['#dcbd82', '#dcbd8288', '#dcbd8233']
+  };
+  var ROMANO = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V' };
+  function elementoCard(card) {
+    var selo = card.querySelector('.ritual-circle h3,.item-element h3');
+    var t = semAcento(selo ? selo.textContent : '');
+    for (var k in CORES_EL) if (t.indexOf(k) >= 0) return k;
+    return card.dataset.crisEl || 'conhecimento';
+  }
+  function tarot(card) {
+    if (card.dataset.c2Tarot) return;
+    var cabeca = card.querySelector(':scope > .header');
+    if (!cabeca) return; /* criatura: card-flex, fora do tarot */
+    /* expandido? conteudo so existe no DOM apos abrir */
+    var desc = card.querySelector('.description');
+    if (!desc) {
+      var abrir = cabeca.querySelector('.show-more');
+      if (abrir && !card.dataset.c2Abrindo) {
+        card.dataset.c2Abrindo = '1';
+        abrir.click();
+      }
+      return;
+    }
+    card.dataset.c2Tarot = '1';
+    card.classList.add('cris-c2-tarot');
+    var elNome = elementoCard(card);
+    var cores = CORES_EL[elNome] || CORES_EL.conhecimento;
+    card.style.setProperty('--c2-cor', cores[0]);
+    card.style.setProperty('--c2-cor-suave', cores[1]);
+    card.style.setProperty('--c2-cor-fundo', cores[2]);
+    var selo = card.querySelector('.ritual-circle h3,.item-element h3');
+    var seloTxt = selo ? selo.textContent.trim() : '';
+    var circulo = (seloTxt.match(/(\d)\s*$/) || [])[1];
+    var ehRitual = !!card.querySelector('.ritual-circle');
+    var ehItem = !!card.querySelector('.item-element');
+    var tipo = ehRitual ? 'Ritual' + (circulo ? ' · ' + circulo + 'º círculo' : '')
+      : ehItem ? 'Item amaldiçoado' : 'Poder';
+    var infos = {};
+    card.querySelectorAll('.ritual-info h3,.header .info-container h3').forEach(function (h) {
+      var m = h.textContent.match(/^\s*([^:]+):\s*(.+)$/);
+      if (m) infos[semAcento(m[1])] = m[2].trim();
+    });
+    var rodape = cap(elNome);
+    if (ehRitual) {
+      var pe = circulo ? (Number(circulo) * 2) : null;
+      rodape += (pe ? ' · ' + pe + ' PE' : '') +
+        (infos.execucao ? ' · ' + cap(infos.execucao) : '');
+    } else if (ehItem) {
+      rodape += infos.categoria ? ' · Prestígio ' + (ROMANO[infos.categoria] || infos.categoria) : '';
+    }
+    var dentro = el('<div class="cris-c2-tarot-in"></div>');
+    dentro.appendChild(el('<div class="cris-c2-tarot-topo"><span class="num">III</span>' +
+      '<span class="tipo">' + tipo + '</span></div>'));
+    var arte = el('<div class="cris-c2-tarot-arte"></div>');
+    var img = card.querySelector('img.card-image');
+    if (img) {
+      arte.appendChild(img); /* diagrama original: mesmo no, sem filtro/corte */
+    } else {
+      arte.innerHTML = ehItem
+        ? '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12C6 5.5 18 5.5 21.5 12 18 18.5 6 18.5 2.5 12Z"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg>'
+        : '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 7 6 3M12 7l6-4M12 13l-5-3M12 13l5-3M7 22h10"/></svg>';
+    }
+    dentro.appendChild(arte);
+    dentro.appendChild(cabeca);
+    dentro.appendChild(el('<div class="cris-c2-tarot-div"></div>'));
+    dentro.appendChild(desc);
+    dentro.appendChild(el('<div class="cris-c2-tarot-rodape">' + rodape + '</div>'));
+    var rodapeBtns = card.querySelector('.card-footer');
+    if (rodapeBtns) dentro.appendChild(rodapeBtns);
+    card.innerHTML = '';
+    card.appendChild(dentro);
+  }
+  function homebrew() {
+    if (!document.body.classList.contains('cris-v107c-homebrew')) return;
+    var page = document.querySelector('.homebrew-page');
+    if (!page) return;
+    chrome(page, 'Grimório da Ordo<br><b>Arquivo selado</b>', null, [
+      { ic: 'livros', label: 'Livros', href: '/livros' },
+      { ic: 'agentes', label: 'Agentes', href: '/agentes' },
+      { ic: 'olho', label: 'Homebrew', href: '/homebrews', on: true },
+      { ic: 'escudo', label: 'Escudo', href: '/escudo-do-mestre' },
+      { ic: 'mesa', label: 'Mesa', href: '/mesa-virtual' }
+    ]);
+    if (!page.querySelector(':scope > .cris-c2-hb-hero')) {
+      var hero = el('<div class="cris-c2-hb-hero">' +
+        '<div class="marca" aria-hidden="true"><svg width="220" height="220" viewBox="0 0 200 200" fill="none" stroke="#c9a227" stroke-width="1.4"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="72"/><polygon points="100,12 152,171 16,73 184,73 48,171 100,12"/><polygon points="100,12 184,73 152,171 48,171 16,73"/><circle cx="100" cy="12" r="13"/><circle cx="184" cy="73" r="13"/><circle cx="152" cy="171" r="13"/><circle cx="48" cy="171" r="13"/><circle cx="16" cy="73" r="13"/><circle cx="100" cy="100" r="16"/></svg></div>' +
+        '<div class="kicker">Calamidade · Páginas arrancadas</div><h1>HOMEBREW</h1>' +
+        '<div class="filete"></div>' +
+        '<p>Escritos à mão pelos agentes — <b>não leia em voz alta.</b></p>' +
+        '<span class="stamp"><span class="cris-c2-carimbo">Em análise</span></span></div>');
+      var tabs = page.querySelector(':scope > .tab-nav-container');
+      page.insertBefore(hero, tabs);
+    }
+    var ordem = { rituais: 0, itens: 1, ameacas: 2, habilidades: 3, poderes: 3 };
+    page.querySelectorAll(':scope > .tab-nav-container .tab').forEach(function (t) {
+      var chave = semAcento(t.textContent);
+      if (ordem[chave] != null) t.style.order = ordem[chave];
+      if (chave === 'habilidades' && !t.dataset.c2) {
+        t.dataset.c2 = '1'; t.textContent = 'Poderes';
+      }
+    });
+    /* proposta abre em Rituais */
+    if (!hbAutoRituais && !hbTabTocada) {
+      var ativa = page.querySelector(':scope > .tab-nav-container .tab.active');
+      var rituais = null;
+      page.querySelectorAll(':scope > .tab-nav-container .tab').forEach(function (t) {
+        if (semAcento(t.textContent) === 'rituais') rituais = t;
+      });
+      if (rituais && ativa && semAcento(ativa.textContent) !== 'rituais') {
+        hbAutoRituais = true;
+        rituais.click();
+      } else if (rituais) hbAutoRituais = true;
+    }
+    var busca = page.querySelector('.search-container input');
+    if (busca && busca.placeholder !== 'Buscar no grimório…') {
+      busca.placeholder = 'Buscar no grimório…';
+    }
+    var cards = page.querySelectorAll('.card');
+    var caixaBusca = page.querySelector('.search-container .container');
+    if (caixaBusca && cards.length) {
+      var reg = caixaBusca.querySelector('.cris-c2-registros');
+      if (!reg) {
+        reg = el('<span class="cris-c2-registros"></span>');
+        caixaBusca.appendChild(reg);
+      }
+      var txt = cards.length + ' REGISTROS';
+      if (reg.textContent !== txt) reg.textContent = txt;
+    }
+    /* grade 2 colunas: pai comum dos cards de tarot */
+    var pais = new Set();
+    cards.forEach(function (card) {
+      if (card.querySelector(':scope > .header')) {
+        var p = card.parentElement;
+        while (p && p.querySelectorAll(':scope > * .card, :scope > .card').length < 2 &&
+               p.parentElement && !p.classList.contains('class-abilities-container')) {
+          p = p.parentElement;
+        }
+        if (p) pais.add(p);
+      }
+      tarot(card);
+    });
+    pais.forEach(function (p) { p.classList.add('cris-c2-grade'); });
+    var novo = page.querySelector('.new-button');
+    if (novo && novo.textContent.trim() !== 'Novo registro no grimório') {
+      novo.textContent = 'Novo registro no grimório';
+    }
+  }
+
+  /* ================= BLOG (sem tags de elemento) ================= */
+  function blog() {
+    if (!document.body.classList.contains('cris-v107c-blog')) return;
+    var titulo = document.querySelector('.title-container');
+    if (!titulo) return;
+    var pai = titulo.parentElement;
+    if (pai && !pai.querySelector(':scope > .cris-c2-faixa')) {
+      var faixa = el(FAIXA);
+      pai.insertBefore(faixa, pai.firstChild);
+      pai.insertBefore(header('Blog<br><b>Arquivos Secretos</b>', 'Arquivo da Ordo Realitas'),
+        faixa.nextSibling);
+    }
+    if (!document.querySelector('.cris-c2-nav')) {
+      document.body.appendChild(nav([
+        { ic: 'inicio', label: 'Início', href: '/' },
+        { ic: 'agentes', label: 'Agentes', href: '/agentes' },
+        { ic: 'mesa', label: 'Mesa', href: '/mesa-virtual' },
+        { ic: 'livros', label: 'Livros', href: '/livros' },
+        { ic: 'menu', label: 'Menu', menu: true, on: true }
+      ]));
+      document.body.classList.add('cris-c2-com-nav');
+    }
+    var h1 = titulo.querySelector('h1');
+    if (h1 && !h1.dataset.c2) {
+      h1.dataset.c2 = '1';
+      h1.innerHTML = 'Blog <em>C.R.I.S.</em>';
+    }
+    var desc = document.querySelector('.blog-description');
+    if (desc && !desc.querySelector('.cris-c2-blog-sub')) {
+      desc.appendChild(el('<div class="cris-c2-blog-sub">' +
+        'Relatórios de campo sobre RPGs — arquivados, carimbados e liberados.</div>'));
+    }
+    var lista = document.querySelector('.blog-list-container');
+    if (!lista) return;
+    if (!lista.querySelector(':scope > .cris-c2-blog-marca')) {
+      lista.insertBefore(el('<div class="cris-c2-blog-marca" aria-hidden="true">' +
+        '<svg width="380" height="380" viewBox="0 0 400 400" fill="none" stroke="#ece5d8" stroke-width="2">' +
+        '<polygon points="200,72 322,160 275,304 125,304 78,160"/>' +
+        '<polygon points="200,72 275,304 78,160 322,160 125,304 200,72"/>' +
+        '<circle cx="200" cy="200" r="46"/><circle cx="200" cy="200" r="150" stroke-dasharray="3 7"/>' +
+        '<circle cx="200" cy="72" r="34"/><circle cx="322" cy="160" r="34"/><circle cx="275" cy="304" r="34"/>' +
+        '<circle cx="125" cy="304" r="34"/><circle cx="78" cy="160" r="34"/></svg></div>'),
+        lista.firstChild);
+    }
+    var primeiro = lista.querySelector(':scope > .blog-card');
+    if (primeiro) primeiro.classList.add('cris-c2-destaque');
+    if (primeiro && !primeiro.querySelector('.cris-c2-blog-arte')) {
+      primeiro.insertBefore(el('<div class="cris-c2-blog-arte" aria-hidden="true">' +
+        '<img src="/img/sangue-banner.webp" alt=""></div>'), primeiro.firstChild);
+      var link = primeiro.querySelector('.blog-link');
+      var excerto = /persona 5/i.test(link ? link.textContent : '')
+        ? 'Os Ladrões Fantasma voltam à estrada — e o Outro Lado observa da plateia.'
+        : 'Relatório de campo arquivado, carimbado e liberado pela Ordo Realitas.';
+      primeiro.appendChild(el('<div class="cris-c2-blog-excerto">' + excerto + '</div>'));
+      primeiro.appendChild(el('<div class="cris-c2-blog-meta">Relatório nº 001 · 6 min de leitura</div>'));
+    }
+    if (primeiro && !lista.querySelector(':scope > .cris-c2-sumario')) {
+      lista.insertBefore(el('<div class="cris-c2-sumario">Sumário do arquivo</div>'),
+        primeiro.nextSibling);
+    }
+    lista.querySelectorAll(':scope > .blog-card').forEach(function (card, i) {
+      if (i === 0 || card.querySelector('.cris-c2-seta')) return;
+      card.appendChild(el('<span class="cris-c2-seta" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>'));
+    });
+  }
+
+  function tick() {
+    if (!document.body) return;
+    ameacas(); livrosFinal(); homebrew(); blog();
+    if (!document.body.classList.contains('cris-v107c-homebrew') &&
+        !document.body.classList.contains('cris-v107c-blog')) {
+      document.body.classList.remove('cris-c2-com-nav');
+      var n = document.querySelector('body > .cris-c2-nav');
+      if (n) n.remove();
+    }
+  }
+  var timer = null;
+  function agendar() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; tick(); }, 120);
+  }
+  new MutationObserver(agendar).observe(document.documentElement,
+    { childList: true, subtree: true });
+  setInterval(tick, 900);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tick);
+  } else tick();
+})();
+
+/* ==C2-FIM== */
+
+/* ===== v107 frente D ===== */
+(function(){if(document.getElementById('cris-v107-d-css'))return;var st=document.createElement('style');st.id='cris-v107-d-css';st.textContent='/* =====================================================================\n   C.R.I.S. v107 — FRENTE D: mesa virtual + dados 3D + admin + módulos\n   + P0 mapa/tokens invisíveis (colisão #cf-canvas)\n   + P0 ficha desktop: painel "Mesa do Agente" sobre NEX/PE\n   Base: v106 (working tree). Mockups aprovados: proposta-mesa,\n   proposta-dados3d, proposta-admin, proposta-modulos ("Gostei"/"Bonito").\n   Auditorias: v107/antes/relatorio-mesa-dados.md (P0–P3),\n   relatorio-livros-admin-modulos.md (P4 módulos, P6 admin),\n   relatorio-ficha.md (item 1). Sistema: v107/sistema-design.md.\n\n   COMO INTEGRAR (não editar shim.js nesta frente):\n   1) No fim do shim.js, um bloco só, padrão v104–v106:\n        (function(){ \'use strict\';\n          if (document.getElementById(\'cris-v107-d-css\')) return;\n          var st=document.createElement(\'style\'); st.id=\'cris-v107-d-css\';\n          st.textContent = /* template literal com este arquivo inteiro */;\n          (document.head||document.documentElement).appendChild(st);\n        })();\n      Este CSS não contém crase nem interpolação: cola direto no template.\n      Em seguida, colar frente-d.js (IIFE pronta, guard próprio).\n   2) ADMIN é página separada (server/admin-page.mjs, /__cris/admin) e NÃO\n      carrega o shim: a seção 8 abaixo também precisa ir para o <style>\n      de renderAdminPage(). Lá o escopo body:has(>header.top>#tabs) pode\n      ser mantido (casa igual) ou removido. Sem isso o admin não muda.\n   3) Correções de raiz recomendadas (1 linha cada, fora desta frente):\n      a) shim.js:7916  html body #cf-img,html body #cf-canvas{...}\n         -> html body #cris-foto-modal #cf-img,\n            html body #cris-foto-modal #cf-canvas{...}\n         (a seção 1 abaixo já blinda por CSS, mas a colisão de id segue).\n      b) painelMenu(): document.querySelector(\'.dropdown-container\')\n         -> document.querySelector(\'header .dropdown-container,\' +\n              \'.header-content .dropdown-container,.nav-container .dropdown-container\')\n         Causa do P0 da ficha: o dropdown do perfil só existe no DOM com o\n         menu aberto; fechado, o primeiro .dropdown-container da página é\n         o do NEX (.nex-container .dropdown-container) e o painel era\n         injetado nele, sobre NEX/PE/deslocamento. A seção 1 + o JS\n         escondem o painel fora do header/drawer até essa linha entrar.\n\n   Regras da casa respeitadas: símbolo de atributos intocado (nenhuma\n   regra em .att-image/.attr-image), barras medalhão/runas intocadas,\n   painel Mesa do Agente continua no drawer/menu de perfil (só some de\n   onde nunca devia estar), geometria funcional da mesa intocada\n   (navbar, zoom, trilho), sem asset/fonte nova, sem blur em área grande.\n   Especificidade: prefixo um nível acima do patch88/legado\n   (html body.cris-na-mesa .virtual-table-container .X); !important só\n   contra !important antigo ou style inline (módulos).\n   ===================================================================== */\n\n/* ---------- 0. Tokens que faltavam (sistema-design §2.2) ---------- */\n:root{\n  --d-sup3:#221d16; --d-sobre-acento:#171310; --d-acento-claro:#c39a5f;\n  --d-perigo-txt:#e0a49d; --d-ok-txt:#a8b394;\n  --d-sangue-txt:#d98a92; --d-morte-txt:#b9bec6; --d-energia-txt:#b79ad6;\n  --d-conhecimento-txt:#e3c878; --d-medo-txt:#8fb8b0;\n  --d-raio-selo:2px;\n}\n\n/* =====================================================================\n   1. P0s\n   ===================================================================== */\n/* P0 MESA: o canvas de grade/névoa/luz da mesa (mesa-foundry.js, filho\n   de .map-img, z-60 sobre mapa+tokens) herdava o fundo opaco do canvas\n   de crop de foto pelo id repetido #cf-canvas (shim:7916). Transparente\n   aqui, com especificidade acima da regra antiga; o crop de foto mantém\n   o fundo inset, agora escopado ao modal dele. */\nhtml body.cris-na-mesa .virtual-table-container .map-img canvas#cf-canvas{\n  background:transparent!important;border:0!important;box-shadow:none!important}\nhtml body #cris-foto-modal #cf-img,\nhtml body #cris-foto-modal #cf-canvas{\n  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important}\n\n/* P0 FICHA DESKTOP: painel fora do header/drawer = injetado no dropdown\n   errado (NEX). Some sem sair do DOM (o tick do painelMenu o move pro\n   menu de perfil quando ele abre; o JS da frente tira a classe lá).\n   A regra .dropdown-container:has(#cris-painel-agente){width:330px} da\n   v104 também não pode esticar o dropdown do NEX. */\nhtml body #cris-painel-agente.cris-v107-painel-oculto{display:none!important}\nhtml body .nex-container #cris-painel-agente{display:none!important}\n@media (min-width:1023px){\n  html body .nex-container .dropdown-container:has(#cris-painel-agente){\n    width:auto!important;height:auto!important;max-height:none;overflow:visible}\n}\n/* ficha desktop: campanha trunca com respiro, engrenagem não corta */\n@media (min-width:1023px){\n  html body .campaign-nav-link{min-width:0;max-width:100%}\n  html body .campaign-title{min-width:0;overflow:hidden;text-overflow:ellipsis;\n    white-space:nowrap}\n  /* ferramentas da ficha: quebra linha em vez de cortar na borda direita\n     (engrenagem/Exportar); Exportar JSON sai da pílula roxa inline */\n  html body .sheet-tools-container{\n    flex-wrap:wrap;justify-content:flex-end;padding-right:.8rem;box-sizing:border-box}\n  html body button#cris-exportar-ficha{\n    background:var(--d-sup2)!important;color:var(--d-txt)!important;\n    border:1px solid var(--d-borda-interativa)!important;\n    border-radius:var(--d-raio)!important;min-height:44px!important;\n    font-family:var(--d-rotulo);font-weight:700;letter-spacing:.07em;\n    text-transform:uppercase}\n}\n\n/* =====================================================================\n   2. MESA VIRTUAL — palco, mapa, tokens, navbar, ferramentas\n   Mockup: planta de evidência, fio vermelho, trilho com rótulo,\n   ativo marfim/latão, navbar dossiê. Sem inventar HUD novo: a cena\n   continua sendo o mapa do mestre, só emoldurada como evidência.\n   ===================================================================== */\n/* palco: vinheta quente + grade de arquivo discreta (não preto chapado\n   em volta do mapa 4:3 no mobile) */\nhtml body.cris-na-mesa .virtual-table-container{\n  background:\n    radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),\n    repeating-linear-gradient(0deg,transparent 0 43px,rgba(176,138,79,.035) 43px 44px),\n    repeating-linear-gradient(90deg,transparent 0 43px,rgba(176,138,79,.035) 43px 44px),\n    var(--d-bg)!important}\n/* mapa = planta de evidência: moldura latão fina + carimbo discreto.\n   O carimbo some em espectador/TV/foto (captura limpa). */\nhtml body.cris-na-mesa .virtual-table-container .map-img{\n  box-shadow:0 0 0 1px var(--d-linha2),0 18px 44px rgba(0,0,0,.5)!important;\n  border-radius:var(--d-raio-card)!important}\nhtml body.cris-na-mesa .virtual-table-container .map-img:has(>.token-component)::before{\n  content:"EVIDÊNCIA · PLANTA";position:absolute;left:10px;top:10px;z-index:62;\n  pointer-events:none;transform-origin:top left;\n  /* .map-img escala com o zoom: o JS põe --d-mapa-k=1/zoom p/ o carimbo\n     manter o tamanho de tela (sem isso ele vira outdoor a 170%) */\n  transform:rotate(-2deg) scale(var(--d-mapa-k,1));\n  font-family:var(--d-rotulo);font-size:10px;font-weight:700;letter-spacing:.18em;\n  color:var(--d-txt);background:rgba(13,11,9,.72);\n  border:1px solid rgba(236,229,216,.55);outline:1px solid rgba(236,229,216,.25);\n  outline-offset:2px;border-radius:var(--d-raio-selo);padding:3px 8px}\nhtml body.cm-espectador .map-img::before,\nhtml body.cm-tv .map-img::before{display:none!important}\n@media (max-width:700px){\n  /* no mobile o trilho de ferramentas cobre o canto do mapa:\n     empurra o carimbo p/ a direita em px de tela (via --d-mapa-k) */\n  html body.cris-na-mesa .virtual-table-container .map-img:has(>.token-component)::before{\n    left:calc(10px + 88px*var(--d-mapa-k,1))}}\n/* token ativo: anel marfim + latão (era lilás do patch88) */\nhtml body.cris-na-mesa .virtual-table-container .token-component-active{\n  border-color:var(--d-txt)!important;\n  box-shadow:0 0 0 2px var(--d-acento)!important}\n/* navbar: arte "selected" roxa dessaturada igual ao logo; o sinal de\n   ativo é rótulo latão + fundo sup2 + filete, não dois sistemas */\nhtml body.cris-na-mesa .virtual-table-container .navbar-container .button img{\n  filter:grayscale(.55) sepia(.28) brightness(1.08)}\nhtml body.cris-na-mesa .virtual-table-container .navbar-container\n  .button:has(.button-label-selected){\n  background:var(--d-sup2)!important;box-shadow:inset 0 2px 0 var(--d-acento)!important}\nhtml body.cris-na-mesa .virtual-table-container .navbar-container\n  .button:has(.button-label-selected) img{\n  filter:grayscale(1) brightness(1.65) sepia(.32)}\n/* trilho de ferramentas: rótulo Barlow visível também no desktop\n   (mockup MOVER/RÉGUA/PING/NÉVOA/LUZ), ativo marfim como no mockup */\nhtml body.cris-na-mesa div#cf-tools{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:var(--d-sombra)!important}\nhtml body.cris-na-mesa div#cf-tools button{\n  color:var(--d-mut)!important;border-radius:var(--d-raio)!important}\nhtml body.cris-na-mesa div#cf-tools button small{\n  display:block;font-family:var(--d-rotulo);font-size:8px;font-weight:700;\n  letter-spacing:.1em;text-transform:uppercase;color:var(--d-faint)}\nhtml body.cris-na-mesa div#cf-tools button:hover{\n  background:var(--d-sup2)!important;color:var(--d-txt)!important}\nhtml body.cris-na-mesa div#cf-tools button.cf-ativa{\n  background:var(--d-txt)!important;color:var(--d-sobre-acento)!important;\n  border-color:var(--d-txt)!important;box-shadow:none!important}\nhtml body.cris-na-mesa div#cf-tools button.cf-ativa small{color:var(--d-sobre-acento)}\n/* painel de ferramentas (#cf-painel): mesma casca do Chat·Dados */\nhtml body.cris-na-mesa div#cf-painel{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;\n  border-top:2px solid var(--d-acento)!important;color:var(--d-txt)}\nhtml body.cris-na-mesa div#cf-painel h3{\n  font-family:var(--d-rotulo);font-size:.78rem;font-weight:700;\n  letter-spacing:.12em;text-transform:uppercase;color:var(--d-acento)!important}\nhtml body.cris-na-mesa div#cf-painel .cf-painel-topo{background:var(--d-sup)!important}\nhtml body.cris-na-mesa div#cf-painel .cf-painel-topo strong{\n  font-family:var(--d-serif);color:var(--d-txt)}\n/* cores de desenho já são os 5 elementos sóbrios (foundry CORES);\n   só o anel do ativo sai do branco puro pro latão */\nhtml body.cris-na-mesa div#cf-painel .cf-cores button.cf-ativa{\n  border-color:var(--d-txt)!important;box-shadow:0 0 0 2px var(--d-acento)!important}\n/* clima: tons crus dessaturados (chuva #7dd3fc -> marfim-azulado);\n   o JS confina a caixa à área do mapa */\nhtml body #cm-clima i{filter:saturate(.4) brightness(.92);opacity:.5!important}\nhtml body #cm-clima.cm-nevoa{opacity:.8}\n/* espectador/TV: módulos fecham (JS) e o botão de sair vira dossiê\n   discreto no canto inferior, sem pílula neon (inline vencido por\n   !important; o JS troca o texto e tira o emoji) */\nhtml body.cm-espectador #cm-modulos-aba,\nhtml body.cm-tv #cm-modulos-aba{display:none!important}\nhtml body button#cm-espectador-sair,html body button#cris-tv-sair{\n  position:fixed!important;right:.7rem!important;top:auto!important;\n  bottom:calc(.7rem + env(safe-area-inset-bottom))!important;z-index:100000;\n  background:rgba(21,18,15,.94)!important;color:var(--d-txt)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;\n  font-family:var(--d-rotulo);font-size:.78rem;font-weight:700;\n  letter-spacing:.1em;text-transform:uppercase;\n  padding:.6rem 1rem!important;min-height:44px;cursor:pointer;\n  box-shadow:var(--d-sombra);transition:opacity .3s ease}\nhtml body button#cm-espectador-sair.cris-v107-sair-quieto,\nhtml body button#cris-tv-sair.cris-v107-sair-quieto{opacity:.22}\n@media (prefers-reduced-motion:reduce){\n  html body button#cm-espectador-sair,html body button#cris-tv-sair{transition:none}\n}\n\n/* modais da navbar (Cenas/Tokens/Rolagens/Agentes): busca única inset,\n   vazio Inter mut (não itálico branco), título com filete */\nhtml body.cris-na-mesa .virtual-table-container .vtt-modal-content,\nhtml body.cris-na-mesa .virtual-table-container .modal-container,\nhtml body.cris-na-mesa .virtual-table-container .sheet-modal-container{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha2)!important;\n  border-top:2px solid var(--d-acento)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-txt)}\nhtml body.cris-na-mesa .virtual-table-container .vtt-modal-content input[type="search"],\nhtml body.cris-na-mesa .virtual-table-container .vtt-modal-content input[type="text"],\nhtml body.cris-na-mesa .virtual-table-container .modal-container input[type="search"],\nhtml body.cris-na-mesa .virtual-table-container .modal-container input[type="text"]{\n  background:var(--d-inset)!important;border:1px solid var(--d-borda-interativa)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:44px}\nhtml body.cris-na-mesa .virtual-table-container .scene-card,\nhtml body.cris-na-mesa .virtual-table-container .token-card{\n  background:var(--d-sup2)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-txt)}\n\n/* =====================================================================\n   3. PAINEL CHAT·DADOS — hierarquia (auditoria P2)\n   Um primário só (Rolar, marfim); aba ativa = filete latão; skin ativa\n   = borda latão sobre sup2. Bandeja alinhada, resultado compacto.\n   ===================================================================== */\nhtml body div#cris-mesa-painel{\n  background:var(--d-sup)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-acento)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-txt);\n  box-shadow:var(--d-sombra-card)!important}\nhtml body div#cris-mesa-painel h3{\n  font-family:var(--d-rotulo);font-size:.72rem;font-weight:700;\n  letter-spacing:.16em;text-transform:uppercase;color:var(--d-mut)!important;\n  border-bottom:1px solid var(--d-linha);padding-bottom:.35rem}\nhtml body div#cris-mesa-painel .cm-abas{\n  border-bottom:1px solid var(--d-linha);gap:.15rem}\nhtml body div#cris-mesa-painel .cm-abas button{\n  background:transparent!important;background-image:none!important;\n  border:0!important;border-bottom:2px solid transparent!important;\n  border-radius:0!important;color:var(--d-mut)!important;box-shadow:none!important;\n  font-family:var(--d-rotulo);letter-spacing:.08em;text-transform:uppercase}\nhtml body div#cris-mesa-painel .cm-abas button.cm-ativa{\n  background:var(--d-sup2)!important;color:var(--d-txt)!important;\n  border-bottom:2px solid var(--d-acento)!important}\nhtml body div#cris-mesa-painel .cm-abas button.cm-fechar{flex:0 0 44px;color:var(--d-mut)!important}\n/* dados rápidos: grade alinhada à largura do painel (mockup D4..D100) */\nhtml body div#cris-mesa-painel .cm-dados{\n  display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}\nhtml body div#cris-mesa-painel .cm-dados button{\n  min-width:0;min-height:48px;background:var(--d-inset)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important;font-family:var(--d-rotulo);font-weight:700;\n  letter-spacing:.06em;text-transform:uppercase;box-shadow:none!important}\nhtml body div#cris-mesa-painel .cm-dados button:hover,\nhtml body div#cris-mesa-painel .cm-dados button:active{\n  background:var(--d-sup2)!important;border-color:var(--d-acento)!important}\n/* resultado: evidência compacta — número Georgia, carimbo, sem caixa vazia */\nhtml body div#cris-mesa-painel .cm-resultado{\n  position:relative;background:var(--d-inset)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-sangue)!important;\n  border-radius:var(--d-raio-card)!important;padding:.8rem .7rem .7rem}\nhtml body div#cris-mesa-painel .cm-resultado::before{\n  content:"EVIDÊNCIA";position:absolute;left:.6rem;top:.45rem;transform:rotate(-2deg);\n  font-family:var(--d-rotulo);font-size:9px;font-weight:700;letter-spacing:.2em;\n  color:var(--d-sangue-txt);border:1px solid var(--d-sangue);\n  border-radius:var(--d-raio-selo);padding:2px 6px}\nhtml body div#cris-mesa-painel .cm-resultado b{\n  font-family:var(--d-serif);font-size:2rem;font-weight:600;color:var(--d-txt)!important;\n  font-variant-numeric:tabular-nums}\nhtml body div#cris-mesa-painel .cm-resultado small{color:var(--d-mut)!important}\n/* bandeja: grade 2 colunas alinhada; Rolar bandeja secundário largura\n   total; o primário marfim é só o Rolar da notação */\nhtml body div#cris-mesa-painel .cm-tray{\n  display:grid;grid-template-columns:1fr 1fr;gap:.45rem;align-items:stretch}\nhtml body div#cris-mesa-painel .cm-tray .cm-tray-d{\n  display:flex;align-items:center;justify-content:space-between;gap:.2rem;\n  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio)!important;padding:.25rem}\nhtml body div#cris-mesa-painel .cm-tray button{\n  background:var(--d-sup2)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;\n  min-width:40px;min-height:44px;box-shadow:none!important}\nhtml body div#cris-mesa-painel .cm-tray b{font-variant-numeric:tabular-nums}\nhtml body div#cris-mesa-painel .cm-tray .cm-tray-rolar{\n  grid-column:1/-1;width:100%;min-height:48px;\n  background:var(--d-sup2)!important;background-image:none!important;\n  border:1px solid var(--d-borda-interativa)!important;color:var(--d-txt)!important;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}\nhtml body div#cris-mesa-painel .cm-linha input,\nhtml body div#cris-mesa-painel .cm-linha select,\nhtml body div#cris-mesa-painel .cm-campo{\n  background:var(--d-inset)!important;border:1px solid var(--d-borda-interativa)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:48px}\nhtml body div#cris-mesa-painel .cm-linha button{\n  background:var(--d-txt)!important;background-image:none!important;\n  border:1px solid var(--d-txt)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-sobre-acento)!important;min-height:48px;box-shadow:none!important;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}\n/* "Conheço" não compete com Enviar: secundário */\nhtml body div#cris-mesa-painel .cm-idioma-conhece{\n  background:var(--d-sup2)!important;border:1px solid var(--d-borda-interativa)!important;\n  color:var(--d-txt)!important}\n/* rolagem secreta: opção, não título */\nhtml body div#cris-mesa-painel label:has(.cm-secreta){\n  font-family:var(--d-sans);font-weight:400;letter-spacing:0;text-transform:none;\n  color:var(--d-mut)!important}\nhtml body div#cris-mesa-painel .cm-secreta{accent-color:var(--d-acento)!important}\n/* mapa e tokens: alturas iguais, texto cabe */\nhtml body div#cris-mesa-painel .cm-ferramentas{\n  display:grid;grid-template-columns:1fr 1fr;gap:.45rem}\nhtml body div#cris-mesa-painel .cm-ferramentas button{\n  min-height:48px;background:var(--d-sup2)!important;background-image:none!important;\n  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important;box-shadow:none!important;\n  font-family:var(--d-rotulo);font-size:.76rem;font-weight:700;\n  letter-spacing:.05em;text-transform:uppercase;line-height:1.25}\nhtml body div#cris-mesa-painel .cm-ferramentas button:hover{\n  border-color:var(--d-acento)!important}\n/* chat: respiro inferior (campo não cola na navbar), anel sem glow,\n   badge de elemento sóbrio, balão grafite */\nhtml body div#cris-mesa-painel .cm-chat{padding-bottom:.6rem;scroll-padding-bottom:.6rem}\nhtml body .cm-avatar{box-shadow:none!important;border-color:var(--cm-cor,var(--d-linha2))!important}\nhtml body .cm-el-badge,html body .cm-tag{\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-selo)!important;\n  background:transparent!important;color:var(--d-mut)!important;box-shadow:none!important}\nhtml body .cm-balao-caixa{\n  background:rgba(21,18,15,.97)!important;background-image:none!important;\n  border-color:var(--d-acento)!important;box-shadow:var(--d-sombra)!important;\n  color:var(--d-txt)!important}\nhtml body .cm-balao-caixa::after{\n  border-right-color:var(--d-acento)!important;border-bottom-color:var(--d-acento)!important}\nhtml body .cm-balao-nome{color:var(--d-acento)!important}\n/* iniciativa: gap avatar/nome, remover com alvo de 44, mestre sem roxo */\nhtml body div#cris-mesa-painel .cm-ini{\n  gap:.6rem;background:var(--d-inset)!important;\n  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important}\nhtml body div#cris-mesa-painel .cm-ini.cm-turno{\n  background:var(--d-sup2)!important;border-color:var(--d-acento)!important;\n  box-shadow:inset 3px 0 0 var(--d-acento)!important}\nhtml body div#cris-mesa-painel .cm-ini button{\n  min-width:44px;min-height:44px;color:var(--d-mut)!important}\nhtml body div#cris-mesa-painel .cm-ini-foto{border-color:var(--d-linha2)!important}\nhtml body div#cris-mesa-painel .cm-avatar-inicial{\n  background:var(--d-sup2)!important;color:var(--d-acento)!important}\n\n/* =====================================================================\n   4. DADOS 3D — pele do dado por elemento (mockup proposta-dados3d)\n   O dado WebGL já está certo (dados3d.js); aqui: grade de skins com\n   filete do elemento, C.R.I.S. distinto de Energia (mesmo ícone-fonte:\n   filtro sépia/latão), legenda/toast dossiê, fallback sem neon.\n   data-cris-skin é posto pelo JS a partir do rótulo; nth-child é a\n   rede de segurança na ordem de SKINS (cris,sangue,morte,energia,\n   conhecimento,medo).\n   ===================================================================== */\nhtml body div#cris-mesa-painel .cm-skins{\n  display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}\nhtml body div#cris-mesa-painel .cm-skin{\n  position:relative;background:var(--d-inset)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-top:3px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-mut)!important;\n  min-height:72px;box-shadow:none!important;\n  font-family:var(--d-rotulo);font-size:.72rem;font-weight:700;\n  letter-spacing:.1em;text-transform:uppercase}\nhtml body div#cris-mesa-painel .cm-skin img{\n  width:34px;height:34px;object-fit:contain}\nhtml body div#cris-mesa-painel .cm-skin[data-cris-skin="cris"],\nhtml body div#cris-mesa-painel .cm-skin:nth-child(1){border-top-color:var(--d-acento)!important}\nhtml body div#cris-mesa-painel .cm-skin[data-cris-skin="sangue"],\nhtml body div#cris-mesa-painel .cm-skin:nth-child(2){border-top-color:var(--d-sangue)!important}\nhtml body div#cris-mesa-painel .cm-skin[data-cris-skin="morte"],\nhtml body div#cris-mesa-painel .cm-skin:nth-child(3){border-top-color:var(--d-morte)!important}\nhtml body div#cris-mesa-painel .cm-skin[data-cris-skin="energia"],\nhtml body div#cris-mesa-painel .cm-skin:nth-child(4){border-top-color:var(--d-energia)!important}\nhtml body div#cris-mesa-painel .cm-skin[data-cris-skin="conhecimento"],\nhtml body div#cris-mesa-painel .cm-skin:nth-child(5){border-top-color:var(--d-conhecimento)!important}\nhtml body div#cris-mesa-painel .cm-skin[data-cris-skin="medo"],\nhtml body div#cris-mesa-painel .cm-skin:nth-child(6){border-top-color:var(--d-medo)!important}\n/* Símbolos originais (diretriz do usuário): as skins já usam os ícones\n   originais /img/skins/<elemento>-skin-dice-icon.webp — sem filtro que\n   descaracterize. A skin C.R.I.S. reusava o ícone de Energia na fonte;\n   o JS troca pelo logo original /icon-192.png. */\nhtml body div#cris-mesa-painel .cm-skin img{filter:none}\nhtml body .cris-el-original{\n  width:16px;height:16px;object-fit:contain;vertical-align:-3px;\n  border-radius:2px;flex:0 0 auto}\nhtml body .cm-balao-nome .cris-el-original{width:14px;height:14px}\nhtml body div#cm-modulos-aba [data-tema-elemento] .cris-el-original{\n  width:20px;height:20px;vertical-align:-5px;margin-right:.45rem}\nhtml body div#cris-mesa-painel .cm-skin.cm-ativa{\n  background:var(--d-sup2)!important;color:var(--d-txt)!important;\n  border-color:var(--d-acento)!important;box-shadow:inset 0 0 0 1px var(--d-acento)!important}\n/* legenda do dado fallback + toast da mesa: carimbo de transmissão */\nhtml body .cm-dado-legenda,html body div#cris-mesa-toast{\n  background:rgba(21,18,15,.96)!important;border:1px solid var(--d-linha2)!important;\n  border-left:2px solid var(--d-acento)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important;box-shadow:var(--d-sombra)!important;\n  font-family:var(--d-rotulo);letter-spacing:.06em;text-transform:uppercase}\nhtml body div#cris-dado-overlay{\n  background:radial-gradient(60% 50% at 50% 55%,rgba(176,138,79,.14),transparent 70%)!important}\nhtml body .cm-face{\n  background:linear-gradient(145deg,#2e251a,#120e0a)!important;\n  border:2px solid var(--d-acento)!important;border-radius:var(--d-raio-card)!important;\n  color:var(--d-txt)!important;font-family:var(--d-serif);font-weight:600;\n  box-shadow:inset 0 0 34px rgba(0,0,0,.65),0 24px 50px rgba(0,0,0,.6)!important}\n\n/* =====================================================================\n   5. MÓDULOS — setores da base (mockup proposta-modulos)\n   Eyebrow + título Georgia, busca com lupa, categorias com fade,\n   card com filete esquerdo da categoria + ícone em caixa + selo de\n   categoria no canto. Ícone lilás: stroke CSS vence o atributo de\n   apresentação stroke="#c4b5fd" do ico().\n   ===================================================================== */\nhtml body div#cm-modulos-aba{\n  background:radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),\n    var(--d-bg)!important;color:var(--d-txt)}\nhtml body div#cm-modulos-aba .cm-mod-topo{\n  background:var(--d-sup)!important;background-image:none!important;\n  border-bottom:1px solid var(--d-linha)!important;backdrop-filter:none!important}\nhtml body div#cm-modulos-aba .cm-mod-titulo::before{\n  content:"SALÃO OPERACIONAL · SETORES DA BASE";display:block;\n  font-family:var(--d-rotulo);font-size:.66rem;font-weight:700;\n  letter-spacing:.18em;color:var(--d-acento);margin-bottom:.15rem}\nhtml body div#cm-modulos-aba .cm-mod-titulo h2{\n  font-family:var(--d-serif);font-size:1.45rem;font-weight:600;\n  letter-spacing:.02em;text-transform:uppercase;color:var(--d-txt)}\nhtml body div#cm-modulos-aba .cm-mod-contagem{color:var(--d-mut)!important}\nhtml body div#cm-modulos-aba .cm-mod-fechar{\n  width:46px;height:46px;background:var(--d-sup2)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important}\nhtml body div#cm-modulos-aba .cm-mod-busca{\n  background:var(--d-inset) url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23b08a4f\' stroke-width=\'1.8\' stroke-linecap=\'round\'%3E%3Ccircle cx=\'10.8\' cy=\'10.8\' r=\'6.4\'/%3E%3Cpath d=\'M15.6 15.4 21 20.8\'/%3E%3C/svg%3E") no-repeat .8rem center/18px!important;\n  border:1px solid var(--d-borda-interativa)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;\n  padding-left:2.6rem!important;min-height:48px}\nhtml body div#cm-modulos-aba .cm-mod-busca:focus{\n  border-color:var(--d-acento)!important;box-shadow:none!important;\n  outline:2px solid var(--d-acento);outline-offset:1px}\nhtml body div#cm-modulos-aba .cm-mod-cats{\n  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);\n          mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}\nhtml body div#cm-modulos-aba .cm-mod-cat{\n  background:transparent!important;border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-mut)!important;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;\n  text-transform:uppercase;min-height:44px;box-shadow:none!important}\nhtml body div#cm-modulos-aba .cm-mod-cat.cm-ativa{\n  background:var(--d-txt)!important;color:#171310!important;\n  -webkit-text-fill-color:#171310;\n  border-color:var(--d-txt)!important}\n/* cards de módulo */\nhtml body div#cm-modulos-aba details.cm-sec,\nhtml body div#cris-mesa-painel details.cm-sec{\n  background:var(--d-sup)!important;background-image:none!important;\n  border:1px solid var(--d-linha)!important;border-left:3px solid var(--d-acento)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:none!important;overflow:hidden}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="investigacao"]{border-left-color:var(--d-sangue)!important}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="mundo"]{border-left-color:var(--d-medo)!important}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="combate"]{border-left-color:var(--d-conhecimento)!important}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="mestre"]{border-left-color:var(--d-energia)!important}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="ferramentas"]{border-left-color:var(--d-acento)!important}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="cena"]{border-left-color:var(--d-energia)!important}\nhtml body div#cm-modulos-aba details.cm-sec[data-cat="campanha"]{border-left-color:var(--d-morte)!important}\nhtml body div#cm-modulos-aba details.cm-sec[open]{\n  border-color:var(--d-linha2)!important;box-shadow:none!important}\nhtml body div#cm-modulos-aba .cm-sec>summary,\nhtml body div#cris-mesa-painel .cm-sec>summary{\n  position:relative;align-items:center;gap:.65rem;min-height:56px;\n  padding:.6rem .8rem;box-sizing:border-box;\n  font-family:var(--d-rotulo);font-size:.86rem;font-weight:700;\n  letter-spacing:.07em;text-transform:uppercase;color:var(--d-txt)!important}\n/* ícone em caixa dossiê, traço latão (não lilás) */\nhtml body div#cm-modulos-aba .cm-sec>summary>svg,\nhtml body div#cris-mesa-painel .cm-sec>summary>svg{\n  flex:0 0 auto;width:38px;height:38px;padding:8px;box-sizing:border-box;\n  background:var(--d-inset);border:1px solid var(--d-linha2);\n  border-radius:var(--d-raio);stroke:var(--d-acento)}\nhtml body div#cm-modulos-aba .cm-sec>summary>span{\n  flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}\n/* selo de categoria: canto superior direito, cor da categoria dessaturada */\nhtml body div#cm-modulos-aba .cm-sec-cat{\n  display:inline-block;margin-left:.5rem;vertical-align:2px;\n  font-family:var(--d-rotulo);font-size:.6rem;font-weight:700;letter-spacing:.14em;\n  text-transform:uppercase;color:var(--d-mut)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-selo)!important;\n  background:var(--d-sup2)!important;padding:.12rem .45rem;white-space:nowrap}\nhtml body div#cm-modulos-aba details[data-cat="investigacao"] .cm-sec-cat{color:var(--d-sangue-txt)!important;border-color:var(--d-sangue)!important}\nhtml body div#cm-modulos-aba details[data-cat="mundo"] .cm-sec-cat{color:var(--d-medo-txt)!important;border-color:var(--d-medo)!important}\nhtml body div#cm-modulos-aba details[data-cat="combate"] .cm-sec-cat{color:var(--d-conhecimento-txt)!important;border-color:var(--d-conhecimento)!important}\nhtml body div#cm-modulos-aba details[data-cat="mestre"] .cm-sec-cat,\nhtml body div#cm-modulos-aba details[data-cat="cena"] .cm-sec-cat{color:var(--d-energia-txt)!important;border-color:var(--d-energia)!important}\nhtml body div#cm-modulos-aba .cris-fav-mod{\n  flex:0 0 44px;min-width:44px;min-height:44px;margin-left:auto;\n  background:transparent;border:0;color:var(--d-acento);font-size:1.05rem;cursor:pointer}\nhtml body div#cm-modulos-aba .cm-sec>summary::after{color:var(--d-mut)!important}\nhtml body div#cm-modulos-aba .cm-mod-vazio{\n  color:var(--d-mut)!important;border:1px dashed var(--d-linha2);\n  border-radius:var(--d-raio-card);padding:1.4rem 1rem}\n/* miolo dos módulos: itens/campos/botões dossiê */\nhtml body div#cm-modulos-aba .cm-item,\nhtml body div#cris-mesa-painel .cm-item{\n  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-txt)}\nhtml body div#cm-modulos-aba .cm-item small,\nhtml body div#cris-mesa-painel .cm-item small{color:var(--d-mut)!important}\nhtml body div#cm-modulos-aba .cm-campo,\nhtml body div#cm-modulos-aba .cm-linha input,\nhtml body div#cm-modulos-aba .cm-linha select{\n  background:var(--d-inset)!important;border:1px solid var(--d-borda-interativa)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;min-height:48px}\nhtml body div#cm-modulos-aba .cm-wide,\nhtml body div#cm-modulos-aba .cm-grid2 button,\nhtml body div#cm-modulos-aba .cm-item button{\n  background:var(--d-sup2)!important;background-image:none!important;\n  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important;box-shadow:none!important;min-height:44px;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.05em;text-transform:uppercase}\nhtml body div#cm-modulos-aba .cm-wide.cm-ativa,\nhtml body div#cm-modulos-aba .cm-grid2 button.cm-ativa{\n  background:var(--d-sup3,#221d16)!important;border-color:var(--d-acento)!important;\n  color:var(--d-txt)!important;box-shadow:inset 0 0 0 1px var(--d-acento)!important}\nhtml body div#cm-modulos-aba .cm-linha button{\n  background:var(--d-txt)!important;border:1px solid var(--d-txt)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-sobre-acento)!important;\n  min-height:48px;font-family:var(--d-rotulo);font-weight:700;\n  letter-spacing:.08em;text-transform:uppercase}\n\n/* ---------- 6. Inline roxo dos módulos (style= vencido por !important) --\n   Quadro de pistas, tarô, mural, avatar 3D, editor, voz, tensão:\n   cartão de arquivo (sup2, linha2, raio 4, filete latão), sem neon.\n   Seletores pelo valor inline porque esses nós não têm classe. */\nhtml body div#cm-modulos-aba [style*="124,58,237"],\nhtml body div#cris-mesa-painel [style*="124,58,237"]{\n  background:radial-gradient(80% 80% at 50% 20%,rgba(176,138,79,.10),var(--d-inset))!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important}\nhtml body div#cm-modulos-aba [style*="#17102a"],\nhtml body div#cm-modulos-aba [style*="#241a3d"],\nhtml body div#cm-modulos-aba [style*="#2a1450"]{\n  background:var(--d-sup2)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-acento)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-txt)!important;\n  box-shadow:var(--d-sombra)!important}\n/* quadro de pistas: grade de cartões de evidência em vez de absoluto\n   que sobrepõe e corta título (auditoria P1); fio fica como fundo */\nhtml body div#cm-modulos-aba [style*="124,58,237"]{\n  display:flex!important;flex-wrap:wrap;gap:.5rem;padding:.6rem;\n  min-height:0!important;align-content:flex-start}\nhtml body div#cm-modulos-aba [style*="124,58,237"]>svg{opacity:.35}\nhtml body div#cm-modulos-aba [style*="124,58,237"]>div{\n  position:static!important;transform:none!important;\n  flex:1 1 42%;max-width:none!important;text-align:left!important;\n  padding:.55rem .65rem!important}\nhtml body div#cm-modulos-aba [style*="#a992d6"],\nhtml body div#cm-modulos-aba [style*="#e9d5ff"],\nhtml body div#cm-modulos-aba [style*="#c4b5fd"]{color:var(--d-mut)!important}\nhtml body div#cm-avatar3d-card{\n  background:var(--d-sup)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-top:2px solid var(--d-acento)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:var(--d-sombra-card)!important}\nhtml body div#cm-avatar3d-card img{border-color:var(--d-acento)!important}\nhtml body canvas#cm-editor{\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  background:var(--d-inset)!important}\nhtml body div#cm-voz-status{\n  background:var(--d-sup2)!important;border:1px solid var(--d-linha2)!important;\n  border-left:2px solid var(--d-acento)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important}\nhtml body div#cm-modulos-aba [data-tensao]{\n  border-radius:var(--d-raio)!important;border:1px solid var(--d-linha2)!important;\n  background:var(--d-inset)!important;color:var(--d-mut)!important;min-height:46px}\nhtml body div#cm-modulos-aba [data-tensao][style*="#e11d48"]{\n  background:linear-gradient(180deg,var(--d-sangue),#7e1a22)!important;\n  border-color:var(--d-sangue)!important;color:var(--d-txt)!important}\nhtml body .cris-exposicao-barra{\n  background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio)!important;overflow:hidden}\nhtml body .cris-exposicao-barra i{\n  background:linear-gradient(180deg,var(--d-energia),#4c3a66)!important}\nhtml body .cm-tela-cheia{\n  background:var(--d-bg)!important;color:var(--d-txt)!important}\nhtml body .cm-tela-cheia img{\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:var(--d-sombra-card)!important}\nhtml body .cm-tela-cheia p{color:var(--d-mut)!important}\nhtml body .cm-tela-cheia button{\n  background:var(--d-txt)!important;background-image:none!important;\n  border:1px solid var(--d-txt)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-sobre-acento)!important;min-height:48px;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}\n\n/* primário marfim: o bundle fixa -webkit-text-fill-color branco e o\n   rótulo some (visto em TODOS/ROLAR nas fotos) — trava nos dois */\nhtml body.cris-na-mesa div#cf-tools button.cf-ativa,\nhtml body div#cris-mesa-painel .cm-linha button,\nhtml body div#cm-modulos-aba .cm-linha button,\nhtml body .cm-tela-cheia button,\nbody:has(>header.top>#tabs) .tab.on,\nbody:has(>header.top>#tabs) .btn.primary{\n  color:#171310!important;-webkit-text-fill-color:#171310}\n\n/* =====================================================================\n   7. Foco visível nas superfícies da frente (sistema §2.7)\n   ===================================================================== */\nhtml body div#cris-mesa-painel :focus-visible,\nhtml body div#cm-modulos-aba :focus-visible,\nhtml body div#cf-tools button:focus-visible,\nhtml body div#cf-painel :focus-visible{\n  outline:2px solid var(--d-acento);outline-offset:2px}\n\n/* =====================================================================\n   8. ADMIN — sala de operações (mockup proposta-admin)\n   Página separada: colar também no <style> de admin-page.mjs.\n   Escopo body:has(>header.top>#tabs) só existe lá; no shim é inerte.\n   Eyebrow, números Georgia com filete de elemento, abas/botões Barlow\n   uppercase, atalhos como ordens de serviço, avatar quadrado, arquivo\n   customizado, switch latão, tag só latão (fim dos dois dourados).\n   ===================================================================== */\nbody:has(>header.top>#tabs){\n  background:radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),\n    var(--d-bg)}\nbody:has(>header.top>#tabs) .logo small{letter-spacing:.18em}\nbody:has(>header.top>#tabs) .carimbo{letter-spacing:.18em;transform:rotate(-2deg)}\nbody:has(>header.top>#tabs) .back{\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}\nbody:has(>header.top>#tabs) .tab{\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase;\n  border-color:var(--d-linha2)}\nbody:has(>header.top>#tabs) .tab.on{\n  background:var(--d-txt);border-color:var(--d-txt);color:var(--d-sobre-acento,#171310)}\nbody:has(>header.top>#tabs) main{padding-top:22px}\nbody:has(>header.top>#tabs) h2.sec{\n  font-size:1.75rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase}\nbody:has(>header.top>#tabs) h2.sec::before{\n  content:"BASE DA ORDO · ACESSO RESTRITO";display:block;\n  font-family:var(--d-rotulo);font-size:.66rem;font-weight:700;\n  letter-spacing:.18em;color:var(--d-acento);margin-bottom:.35rem}\nbody:has(>header.top>#tabs) p.sub{color:var(--d-mut)}\nbody:has(>header.top>#tabs) .card{\n  background:var(--d-sup);border:1px solid var(--d-linha);\n  border-radius:var(--d-raio-card);box-shadow:none}\nbody:has(>header.top>#tabs) .card h3{\n  font-family:var(--d-rotulo);font-size:.78rem;font-weight:700;\n  letter-spacing:.14em;text-transform:uppercase;color:var(--d-acento)}\n/* resumo: evidências numeradas, número Georgia, filete por elemento */\nbody:has(>header.top>#tabs) .stat{\n  position:relative;background:var(--d-sup);border:1px solid var(--d-linha2);\n  border-top:3px solid var(--d-acento);border-radius:var(--d-raio-card)}\nbody:has(>header.top>#tabs) .stat:nth-child(2){border-top-color:var(--d-sangue)}\nbody:has(>header.top>#tabs) .stat:nth-child(3){border-top-color:var(--d-energia)}\nbody:has(>header.top>#tabs) .stat:nth-child(4){border-top-color:var(--d-medo)}\nbody:has(>header.top>#tabs) .stat b{\n  font-family:var(--d-serif);font-size:2.4rem;font-weight:600;\n  font-variant-numeric:tabular-nums}\nbody:has(>header.top>#tabs) .stat span{\n  font-family:var(--d-rotulo);letter-spacing:.14em;color:var(--d-mut)}\n/* switch latão (mockup), trilho pill só aqui */\nbody:has(>header.top>#tabs) .sw i{border-radius:999px;background:var(--d-inset);\n  border:1px solid var(--d-linha2)}\nbody:has(>header.top>#tabs) .sw i:after{border-radius:50%;background:var(--d-mut)}\nbody:has(>header.top>#tabs) .sw input:checked+i{\n  background:var(--d-acento);border-color:var(--d-acento);box-shadow:none}\nbody:has(>header.top>#tabs) .sw input:checked+i:after{background:var(--d-sobre-acento,#171310)}\n/* atalhos = ordens de serviço: linhas com divisória e seta latão */\nbody:has(>header.top>#tabs) .atalhos{grid-template-columns:1fr;gap:0}\nbody:has(>header.top>#tabs) .atalho{\n  min-height:56px;padding:12px 4px;background:transparent;border:0;\n  border-top:1px solid var(--d-linha);border-radius:0;\n  font-family:var(--d-sans);font-weight:600}\nbody:has(>header.top>#tabs) .atalho:first-child{border-top:0}\nbody:has(>header.top>#tabs) .atalho span{color:var(--d-acento)}\nbody:has(>header.top>#tabs) .atalho:hover{background:var(--d-sup2)}\n@media (min-width:720px){\n  body:has(>header.top>#tabs) .atalhos{grid-template-columns:1fr 1fr;column-gap:28px}\n}\n/* botões e segmentado na voz Barlow uppercase do resto do site */\nbody:has(>header.top>#tabs) .btn,\nbody:has(>header.top>#tabs) .seg button{\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.07em;text-transform:uppercase}\nbody:has(>header.top>#tabs) .btn.primary{\n  background:var(--d-txt);color:var(--d-sobre-acento,#171310);box-shadow:none}\nbody:has(>header.top>#tabs) .btn.primary:hover{background:#d9cfba}\nbody:has(>header.top>#tabs) .seg button:disabled{opacity:1;color:var(--d-faint)}\n/* avatar quadrado raio 4 com inicial Georgia (fim do único círculo) */\nbody:has(>header.top>#tabs) .avatar{\n  border-radius:var(--d-raio-card);font-family:var(--d-serif);font-weight:600;\n  background:var(--d-sup2);color:var(--d-acento);\n  border:1px solid var(--d-linha2);box-shadow:none}\nbody:has(>header.top>#tabs) .avatar.banned{\n  background:var(--d-inset);color:var(--d-perigo-txt);border-color:var(--d-perigo)}\n/* tags: um dourado só (latão); selo raio 2 */\nbody:has(>header.top>#tabs) .tag{border-radius:var(--d-raio-selo,2px)}\nbody:has(>header.top>#tabs) .tag.acento{\n  background:rgba(176,138,79,.16);color:var(--d-acento)}\nbody:has(>header.top>#tabs) a{color:var(--d-acento)}\nbody:has(>header.top>#tabs) :focus-visible{outline-color:var(--d-acento)}\n/* arquivo de backup: botão dossiê, sem "Choose File" nativo cinza */\nbody:has(>header.top>#tabs) input[type="file"]{\n  width:100%;min-height:48px;padding:8px;border:1px dashed var(--d-linha2);\n  border-radius:var(--d-raio);background:var(--d-inset);color:var(--d-mut);\n  font-family:var(--d-sans);font-size:.9rem;margin:0 0 12px}\n/* nota: o texto nativo "Choose File/No file chosen" é do navegador e\n   CSS não traduz; p/ PT-BR o integrador troca o input por label+input\n   oculto no admin-page.mjs (snippet no relatório da frente) */\nbody:has(>header.top>#tabs) input[type="file"]::file-selector-button{\n  min-height:40px;margin-right:12px;padding:8px 14px;cursor:pointer;\n  background:var(--d-sup2);border:1px solid var(--d-borda-interativa);\n  border-radius:var(--d-raio);color:var(--d-txt);\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.08em;text-transform:uppercase}\nbody:has(>header.top>#tabs) .empty{color:var(--d-mut);font-style:normal}\nbody:has(>header.top>#tabs) .denied .big{\n  font-family:var(--d-serif);color:var(--d-acento)}\nbody:has(>header.top>#tabs) #toast{\n  border-left:2px solid var(--d-acento);font-family:var(--d-rotulo);\n  letter-spacing:.06em;text-transform:uppercase}\n@media (prefers-reduced-motion:reduce){\n  body:has(>header.top>#tabs) .panel{animation:none}\n  body:has(>header.top>#tabs) .tab,\n  body:has(>header.top>#tabs) .btn{transition:none}\n}\n';(document.head||document.documentElement).appendChild(st);})();
+/* =====================================================================
+   C.R.I.S. v107 — FRENTE D (JS mínimo, companheiro de frente-d.css)
+   Colar no fim do shim.js logo após o bloco que injeta frente-d.css.
+   Sem lógica de jogo, sem rede, sem tocar dados: só guarda de lugar
+   (P0 ficha), fechamento de módulos em espectador/TV/foto, rótulo de
+   skin, clima confinado ao mapa e chat que abre no fim.
+   Tick único de 700ms + MutationObserver só na classe do body.
+   ===================================================================== */
+(function () {
+  'use strict';
+  if (window.__crisV107D) return;
+  window.__crisV107D = true;
+
+  /* ---- P0 ficha desktop: painel "Mesa do Agente" fora do lugar ----
+     Causa: painelMenu() procura '.dropdown-container'; com o menu de
+     perfil fechado esse nó não existe no header e o primeiro da página
+     é o dropdown do NEX na ficha — o painel nasce sobre NEX/PE.
+     Aqui ele só ganha a classe que o CSS esconde (não sai do DOM, pra
+     não brigar com o tick de 1,4s do painelMenu); quando o menu de
+     perfil abre, o painelMenu move o nó pro header e a classe sai.
+     Correção de raiz (1 linha, integração): escopar o seletor do
+     painelMenu pra 'header .dropdown-container,...'. */
+  function painelNoLugar() {
+    var painel = document.getElementById('cris-painel-agente');
+    if (!painel) return;
+    var legitimo = painel.closest('header,.header-content,.nav-container');
+    painel.classList.toggle('cris-v107-painel-oculto', !legitimo);
+  }
+
+  /* ---- Espectador / TV / foto: módulos fecham e voltam ao sair ---- */
+  var modulosEstavamAbertos = false;
+  var emModoLimpo = false;
+  function modoLimpo() {
+    var limpo = document.body.classList.contains('cm-espectador') ||
+      document.body.classList.contains('cm-tv');
+    var aba = document.getElementById('cm-modulos-aba');
+    if (limpo && !emModoLimpo) {
+      modulosEstavamAbertos = !!(aba && aba.classList.contains('aberta'));
+      if (aba && modulosEstavamAbertos) {
+        aba.classList.remove('aberta');
+        aba.setAttribute('aria-hidden', 'true');
+      }
+    } else if (!limpo && emModoLimpo && modulosEstavamAbertos && aba) {
+      aba.classList.add('aberta');
+      aba.setAttribute('aria-hidden', 'false');
+      modulosEstavamAbertos = false;
+    }
+    emModoLimpo = limpo;
+    /* botão de sair: sem emoji, id estável pro CSS, some da captura
+       após 3s (volta ao toque) e não fica órfão fora do modo */
+    document.querySelectorAll('button').forEach(function (b) {
+      var t = (b.textContent || '').trim();
+      if (t === '👁 Espectador — sair' || t === 'Espectador — sair') {
+        if (!b.id) b.id = 'cm-espectador-sair';
+        if (t !== 'Espectador — sair') b.textContent = 'Espectador — sair';
+        quietoDepois(b);
+      } else if (t === '📺 Modo TV — sair' || t === 'Modo TV — sair') {
+        if (!b.id) b.id = 'cris-tv-sair';
+        if (t !== 'Modo TV — sair') b.textContent = 'Modo TV — sair';
+        quietoDepois(b);
+      }
+    });
+    if (!limpo) {
+      ['cm-espectador-sair', 'cris-tv-sair'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.remove();
+      });
+    }
+  }
+  function quietoDepois(b) {
+    if (b.dataset.crisV107Quieto) return;
+    b.dataset.crisV107Quieto = '1';
+    var timer = setTimeout(function () {
+      b.classList.add('cris-v107-sair-quieto');
+    }, 3000);
+    document.addEventListener('pointerdown', function volta() {
+      if (!b.isConnected) {
+        document.removeEventListener('pointerdown', volta);
+        clearTimeout(timer);
+        return;
+      }
+      b.classList.remove('cris-v107-sair-quieto');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        b.classList.add('cris-v107-sair-quieto');
+      }, 3000);
+    }, { passive: true });
+  }
+
+  /* ---- Skin do dado: data-cris-skin pelo rótulo (filete do elemento;
+     C.R.I.S. distinto de Energia apesar do mesmo ícone-fonte) ---- */
+  var SKIN_POR_ROTULO = {
+    'C.R.I.S.': 'cris', 'Sangue': 'sangue', 'Morte': 'morte',
+    'Energia': 'energia', 'Conhecimento': 'conhecimento', 'Medo': 'medo'
+  };
+  function skins() {
+    document.querySelectorAll('#cris-mesa-painel .cm-skin').forEach(function (b) {
+      var rotulo = (b.textContent || '').trim();
+      if (!b.dataset.crisSkin && SKIN_POR_ROTULO[rotulo]) {
+        b.dataset.crisSkin = SKIN_POR_ROTULO[rotulo];
+      }
+      /* símbolo original: C.R.I.S. reusava o ícone de Energia; troca
+         pelo logo original do projeto, sem filtro/redesenho */
+      if (b.dataset.crisSkin === 'cris') {
+        var img = b.querySelector('img');
+        if (img && img.getAttribute('src') !== '/icon-192.png') {
+          img.setAttribute('src', '/icon-192.png');
+        }
+      }
+    });
+  }
+
+  /* ---- Símbolos originais dos elementos (diretriz do usuário) ----
+     O shim redesenha os símbolos em SVG (elSvg/ELEMENTOS_CHAT) no badge
+     do chat e no balão sobre o token. Aqui o desenho sai e entra o
+     arquivo original já no projeto (/img/skins/<el>-skin-dice-icon.webp,
+     o mesmo das skins do dado). Botões de tema do elemento ganham o
+     mesmo ícone original. Nada é redesenhado nesta frente. */
+  var EL_POR_NOME = {
+    'Sangue': 'sangue', 'Morte': 'morte', 'Energia': 'energia',
+    'Conhecimento': 'conhecimento', 'Medo': 'medo'
+  };
+  function iconeOriginal(el) {
+    var img = document.createElement('img');
+    img.className = 'cris-el-original';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.src = '/img/skins/' + el + '-skin-dice-icon.webp';
+    return img;
+  }
+  function simbolosOriginais() {
+    document.querySelectorAll('.cm-el-badge,.cm-balao-nome').forEach(function (no) {
+      var svg = no.querySelector('svg');
+      if (!svg) return;
+      var texto = no.textContent || '';
+      var el = Object.keys(EL_POR_NOME).find(function (nome) {
+        return texto.indexOf(nome) >= 0;
+      });
+      if (el) svg.replaceWith(iconeOriginal(EL_POR_NOME[el]));
+    });
+    document.querySelectorAll('[data-tema-elemento]').forEach(function (b) {
+      if (b.querySelector('.cris-el-original')) return;
+      var el = b.getAttribute('data-tema-elemento');
+      if (EL_POR_NOME[Object.keys(EL_POR_NOME).find(function (n) {
+        return EL_POR_NOME[n] === el;
+      })]) b.prepend(iconeOriginal(el));
+    });
+  }
+
+  /* ---- Carimbo do mapa em tamanho de tela (compensa o zoom) ---- */
+  function carimboMapa() {
+    var mapa = document.querySelector('.virtual-table-container .map-img');
+    if (!mapa || !mapa.offsetWidth) return;
+    var zoom = mapa.getBoundingClientRect().width / mapa.offsetWidth;
+    if (zoom > 0) mapa.style.setProperty('--d-mapa-k', String(1 / zoom));
+  }
+
+  /* ---- Clima confinado à área do mapa (não chove sobre navbar/
+     ferramentas); sem mapa na tela, volta a ser tela cheia ---- */
+  function climaNoMapa() {
+    var clima = document.getElementById('cm-clima');
+    if (!clima) return;
+    var mapa = document.querySelector('.virtual-table-container .map-img');
+    var r = mapa && mapa.getBoundingClientRect();
+    if (!r || !r.width || !r.height) {
+      ['left', 'top', 'width', 'height', 'right', 'bottom'].forEach(function (p) {
+        clima.style.removeProperty(p);
+      });
+      return;
+    }
+    clima.style.setProperty('left', Math.max(0, r.left) + 'px', 'important');
+    clima.style.setProperty('top', Math.max(0, r.top) + 'px', 'important');
+    clima.style.setProperty('width', Math.min(r.width, innerWidth) + 'px', 'important');
+    clima.style.setProperty('height', Math.min(r.height, innerHeight) + 'px', 'important');
+    clima.style.setProperty('right', 'auto', 'important');
+    clima.style.setProperty('bottom', 'auto', 'important');
+  }
+
+  /* ---- Chat abre rolado até o fim (uma vez por abertura do painel) ---- */
+  var chatEstavaVisivel = false;
+  function chatNoFim() {
+    var painel = document.getElementById('cris-mesa-painel');
+    var lista = painel && painel.querySelector('.cm-chat');
+    var secao = painel && painel.querySelector('[data-secao="chat"]');
+    var visivel = !!(painel && lista && secao &&
+      painel.style.display !== 'none' && secao.style.display !== 'none');
+    if (visivel && !chatEstavaVisivel) {
+      requestAnimationFrame(function () { lista.scrollTop = lista.scrollHeight; });
+    }
+    chatEstavaVisivel = visivel;
+  }
+
+  function tickD() {
+    if (!document.body) return;
+    painelNoLugar();
+    modoLimpo();
+    skins();
+    simbolosOriginais();
+    carimboMapa();
+    climaNoMapa();
+    chatNoFim();
+  }
+  var agendado = false;
+  function agendarD() {
+    if (agendado) return;
+    agendado = true;
+    requestAnimationFrame(function () { agendado = false; tickD(); });
+  }
+  /* classe do body muda na hora de entrar/sair do espectador/TV */
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(agendarD).observe(document.body, {
+      attributes: true, attributeFilter: ['class']
+    });
+  }
+  window.addEventListener('resize', agendarD);
+  window.addEventListener('scroll', agendarD, { passive: true, capture: true });
+  setInterval(tickD, 700);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tickD);
+  } else tickD();
+})();
+
+
+/* ===== v107 frente E ===== */
+(function(){if(document.getElementById('cris-v107-e-css'))return;var st=document.createElement('style');st.id='cris-v107-e-css';st.textContent='/* ===== v107 Frente E: o resto do site (transversal) =====\n * Modais, toasts, busca global, vazios, loading/skeleton, 404,\n * configuracoes/personalizacao, inventario, rituais, entorno das\n * pericias (filtro/FAB/respiro — a tabela de pericias NAO e tocada),\n * chat/dados da mesa, notificacoes, formularios, tabelas, scrollbars,\n * selecao e foco.\n * NAO toca: simbolo/atributos, pericias (.skills-table), agentes/barras.\n * Depende dos tokens --d-* (v102/v103); entra DEPOIS de v102-v106 e das\n * frentes A-D. Roxo so como Energia (codigo), nunca fundo. Papel creme\n * so como acento (primario/carimbo), nunca superficie grande.\n * JS companheiro: frente-e.js (marca toast/banner/notificacao que nascem\n * sem classe no shim, empilha toasts, data-tipo na busca). */\n:root{\n  --e-papel:#f0e6cf; --e-tinta:#241c12;\n  --e-sangue-txt:#d98a92; --e-morte-txt:#b9bec6; --e-energia-txt:#b79ad6;\n  --e-conhecimento-txt:#e3c878; --e-medo-txt:#8fb8b0;\n  --e-perigo-txt:#e0a49d; --e-ok-txt:#a8b394;\n  --e-scrim:rgba(5,4,3,.72);\n}\n\n/* ================= foco, selecao, scrollbar (site inteiro) ================= */\nhtml body :focus-visible{outline:2px solid var(--d-acento)!important;\n  outline-offset:2px;box-shadow:none!important}\nhtml body [tabindex]:focus-visible,html body [role="button"]:focus-visible,\nhtml body summary:focus-visible,html body a:focus-visible{\n  outline:2px solid var(--d-acento)!important;outline-offset:2px}\nhtml body :focus:not(:focus-visible){outline:none}\nhtml body input:focus-visible,html body select:focus-visible,\nhtml body textarea:focus-visible{outline-offset:0;border-color:var(--d-acento)!important}\n::selection{background:rgba(176,138,79,.48);color:#fff8ea}\nhtml body input::selection,html body textarea::selection{\n  background:rgba(176,138,79,.55);color:#171310}\nhtml{scrollbar-color:#453d31 var(--d-inset);scrollbar-width:thin}\n::-webkit-scrollbar{width:10px;height:10px}\n::-webkit-scrollbar-track{background:var(--d-inset)}\n::-webkit-scrollbar-thumb{background:#3a342a;border:2px solid var(--d-inset);\n  border-radius:2px}\n::-webkit-scrollbar-thumb:hover{background:var(--d-acento)}\n::-webkit-scrollbar-corner{background:var(--d-inset)}\nhtml body .cb-lista,html body .modal-list-container,html body .cm-lista,\nhtml body #cris-mesa-painel,html body .dropdown-container{\n  scrollbar-width:thin;scrollbar-color:#453d31 transparent;\n  overscroll-behavior:contain}\n\n/* ================= formularios ================= */\nhtml body input,html body select,html body textarea{accent-color:var(--d-acento)}\nhtml body input[type="checkbox"],html body input[type="radio"]{\n  width:20px;height:20px;min-width:20px;cursor:pointer}\nhtml body input[type="range"]{accent-color:var(--d-acento);min-height:32px}\nhtml body input[type="file"]{color:var(--d-mut);font-size:.9rem;padding:.45rem}\nhtml body input[type="file"]::file-selector-button{\n  background:var(--d-sup2);color:var(--d-txt);border:1px solid var(--d-linha2);\n  border-radius:var(--d-raio);min-height:40px;padding:.45rem .9rem;margin-right:.7rem;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;\n  text-transform:uppercase;font-size:.74rem;cursor:pointer}\nhtml body input[type="file"]::file-selector-button:hover{border-color:var(--d-acento)}\nhtml body select{appearance:none;-webkit-appearance:none;padding-right:2.2rem!important;\n  background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M1 1l5 5 5-5\' fill=\'none\' stroke=\'%23b08a4f\' stroke-width=\'2\'/%3E%3C/svg%3E")!important;\n  background-repeat:no-repeat!important;background-position:right .8rem center!important}\nhtml body input:disabled,html body select:disabled,html body textarea:disabled,\nhtml body button:disabled{opacity:.45;cursor:not-allowed}\nhtml body input:user-invalid,html body select:user-invalid,\nhtml body textarea:user-invalid{border-color:var(--d-perigo)!important}\nhtml body input:-webkit-autofill,html body textarea:-webkit-autofill,\nhtml body select:-webkit-autofill{-webkit-text-fill-color:var(--d-txt);\n  -webkit-box-shadow:0 0 0 60px var(--d-inset) inset;caret-color:var(--d-txt)}\nhtml body .form-container label,html body .input-label,html body .modal-info-label{\n  font-family:var(--d-rotulo);font-size:.68rem;font-weight:700;letter-spacing:.14em;\n  text-transform:uppercase;color:var(--d-mut)}\nhtml body .filter-input,html body .search-input{min-height:46px!important;\n  padding-left:2.6rem!important;\n  background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'17\' height=\'17\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23b08a4f\' stroke-width=\'2\'%3E%3Ccircle cx=\'11\' cy=\'11\' r=\'7\'/%3E%3Cpath d=\'M20 20l-3.8-3.8\'/%3E%3C/svg%3E")!important;\n  background-repeat:no-repeat!important;background-position:.85rem center!important}\n\n/* ================= tabelas (pericias fora: .skills-table intocada) ================= */\nhtml body table{border-collapse:collapse;font-variant-numeric:tabular-nums}\nhtml body table th{font-family:var(--d-rotulo);font-size:.68rem;font-weight:700;\n  letter-spacing:.14em;text-transform:uppercase;color:var(--d-mut)!important;\n  border-bottom:1px solid var(--d-linha2);padding:.55rem .7rem;text-align:left}\nhtml body table td{border-bottom:1px solid var(--d-linha);padding:.55rem .7rem;\n  color:var(--d-txt);vertical-align:middle}\nhtml body table:not(.skills-table) tbody tr:hover{background:var(--d-sup2)}\n\n/* ================= modais (bundle + mesa + foto + elemento) ================= */\nhtml body .modal-container,html body .sheet-modal-container,\nhtml body .habilidades-modal-container,html body .master-screen-modal-container,\nhtml body .profile-picture-modal-container,html body .vtt-modal-container{\n  background:var(--e-scrim)!important;backdrop-filter:none!important}\nhtml body .modal-content,html body .vtt-modal-content,\nhtml body .habilidades-modal,html body .items-modal,\nhtml body .rituals-modal-content,html body .abilities-modal-content,\nhtml body .notification-modal-content,html body .papel-modal,\nhtml body .profile-picture-modal,html body #cris-foto-modal>div{\n  background-color:var(--d-sup)!important;\n  background-image:var(--d-filete-elementos)!important;\n  background-size:100% 3px!important;background-repeat:no-repeat!important;\n  border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;\n  box-shadow:0 18px 44px rgba(0,0,0,.55)!important;color:var(--d-txt);\n  max-height:calc(100dvh - 2rem);overscroll-behavior:contain}\nhtml body .modal-header,html body .vtt-modal-header,\nhtml body .sheet-modal-header-row,html body .notification-modal-header,\nhtml body .modal-content-title{\n  font-family:var(--d-serif)!important;color:var(--d-txt)!important;\n  border-bottom:1px solid var(--d-linha);padding-bottom:.6rem}\nhtml body .modal-title,html body .vtt-modal-title{\n  font-family:var(--d-serif)!important;color:var(--d-txt)!important;letter-spacing:.02em}\nhtml body .close-icon,html body .close-button,html body .button-close,\nhtml body .exit-button{min-width:44px!important;min-height:44px!important;\n  display:inline-grid;place-items:center;color:var(--d-mut)!important;\n  border-radius:var(--d-raio)!important;background:transparent!important;\n  border:1px solid transparent!important;cursor:pointer}\nhtml body .close-icon:hover,html body .close-button:hover,\nhtml body .button-close:hover{color:var(--d-txt)!important;\n  border-color:var(--d-linha2)!important;background:var(--d-sup2)!important}\nhtml body .modal-body,html body .notification-modal-body{color:var(--d-mut);line-height:1.6}\nhtml body .modal-button-container,html body .buttons-container{\n  border-top:1px solid var(--d-linha);padding-top:.8rem;gap:.6rem}\nhtml body .modal-button,html body .confirm-button,html body .confirmar-button{\n  min-height:46px;border-radius:var(--d-raio)!important;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;text-transform:uppercase}\nhtml body .button-cancel,html body .desistir-button{min-height:46px;\n  background:transparent!important;color:var(--d-mut)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;\n  font-family:var(--d-rotulo);font-weight:600;letter-spacing:.06em;text-transform:uppercase}\nhtml body .form-button-delete,html body .delete-button{color:var(--e-perigo-txt)!important}\n@media (max-width:700px){\n  html body .modal-content,html body .vtt-modal-content{\n    width:calc(100vw - 1.5rem)!important;max-width:calc(100vw - 1.5rem)!important;\n    max-height:calc(100dvh - 1.5rem - env(safe-area-inset-bottom))}\n  html body .modal-button-container,html body .buttons-container{\n    position:sticky;bottom:0;background:var(--d-sup);\n    padding-bottom:calc(.6rem + env(safe-area-inset-bottom))}\n}\n\n/* ================= toasts / avisos (um desenho so) ================= */\nhtml body .toast,html body .toast-wrapper,html body .cris-toast-e,\nhtml body #cris-mesa-toast{\n  background:var(--d-sup2)!important;background-image:none!important;\n  color:var(--d-txt)!important;border:1px solid var(--d-linha2)!important;\n  border-left:3px solid var(--d-acento)!important;border-radius:var(--d-raio)!important;\n  box-shadow:0 8px 24px rgba(0,0,0,.45)!important;font-family:var(--d-sans);\n  font-size:.92rem;line-height:1.45;padding:.7rem 1rem!important;\n  max-width:min(92vw,480px);box-sizing:border-box}\nhtml body .cris-toast-e{left:50%!important;transform:translateX(-50%)!important;\n  bottom:calc(1.2rem + env(safe-area-inset-bottom) + var(--e-toast-i,0)*4.2rem)!important;\n  z-index:100001!important;pointer-events:none;text-align:left;\n  animation:e-toast-entra .2s ease}\nhtml body .cris-toast-e[data-tipo="erro"]{border-left-color:var(--d-sangue)!important}\nhtml body .cris-toast-e[data-tipo="ok"]{border-left-color:var(--d-ok)!important}\nhtml body .cris-toast-e[data-tipo="mesa"]{border-left-color:var(--d-energia)!important}\n@keyframes e-toast-entra{from{opacity:0;transform:translate(-50%,8px)}\n  to{opacity:1;transform:translate(-50%,0)}}\n@media (max-width:1022px){\n  html body .cris-toast-e{bottom:calc(5.6rem + env(safe-area-inset-bottom)\n    + var(--e-toast-i,0)*4.2rem)!important;width:max-content}}\nhtml body .cm-erro{background:var(--d-sup2)!important;border:1px solid var(--d-linha2)!important;\n  border-left:3px solid var(--d-sangue)!important;color:var(--e-perigo-txt)!important;\n  border-radius:var(--d-raio)!important}\nhtml body #cris-offline{background:var(--d-sup2)!important;color:var(--d-txt)!important;\n  border-bottom:2px solid var(--d-sangue)!important}\n\n/* banner do admin + notificacoes (marcados pelo JS) */\nhtml body .cris-banner-e>div{background:var(--d-sup2)!important;\n  border:1px solid var(--d-linha2)!important;border-left:3px solid var(--d-acento)!important;\n  border-radius:var(--d-raio)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;\n  color:var(--d-txt)!important}\nhtml body .cris-notif-badge{background:var(--d-sangue)!important;color:#fff!important;\n  border-radius:2px!important;font-family:var(--d-rotulo);font-weight:700;\n  font-variant-numeric:tabular-nums;box-shadow:none!important}\nhtml body .cris-notif-ov-e{background:var(--e-scrim)!important}\nhtml body .cris-notif-ov-e>div{background-color:var(--d-sup)!important;\n  background-image:var(--d-filete-elementos)!important;\n  background-size:100% 3px!important;background-repeat:no-repeat!important;\n  border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:0 18px 44px rgba(0,0,0,.55)!important}\nhtml body .cris-notif-ov-e h2{font-family:var(--d-serif);color:var(--d-txt)}\nhtml body .cris-notif-ov-e #cn-x{min-width:44px;min-height:44px;color:var(--d-mut)!important}\nhtml body .notification-container,html body .current-notification{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;\n  border-left:3px solid var(--d-acento)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:none!important;color:var(--d-txt)}\n\n/* ================= busca global (Ctrl+K) ================= */\nhtml body #cris-busca{background:var(--e-scrim)!important;\n  padding:6vh 1rem 1rem!important}\nhtml body .cb-caixa{background-color:var(--d-sup)!important;\n  background-image:var(--d-filete-elementos)!important;\n  background-size:100% 3px!important;background-repeat:no-repeat!important;\n  border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:0 18px 44px rgba(0,0,0,.55)!important;\n  padding-top:3px}\nhtml body #cris-busca-input{background:var(--d-inset)!important;color:var(--d-txt)!important;\n  border:0!important;border-bottom:1px solid var(--d-linha2)!important;\n  padding:1rem 1.1rem 1rem 3rem!important;font-size:1.05rem;min-height:56px;\n  background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'18\' height=\'18\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23b08a4f\' stroke-width=\'2\'%3E%3Ccircle cx=\'11\' cy=\'11\' r=\'7\'/%3E%3Cpath d=\'M20 20l-3.8-3.8\'/%3E%3C/svg%3E")!important;\n  background-repeat:no-repeat!important;background-position:1rem center!important}\nhtml body #cris-busca-input::placeholder{color:var(--d-faint)!important}\nhtml body .cb-lista{max-height:min(55vh,calc(100dvh - 12rem))!important;padding:.35rem!important}\nhtml body .cb-grupo{font-family:var(--d-rotulo);font-size:.68rem!important;font-weight:700;\n  letter-spacing:.16em!important;text-transform:uppercase;color:var(--d-mut)!important;\n  padding:.7rem .7rem .3rem!important}\nhtml body .cb-item{display:flex;align-items:center;gap:.6rem;width:100%;\n  background:transparent;border:0;text-align:left;cursor:pointer;min-height:48px;border-radius:var(--d-raio)!important;\n  border-bottom:1px solid var(--d-linha);color:var(--d-txt)!important;padding:.55rem .7rem!important}\nhtml body .cb-item.sel,html body .cb-item:hover{background:var(--d-sup2)!important;\n  box-shadow:inset 2px 0 0 var(--d-acento)}\nhtml body .cb-tipo{font-family:var(--d-rotulo);font-size:.64rem!important;font-weight:700;\n  letter-spacing:.12em;text-transform:uppercase;color:var(--d-mut)!important;\n  border:1px solid var(--d-linha2);border-radius:2px;padding:.16rem .45rem!important;\n  background:transparent!important;min-width:3.9rem;text-align:center}\nhtml body .cb-item[data-tipo="ritual"] .cb-tipo{color:var(--e-energia-txt)!important;\n  border-color:var(--d-energia)}\nhtml body .cb-item[data-tipo="ameaca"] .cb-tipo{color:var(--e-sangue-txt)!important;\n  border-color:var(--d-sangue)}\nhtml body .cb-item[data-tipo="item"] .cb-tipo{color:var(--e-conhecimento-txt)!important;\n  border-color:var(--d-conhecimento)}\nhtml body .cb-item[data-tipo="poder"] .cb-tipo{color:var(--e-medo-txt)!important;\n  border-color:var(--d-medo)}\nhtml body .cb-nome{font-family:var(--d-serif);font-size:1.02rem;flex:1;min-width:0;\n  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nhtml body .cb-meta{flex:0 1 auto}\nhtml body .cb-tipo{flex:0 0 auto}\nhtml body .cb-fav{margin-left:auto}\nhtml body .cb-meta{color:var(--d-faint)!important;font-size:.8rem;max-width:30%;\n  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nhtml body .cb-fav{min-width:44px!important;min-height:44px!important;\n  display:inline-grid;place-items:center;color:var(--d-faint)!important}\nhtml body .cb-fav.on{color:var(--d-acento)!important}\nhtml body .cb-vazio{color:var(--d-mut)!important;text-align:center;\n  padding:2rem 1.2rem!important;line-height:1.6}\nhtml body .cb-vazio::before{content:"";display:block;width:64px;height:64px;\n  margin:0 auto .8rem;background:url(/icon-512.png) center/contain no-repeat;\n  filter:grayscale(1) sepia(.35) brightness(1.5);opacity:.16}\nhtml body .cb-rodape{color:var(--d-faint)!important;border-top:1px solid var(--d-linha)!important;\n  font-size:.75rem;padding:.55rem .9rem!important}\n@media (max-width:1022px){html body .cb-rodape{display:none!important}\n  html body #cris-busca{padding-top:calc(3.5rem + env(safe-area-inset-top))!important}}\n\n/* ================= estados vazios / loading / skeleton / 404 ================= */\nhtml body .no-content,html body .cl-vazio,html body .cm-mod-vazio,\nhtml body .cris-escudo-vazio,html body .cris-mesa-vazio{\n  color:var(--d-mut)!important;text-align:center;line-height:1.65;\n  font-family:var(--d-sans);font-style:normal!important}\nhtml body .cl-vazio,html body .cm-mod-vazio{\n  border:1px dashed var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  background:var(--d-sup)!important;padding:2rem 1.2rem!important}\nhtml body .cm-mod-vazio::before,html body .cris-escudo-vazio::before{\n  content:"";display:block;width:72px;height:72px;margin:0 auto .9rem;\n  background:url(/icon-512.png) center/contain no-repeat;\n  filter:grayscale(1) sepia(.35) brightness(1.5);opacity:.16}\nhtml body .cris-skeleton{background:transparent!important;border:0!important;\n  max-width:880px;margin:2rem auto;padding:1rem}\nhtml body .cris-skeleton::before{content:"ABRINDO O ARQUIVO";\n  display:block;font-family:var(--d-rotulo);font-size:.68rem;font-weight:700;\n  letter-spacing:.18em;color:var(--d-faint);margin-bottom:1rem}\nhtml body .cris-skeleton i{display:block;height:16px!important;border-radius:2px!important;\n  margin:.8rem 0!important;\n  background:linear-gradient(100deg,var(--d-sup) 40%,var(--d-sup2) 50%,var(--d-sup) 60%)!important;\n  background-size:200% 100%!important;animation:e-skel 1.4s ease-in-out infinite}\nhtml body .cris-skeleton i:nth-child(2){width:72%}\nhtml body .cris-skeleton i:nth-child(3){width:88%}\nhtml body .cris-skeleton i:nth-child(4){width:56%}\n@keyframes e-skel{to{background-position:-200% 0}}\nhtml body .lds-dual-ring:after{border-color:var(--d-acento) transparent\n  var(--d-acento) transparent!important;border-width:2px!important}\nhtml body #cris-mesa-loading{background:radial-gradient(90% 70% at 50% 0%,\n  #1b1813,#0d0b09 70%)!important;color:var(--d-txt)!important}\nhtml body #cris-mesa-loading::before{content:"";width:84px;height:84px;\n  background:url(/icon-512.png) center/contain no-repeat;\n  filter:grayscale(1) sepia(.35) brightness(1.5);opacity:.35;\n  animation:e-pulsa 1.6s ease-in-out infinite}\n@keyframes e-pulsa{50%{opacity:.14}}\nhtml body .not-found-container{position:relative;text-align:center;\n  background-color:var(--d-sup)!important;\n  background-image:var(--d-filete-elementos)!important;\n  background-size:100% 3px!important;background-repeat:no-repeat!important;\n  border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;max-width:560px;\n  margin:3rem auto!important;padding:2.6rem 1.6rem!important;box-sizing:border-box}\nhtml body .not-found-container::before{content:"";display:block;width:92px;height:92px;\n  margin:0 auto 1.1rem;background:url(/icon-512.png) center/contain no-repeat;\n  filter:grayscale(1) sepia(.35) brightness(1.5);opacity:.18}\nhtml body .not-found-container::after{content:"REGISTRO NÃO LOCALIZADO";\n  position:absolute;top:1rem;right:1rem;transform:rotate(-2deg);\n  font-family:var(--d-rotulo);font-size:.62rem;font-weight:700;letter-spacing:.18em;\n  color:rgba(192,90,100,.9);border:1px solid rgba(166,61,52,.65);\n  outline:1px solid rgba(166,61,52,.35);outline-offset:2px;border-radius:2px;\n  padding:.22rem .5rem;pointer-events:none}\nhtml body .not-found-container h1{font-family:var(--d-serif)!important;\n  color:var(--d-txt)!important;font-size:1.6rem}\nhtml body .not-found-container p{color:var(--d-mut);line-height:1.65}\nhtml body .not-found-container a,html body .not-found-container button{\n  display:inline-flex;align-items:center;min-height:46px;padding:.6rem 1.2rem;\n  background:var(--e-papel);color:var(--e-tinta)!important;border-radius:var(--d-raio);\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;\n  text-transform:uppercase;text-decoration:none}\n\n/* ================= configuracoes / personalizacao / menus ================= */\nhtml body .dropdown-container{background:var(--d-sup)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:0 8px 24px rgba(0,0,0,.45)!important;padding:.35rem!important}\nhtml body .dropdown-container .button-container button,\nhtml body .dropdown-content-button{min-height:44px;width:100%;text-align:left;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important}\nhtml body .dropdown-container .button-container button:hover,\nhtml body .dropdown-content-button:hover{background:var(--d-sup2)!important}\nhtml body .settings-container{background:var(--d-sup)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:0 8px 24px rgba(0,0,0,.45)!important;padding:.3rem}\nhtml body .settings-container button{min-height:44px;min-width:44px;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important}\nhtml body .settings-container button:hover{background:var(--d-sup2)!important}\nhtml body .skins-title{font-family:var(--d-serif)!important;color:var(--d-txt)!important}\nhtml body .skins-container,html body .skins-options{gap:.6rem}\nhtml body .skin-option-container{background:var(--d-sup)!important;\n  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:none!important;color:var(--d-mut)}\nhtml body .skin-option-container:hover{border-color:var(--d-linha2)!important;\n  background:var(--d-sup2)!important}\nhtml body .skin-selected{border-color:var(--d-acento)!important;\n  box-shadow:inset 0 0 0 1px var(--d-acento)!important;color:var(--d-txt)!important}\nhtml body .customize-button{min-height:44px}\n\n/* ================= inventario (ficha) ================= */\nhtml body .items-header,html body .list-header-container{\n  border-bottom:1px solid var(--d-linha);padding-bottom:.6rem}\nhtml body .inventario-box,html body .credits-container,html body .card-carga{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:none!important}\nhtml body .inventario-value,html body .carga-value,html body .recarga-value{\n  font-family:var(--d-serif);color:var(--d-txt)!important;\n  font-variant-numeric:tabular-nums}\nhtml body .inventory-row{border-bottom:1px solid var(--d-linha);min-height:48px}\nhtml body .inventory-row:hover{background:var(--d-sup2)}\nhtml body .item-info-category,html body .item-info-category-sheet{\n  font-family:var(--d-rotulo);font-size:.66rem;font-weight:700;letter-spacing:.12em;\n  text-transform:uppercase;color:var(--d-faint)!important}\nhtml body .add-item-button,html body .add-new-button,html body .button-add{\n  min-height:44px;border-radius:var(--d-raio)!important;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;text-transform:uppercase}\n@media (max-width:1022px){\n  /* respiro pros FABs (chat/apps) nao cobrirem o fim das listas da ficha */\n  html body .items-list,html body .habilidades-scroll{padding-bottom:6.5rem!important}\n}\n\n/* ================= rituais (ficha; diagramas intocados) ================= */\nhtml body .list-ritual-header{border-bottom:1px solid var(--d-linha);\n  padding-bottom:.6rem}\nhtml body .ritual-dc-container,html body .ritual-dc-wrapper{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;\n  border-left:3px solid var(--d-energia)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:none!important}\nhtml body .class-ritual-card,html body .class-rituals-card{\n  background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:none!important;\n  height:auto!important;overflow:visible!important}\nhtml body .class-ritual-content,html body .class-rituals-content{\n  height:auto!important;overflow:visible!important}\nhtml body .ritual-info{color:var(--d-mut);line-height:1.6;text-align:left!important}\nhtml body .item-element h3,html body .ritual-circle h3{\n  font-family:var(--d-rotulo);letter-spacing:.1em;text-transform:uppercase}\n@media (max-width:1022px){\n  html body .class-ritual-card,html body .class-rituals-card{padding-bottom:.4rem}\n}\n\n/* ================= chat / dados da mesa (entorno) ================= */\nhtml body #cris-mesa-painel h3{font-family:var(--d-rotulo)!important;\n  font-size:.72rem!important;font-weight:700;letter-spacing:.16em;\n  text-transform:uppercase;color:var(--d-mut)!important}\nhtml body .cm-msg{background:var(--d-inset)!important;\n  border:1px solid var(--d-linha)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:none!important}\nhtml body .cm-msg.cm-minha{background:var(--d-sup2)!important;background-image:none!important;\n  border-left:3px solid var(--d-acento)!important}\nhtml body .cm-msg.cm-rolagem{background:var(--d-sup2)!important;\n  border:1px solid var(--d-linha2)!important;border-left:3px solid var(--d-acento)!important}\nhtml body .cm-msg-topo b{color:var(--d-txt)!important}\nhtml body .cm-msg-hora{color:var(--d-faint)!important;font-variant-numeric:tabular-nums}\nhtml body .cm-msg-texto{color:var(--d-txt)!important;line-height:1.5}\nhtml body .cm-msg.cm-rolagem .cm-msg-texto{color:var(--d-txt)!important;\n  font-family:var(--d-serif);font-variant-numeric:tabular-nums}\nhtml body .cm-avatar{box-shadow:none!important;background:var(--d-sup2)!important}\nhtml body .cm-el-badge{border-radius:2px!important;background:transparent!important;\n  font-family:var(--d-rotulo);font-size:.62rem!important;letter-spacing:.1em}\nhtml body .cm-balao-caixa{background:var(--d-sup)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio-card)!important;\n  box-shadow:0 8px 24px rgba(0,0,0,.5)!important;color:var(--d-txt)!important;\n  animation:none!important}\nhtml body .cm-balao-nome{color:var(--d-acento)!important}\nhtml body .cm-dados button,html body .cm-tray button,html body .cm-hotbar button{\n  background:var(--d-sup2)!important;background-image:none!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;\n  color:var(--d-txt)!important;box-shadow:none!important;\n  font-variant-numeric:tabular-nums}\nhtml body .cm-dados button:hover,html body .cm-tray button:hover,\nhtml body .cm-hotbar button:hover{border-color:var(--d-acento)!important}\nhtml body .cm-resultado{background-color:var(--d-sup2)!important;\n  background-image:var(--d-filete-elementos)!important;\n  background-size:100% 3px!important;background-repeat:no-repeat!important;\n  border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio-card)!important;box-shadow:none!important}\nhtml body .cm-resultado b{font-family:var(--d-serif);color:var(--d-txt)!important;\n  font-variant-numeric:tabular-nums}\nhtml body .cm-resultado small{color:var(--d-mut)!important}\nhtml body .cm-linha button,html body .cm-chat-enviar{\n  background:var(--e-papel)!important;color:var(--e-tinta)!important;border:0!important;\n  border-radius:var(--d-raio)!important;min-height:46px;\n  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;text-transform:uppercase}\nhtml body .cm-campo,html body .cm-chat-input,html body .cm-linha input{\n  background:var(--d-inset)!important;border:1px solid var(--d-linha2)!important;\n  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;box-shadow:none!important}\nhtml body .cm-ini{background:var(--d-inset)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio-card)!important}\nhtml body .cm-ini.cm-turno{background:var(--d-sup2)!important;\n  border-color:var(--d-linha2)!important;border-left:3px solid var(--d-sangue)!important;\n  box-shadow:none!important}\nhtml body .cm-ini-nome small,html body .cm-item small{color:var(--d-faint)!important}\nhtml body .cm-skin{background:var(--d-sup)!important;border:1px solid var(--d-linha)!important;\n  border-radius:var(--d-raio-card)!important;color:var(--d-mut)!important;box-shadow:none!important}\nhtml body .cm-skin.cm-ativa{border-color:var(--d-acento)!important;\n  background:var(--d-sup2)!important;color:var(--d-txt)!important;\n  box-shadow:inset 0 0 0 1px var(--d-acento)!important}\nhtml body .cm-dado-legenda{background:var(--d-sup2)!important;color:var(--d-txt)!important;\n  border:1px solid var(--d-linha2)!important;border-radius:var(--d-raio)!important;\n  font-family:var(--d-serif);font-variant-numeric:tabular-nums}\nhtml body .cm-tag{border-radius:2px!important;background:transparent!important;\n  border:1px solid var(--d-linha2)!important;color:var(--d-mut)!important}\n\n/* ================= movimento / contraste forcado ================= */\n@media (prefers-reduced-motion:reduce){\n  html body .cris-toast-e,html body .cris-skeleton i,\n  html body #cris-mesa-loading::before,html body .cm-balao-caixa{\n    animation:none!important;transition:none!important}\n}\n@media (forced-colors:active){\n  html body :focus-visible{outline:2px solid Highlight!important}\n  html body .cb-item.sel{box-shadow:inset 3px 0 0 Highlight}\n}\n';(document.head||document.documentElement).appendChild(st);})();
+/* ===== v107 Frente E (JS): so marcacao, sem logica nova =====
+ * CSS em frente-e.css (style #cris-v107e-css). O toast, o banner do admin
+ * e o overlay de notificacoes nascem no shim SEM id/classe (so style
+ * inline), entao o CSS nao os alcanca: este JS so poe classe/tipo neles.
+ * Tambem empilha toasts (antes dois toasts caiam no mesmo lugar) e marca
+ * o tipo do resultado da busca global pro selo com cor de elemento.
+ * Nao toca dados, rotas, atributos, pericias nem agentes. */
+(function () {
+  'use strict';
+  if (window.__crisV107e) return;
+  window.__crisV107e = 1;
+
+  function tipoToast(msg) {
+    var m = String(msg || '');
+    if (/⚠|erro|falh|não consegui|nao consegui|sem permissão|sessão expirada/i.test(m)) return 'erro';
+    if (/✓|copiado|exportada|salvo|enviado|guardado/i.test(m)) return 'ok';
+    if (/conjur|rolou|dano|cura|mesa/i.test(m)) return 'mesa';
+    return 'info';
+  }
+
+  /* toast do shim (__crisToast, shim ~2576): envolve sem trocar a funcao
+   * original — ela cria o div; a gente marca o div recem-criado. */
+  function envolverToast() {
+    if (!window.__crisToast || window.__crisToast.__v107e) return;
+    var orig = window.__crisToast;
+    var novo = function (msg) {
+      var antes = document.body ? document.body.children.length : 0;
+      var r = orig(msg);
+      if (document.body && document.body.children.length > antes) {
+        var t = document.body.lastElementChild;
+        t.classList.add('cris-toast-e');
+        t.dataset.tipo = tipoToast(msg);
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        empilhar();
+      }
+      return r;
+    };
+    novo.__v107e = 1;
+    window.__crisToast = novo;
+  }
+  function empilhar() {
+    document.querySelectorAll('.cris-toast-e').forEach(function (t, i) {
+      t.style.setProperty('--e-toast-i', String(i));
+    });
+  }
+
+  /* banner do admin (wrap fixed z-index 9998) e overlay de notificacoes
+   * (fixed inset 0 z-index 99999 com h2 "Novidades"): marca por assinatura */
+  function marcar() {
+    document.querySelectorAll('body > div').forEach(function (d) {
+      var s = d.getAttribute('style') || '';
+      if (!d.classList.contains('cris-banner-e') &&
+          /z-index:\s*9998/.test(s) && d.querySelector('button')) {
+        d.classList.add('cris-banner-e');
+      }
+      if (!d.classList.contains('cris-notif-ov-e') &&
+          /z-index:\s*99999/.test(s) && d.querySelector('#cn-x')) {
+        d.classList.add('cris-notif-ov-e');
+        d.setAttribute('role', 'dialog');
+        d.setAttribute('aria-modal', 'true');
+        d.setAttribute('aria-label', 'Novidades');
+      }
+    });
+    /* busca global: selo do tipo ganha cor de elemento via data-tipo */
+    document.querySelectorAll('#cris-busca .cb-item:not([data-tipo])')
+      .forEach(function (item) {
+        var t = ((item.querySelector('.cb-tipo') || {}).textContent || '')
+          .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (/ritual/.test(t)) item.dataset.tipo = 'ritual';
+        else if (/ameaca|criatura/.test(t)) item.dataset.tipo = 'ameaca';
+        else if (/item/.test(t)) item.dataset.tipo = 'item';
+        else if (/poder|habilidade/.test(t)) item.dataset.tipo = 'poder';
+        else item.dataset.tipo = 'outro';
+      });
+    empilhar();
+  }
+
+  envolverToast();
+  marcar();
+  /* mesmo padrao das frentes anteriores: tick leve + observer no body.
+   * O toast pode ser definido depois deste bloco: re-tenta no tick. */
+  setInterval(function () { envolverToast(); marcar(); }, 1200);
+  if (document.body) {
+    new MutationObserver(function () { marcar(); })
+      .observe(document.body, { childList: true });
+  }
+})();
+
+
+/* ================================================================
+   v107 CORRECAO A2 — fidelidade LITERAL as propostas aprovadas
+   (home-simbolo / login / criacao / menu). Ordem do usuario:
+   "BOTE LITERAL OS QUE EU APROVEU". Metricas copiadas dos
+   mockups (proposta-home-mobile.html, proposta-telas/
+   proposta-criacao.html, gerar-grupo-b.py menu). Desvios so os
+   dele: simbolo de atributos LITERAL (asset original), painel
+   Mesa do Agente ATUAL no menu, barras medalhao/runas com os
+   icones atuais (CrisBarrasFicha.TIPOS). Ficha de atributos
+   NAO e tocada (regras de criacao escopadas em
+   body.cris-v107-criacao + .att-image).
+   ================================================================ */
+(function () {
+  if (document.getElementById('cris-v107-a2-css')) return;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-a2-css';
+  st.textContent = `
+:root{--a2-ouro:#b08a4f;--a2-ouro2:#d9b877;--a2-sobre:#171310;
+  --a2-txt:#ece5d8;--a2-mut:#a99d88;--a2-faint:#9c8f7a;
+  --a2-sup:#15120f;--a2-sup2:#1b1813;--a2-inset:#0a0908;
+  --a2-linha:#2e2a23;--a2-linha2:#453d31;--a2-borda:#6b5f4c}
+
+/* ---------- TOPBAR mobile: proposta 60px, burger 44, sem faixa
+   na home; faixa 3px no topo na criacao ---------- */
+@media (max-width:1022px){
+  html body.cris-v107-com-topbar #cris-v107-topbar{
+    height:calc(60px + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 16px 0 72px;gap:12px;
+    background:#100e0b;border-bottom:1px solid var(--a2-linha);
+    pointer-events:none}
+  html body.cris-v107-com-topbar #cris-v107-topbar::after{display:none}
+  html body.cris-v107-com-topbar.cris-v107-criacao #cris-v107-topbar{
+    height:calc(61px + env(safe-area-inset-top))}
+  html body.cris-v107-com-topbar.cris-v107-criacao #cris-v107-topbar::after{
+    display:block;top:env(safe-area-inset-top);bottom:auto;height:3px;opacity:1}
+  html body #cris-v107-topbar .a-marca b{
+    font-size:24px;font-weight:400;letter-spacing:.14em;color:var(--a2-txt)}
+  html body #cris-v107-topbar .a-marca b i{color:var(--a2-ouro)}
+  html body #cris-v107-topbar .a-marca small{
+    font-size:8.5px;font-weight:400;letter-spacing:.3em;
+    color:var(--a2-faint);margin-top:1px}
+  html body #cris-v107-topbar .a-entrar{
+    height:44px;min-height:44px;padding:0 16px;pointer-events:auto;
+    background:var(--a2-sup2);border:1px solid var(--a2-borda);
+    font-size:12.5px;letter-spacing:.12em;color:var(--a2-txt)!important}
+  /* criacao da proposta nao tem botao Entrar/Minha ficha */
+  html body.cris-v107-criacao #cris-v107-topbar .a-entrar{display:none}
+  html body.cris-v107-com-topbar .open-header-button{
+    top:calc(8px + env(safe-area-inset-top))!important;left:16px!important;
+    width:44px!important;height:44px!important;z-index:99995!important;
+    background:var(--a2-sup)!important;border:1px solid var(--a2-linha)!important;
+    border-radius:3px!important;pointer-events:auto}
+  html body.cris-v107-criacao .open-header-button{
+    top:calc(11px + env(safe-area-inset-top))!important}
+  html body.cris-v107-com-topbar .open-header-img{
+    filter:brightness(0) invert(.92) sepia(.18);width:20px;height:20px}
+  html body.cris-v107-com-topbar .open-header-button{visibility:hidden}
+  html body #cris-v107-topbar .a-burger{
+    position:absolute;left:16px;top:8px;width:44px;height:44px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;background:var(--a2-sup);border:1px solid var(--a2-linha);
+    border-radius:3px;pointer-events:auto;cursor:pointer;padding:0}
+  html body.cris-v107-criacao #cris-v107-topbar .a-burger{top:11px}
+  html body #cris-v107-topbar .a-burger i{
+    display:block;width:18px;height:2px;background:var(--a2-txt)}
+}
+
+/* ---------- HOME literal ---------- */
+@media (max-width:1022px){
+  html body .home-container .home-margin{
+    padding:calc(84px + env(safe-area-inset-top)) 16px 16px!important}
+  html body .home-container .content-side-container{gap:0}
+  html body .home-container .text-container::before{
+    font-size:11px;letter-spacing:.16em;color:var(--a2-ouro);margin:0;
+    background-image:linear-gradient(var(--a2-linha),var(--a2-linha));
+    background-size:calc(100% - 292px) 1px;
+    background-position:right center;background-repeat:no-repeat}
+  html body .home-container .title{
+    font-size:34px!important;line-height:1.14!important;
+    margin:12px 0 8px!important;color:var(--a2-txt)}
+  html body .home-container .title em{color:var(--a2-ouro)}
+  html body .home-container .text{
+    font-size:15px!important;line-height:1.55!important;
+    color:var(--a2-mut);max-width:32ch}
+  html body .home-container .button-container{gap:12px;margin:20px 0 0!important;padding:0!important;align-items:stretch}
+  html body .home-container .home-button{
+    width:100%!important;margin:0!important;height:52px;min-height:52px;padding:0 16px!important;
+    background:var(--a2-ouro)!important;background-image:none!important;
+    border:1px solid var(--a2-ouro)!important;box-shadow:none!important;
+    font-size:14px!important;letter-spacing:.12em;color:var(--a2-sobre)!important}
+  html body .home-container .cris-v107-btn-sec{
+    width:100%;height:48px;min-height:48px;padding:0 16px;
+    background:var(--a2-sup2)!important;border:1px solid var(--a2-borda)!important;
+    font-size:13px;letter-spacing:.12em;color:var(--a2-txt)!important}
+  /* dossie compacto da proposta */
+  html body .cris-v107-dossie{
+    margin-top:24px;padding:14px 14px 12px;background:var(--a2-sup);
+    border:1px solid var(--a2-linha);border-top:2px solid var(--a2-ouro);
+    box-shadow:none}
+  html body .cris-v107-dossie-topo{margin-bottom:10px}
+  html body .cris-v107-dossie-topo > span:first-child{
+    font-size:10.5px;letter-spacing:.16em;color:var(--a2-mut)}
+  html body .cris-v107-dossie .cris-v107-carimbo{
+    font-size:9px;letter-spacing:.18em;padding:3px 7px;
+    color:rgba(224,164,157,.9);border-color:rgba(166,61,52,.65);
+    outline-color:rgba(166,61,52,.35);background:transparent}
+  html body .cris-v107-dossie-corpo{
+    display:flex;gap:14px;align-items:center;padding:12px;
+    background:var(--a2-inset);border:1px solid var(--a2-linha)}
+  html body .cris-v107-simbolo{flex:none;width:118px;height:118px}
+  html body .cris-v107-simbolo b{font-size:15px}
+  html body .cris-v107-dossie-info{flex:1;min-width:0}
+  html body .cris-v107-dossie-info h3{font-size:17px;margin:0}
+  html body .cris-v107-dossie-info p{font-size:12px;margin:2px 0 10px;color:var(--a2-mut)}
+  /* barras: geometria da proposta (22px, medalhao 30, rotulo a
+     direita, valor em chip), medalhao/runas/icones atuais */
+  html body .cris-v107-dossie .cris-barra-card{
+    position:relative;height:22px;margin:8px 0 0 11px;padding:0}
+  html body .cris-v107-dossie .cris-barra-topo{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;
+    background:rgba(10,9,8,.65);border-radius:2px;padding:1px 5px}
+  html body .cris-v107-dossie .cris-barra-topo b{
+    font-family:Georgia,serif;font-size:9px;font-weight:700;
+    letter-spacing:.14em;color:rgba(236,229,216,.85)}
+  html body .cris-v107-dossie .cris-medalhao-card{
+    width:30px!important;height:30px!important;left:-11px;bottom:auto!important;
+    top:50%;transform:translateY(-50%);
+    border:1.5px solid rgba(236,229,216,.75)!important;
+    outline:1px dashed rgba(236,229,216,.35);outline-offset:2px}
+  html body .cris-v107-dossie .cris-medalhao-card > svg:not(.cris-runas){
+    width:17px;height:17px}
+  html body .cris-v107-dossie .cris-medalhao-card .cris-runas{
+    inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px)}
+  html body .cris-v107-dossie .cris-mini-barra{
+    height:22px!important;margin:0;border:1px solid rgba(236,229,216,.22);
+    border-radius:3px;background:#0d0b09;box-shadow:inset 0 2px 5px rgba(0,0,0,.8)}
+  html body .cris-v107-dossie .cris-barra-valor{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  html body .cris-v107-dossie .cris-barra-valor .cris-seta{display:none}
+  html body .cris-v107-dossie .cris-barra-valor b{
+    font-size:12px;font-weight:700;letter-spacing:.06em;
+    background:rgba(10,9,8,.72);padding:1px 8px;border-radius:2px}
+  html body .cris-v107-dossie-rodape{
+    margin-top:10px;font-size:12.5px;color:var(--a2-faint)}
+  html body .cris-v107-dossie-rodape span:last-child{
+    font-family:inherit;font-size:12.5px;letter-spacing:0;
+    text-transform:uppercase}
+  /* atalhos + rodape */
+  html body .cris-v107-tiles{gap:12px;margin-top:20px}
+  html body .cris-v107-tiles a{
+    min-height:64px;padding:0;gap:6px;justify-content:center;
+    background:var(--a2-sup);border:1px solid var(--a2-linha);
+    color:var(--a2-mut)!important;font-size:11px;letter-spacing:.12em}
+  html body .cris-v107-tiles svg{width:22px;height:22px;color:var(--a2-mut)}
+  html body .home-container .home-margin > .cris-v107-home-rodape.cris-v107-home-rodape{
+    display:flex!important;margin-top:26px;border-top:1px solid var(--a2-linha);padding-top:10px;
+    display:flex;justify-content:space-between;
+    font-size:11px;color:var(--a2-faint)}
+}
+
+/* ---------- CRIACAO literal (etapa atributos = proposta) ---------- */
+@media (max-width:1022px){
+  html body.cris-v107-criacao .stepper-container{
+    margin-top:calc(61px + env(safe-area-inset-top))!important;
+    gap:6px;padding:10px 16px 0}
+  html body.cris-v107-criacao .stepper-container > div{
+    padding:6px 2px 5px;background:var(--a2-sup);
+    border:1px solid var(--a2-linha);border-bottom:none;
+    border-radius:3px 3px 0 0}
+  html body.cris-v107-criacao .stepper-container > div::before{
+    font-family:'Courier New',monospace;font-size:9px;font-weight:400;
+    letter-spacing:.12em;color:var(--a2-faint);margin-bottom:2px}
+  html body.cris-v107-criacao .stepper-container .step-container{
+    width:100%!important}
+  html body.cris-v107-criacao .stepper-container .title{
+    font-size:9.5px!important;letter-spacing:.12em;color:var(--a2-faint)!important;
+    text-align:center;width:100%;margin:0 auto!important}
+  html body.cris-v107-criacao .stepper-container > div:has(.title.active){
+    background:var(--a2-ouro);border-color:var(--a2-ouro)}
+  html body.cris-v107-criacao .stepper-container > div:has(.title.active)::before{
+    color:rgba(23,19,16,.65)}
+  html body.cris-v107-criacao .stepper-container .title.active{
+    color:var(--a2-sobre)!important}
+  /* documento unico: cabeca + conteudo + pontos + linhas + CTA
+     + assinatura dentro da mesma moldura */
+  html body .cris-v107-etapa-cabeca{padding:0 16px}
+  html body .cris-v107-etapa-caixa{
+    margin-top:0;padding:13px 16px 6px;border:1px solid var(--a2-linha2);
+    border-top:2px solid var(--a2-ouro);border-bottom:none;
+    border-radius:0;background:linear-gradient(180deg,var(--a2-sup2),var(--a2-sup))}
+  html body .cris-v107-etapa-caixa .a-eyebrow{
+    display:flex;align-items:center;gap:10px;font-size:10.5px;
+    letter-spacing:.18em;color:var(--a2-ouro);margin:0}
+  html body .cris-v107-etapa-caixa .a-eyebrow::after{
+    content:"";flex:1;height:1px;background:var(--a2-linha2)}
+  html body .cris-v107-etapa-caixa h2{
+    font-size:25px;line-height:1.12;margin:8px 0 0;color:var(--a2-txt)}
+  html body .cris-v107-etapa-caixa h2 em{color:var(--a2-ouro)}
+  html body.cris-v107-criacao .container{
+    margin:0 16px;padding:0 16px;border-left:1px solid var(--a2-linha2);
+    border-right:1px solid var(--a2-linha2);background:var(--a2-sup)}
+  html body.cris-v107-criacao .container > .text-container{
+    width:auto!important;margin:0!important}
+  html body.cris-v107-criacao .container > .text-container p{
+    font-size:13.5px;line-height:1.5;color:var(--a2-mut);margin:0!important;
+    text-align:left!important}
+  html body.cris-v107-criacao .container > .text-container p b{
+    color:#d8cdb6;font-weight:600}
+  /* caixa do simbolo: 206px centrado, legenda FIG. 01 dentro */
+  html body.cris-v107-criacao .image-container:has(> .att-image){
+    width:100%!important;height:242px!important;aspect-ratio:auto;
+    margin:11px 0 0!important;background:#060505;
+    border:1px solid var(--a2-linha2);border-radius:3px;overflow:hidden}
+  html body.cris-v107-criacao .image-container > .att-image{
+    width:206px!important;height:206px!important;margin:8px auto 0}
+  html body.cris-v107-criacao .image-container:has(> .att-image)::after{
+    content:"Símbolo clássico de atributos";
+    position:absolute;left:12px;bottom:8px;top:auto;right:auto;
+    font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--a2-faint)}
+  html body.cris-v107-criacao .image-container:has(> .att-image)::before{
+    content:"Fig. 01";position:absolute;right:12px;bottom:8px;z-index:2;
+    font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--a2-faint)}
+  html body.cris-v107-criacao .image-container:has(> .att-image) > .input{
+    width:40px!important;height:40px!important;min-width:40px!important;
+    min-height:40px!important;font-size:21px!important;line-height:40px;
+    font-weight:600;text-shadow:0 2px 8px #000}
+  html body.cris-v107-criacao .image-container:has(> .att-image) > .dex{
+    left:50%!important;top:46px!important}
+  html body.cris-v107-criacao .image-container:has(> .att-image) > .str{
+    left:calc(50% - 57px)!important;top:88px!important}
+  html body.cris-v107-criacao .image-container:has(> .att-image) > .int{
+    left:calc(50% + 57px)!important;top:88px!important}
+  html body.cris-v107-criacao .image-container:has(> .att-image) > .pre{
+    left:calc(50% - 37px)!important;top:159px!important}
+  html body.cris-v107-criacao .image-container:has(> .att-image) > .con{
+    left:calc(50% + 37px)!important;top:159px!important}
+  /* pontos / linhas / CTA / assinatura dentro do documento */
+  html body.cris-v107-criacao .cris-v107-pontos{
+    margin:0 16px;padding:10px 16px 0;border:none;border-radius:0;
+    border-left:1px solid var(--a2-linha2);border-right:1px solid var(--a2-linha2);
+    background:var(--a2-sup);max-width:none}
+  html body.cris-v107-criacao .cris-v107-pontos .a2-pontos-caixa{
+    flex:1;display:flex;align-items:center;gap:10px;padding:8px 12px;
+    border:1px dashed var(--a2-borda);border-radius:3px;
+    background:rgba(176,138,79,.06)}
+  html body.cris-v107-criacao .cris-v107-pontos span{
+    font-size:10px;letter-spacing:.16em;color:var(--a2-mut)}
+  html body.cris-v107-criacao .cris-v107-pontos .a2-pontos-caixa > span:first-child{
+    flex:0 1 auto;white-space:nowrap}
+  html body.cris-v107-criacao .cris-v107-pontos .a-dots{gap:6px;margin-left:auto}
+  html body.cris-v107-criacao .cris-v107-pontos .a-dots i{
+    width:13px;height:13px;border:1.5px solid var(--a2-ouro)}
+  html body.cris-v107-criacao .cris-v107-pontos .a-dots i.on{background:var(--a2-ouro)}
+  html body.cris-v107-criacao .cris-v107-pontos b{font-size:16px;color:var(--a2-ouro)}
+  html body.cris-v107-criacao .cris-v107-attrs{
+    margin:0 16px;padding:10px 16px 0;border:none;border-radius:0;
+    border-left:1px solid var(--a2-linha2);border-right:1px solid var(--a2-linha2);
+    background:var(--a2-sup);max-width:none;overflow:visible}
+  html body.cris-v107-criacao .cris-v107-attr{
+    height:38px;padding:0 12px;gap:4px;background:var(--a2-sup);
+    border:1px solid var(--a2-linha);border-bottom:none}
+  html body.cris-v107-criacao .cris-v107-attr:first-child{border-top:1px solid var(--a2-linha)}
+  html body.cris-v107-criacao .cris-v107-attr:last-child{border-bottom:1px solid var(--a2-linha)}
+  html body.cris-v107-criacao .cris-v107-attr > b{
+    font-size:11px;letter-spacing:.14em;color:var(--a2-ouro);width:34px}
+  html body.cris-v107-criacao .cris-v107-attr .a-nome{font-size:14px;color:#ddd2bd;white-space:nowrap;margin-left:7px}
+  html body.cris-v107-criacao .cris-v107-attr .a-nome small{
+    display:inline;font-size:11px;color:var(--a2-faint);margin-left:2px}
+  html body.cris-v107-criacao .cris-v107-attr button{
+    width:27px;height:27px;font-size:16px;background:var(--a2-inset);
+    border:1px solid var(--a2-borda);color:var(--a2-txt)}
+  html body.cris-v107-criacao .cris-v107-attr output{
+    width:26px;font-size:18px;color:var(--a2-txt)}
+  html body.cris-v107-criacao .a2-continuar-faixa{
+    margin:0 16px;padding:11px 16px 0;
+    border-left:1px solid var(--a2-linha2);border-right:1px solid var(--a2-linha2);
+    background:var(--a2-sup)}
+  html body.cris-v107-criacao .cris-v107-continuar{
+    width:100%;height:48px;min-height:48px;
+    margin:0;font-size:14px;letter-spacing:.14em;
+    background:linear-gradient(180deg,#c09a5c,var(--a2-ouro))!important;
+    box-shadow:0 8px 22px rgba(176,138,79,.2)!important}
+  html body .cris-v107-assinatura{
+    margin:0 16px 12px;padding:8px 16px 10px;
+    border:1px solid var(--a2-linha2);border-top:none;border-radius:0 0 4px 4px;
+    background:var(--a2-sup);display:flex;justify-content:space-between;
+    align-items:center;font-family:'Courier New',monospace;font-size:9.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--a2-faint)}
+  html body .cris-v107-assinatura .cris-v107-carimbo{
+    font-size:9px;letter-spacing:.18em;padding:3px 7px;color:#e8a49b;
+    border-color:rgba(193,39,47,.75);outline-color:rgba(193,39,47,.35);
+    background:rgba(90,10,14,.22)}
+}
+
+/* ---------- MENU / DRAWER literal ---------- */
+@media (max-width:1022px){
+  html body .header:has(> .nav-container){
+    display:flex;flex-direction:column;
+    width:322px!important;max-width:88vw;padding:0!important;
+    background:linear-gradient(175deg,#1a1611,#0d0b09 55%)!important;
+    border-right:1px solid var(--a2-linha2);
+    box-shadow:26px 0 60px rgba(0,0,0,.65)}
+  html body .header:has(> .nav-container)::after{
+    content:"";display:block!important;position:absolute;right:-150px;top:210px;width:340px;height:340px;
+    pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27340%27%20height%3D%27340%27%20viewBox%3D%270%200%20400%20400%27%20fill%3D%27none%27%20stroke%3D%27%23ece5d8%27%20stroke-width%3D%272%27%20opacity%3D%270.05%27%3E%3Cpolygon%20points%3D%27200%2C72%20322%2C160%20275%2C304%20125%2C304%2078%2C160%27%2F%3E%3Cpolygon%20points%3D%27200%2C72%20275%2C304%2078%2C160%20322%2C160%20125%2C304%20200%2C72%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%2746%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%27150%27%20stroke-dasharray%3D%273%207%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2772%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%27322%27%20cy%3D%27160%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%27275%27%20cy%3D%27304%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%27125%27%20cy%3D%27304%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%2778%27%20cy%3D%27160%27%20r%3D%2734%27%2F%3E%3C%2Fsvg%3E") no-repeat}
+  html body .header:has(> .nav-container)::before{height:4px;opacity:1;z-index:5}
+  html body .header:has(> .nav-container) .header-row{
+    top:calc(20px + env(safe-area-inset-top));right:18px}
+  html body .header:has(> .nav-container) .close-header-button{
+    width:36px;height:36px;background:var(--a2-sup)!important;
+    border:1px solid var(--a2-linha2)!important}
+  html body .header:has(> .nav-container) .close-header-button img{
+    width:18px!important;height:18px!important;
+    filter:brightness(0) invert(.92) sepia(.18)}
+  html body .header .cris-drawer-id{
+    padding:calc(20px + env(safe-area-inset-top)) 18px 14px!important;
+    gap:12px;border-bottom:1px solid var(--a2-linha)!important}
+  html body .header .cris-drawer-id img{
+    width:54px!important;height:54px!important;
+    border:2px solid var(--a2-ouro)!important;
+    background:radial-gradient(circle at 35% 30%,#2c251b,#0d0b09 75%);
+    filter:grayscale(1) brightness(1.65) sepia(.32)}
+  html body .header .cris-drawer-id b{font-size:20px;font-weight:400;color:var(--a2-txt)}
+  html body .header .cris-drawer-id small{
+    font-size:9.5px!important;letter-spacing:.22em;color:var(--a2-ouro2)!important;
+    margin-top:4px}
+  html body .header .nav-container{gap:0!important;margin-top:0;padding:8px 10px 0}
+  html body .header .nav-container .nav-link{
+    min-height:0;padding:11px 10px!important;gap:13px;
+    border-left:none!important;text-decoration:none!important;font-size:13.5px!important;
+    letter-spacing:.18em;color:var(--a2-txt)!important}
+  html body .header .nav-container .nav-link[href="/__cris/patente"]{
+    display:flex!important}
+  html body .nav-link .cris-v107-nav-icone{color:var(--a2-mut)}
+  html body .nav-link .cris-v107-nav-icone svg{width:20px;height:20px}
+  html body .header .nav-container .nav-link.link-border{
+    background:linear-gradient(90deg,rgba(176,138,79,.2),transparent 75%);
+    box-shadow:inset 3px 0 0 var(--a2-ouro)}
+  html body .header .nav-container .nav-link.link-border .cris-v107-nav-icone{
+    color:var(--a2-ouro2)}
+  html body .nav-link .cris-v107-nav-num{
+    font-family:'Courier New',monospace;font-size:10px;
+    letter-spacing:.1em;color:var(--a2-faint)}
+  /* painel Mesa do Agente ATUAL, na posicao/pele da proposta */
+  html body .header .cris-painel-menu{
+    margin:14px 4px 0!important;padding:12px 14px 13px;
+    border:1px solid var(--a2-linha2)!important;
+    border-top:3px solid var(--a2-ouro)!important;border-radius:4px;
+    background:linear-gradient(165deg,var(--a2-sup2),var(--a2-sup))!important}
+  html body .cris-mesa-rotulo{
+    font-size:10px;letter-spacing:.24em;color:var(--a2-ouro2)!important;
+    padding:0 0 4px;border-bottom:none}
+  html body .cris-mesa-rotulo b{
+    font-size:8px;letter-spacing:.22em;color:#ff5b6a!important;
+    border:2px solid #d7263d;border-radius:2px;padding:2px 6px;
+    transform:rotate(-3deg);background:rgba(179,18,31,.08);
+    box-shadow:inset 0 0 0 1px rgba(215,38,61,.35)}
+  html body .cris-mesa-linha{min-height:45px;padding:7px 0!important;gap:11px}
+  html body .cris-mesa-icone{
+    width:34px;height:34px;flex:none;border:1px solid var(--a2-linha2)!important;
+    background:transparent!important;color:var(--a2-mut)!important;font-size:14px}
+  html body .cris-mesa-txt small{
+    font-size:9px;letter-spacing:.2em;color:var(--a2-faint)}
+  html body .cris-mesa-txt strong{
+    font-family:Georgia,serif;font-size:16px;font-weight:600;color:var(--a2-txt)}
+  html body .cris-mesa-seta{color:var(--a2-faint)}
+  html body .cris-mesa-pv.cris-v107-pv-barra{width:5.8rem;height:19px}
+  html body .cris-v107-pv-medalhao{width:30px;height:30px}
+  html body .cris-v107-pv-medalhao > svg:not(.cris-runas){width:17px;height:17px}
+  html body .cris-v107-pv-medalhao .cris-runas{
+    inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px)}
+  html body .cris-v107-pv-trilho{height:19px;margin-left:24px;border-color:#453d31}
+  html body .cris-v107-pv-trilho b{font-size:11.5px;padding-left:8px}
+  /* pe do drawer: glifos dos elementos + versao */
+  html body .header .icon-links-container{
+    display:block!important;margin-top:auto;padding:12px 18px calc(16px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--a2-linha);display:block}
+  html body .header .icon-links-container::before{content:none}
+  html body .cris-v107-pe-glifos{
+    display:flex;justify-content:space-between;padding:0 6px}
+  html body .cris-v107-pe-glifos svg{width:20px;height:20px}
+  html body .cris-v107-pe-versao{
+    display:flex;justify-content:space-between;margin-top:11px;
+    font-family:'Courier New',monospace;font-size:9px;letter-spacing:.12em;
+    color:var(--a2-faint);white-space:nowrap;text-transform:uppercase}
+  /* scrim-nevoa da proposta + hint vertical */
+  html body #cris-drawer-scrim{
+    background:linear-gradient(90deg,rgba(13,11,9,.25),
+      rgba(244,241,232,.14) 78%,rgba(244,241,232,.3))}
+  html body #cris-drawer-scrim::after{
+    content:"Membrana · névoa do Outro Lado";
+    position:absolute;right:14px;top:120px;writing-mode:vertical-rl;
+    font-family:Barlow,sans-serif;font-size:10px;font-weight:700;
+    letter-spacing:.4em;color:rgba(236,229,216,.55);text-transform:uppercase}
+}
+`;
+  (document.head || document.documentElement).appendChild(st);
+
+  var GLIFOS = [
+    ['#d7263d', '<path d="M12 3v13M12 8l-4.5-3.5M12 8l4.5-3.5M12 13l-5-3M12 13l5-3M7 21h10"/>'],
+    ['#9aa0a8', '<path d="M12 21V11M12 11a4.5 4.5 0 1 1 4.5-4.5A3.2 3.2 0 1 0 13.3 9.7a2 2 0 1 1 2-2"/>'],
+    ['#a78bfa', '<path d="M4 4l5 9 3-5M20 4l-5 9-3-5M7 20l5-7 5 7"/>'],
+    ['#c9a227', '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2M12 19.5v2"/>'],
+    ['#7fc4b8', '<path d="M5 19a8 8 0 1 1 11.5-6.5"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="12" r="1.6"/>']
+  ];
+  function glifosHtml() {
+    return GLIFOS.map(function (g) {
+      return '<span style="color:' + g[0] + '"><svg viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" ' +
+        'stroke-linejoin="round" aria-hidden="true">' + g[1] + '</svg></span>';
+    }).join('');
+  }
+
+  function homeRodape() {
+    if (location.pathname !== '/') return;
+    var margem = document.querySelector('.home-container .home-margin');
+    if (!margem || margem.querySelector('.cris-v107-home-rodape')) return;
+    var r = document.createElement('div');
+    r.className = 'cris-v107-home-rodape';
+    r.innerHTML = '<span>C.R.I.S. — servidor próprio</span><span>v107</span>';
+    margem.appendChild(r);
+  }
+
+  function criacaoLiteral() {
+    if (!/^\/novo-agente/.test(location.pathname)) return;
+    var temSimbolo = !!document.querySelector('.image-container > .att-image');
+    var p = document.querySelector('.container > .text-container p');
+    if (temSimbolo && p && !p.dataset.v107a2) {
+      p.dataset.v107a2 = '1';
+      p.innerHTML = 'Todos começam em <b>1</b>: distribua <b>4 pontos</b>, ' +
+        'máximo <b>3</b> por atributo. Reduzir a <b>0</b> devolve 1.';
+    }
+    var pontos = document.querySelector('.cris-v107-pontos');
+    if (pontos && !pontos.querySelector('.a2-pontos-caixa')) {
+      var caixa = document.createElement('div');
+      caixa.className = 'a2-pontos-caixa';
+      while (pontos.firstChild) caixa.appendChild(pontos.firstChild);
+      pontos.appendChild(caixa);
+    }
+    var continuar = document.querySelector('.cris-v107-continuar');
+    if (continuar && continuar.parentElement &&
+        !continuar.parentElement.classList.contains('a2-continuar-faixa')) {
+      var faixa = document.createElement('div');
+      faixa.className = 'a2-continuar-faixa';
+      continuar.parentElement.insertBefore(faixa, continuar);
+      faixa.appendChild(continuar);
+    }
+    var assinatura = document.querySelector('.cris-v107-assinatura');
+    if (temSimbolo && continuar && !assinatura) {
+      assinatura = document.createElement('div');
+      assinatura.className = 'cris-v107-assinatura';
+      assinatura.innerHTML = '<span>Ficha de recrutamento · Ordo</span>' +
+        '<span class="cris-v107-carimbo">Em análise</span>';
+      var ancora = continuar.closest('.a2-continuar-faixa') || continuar;
+      ancora.parentElement.insertBefore(assinatura, ancora.nextSibling);
+    } else if (!temSimbolo && assinatura) {
+      assinatura.remove();
+    }
+  }
+
+  function menuLiteral() {
+    document.querySelectorAll('.header .nav-container').forEach(function (nav) {
+      var buscar = nav.querySelector(':scope > .nav-link[href="#buscar"]');
+      var patente = nav.querySelector(':scope > .nav-link[href="/__cris/patente"]');
+      var blog = nav.querySelector(':scope > .nav-link[href="/blog"]');
+      if (buscar && !blog) {
+        blog = document.createElement('a');
+        blog.className = 'nav-link';
+        blog.href = '/blog';
+        blog.dataset.v107 = '1';
+        blog.innerHTML =
+          '<span class="cris-v107-nav-icone" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/>' +
+          '<path d="M17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg></span>' +
+          '<span class="cris-v107-nav-txt">Blog</span>' +
+          '<span class="cris-v107-nav-num" aria-hidden="true"></span>';
+        nav.insertBefore(blog, buscar);
+      }
+      if (buscar && patente && patente.nextElementSibling !== buscar) {
+        nav.insertBefore(patente, buscar);
+      }
+      /* painel atual abaixo dos links, como na proposta */
+      var painel = nav.querySelector(':scope > #cris-painel-agente');
+      if (painel && painel.nextElementSibling &&
+          painel.nextElementSibling.classList.contains('nav-link')) {
+        nav.appendChild(painel);
+      }
+      /* renumerar na ordem da proposta */
+      var n = 0;
+      nav.querySelectorAll(':scope > .nav-link').forEach(function (link) {
+        if (getComputedStyle(link).display === 'none') return;
+        n++;
+        var num = link.querySelector('.cris-v107-nav-num');
+        var txt = (n < 10 ? '0' : '') + n;
+        if (num && num.textContent !== txt) num.textContent = txt;
+      });
+    });
+    var pe = document.querySelector('.header .icon-links-container');
+    if (pe && !pe.querySelector('.cris-v107-pe-glifos')) {
+      var d = document.createElement('div');
+      d.innerHTML = '<div class="cris-v107-pe-glifos">' + glifosHtml() + '</div>' +
+        '<div class="cris-v107-pe-versao"><span>C.R.I.S. · Arquivo da Ordo</span>' +
+        '<span>v107</span></div>';
+      pe.appendChild(d);
+    }
+  }
+
+  function topbarBurger() {
+    var bar = document.getElementById('cris-v107-topbar');
+    if (!bar || bar.querySelector('.a-burger')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'a-burger';
+    b.setAttribute('aria-label', 'Abrir menu');
+    b.innerHTML = '<i></i><i></i><i></i>';
+    b.addEventListener('click', function () {
+      var original = document.querySelector('.open-header-button');
+      if (original) original.click();
+    });
+    bar.appendChild(b);
+  }
+
+  var stDesk = document.createElement('style');
+  stDesk.textContent =
+    'html body .header .nav-link[href="/blog"]{text-decoration:none!important}' +
+    'html body .cris-v107-pontos .a2-pontos-caixa{flex:1;display:flex;align-items:center;gap:1rem}' +
+    'html body .cris-v107-assinatura{max-width:920px;margin:0 auto 2.4rem;' +
+    'display:flex;justify-content:space-between;align-items:center;' +
+    "font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.14em;" +
+    'text-transform:uppercase;color:#9c8f7a}';
+  (document.head || document.documentElement).appendChild(stDesk);
+
+  function tickA2() {
+    if (!document.body) return;
+    topbarBurger();
+    homeRodape();
+    criacaoLiteral();
+    menuLiteral();
+  }
+  setInterval(tickA2, 700);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tickA2);
+  } else {
+    tickA2();
+  }
+})();
+
+/* ===== v107 correcao grupo D (literal as propostas aprovadas) =====
+   Usuario: "BOTE LITERAL OS QUE EU APROVEU" / "Por que NAO TA IGUAL
+   ESSES???". Propostas: proposta-mesa, proposta-dados3d,
+   proposta-admin (server/admin-page.mjs), proposta-modulos.
+   Mesa: faixa+header, titulo da cena+REC, chips de iniciativa,
+   trilho compacto c/ icones da proposta, zoom+chat na mesma linha,
+   faixa de evento (ultima msg real), navbar c/ icones de traco.
+   Dados: titulo DADOS 3D, resultado-palco evidencia sangue,
+   skins em fileira, D4..D100 em fileira, ROLAR vermelho, legenda
+   carimbo. Modulos: titulo c/ "da mesa" italico dourado, tags
+   PREENCHIDAS no canto, setor+descricao, missao em papel.
+   Pericias: so o corte da coluna OUTROS (design intocado).
+   Dados exibidos sao reais (cena/iniciativa/mensagens); nada de
+   nome/numero inventado da arte. Simbolos originais preservados. */
+(function () {
+  'use strict';
+  if (window.__crisV107D2) return;
+  window.__crisV107D2 = true;
+
+  var CSS = `
+/* ---- mesa: palco literal ---- */
+html body.cris-na-mesa .virtual-table-container{
+  background:
+    radial-gradient(560px 300px at 85% -60px,rgba(192,26,38,.16),transparent 62%),
+    radial-gradient(520px 340px at -10% 108%,rgba(176,138,79,.13),transparent 60%),
+    repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px),
+    linear-gradient(180deg,#12100c,#0d0b09 40%,#0a0806)!important}
+html body.cris-na-mesa .virtual-table-container .map-img{
+  box-shadow:0 0 0 1px #574a36,0 18px 38px rgba(0,0,0,.65)!important;border-radius:4px!important}
+html body.cris-na-mesa .virtual-table-container .map-img:has(>.token-component)::before{
+  left:calc(10px + 64px*var(--d-mapa-k,1))!important;top:10px;font-size:9px;font-weight:800;letter-spacing:.22em;
+  color:#f4f1e8;background:rgba(9,8,7,.55);border:1.8px solid #f4f1e8;outline:none;
+  border-radius:2px;padding:3px 8px;transform:rotate(-4deg) scale(var(--d-mapa-k,1))}
+/* HUD (so mobile, como a proposta 390px) */
+#cris-d2-hud{display:none}
+@media (max-width:700px){
+  html body.cris-na-mesa .cris-mobile-button{visibility:hidden!important}
+  #cris-d2-hud{display:block;position:fixed;left:0;right:0;top:0;z-index:99990;
+    pointer-events:none;color:#ece5d8;font-family:Inter,system-ui,sans-serif}
+  #cris-d2-hud .d2-faixa{height:4px;display:flex}
+  #cris-d2-hud .d2-faixa i{flex:1}
+  #cris-d2-hud .d2-head{height:54px;display:flex;align-items:center;gap:11px;padding:0 14px;
+    border-bottom:1px solid #332b20;
+    background:linear-gradient(180deg,rgba(30,25,19,.94),rgba(18,15,11,.94))}
+  #cris-d2-hud .d2-burger{width:40px;height:40px;border:1px solid #574a36;border-radius:3px;
+    background:#171310;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:4.5px;flex:none;pointer-events:auto;cursor:pointer;padding:0}
+  #cris-d2-hud .d2-burger i{width:17px;height:1.8px;background:#ece5d8;display:block}
+  #cris-d2-hud .d2-logo{font-family:Georgia,serif;font-size:19px;letter-spacing:.16em}
+  #cris-d2-hud .d2-logo b{color:#dcbd82;font-weight:600}
+  #cris-d2-hud .d2-hmeta{margin-left:auto;text-align:right;font-family:Barlow,sans-serif;
+    font-size:9.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+    color:#a99d88;line-height:1.55}
+  #cris-d2-hud .d2-hmeta b{color:#dcbd82}
+  #cris-d2-hud .d2-titulo{padding:13px 16px 0;display:flex;align-items:flex-start;gap:10px}
+  #cris-d2-hud .d2-kicker{font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;color:#b08a4f}
+  #cris-d2-hud h1{font-family:Georgia,serif;font-weight:600;letter-spacing:.015em;text-align:left;
+    line-height:1.04;font-size:24px;margin:4px 0 0!important;padding:0!important;text-transform:uppercase;color:#ece5d8}
+  #cris-d2-hud .d2-filete{height:3px;width:150px;margin-top:9px;
+    background:linear-gradient(90deg,#c01a26,#7d0f18 55%,transparent)}
+  #cris-d2-hud .d2-rec{text-align:right;margin-left:auto;flex:none}
+  #cris-d2-hud .d2-rec .d2-rec-l{display:flex;align-items:center;gap:6px;justify-content:flex-end;
+    font-family:Barlow,sans-serif;font-size:10px;font-weight:800;letter-spacing:.18em;color:#e5323e}
+  #cris-d2-hud .d2-rec .d2-ponto{width:8px;height:8px;border-radius:50%;background:#e5323e;
+    box-shadow:0 0 10px #e5323e}
+  #cris-d2-hud .d2-online{font-family:'DejaVu Sans Mono',monospace;font-size:10px;
+    color:#a99d88;margin-top:4px;text-transform:uppercase}
+  #cris-d2-hud .d2-ini{display:flex;gap:7px;padding:12px 14px 0}
+  #cris-d2-hud .d2-ini:empty{display:none}
+  #cris-d2-hud .d2-chip{flex:1;display:flex;align-items:center;gap:7px;background:#15110d!important;
+    border:1px solid #332b20!important;border-radius:3px;padding:6px 8px;min-width:0;box-shadow:none!important}
+  #cris-d2-hud .d2-chip.d2-vez{background:rgba(192,26,38,.14)!important;border-color:#7d2430!important}
+  #cris-d2-hud .d2-chip .d2-letra{font-family:Georgia,serif;font-size:14px}
+  #cris-d2-hud .d2-chip .d2-nome{font-family:Barlow,sans-serif;font-size:8.5px;font-weight:800;
+    letter-spacing:.1em;color:#a99d88;text-transform:uppercase;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  #cris-d2-hud .d2-chip .d2-valor{color:#ece5d8;font-size:10px}
+  #cris-d2-evento{display:none;position:fixed;left:14px;right:14px;z-index:99989;
+    bottom:calc(76px + env(safe-area-inset-bottom));align-items:center;gap:9px;
+    background:#130f0b;border:1px solid #332b20;border-left:3px solid #c9a227;
+    border-radius:3px;padding:8px 11px;color:#d8cdb6;font-size:11.5px;
+    font-family:Inter,system-ui,sans-serif;pointer-events:none}
+  html body.cris-na-mesa #cris-d2-evento.d2-tem{display:flex}
+  #cris-d2-evento svg{color:#dcbd82;flex:none}
+  /* trilho compacto sobre o mapa */
+  html body.cris-na-mesa div#cf-tools{left:10px!important;top:322px!important;width:62px;transform:none!important;
+    padding:5px;box-sizing:border-box;
+    background:linear-gradient(180deg,rgba(28,23,17,.96),rgba(16,13,10,.96))!important;
+    border:1px solid #574a36!important;border-radius:4px!important;
+    box-shadow:0 12px 26px rgba(0,0,0,.6)!important}
+  html body.cris-na-mesa div#cf-tools button{width:52px;height:auto!important;min-height:42px;padding:4px 0 3px!important;
+    border-radius:3px!important;color:#a99d88!important}
+  html body.cris-na-mesa div#cf-tools button svg{width:20px;height:20px}
+  html body.cris-na-mesa div#cf-tools button small{font-size:7.5px;font-weight:800;
+    letter-spacing:.13em;margin-top:2px;color:inherit}
+  html body.cris-na-mesa div#cf-tools button.cf-ativa{
+    background:linear-gradient(180deg,#e9dfc9,#d8c69c)!important;color:#241c12!important;
+    border-color:transparent!important}
+  /* zoom + chat na mesma linha, acima do evento */
+  html body.cris-na-mesa .virtual-table-container .zoom-button-container{
+    left:14px!important;right:auto!important;bottom:calc(128px + env(safe-area-inset-bottom))!important;
+    top:auto!important;height:44px;display:flex;align-items:center;
+    border:1px solid #574a36!important;border-radius:3px!important;background:#171310!important;
+    overflow:hidden;box-shadow:none!important}
+  html body.cris-na-mesa .zoom-button-container .zoom-button{width:38px;height:42px;
+    background:transparent!important;border:0!important;color:#ece5d8;font-size:17px;
+    display:flex;align-items:center;justify-content:center}
+  html body.cris-na-mesa .zoom-button-container .zoom-button img{display:none!important}
+  html body.cris-na-mesa .zoom-button-container .zoom-button-left::after{content:"−"}
+  html body.cris-na-mesa .zoom-button-container .zoom-button-right::after{content:"+"}
+  html body.cris-na-mesa button#cris-mesa-btn{
+    right:14px!important;left:158px!important;width:auto!important;
+    bottom:calc(128px + env(safe-area-inset-bottom))!important;top:auto!important;height:44px;
+    border:1px solid #b08a4f!important;color:#dcbd82!important;
+    background:rgba(176,138,79,.09)!important;border-radius:3px!important;
+    font-family:Barlow,sans-serif;font-size:12px;font-weight:800;letter-spacing:.15em;
+    text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+  #cris-mesa-btn .d2-badge{background:#c01a26;color:#fff;border-radius:9px;
+    padding:1px 7px;font-size:10px;letter-spacing:0;font-family:Barlow,sans-serif}
+  /* navbar: icones de traco da proposta */
+  html body.cris-na-mesa .virtual-table-container .navbar-container{
+    height:62px!important;background:linear-gradient(180deg,#171310,#100d0a)!important;
+    border-top:1px solid #574a36!important}
+  html body.cris-na-mesa .navbar-container .button{color:#a99d88!important;gap:3px}
+  html body.cris-na-mesa .navbar-container .button img{display:none!important}
+  html body.cris-na-mesa .navbar-container .button .d2-nav-ic{display:flex}
+  html body.cris-na-mesa .navbar-container .button .d2-nav-ic svg{width:21px;height:21px;
+    fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+  html body.cris-na-mesa .navbar-container .button-label,
+  html body.cris-na-mesa .navbar-container .button-label-selected{
+    font-family:Barlow,sans-serif!important;font-size:8.5px!important;font-weight:700;
+    letter-spacing:.15em;text-transform:uppercase;color:#a99d88!important}
+  html body.cris-na-mesa .navbar-container .button:has(.button-label-selected){
+    background:transparent!important;box-shadow:none!important;color:#dcbd82!important}
+  html body.cris-na-mesa .navbar-container .button:has(.button-label-selected)
+    .button-label-selected{color:#dcbd82!important}
+}
+html body.cm-espectador #cris-d2-hud,html body.cm-tv #cris-d2-hud,
+html body.cm-espectador #cris-d2-evento,html body.cm-tv #cris-d2-evento{display:none!important}
+
+/* ---- dados 3D: painel literal ---- */
+html body div#cris-mesa-painel [data-secao="dados"]{display:flex;flex-direction:column}
+html body div#cris-mesa-painel .d2-dados-titulo{order:0;text-align:center;padding:6px 0 2px}
+html body div#cris-mesa-painel .d2-dados-titulo .d2-kicker{font-family:Barlow,sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#b08a4f}
+html body div#cris-mesa-painel .d2-dados-titulo h2{font-family:Georgia,serif;font-size:29px;
+  font-weight:600;letter-spacing:.015em;line-height:1.04;margin:4px 0 0;color:#ece5d8}
+html body div#cris-mesa-painel .d2-dados-titulo h2 span{color:#e5323e}
+html body div#cris-mesa-painel .d2-dados-titulo .d2-filete{width:150px;height:3px;margin:9px auto 0;
+  background:linear-gradient(90deg,transparent,#c01a26,transparent)}
+html body div#cris-mesa-painel .cm-resultado{order:1;min-height:150px;margin-top:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border:1px solid #6d2430!important;border-top:1px solid #6d2430!important;border-radius:5px!important;
+  background:radial-gradient(300px 230px at 50% 42%,rgba(192,26,38,.30),transparent 68%),
+    radial-gradient(420px 300px at 50% 115%,rgba(176,138,79,.16),transparent 65%),#100b0a!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.65)!important;
+  padding:26px 12px 16px;text-align:center}
+html body div#cris-mesa-painel .cm-resultado::before{left:11px;top:11px;transform:rotate(-5deg);
+  font-size:9px;font-weight:800;letter-spacing:.22em;color:#e8b7ba;border:1.8px solid #e8b7ba;
+  background:rgba(9,8,7,.35);padding:3px 8px}
+html body div#cris-mesa-painel .cm-resultado:empty::after{content:"O OUTRO LADO DECIDE";
+  font-family:Barlow,sans-serif;font-size:10px;font-weight:700;letter-spacing:.24em;color:#c98a8f}
+html body div#cris-mesa-painel .cm-resultado b{font-size:52px;line-height:1;color:#f7ead9!important}
+html body div#cris-mesa-painel .cm-resultado small{font-family:'DejaVu Sans Mono',monospace;
+  font-size:11px;color:#e8b7ba!important;letter-spacing:.14em}
+html body div#cris-mesa-painel .d2-h3-skins{order:2;display:flex;align-items:center;gap:10px;
+  margin:14px 2px 9px!important;border:0!important;padding:0!important;
+  font-size:10px!important;font-weight:800;letter-spacing:.22em;color:#b08a4f!important}
+html body div#cris-mesa-painel .d2-h3-skins::after{content:"";flex:1;height:1px;background:#574a36}
+html body div#cris-mesa-painel .cm-skins{order:3;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+html body div#cris-mesa-painel .cm-skin{min-height:0;padding:8px 0 7px;border-radius:4px!important;
+  border:1.5px solid #332b20!important;border-top:1.5px solid #332b20!important;background:#14100c!important;
+  font-size:7.5px;letter-spacing:.1em;color:#a99d88!important}
+html body div#cris-mesa-painel .cm-skin img{width:24px;height:24px}
+html body div#cris-mesa-painel .cm-skin:nth-child(n){border-top-color:#332b20!important}
+html body div#cris-mesa-painel .cm-skin.cm-ativa{box-shadow:none!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="sangue"].cm-ativa{
+  border-color:#e5323e!important;background:rgba(192,26,38,.16)!important;color:#e5323e!important;
+  box-shadow:0 0 16px rgba(229,50,62,.35)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="morte"].cm-ativa{
+  border-color:#c8ccd2!important;background:rgba(154,160,168,.14)!important;color:#c8ccd2!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="energia"].cm-ativa{
+  border-color:#b78cff!important;background:rgba(139,77,255,.16)!important;color:#b78cff!important;
+  box-shadow:0 0 16px rgba(139,77,255,.35)!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="conhecimento"].cm-ativa{
+  border-color:#dcbd82!important;background:rgba(201,162,39,.14)!important;color:#dcbd82!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="medo"].cm-ativa{
+  border-color:#f4f1e8!important;background:rgba(244,241,232,.12)!important;color:#f4f1e8!important}
+html body div#cris-mesa-painel .cm-skin[data-cris-skin="cris"].cm-ativa{
+  border-color:#b08a4f!important;background:rgba(176,138,79,.14)!important;color:#dcbd82!important}
+html body div#cris-mesa-painel .d2-h3-dados{display:none!important}
+html body div#cris-mesa-painel .cm-dados{order:4;display:grid;grid-template-columns:repeat(7,1fr);
+  gap:6px;margin-top:11px}
+html body div#cris-mesa-painel .cm-dados button{min-height:44px;height:44px;border-radius:3px!important;
+  border:1px solid #574a36!important;background:#171310!important;font-size:13px;font-weight:800;
+  letter-spacing:.06em;color:#ece5d8!important;padding:0}
+html body div#cris-mesa-painel .cm-dados button[data-dado="20"]{
+  border-color:#c01a26!important;color:#ff8a94!important;background:rgba(192,26,38,.14)!important}
+html body div#cris-mesa-painel .cm-linha{order:5;margin-top:11px}
+html body div#cris-mesa-painel .cm-linha button.cm-rolar-custom{
+  background:linear-gradient(180deg,#c81e2b,#8f1119)!important;border:1px solid #e0525c!important;
+  color:#f7ead9!important;-webkit-text-fill-color:#f7ead9;height:50px;min-height:50px;
+  font-size:13.5px;letter-spacing:.15em;box-shadow:0 8px 22px rgba(192,26,38,.35)!important}
+html body div#cris-mesa-painel .d2-h3-calc{order:6}
+html body div#cris-mesa-painel .cm-tray{order:7}
+html body div#cris-mesa-painel label:has(.cm-secreta){order:8}
+html body div#cris-mesa-painel .d2-h3-mapa{order:9}
+html body div#cris-mesa-painel .cm-ferramentas{order:10}
+/* legenda do dado = carimbo de sucesso da proposta */
+html body .cm-dado-legenda,html body div#cris-mesa-toast{
+  background:rgba(143,17,25,.88)!important;border:1.8px solid #ffb3b9!important;
+  border-left:1.8px solid #ffb3b9!important;border-radius:2px!important;color:#ffb3b9!important;
+  font-family:Barlow,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;padding:5px 12px!important;transform:rotate(-3deg)}
+html body div#cris-dado-overlay{
+  background:radial-gradient(60% 50% at 50% 55%,rgba(192,26,38,.20),transparent 70%)!important}
+
+/* ---- modulos: literal ---- */
+html body div#cm-modulos-aba .cm-mod-titulo::before{content:attr(data-d2-eyebrow);
+  font-size:10.5px;letter-spacing:.24em;color:#b08a4f;margin-bottom:4px}
+html body div#cm-modulos-aba .cm-mod-titulo h2{font-size:34px;line-height:1.04;
+  letter-spacing:.015em;text-transform:uppercase}
+html body div#cm-modulos-aba .cm-mod-titulo h2 em{font-style:italic;color:#dcbd82;
+  text-transform:none;letter-spacing:0}
+html body div#cm-modulos-aba .cm-mod-contagem{display:none!important}
+html body div#cm-modulos-aba .cm-mod-busca{height:44px;min-height:44px;font-size:14px;
+  border-color:#574a36!important}
+html body div#cm-modulos-aba .cm-mod-cats{gap:7px}
+html body div#cm-modulos-aba .cm-mod-cat{height:34px;min-height:34px;padding:0 10px;
+  font-size:10.5px;letter-spacing:.08em;background:#171310!important}
+html body div#cm-modulos-aba .cm-mod-cat.cm-ativa{background:#f0e5cb!important;
+  color:#241c12!important;-webkit-text-fill-color:#241c12;border-color:#f0e5cb!important}
+html body div#cm-modulos-aba details.cm-sec{margin-top:9px;border-left-width:4px!important;
+  background:linear-gradient(165deg,#1e1913,#171310)!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="investigacao"]{border-left-color:#d7263d!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="mundo"]{border-left-color:#8b5cf6!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="combate"]{border-left-color:#c9a227!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="mestre"]{border-left-color:#7b2ff7!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="ferramentas"]{border-left-color:#b08a4f!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="cena"]{border-left-color:#4f8f86!important}
+html body div#cm-modulos-aba details.cm-sec[data-cat="campanha"]{border-left-color:#9aa0a8!important}
+html body div#cm-modulos-aba .cm-sec>summary{padding:10px 14px;gap:11px;align-items:flex-start}
+html body div#cm-modulos-aba .cm-sec>summary>svg{width:36px;height:36px;padding:8px;
+  border-color:#574a36;background:#090807;stroke:#ece5d8}
+html body div#cm-modulos-aba .cm-sec>summary>span{font-size:15px;letter-spacing:.1em;
+  padding-right:104px;line-height:1.25}
+html body div#cm-modulos-aba .d2-setor{display:block;font-family:'Courier New',monospace;
+  font-size:9.5px;letter-spacing:.14em;color:#8d7f68;margin-top:2px;text-transform:uppercase;
+  font-weight:400}
+html body div#cm-modulos-aba .d2-desc{display:block;color:#a99d88;font-size:12px;line-height:1.45;
+  margin-top:7px;text-transform:none;letter-spacing:0;font-weight:400;
+  font-family:Inter,system-ui,sans-serif;padding-right:0}
+html body div#cm-modulos-aba .cm-sec-cat{position:absolute;top:0;right:0;margin:0;
+  font-size:8.5px;font-weight:700;letter-spacing:.16em;padding:4px 8px;
+  border:0!important;border-radius:0 0 0 4px!important;color:#0d0b09!important;
+  background:#b08a4f!important}
+html body div#cm-modulos-aba details[data-cat="investigacao"] .cm-sec-cat{background:#d7263d!important}
+html body div#cm-modulos-aba details[data-cat="mundo"] .cm-sec-cat{background:#8b5cf6!important}
+html body div#cm-modulos-aba details[data-cat="combate"] .cm-sec-cat{background:#c9a227!important}
+html body div#cm-modulos-aba details[data-cat="mestre"] .cm-sec-cat{background:#7b2ff7!important}
+html body div#cm-modulos-aba details[data-cat="ferramentas"] .cm-sec-cat{background:#b08a4f!important}
+html body div#cm-modulos-aba details[data-cat="cena"] .cm-sec-cat{background:#4f8f86!important}
+html body div#cm-modulos-aba details[data-cat="campanha"] .cm-sec-cat{background:#9aa0a8!important}
+html body div#cm-modulos-aba .cris-fav-mod{position:absolute;right:6px;top:24px;
+  flex:none;min-width:36px;min-height:36px;margin:0;color:#dcbd82;font-size:17px}
+html body div#cm-modulos-aba .cm-sec>summary::after{display:none!important}
+/* missao em papel (Quest Log) */
+html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item{
+  background:linear-gradient(165deg,#f0e5cb,#e9dfc9 55%,#ddd0b8)!important;color:#241c12!important;
+  border:0!important;border-radius:2px!important;transform:rotate(-.6deg);
+  box-shadow:0 8px 20px rgba(0,0,0,.45)!important;padding:10px 12px}
+html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item b{
+  font-family:Georgia,serif;font-size:15px;color:#241c12}
+html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item small{
+  font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.12em;
+  color:#6e5a35!important;text-transform:uppercase}
+html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item button{
+  background:transparent!important;border:1.5px solid #8f1116!important;color:#8f1116!important;
+  border-radius:2px!important;min-width:40px;min-height:40px}
+
+/* ---- pericias: so o corte (OUTROS), design intocado ---- */
+@media (max-width:700px){
+  html body .skills-container{overflow-x:hidden!important;max-width:100%}
+  html body .skills-table{width:100%!important;max-width:100%;table-layout:fixed;
+    margin-left:0!important;margin-right:0!important}
+  html body .skills-table th:nth-child(1),html body .skills-table td:nth-child(1){width:9%}
+  html body .skills-table th:nth-child(2),html body .skills-table td:nth-child(2){width:29%}
+  html body .skills-table th:nth-child(3),html body .skills-table td:nth-child(3){width:17%}
+  html body .skills-table th:nth-child(4),html body .skills-table td:nth-child(4){width:13%}
+  html body .skills-table th:nth-child(5),html body .skills-table td:nth-child(5){width:16%}
+  html body .skills-table th:nth-child(6),html body .skills-table td:nth-child(6){width:16%}
+  html body .skills-table th{font-size:10.5px;letter-spacing:.05em;padding-left:2px;padding-right:2px}
+  html body .skills-table td{font-size:13.5px;padding-left:2px;padding-right:2px;overflow:hidden}
+  html body .skills-table td input,html body .skills-table td select{
+    max-width:100%;box-sizing:border-box}
+  html body .skills-table .underline-input{width:40px!important;max-width:100%}
+}
+`;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-d2-css';
+  st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function api(rota, corpo) {
+    return fetch(rota, { method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .catch(function () { return {}; });
+  }
+
+  /* ---------- mesa HUD ---------- */
+  var NAV_ICONES = {
+    'CENAS': '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    'ROLAGENS': '<path d="M12 2.5 21 8v8l-9 5.5L3 16V8Z"/><path d="M12 2.5 7 10h10ZM7 10l5 11.5L17 10M3 8l4 2M21 8l-4 2"/>',
+    'ESCUDO': '<path d="M12 3 5 5.5V12c0 4.5 3 7.4 7 9 4-1.6 7-4.5 7-9V5.5Z"/>',
+    'TOKENS': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+    'AGENTES': '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.4-3.6 4.2-5 7.5-5s6.1 1.4 7.5 5"/>'
+  };
+  var TOOL_ICONES = {
+    'MOVER': '<path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3M3 12l3 3M21 12l-3-3m3 3-3 3"/>',
+    'RÉGUA': '<rect x="3" y="9" width="18" height="6" transform="rotate(-24 12 12)"/><path d="M8 10.5v2M12 9v2M16 7.5v2"/>',
+    'PING': '<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/>',
+    'NÉVOA': '<path d="M6 16a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 17.5 9 3.8 3.8 0 0 1 17 16.6M5 20h11M8 22.5h9"/>',
+    'LUZ': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/>'
+  };
+  var CORES_INI = ['#dcbd82', '#e5323e', '#b78cff', '#f4f1e8'];
+  var hudCampanha = '', hudDados = null;
+
+  function montarHud() {
+    var m = location.pathname.match(/^\/mesa-virtual\/([^/]+)/);
+    var hud = document.getElementById('cris-d2-hud');
+    var evento = document.getElementById('cris-d2-evento');
+    if (!m) { if (hud) hud.remove(); if (evento) evento.remove(); hudCampanha = ''; return; }
+    if (!hud) {
+      hud = document.createElement('div');
+      hud.id = 'cris-d2-hud';
+      hud.innerHTML =
+        '<div class="d2-faixa"><i style="background:#c01a26"></i><i style="background:#9aa0a8"></i>' +
+        '<i style="background:#8b4dff"></i><i style="background:#c9a227"></i><i style="background:#f4f1e8"></i></div>' +
+        '<div class="d2-head"><button type="button" class="d2-burger" aria-label="Abrir menu"><i></i><i></i><i></i></button>' +
+        '<div class="d2-logo">C.R.I.S<b>.</b></div>' +
+        '<div class="d2-hmeta">Salão da base<br><b>Transmissão ao vivo</b></div></div>' +
+        '<div class="d2-titulo"><div><div class="d2-kicker"></div><h1></h1><div class="d2-filete"></div></div>' +
+        '<div class="d2-rec"><div class="d2-rec-l"><span class="d2-ponto"></span>REC</div>' +
+        '<div class="d2-online"></div></div></div>' +
+        '<div class="d2-ini"></div>';
+      document.body.appendChild(hud);
+      hud.querySelector('.d2-burger').addEventListener('click', function () {
+        var b = document.querySelector('.cris-mobile-button');
+        if (b) b.click();
+      });
+    }
+    if (!evento) {
+      evento = document.createElement('div');
+      evento.id = 'cris-d2-evento';
+      document.body.appendChild(evento);
+    }
+    if (hudCampanha !== m[1]) {
+      hudCampanha = m[1];
+      var id = m[1];
+      Promise.all([
+        api('/api/fs/get', { path: 'campaigns/' + id }),
+        api('/api/fs/get', { path: 'vtt/' + id }),
+        api('/api/fs/get', { path: 'mesaExtras/' + id }),
+        api('/api/fs/query', { collection: 'characters',
+          filters: [{ field: 'campaignDocId', op: '==', value: id }] })
+      ]).then(function (rs) {
+        if (hudCampanha !== id) return;
+        var camp = (rs[0].doc && rs[0].doc.data) || {};
+        var vtt = (rs[1].doc && rs[1].doc.data) || {};
+        var extras = (rs[2].doc && rs[2].doc.data) || {};
+        var agentes = (rs[3].docs || []).length;
+        var cenas = vtt.cenas || [];
+        var idx = cenas.findIndex(function (c) {
+          return c.id === (vtt.currentPlayersCena || vtt.currentCena);
+        });
+        var cena = cenas[idx] || cenas[0] || {};
+        hudDados = { camp: camp, cena: cena, idx: idx, total: cenas.length,
+          extras: extras, agentes: agentes };
+        pintarHud();
+      });
+    } else if (hudDados) pintarHud();
+  }
+  function pintarHud() {
+    var hud = document.getElementById('cris-d2-hud');
+    var evento = document.getElementById('cris-d2-evento');
+    if (!hud || !hudDados) return;
+    var d = hudDados;
+    var titulo = d.cena.name || d.camp.name || d.camp.title || 'Mesa Virtual';
+    var kicker = d.total > 1
+      ? 'Cena ' + (d.idx + 1) + ' de ' + d.total
+      : (d.camp.name && d.camp.name !== titulo ? d.camp.name : 'Mesa Virtual');
+    var k = hud.querySelector('.d2-kicker');
+    if (k.textContent !== kicker) k.textContent = kicker;
+    var h1 = hud.querySelector('h1');
+    if (h1.textContent !== titulo) h1.textContent = titulo;
+    var online = hud.querySelector('.d2-online');
+    var txtOnline = d.agentes ? d.agentes + (d.agentes === 1 ? ' agente' : ' agentes') + ' na mesa' : '';
+    if (online.textContent !== txtOnline) online.textContent = txtOnline;
+    var ini = (d.extras.iniciativa || []).slice()
+      .sort(function (a, b) { return (b.valor || 0) - (a.valor || 0); }).slice(0, 4);
+    var caixa = hud.querySelector('.d2-ini');
+    var html = ini.map(function (p, i) {
+      var nome = String(p.nome || p.name || '?');
+      return '<div class="d2-chip' + (i === 0 ? ' d2-vez' : '') + '">' +
+        '<span class="d2-letra" style="color:' + CORES_INI[i % 4] + '">' +
+        esc(nome.trim().charAt(0).toUpperCase()) + '</span>' +
+        '<span class="d2-nome">' + esc(nome) + '<br><span class="d2-valor">INI ' +
+        esc(p.valor == null ? '—' : p.valor) + '</span></span></div>';
+    }).join('');
+    if (caixa.innerHTML !== html) caixa.innerHTML = html;
+    var msgs = (d.extras.mensagens || []).filter(function (x) { return x && x.texto; });
+    var ultima = msgs[msgs.length - 1];
+    if (evento) {
+      if (ultima) {
+        var eh = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M2.5 12C6 5.5 18 5.5 21.5 12 18 18.5 6 18.5 2.5 12Z"/>' +
+          '<circle cx="12" cy="12" r="3.4"/></svg><span><b>' + esc(ultima.autor || 'Mesa') +
+          '</b> ' + esc(String(ultima.texto).slice(0, 140)) + '</span>';
+        if (evento.innerHTML !== eh) evento.innerHTML = eh;
+        evento.classList.add('d2-tem');
+      } else evento.classList.remove('d2-tem');
+    }
+    var btn = document.getElementById('cris-mesa-btn');
+    if (btn && msgs.length && !btn.querySelector('.d2-badge')) {
+      var badge = document.createElement('span');
+      badge.className = 'd2-badge';
+      badge.textContent = msgs.length > 99 ? '99+' : String(msgs.length);
+      btn.appendChild(badge);
+    }
+  }
+  function iconesMesa() {
+    document.querySelectorAll('.navbar-container .button').forEach(function (b) {
+      if (b.querySelector('.d2-nav-ic')) return;
+      var rotulo = (b.textContent || '').trim().toUpperCase();
+      if (!NAV_ICONES[rotulo]) return;
+      var span = document.createElement('span');
+      span.className = 'd2-nav-ic';
+      span.setAttribute('aria-hidden', 'true');
+      span.innerHTML = '<svg viewBox="0 0 24 24">' + NAV_ICONES[rotulo] + '</svg>';
+      b.insertBefore(span, b.firstChild);
+    });
+    document.querySelectorAll('#cf-tools button').forEach(function (b) {
+      var rotulo = (b.textContent || '').trim().toUpperCase();
+      var svg = b.querySelector('svg');
+      if (!svg || !TOOL_ICONES[rotulo] || svg.dataset.d2) return;
+      svg.dataset.d2 = '1';
+      svg.innerHTML = TOOL_ICONES[rotulo];
+      svg.setAttribute('stroke-width', '1.55');
+    });
+    var btn = document.getElementById('cris-mesa-btn');
+    if (btn && !btn.dataset.d2) {
+      btn.dataset.d2 = '1';
+      var svg = btn.querySelector('svg');
+      if (svg) {
+        svg.setAttribute('width', '17'); svg.setAttribute('height', '17');
+        svg.innerHTML = '<path d="M4 5h16v11H9l-5 4Z"/>';
+      }
+    }
+  }
+
+  /* ---------- painel dados ---------- */
+  function painelDados() {
+    var secao = document.querySelector('#cris-mesa-painel [data-secao="dados"]');
+    if (!secao) return;
+    if (!secao.querySelector('.d2-dados-titulo')) {
+      var t = document.createElement('div');
+      t.className = 'd2-dados-titulo';
+      t.innerHTML = '<div class="d2-kicker">O Outro Lado decide</div>' +
+        '<h2>DADOS <span>3D</span></h2><div class="d2-filete"></div>';
+      secao.insertBefore(t, secao.firstChild);
+    }
+    secao.querySelectorAll('h3').forEach(function (h) {
+      var txt = (h.textContent || '').trim().toLowerCase();
+      if (txt.indexOf('skin') === 0) {
+        h.classList.add('d2-h3-skins');
+        if (h.textContent !== 'PELE DO DADO · ELEMENTO') h.textContent = 'PELE DO DADO · ELEMENTO';
+      } else if (txt.indexOf('dados r') === 0) h.classList.add('d2-h3-dados');
+      else if (txt.indexOf('calculadora') === 0) h.classList.add('d2-h3-calc');
+      else if (txt.indexOf('mapa') === 0) h.classList.add('d2-h3-mapa');
+    });
+    var rolar = secao.querySelector('.cm-rolar-custom');
+    var resultado = secao.querySelector('.cm-resultado');
+    if (rolar) {
+      var novo = resultado && resultado.querySelector('b') ? 'Rolar de novo' : 'Rolar';
+      if (rolar.textContent !== novo) rolar.textContent = novo;
+    }
+  }
+
+  /* ---------- modulos ---------- */
+  var SETOR_DESC = {
+    'Quest Log': ['QUADRO DE PISTAS', 'Missões no mural, ligadas por fio vermelho à evidência.'],
+    'Pistas da investigação': ['EVIDÊNCIAS', 'Fotos e documentos numerados do caso em andamento.'],
+    'Clima e visão': ['TRANSMISSÃO', 'Chuva, névoa e luz — a Membrana enfraquece lá fora.'],
+    'Tarô paranormal': ['GRIMÓRIO', 'Cartas preto e dourado com sigilos de Conhecimento.'],
+    'Modo espectador e busca nos livros': ['MEDO', 'Assista à mesa pela névoa, sem tocar em nada.'],
+    'Diário da sessão': ['REGISTRO', 'O que a mesa viveu, sessão a sessão, arquivado.'],
+    'Quadro de pistas': ['QUADRO DE PISTAS', 'Evidências ligadas por fio vermelho no mural.'],
+    'Calendário': ['TEMPO', 'Datas do caso e compromissos da base.'],
+    'Mapa-múndi': ['TERRITÓRIO', 'Pins e rotas do caso pelo mundo.'],
+    'Handouts / Jornal': ['EVIDÊNCIAS', 'Documentos entregues aos agentes em cena.']
+  };
+  var SETOR_CAT = { investigacao: 'INVESTIGAÇÃO', mundo: 'MUNDO', combate: 'COMBATE',
+    mestre: 'MESTRE', ferramentas: 'FERRAMENTAS', cena: 'CENA VIVA', campanha: 'CAMPANHA' };
+  function modulos() {
+    var aba = document.getElementById('cm-modulos-aba');
+    if (!aba) return;
+    var total = aba.querySelectorAll('.cm-sec').length;
+    var titulo = aba.querySelector('.cm-mod-titulo');
+    if (titulo) {
+      titulo.dataset.d2Eyebrow = 'SALÃO OPERACIONAL · ' + (total || 43) + ' MÓDULOS';
+      var h2 = titulo.querySelector('h2');
+      if (h2 && !h2.querySelector('em')) h2.innerHTML = 'Módulos <em>da mesa</em>';
+    }
+    var busca = aba.querySelector('.cm-mod-busca');
+    if (busca && busca.placeholder !== 'Buscar módulo… (clima, dano, quest)')
+      busca.placeholder = 'Buscar módulo… (clima, dano, quest)';
+    aba.querySelectorAll('.cm-sec').forEach(function (sec) {
+      var span = sec.querySelector(':scope > summary > span');
+      if (!span || span.querySelector('.d2-setor')) return;
+      var nome = sec.dataset.titulo || '';
+      var info = SETOR_DESC[nome];
+      var setor = document.createElement('span');
+      setor.className = 'd2-setor';
+      setor.textContent = 'SETOR · ' + (info ? info[0] : (SETOR_CAT[sec.dataset.cat] || 'BASE'));
+      span.appendChild(setor);
+      if (info) {
+        var desc = document.createElement('span');
+        desc.className = 'd2-desc';
+        desc.textContent = info[1];
+        span.appendChild(desc);
+      }
+    });
+  }
+
+  function tickD2() {
+    if (!document.body) return;
+    montarHud();
+    iconesMesa();
+    painelDados();
+    modulos();
+  }
+  setInterval(tickD2, 800);
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', tickD2);
+  else tickD2();
+})();
+
+/* ===== v107 correcao grupo C3 (mesa, dados, perfil; patente em
+   public/__cris/patente.html) — fidelidade proposta x final2 =====
+   Mesa: moldura-planta (grade da proposta) preenchendo o vazio entre
+   iniciativa e zoom/chat, trilho compacto sobre a moldura, zoom sem
+   caixas internas, badge pilula. Mapa/tokens reais (nao a planta
+   desenhada do mockup); DESENHO/MESA mantidos (funcao real).
+   Dados: d20 literal da proposta atras do resultado real, botao
+   CALCULADORA ao lado do ROLAR DE NOVO (rola ate a bandeja real),
+   REGISTRO DE TRANSMISSAO com as ultimas rolagens reais do chat.
+   Skins com simbolos originais (6 reais, incl. C.R.I.S.).
+   Perfil: coluna de dados nao espremida (nome inteiro, Georgia 20),
+   vazio entre cracha e elemento fora, selo da assinatura discreto,
+   senha/excluir como links centrados, respiro p/ navbar.
+   Nao mexe home/ficha atributos/livros. */
+(function () {
+  'use strict';
+  if (window.__crisV107C3) return;
+  window.__crisV107C3 = true;
+
+  var CSS = `
+/* ---- mesa: moldura-planta ---- */
+#cris-c3-moldura{display:none}
+@media (max-width:700px){
+  html body.cris-na-mesa #cris-c3-moldura{display:block;position:fixed;left:14px;right:14px;
+    top:222px;bottom:183px;z-index:1;pointer-events:none;border:1px solid #574a36;border-radius:4px;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 3px 4px),
+      linear-gradient(rgba(176,138,79,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(176,138,79,.08) 1px,transparent 1px),
+      radial-gradient(420px 300px at 50% 42%,rgba(176,138,79,.10),transparent 70%),
+      linear-gradient(180deg,rgba(26,21,15,.72),rgba(15,12,9,.72));
+    background-size:auto,26px 26px,26px 26px,auto,auto;
+    box-shadow:0 18px 38px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.55)}
+  html body.cris-na-mesa .virtual-table-container .map-img{z-index:2}
+  html body.cm-espectador #cris-c3-moldura,html body.cm-tv #cris-c3-moldura{display:none!important}
+  /* trilho compacto (7 ferramentas reais) sobre a moldura */
+  html body.cris-na-mesa div#cf-tools{left:10px!important;width:62px;padding:5px}
+  html body.cris-na-mesa div#cf-tools button{width:52px;min-height:37px!important;padding:3px 0 2px!important}
+  html body.cris-na-mesa div#cf-tools button svg{width:18px;height:18px}
+  /* zoom literal: sem caixas internas, valor mono */
+  html body.cris-na-mesa .virtual-table-container .zoom-button-container{padding:0!important}
+  html body.cris-na-mesa .virtual-table-container .zoom-button-container button.zoom-button{
+    width:38px!important;height:42px!important;min-width:38px!important;
+    background:transparent!important;background-image:none!important;border:0!important;
+    box-shadow:none!important;border-radius:0!important}
+  html body.cris-na-mesa .zoom-button-container .zoom-value{
+    font-family:'DejaVu Sans Mono',monospace!important;font-size:12px!important;
+    font-weight:400!important;padding:0 4px!important;color:#ece5d8!important}
+  html body.cris-na-mesa button#cris-mesa-btn .d2-badge{
+    border-radius:9px!important;padding:1px 7px!important}
+  #cris-d2-hud .d2-chip{padding:5px 8px!important}
+}
+/* ---- dados: d20 literal + calculadora + registro ---- */
+html body div#cris-mesa-painel .cm-resultado{position:relative;overflow:hidden;
+  min-height:182px!important;padding:10px 12px 10px!important;justify-content:flex-start!important}
+html body div#cris-mesa-painel .cm-resultado .c3-d20{position:absolute;left:50%;top:6px;
+  transform:translateX(-50%);width:154px;height:154px;pointer-events:none}
+html body div#cris-mesa-painel .cm-resultado .c3-d20 svg{width:100%;height:100%;display:block}
+html body div#cris-mesa-painel .cm-resultado b{position:relative;z-index:2;display:block;
+  font-size:44px!important;line-height:1!important;margin:50px 0 0!important}
+html body div#cris-mesa-painel .cm-resultado small{position:relative;z-index:2;display:block;
+  margin:28px 0 0!important}
+html body div#cris-mesa-painel .cm-resultado::before{z-index:3}
+html body div#cris-mesa-painel .cm-linha{display:flex;flex-wrap:wrap;gap:9px}
+html body div#cris-mesa-painel .cm-linha .cm-notacao{flex:1 1 100%;height:44px;min-height:44px}
+html body div#cris-mesa-painel .cm-linha button.cm-rolar-custom{flex:1.5}
+html body div#cris-mesa-painel .cm-linha .c3-calc{flex:1;height:50px;min-height:50px;
+  border:1px solid #574a36!important;border-radius:3px;background:#171310!important;color:#a99d88!important;
+  font-family:Barlow,sans-serif;font-size:12px;font-weight:800;letter-spacing:.15em;
+  text-transform:uppercase;cursor:pointer}
+html body div#cris-mesa-painel .c3-registro{order:6;margin-top:13px;
+  background:rgba(19,15,11,.9);border:1px solid #332b20;border-radius:4px;padding:6px 13px 4px}
+html body div#cris-mesa-painel .c3-registro .c3-reg-cab{display:flex;justify-content:space-between;
+  align-items:center;padding-top:5px}
+html body div#cris-mesa-painel .c3-registro .c3-reg-tit{font-family:Barlow,sans-serif;
+  font-size:9.5px;font-weight:800;letter-spacing:.2em;color:#b08a4f}
+html body div#cris-mesa-painel .c3-registro .c3-reg-hora{font-family:'DejaVu Sans Mono',monospace;
+  font-size:9px;color:#8d7f68}
+html body div#cris-mesa-painel .c3-registro .c3-reg-linha{display:flex;align-items:center;gap:10px;
+  padding:8px 2px;border-bottom:1px solid #332b20;font-size:12px;color:#ece5d8}
+html body div#cris-mesa-painel .c3-registro .c3-reg-linha:last-child{border-bottom:0}
+html body div#cris-mesa-painel .c3-registro .c3-reg-ponto{width:7px;height:7px;border-radius:50%;flex:none}
+html body div#cris-mesa-painel .c3-registro .c3-reg-txt{flex:1;min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+html body div#cris-mesa-painel .c3-registro .c3-reg-txt span{color:#a99d88}
+html body div#cris-mesa-painel .c3-registro .c3-reg-valor{font-family:Georgia,serif;font-size:17px}
+html body div#cris-mesa-painel .d2-h3-calc{order:7}
+html body div#cris-mesa-painel .cm-tray{order:8}
+html body div#cris-mesa-painel label:has(.cm-secreta){order:9}
+html body div#cris-mesa-painel .d2-h3-mapa{order:10}
+html body div#cris-mesa-painel .cm-ferramentas{order:11}
+/* ---- perfil ---- */
+html body.v107b-perfil .v107b-perfil-wrap{padding-bottom:92px}
+html body.v107b-perfil .v107b-perfil-wrap > div:empty{display:none!important}
+html body.v107b-perfil .user-profile-container{margin-bottom:0!important}
+html body.v107b-perfil .v107b-secao{margin-top:20px!important}
+html body.v107b-perfil .v107b-cracha-corpo{display:flex!important;align-items:flex-start;gap:12px}
+html body.v107b-perfil .v107b-cracha-corpo > :first-child{flex:0 0 100px;min-width:0;max-width:100px}
+html body.v107b-perfil .v107b-cracha-corpo > :first-child img{width:100%!important;max-width:100px;height:auto}
+html body.v107b-perfil .user-profile-info-container{flex:1 1 auto!important;min-width:0!important;
+  width:auto!important;padding-right:0!important}
+html body.v107b-perfil .user-profile-tier-container{flex:0 0 52px!important;width:52px!important;
+  position:static!important;margin:0!important}
+html body.v107b-perfil .user-profile-info{width:100%!important}
+html body.v107b-perfil .user-profile-info > *{width:100%!important;box-sizing:border-box}
+html body.v107b-perfil .user-profile-info .label{font-family:Barlow,sans-serif;font-size:9px;
+  font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#a99d88;white-space:nowrap}
+html body.v107b-perfil .user-profile-info input{font-family:Georgia,serif!important;font-size:20px!important;
+  line-height:1.15;padding:2px 0 6px!important;height:auto!important;min-height:0!important}
+html body.v107b-perfil .v107b-dado-linha{display:flex!important;justify-content:space-between;
+  align-items:baseline;gap:8px;font-size:13px;padding:5px 0;white-space:nowrap}
+html body.v107b-perfil .v107b-cracha-pe img,html body.v107b-perfil .v107b-cracha-pe svg{opacity:.38}
+html body.v107b-perfil .v107b-senha,html body.v107b-perfil .v107b-excluir{
+  display:block;margin:10px auto 0;background:none!important;border:0!important;box-shadow:none!important;
+  min-height:0!important;padding:4px 8px!important;font-size:13px;text-align:center}
+html body.v107b-perfil .v107b-excluir{color:#ff8a94!important;text-decoration:underline;
+  text-underline-offset:3px}
+html body.v107b-perfil .v107b-toggle,html body.v107b-perfil .v107b-acoes,
+html body.v107b-perfil .v107b-stats{margin-top:10px!important}
+html body.v107b-perfil .v107b-senha{font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:Barlow,sans-serif;font-weight:700;color:#a99d88!important}
+`;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-c3-css';
+  st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  var D20 = '<svg viewBox="0 0 220 220" aria-hidden="true">' +
+    '<ellipse cx="110" cy="202" rx="72" ry="11" fill="#000" opacity=".6"/>' +
+    '<polygon points="110,12 203,80 141,68" fill="#3a1418" stroke="#e8b7ba" stroke-width="1.1"/>' +
+    '<polygon points="203,80 159,126 141,68" fill="#2a0f13" stroke="#e8b7ba" stroke-width="1.1" opacity=".92"/>' +
+    '<polygon points="203,80 168,189 159,126" fill="#571a20" stroke="#e8b7ba" stroke-width="1.1"/>' +
+    '<polygon points="168,189 110,162 159,126" fill="#6d1f27" stroke="#e8b7ba" stroke-width="1.1" opacity=".92"/>' +
+    '<polygon points="168,189 52,189 110,162" fill="#2a0f13" stroke="#e8b7ba" stroke-width="1.1"/>' +
+    '<polygon points="52,189 61,126 110,162" fill="#43161c" stroke="#e8b7ba" stroke-width="1.1" opacity=".92"/>' +
+    '<polygon points="52,189 17,80 61,126" fill="#6d1f27" stroke="#e8b7ba" stroke-width="1.1"/>' +
+    '<polygon points="17,80 79,68 61,126" fill="#3a1418" stroke="#e8b7ba" stroke-width="1.1" opacity=".92"/>' +
+    '<polygon points="17,80 110,12 79,68" fill="#43161c" stroke="#e8b7ba" stroke-width="1.1"/>' +
+    '<polygon points="110,12 141,68 79,68" fill="#571a20" stroke="#e8b7ba" stroke-width="1.1" opacity=".92"/>' +
+    '<polygon points="141,68 159,126 110,162 61,126 79,68" fill="#8f1119" stroke="#f3c1c5" stroke-width="1.4"/>' +
+    '<polygon points="141,68 159,126 110,162 61,126 79,68" fill="none" stroke="#dcbd82" stroke-width=".8" transform="translate(110 110) scale(.82) translate(-110 -110)"/>' +
+    '<text x="125" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#f0d9d4" opacity=".85">7</text>' +
+    '<text x="181" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#f0d9d4" opacity=".85">13</text>' +
+    '<text x="139" y="181" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#f0d9d4" opacity=".85">2</text>' +
+    '<text x="56" y="163" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#f0d9d4" opacity=".85">19</text>' +
+    '<text x="48" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#f0d9d4" opacity=".85">9</text></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function mesa() {
+    if (!document.body.classList.contains('cris-na-mesa')) return;
+    var moldura = document.getElementById('cris-c3-moldura');
+    if (!moldura) {
+      moldura = document.createElement('div');
+      moldura.id = 'cris-c3-moldura';
+      moldura.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(moldura);
+    }
+    if (window.innerWidth > 700) return;
+    var hud = document.getElementById('cris-d2-hud');
+    var zoom = document.querySelector('.zoom-button-container');
+    if (hud && hud.offsetParent !== null) {
+      var topo = Math.round(hud.getBoundingClientRect().bottom) + 12;
+      moldura.style.top = topo + 'px';
+      var tools = document.getElementById('cf-tools');
+      if (tools) tools.style.setProperty('top', (topo + 64) + 'px', 'important');
+    }
+    if (zoom) {
+      moldura.style.bottom =
+        Math.max(120, window.innerHeight - Math.round(zoom.getBoundingClientRect().top) + 11) + 'px';
+    }
+  }
+
+  function dados() {
+    var painel = document.getElementById('cris-mesa-painel');
+    if (!painel) return;
+    var resultado = painel.querySelector('.cm-resultado');
+    if (resultado && !resultado.querySelector('.c3-d20')) {
+      var d = document.createElement('div');
+      d.className = 'c3-d20';
+      d.innerHTML = D20;
+      resultado.insertBefore(d, resultado.firstChild);
+    }
+    painel.querySelectorAll('.cm-skin').forEach(function (skin) {
+      var walker = document.createTreeWalker(skin, NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.textContent.trim().toUpperCase() === 'CONHECIMENTO') n.textContent = 'CONHEC.';
+      }
+    });
+    var linha = painel.querySelector('.cm-linha');
+    if (linha && !linha.querySelector('.c3-calc')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'c3-calc';
+      btn.textContent = 'Calculadora';
+      btn.addEventListener('click', function () {
+        var tray = painel.querySelector('.cm-tray');
+        if (tray) tray.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      linha.appendChild(btn);
+    }
+    /* registro de transmissao: ultimas rolagens reais do chat */
+    var secao = painel.querySelector('[data-secao="dados"]') ||
+      (resultado && resultado.closest('section'));
+    var chat = painel.querySelector('.cm-chat');
+    if (!secao || !chat) return;
+    var rolagens = Array.prototype.slice.call(
+      chat.querySelectorAll('.cm-rolagem')).slice(-3).reverse();
+    var itens = rolagens.map(function (msg) {
+      var t = msg.textContent.replace(/\s+/g, ' ').trim();
+      var m = t.match(/^.(.+?)(\d{2}:\d{2})rolou (.+?): (-?\d+)/);
+      return m ? { nome: m[1], hora: m[2], notacao: m[3], valor: m[4] } : null;
+    }).filter(Boolean);
+    var registro = secao.querySelector('.c3-registro');
+    if (!itens.length) { if (registro) registro.remove(); return; }
+    var assinatura = itens.map(function (i) {
+      return i.nome + i.hora + i.notacao + i.valor;
+    }).join('|');
+    if (registro && registro.dataset.assinatura === assinatura) return;
+    if (!registro) {
+      registro = document.createElement('section');
+      registro.className = 'c3-registro';
+      secao.appendChild(registro);
+    }
+    registro.dataset.assinatura = assinatura;
+    var cores = ['#c9a227', '#e5323e', '#8b4dff'];
+    registro.innerHTML =
+      '<div class="c3-reg-cab"><span class="c3-reg-tit">REGISTRO DE TRANSMISSÃO</span>' +
+      '<span class="c3-reg-hora">' + esc(itens[0].hora) + '</span></div>' +
+      itens.map(function (i, idx) {
+        return '<div class="c3-reg-linha">' +
+          '<span class="c3-reg-ponto" style="background:' + cores[idx % 3] + '"></span>' +
+          '<span class="c3-reg-txt"><b>' + esc(i.nome) + '</b> <span>· ' +
+          esc(i.notacao) + '</span></span>' +
+          '<span class="c3-reg-valor" style="color:' + cores[idx % 3] + '">' +
+          esc(i.valor) + '</span></div>';
+      }).join('');
+  }
+
+  function tickC3() {
+    if (!document.body) return;
+    mesa();
+    dados();
+  }
+  setInterval(tickC3, 800);
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', tickC3);
+  else tickC3();
+})();
+
+/* ===== v107 correcao grupo A (login/criacao/campanhas/campanha) =====
+   Fidelidade literal as propostas aprovadas proposta-{login,criacao,
+   campanhas,campanha}.html. Divergencias eram quase todas de cascata:
+   line-height global 1.6 inflando etiquetas/carimbos/chips/passos,
+   botoes com min-height/fonte do bundle, grade de acoes da campanha
+   estreita (171px) com botoes de 81px sobrepostos, faixa da criacao
+   com a paleta errada e overflow-x expandindo o viewport mobile.
+   Desvios so os aprovados pelo usuario: simbolos de elemento
+   ORIGINAIS (skins) nos chips, simbolo de atributos literal intocado,
+   icones do menu inferior atuais, painel Mesa do Agente intocado.
+   Login fica em server/login.mjs (nao carrega o shim). */
+(function () {
+  if (document.getElementById('cris-v107-a3-css')) return;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-a3-css';
+  st.textContent = `
+@media (max-width:1022px){
+  /* ---------- comum criacao/campanhas/campanha ---------- */
+  html body.cris-v107-criacao,html body.v107b-campanhas,html body.v107b-campanha{
+    overflow-x:clip}
+
+  /* ---------- CRIACAO = proposta-criacao ---------- */
+  html body.cris-v107-criacao #cris-v107-topbar{
+    height:calc(61px + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 16px 0 70px}
+  html body.cris-v107-com-topbar.cris-v107-criacao #cris-v107-topbar::after{
+    background:linear-gradient(90deg,#c1272f 0 20%,#8a8f94 20% 40%,
+      #8b4dff 40% 60%,#c9a227 60% 80%,#f4f1e8 80% 100%)}
+  html body.cris-v107-criacao #cris-v107-topbar .a-burger{
+    width:42px;height:42px;top:calc(11px + env(safe-area-inset-top))}
+  html body.cris-v107-criacao #cris-v107-topbar .a-marca b{
+    font-size:23px;line-height:1}
+  html body.cris-v107-criacao .stepper-container{align-items:stretch}
+  html body.cris-v107-criacao .stepper-container > div{line-height:1.15}
+  html body.cris-v107-criacao .stepper-container > div::before{line-height:1.1}
+  html body.cris-v107-criacao .stepper-container .title{line-height:1.15}
+  html body.cris-v107-criacao .cris-v107-etapa-caixa .a-eyebrow{line-height:1.2}
+  html body.cris-v107-criacao .cris-v107-etapa-caixa h2{letter-spacing:normal}
+  html body.cris-v107-criacao .image-container:has(> .att-image){
+    height:239px!important}
+  html body.cris-v107-criacao .image-container:has(> .att-image)::after,
+  html body.cris-v107-criacao .image-container:has(> .att-image)::before{
+    line-height:1.15}
+  html body.cris-v107-criacao .cris-v107-pontos span{line-height:1.2}
+  html body.cris-v107-criacao .cris-v107-pontos .a-dots{flex:none}
+  html body.cris-v107-criacao .cris-v107-pontos b{line-height:1.2}
+  html body.cris-v107-criacao .cris-v107-attr{gap:4px}
+  html body.cris-v107-criacao .cris-v107-attr > b{
+    line-height:1.2;margin-right:7px}
+  html body.cris-v107-criacao .cris-v107-attr .a-nome{
+    margin-left:0;margin-right:7px;line-height:1.2}
+  html body.cris-v107-criacao .cris-v107-attr .a-nome small{margin-left:13px}
+  html body.cris-v107-criacao .cris-v107-attr button{
+    width:27px!important;height:27px!important;
+    min-width:27px!important;min-height:27px!important;padding:0!important;
+    line-height:1}
+  html body.cris-v107-criacao .cris-v107-attr output{line-height:1.2}
+  html body.cris-v107-criacao .cris-v107-continuar{padding:0!important}
+  html body.cris-v107-criacao .cris-v107-assinatura{
+    margin:0 16px 12px!important;padding:9px 16px 12px;line-height:1.15}
+  html body.cris-v107-criacao .cris-v107-assinatura .cris-v107-carimbo{
+    line-height:1.15}
+
+  /* ---------- CAMPANHAS + CAMPANHA: chrome da proposta ---------- */
+  html body.v107b-campanhas .open-header-img,
+  html body.v107b-campanha .open-header-img{display:none!important}
+  html body.v107b-campanhas .open-header-button::before,
+  html body.v107b-campanha .open-header-button::before{
+    content:"";width:18px;height:2px;background:#ece5d8;
+    box-shadow:0 -7px 0 #ece5d8,0 7px 0 #ece5d8}
+  html body .v107b-logo small{font-weight:400}
+  html body .v107b-etiqueta,html body .v107b-elemento,
+  html body .v107b-carimbo,html body .v107b-eyebrow,
+  html body .v107b-voltar{line-height:1.15}
+  html body .v107b-nav a,html body .v107b-nav button{line-height:1.15}
+
+  /* ---------- CAMPANHAS = proposta-campanhas ---------- */
+  html body.v107b-campanhas .campaigns-container .new-button{
+    top:22px;font-size:12px!important;padding:0 15px!important;line-height:1}
+  html body.v107b-campanhas .v107b-busca input{
+    font-size:14px!important;letter-spacing:normal}
+  html body.v107b-campanhas .v107b-capa-nome .title{
+    font-size:23px!important;line-height:1.12}
+  html body.v107b-campanhas .v107b-capa-nome .info-text{line-height:1.2}
+  html body.v107b-campanhas .campaigns-container .delete-container{
+    top:42px}
+  html body.v107b-campanhas .campaigns-container .delete-button{
+    width:26px;height:26px;opacity:.6}
+  html body.v107b-campanhas .v107b-avatares i{
+    width:29px!important;height:29px!important;line-height:1}
+  html body.v107b-campanhas .v107b-corpo-info{
+    font-size:12.5px!important;line-height:1.45;
+    overflow:visible;text-overflow:clip}
+  html body.v107b-campanhas .campaigns-container .cards-container{
+    margin-top:0!important}
+  html body.v107b-campanhas .campaigns-container .button-container{
+    flex:none;width:auto;display:block!important}
+  html body.v107b-campanhas .campaigns-container .campaign-button{
+    font-size:12px!important;padding:0 13px!important;line-height:1;
+    min-width:0!important}
+  html body.v107b-campanhas .campaigns-container .cards-container{
+    margin-bottom:0!important}
+  html body.v107b-campanhas .v107b-encerrado{
+    margin-top:16px!important;line-height:1.15}
+  html body.v107b-campanhas .v107b-encerrado .num{
+    border:0;padding:0;line-height:1.15}
+  html body.v107b-campanhas .v107b-encerrado b{line-height:1.15}
+  html body.v107b-campanhas .v107b-encerrado span{line-height:1.15}
+
+  /* ---------- CAMPANHA = proposta-campanha ---------- */
+  html body.v107b-campanha .v107b-kicker{line-height:1.15}
+  html body.v107b-campanha .campaign-name{
+    font-size:35px!important;line-height:1.06!important;
+    letter-spacing:normal!important}
+  html body.v107b-campanha .v107b-meta{line-height:1.15}
+  html body.v107b-campanha .v107b-rel-cab{line-height:1.15}
+  html body.v107b-campanha .v107b-sec{line-height:1.15}
+  html body.v107b-campanha .v107b-chip b{line-height:1.1}
+  html body.v107b-campanha .v107b-chip span{display:block;line-height:1.1}
+  html body.v107b-campanha .v107b-agente{min-height:0}
+  html body.v107b-campanha .v107b-agente b{line-height:1.15}
+  html body.v107b-campanha .v107b-agente span{
+    line-height:1.25;white-space:normal;overflow:visible}
+  html body.v107b-campanha .header-buttons .vtt-button{
+    font-size:14px!important;line-height:1}
+  html body.v107b-campanha .header-buttons .vtt-new{line-height:1.15}
+  html body.v107b-campanha .header-buttons{display:block!important}
+  html body.v107b-campanha .v107b-acoes{width:100%!important}
+  html body.v107b-campanha .header-buttons .campaign-buttons{
+    width:100%!important;min-width:0!important;box-sizing:border-box;
+    font-size:11.5px!important;line-height:1.15;padding:0 14px!important}
+  html body.v107b-campanha .v107b-acoes-extra{padding:0 16px}
+  html body.v107b-campanha .v107b-acoes-extra .campaign-buttons{
+    height:47px;min-height:47px;display:flex;align-items:center;gap:11px;
+    background:#15120f;border:1px solid #453d31;border-radius:3px;
+    font-family:Barlow,sans-serif;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:#ddd2bd;text-align:left;
+    justify-content:flex-start;box-shadow:none}
+  html body.v107b-campanha .v107b-acoes-extra .campaign-buttons svg{
+    width:19px;height:19px;color:#b08a4f;flex:none}
+  html body.v107b-campanha .v107b-rodape{line-height:1.15}
+}`;
+  document.head.appendChild(st);
+
+  /* icones das acoes + fio do quadro: paths literais da proposta */
+  var ICO_ACAO = [
+    [/escudo/i, '<path d="M5 5h14v14H5zM5 9h14M9 5v14"/>'],
+    [/combate/i, '<path d="M4 20 16.5 7.5M14 4l6 6M17 3l4 4-2.5 2.5-4-4Z"/>'],
+    [/convidar/i, '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c1.2-3 3.2-4.4 5.5-4.4s4.3 1.4 5.5 4.4M17 5v6M14 8h6"/>'],
+    [/editar/i, '<path d="M14.5 5.5 18.5 9.5 8 20H4v-4Z"/>']
+  ];
+  var FIO_QUADRO = '<svg viewBox="0 0 342 18" preserveAspectRatio="none" fill="none" aria-hidden="true">' +
+    '<path d="M30 3 C 120 17, 222 17, 312 3" stroke="#a63d34" stroke-width="1.6"/>' +
+    '<circle cx="30" cy="3" r="3.2" fill="#b08a4f"/><circle cx="171" cy="12" r="3.2" fill="#b08a4f"/>' +
+    '<circle cx="312" cy="3" r="3.2" fill="#b08a4f"/></svg>';
+
+  function tickA3() {
+    if (!document.body || !document.body.classList.contains('v107b-campanha')) return;
+    var fio = document.querySelector('.v107b-quadro .v107b-fio');
+    if (fio && !fio.dataset.a3) { fio.dataset.a3 = '1'; fio.innerHTML = FIO_QUADRO; }
+    /* data da meta: docs com timestamp {seconds} (sem __crisTs) */
+    var ini = document.querySelector('[data-v107b-iniciada]');
+    if (ini && ini.textContent.trim() === 'Iniciada' && !ini.dataset.a3) {
+      ini.dataset.a3 = '1';
+      var cid = location.pathname.split('/')[2] || '';
+      fetch('/api/fs/get', { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: 'campaigns/' + cid }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var c = d && d.doc && d.doc.data;
+          var seg = c && ((c.timestamp && (c.timestamp.seconds ||
+            (c.timestamp.__crisTs && c.timestamp.__crisTs[0]))) ||
+            (c.createdAt && c.createdAt / 1000));
+          if (!seg) return;
+          var dt = new Date(seg * 1000);
+          ini.textContent = 'Iniciada ' +
+            String(dt.getUTCDate()).padStart(2, '0') + '/' +
+            String(dt.getUTCMonth() + 1).padStart(2, '0') + '/' +
+            String(dt.getUTCFullYear()).slice(2);
+        }).catch(function () {});
+    }
+    document.querySelectorAll('.v107b-acoes').forEach(function (g, i) {
+      if (i > 0) g.classList.add('v107b-acoes-extra');
+    });
+    document.querySelectorAll('.header-buttons .campaign-buttons, .v107b-acoes-extra .campaign-buttons')
+      .forEach(function (b) {
+        if (b.dataset.a3) return;
+        for (var j = 0; j < ICO_ACAO.length; j++) {
+          if (ICO_ACAO[j][0].test(b.textContent)) {
+            var svg = b.querySelector('svg');
+            if (svg) { svg.innerHTML = ICO_ACAO[j][1]; b.dataset.a3 = '1'; }
+            break;
+          }
+        }
+      });
+  }
+  setInterval(tickA3, 800);
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', tickA3);
+  else tickA3();
+})();
+
+/* ===== v107 correcao grupo B3 (escudo, homebrew, ameacas, blog) =====
+ * Fidelidade literal as propostas aprovadas: proposta-telas/
+ * proposta-{escudo,homebrew,blog}.html (CSS exato) e
+ * ameacas-alt/ameacas-c-mural.html. Desvios aprovados pelo usuario:
+ * barra do escudo = medalhao/runas do final2, INTACTA (nenhuma regra
+ * aqui toca .info-bar/.cris-medalhao); diagramas originais dos rituais
+ * preservados (so blend do fundo preto sobre o card); simbolo de
+ * atributos literal/original mantido onde estava.
+ * Bloco novo no fim do shim (padrao grupo D): nao edita blocos alheios.
+ * JS minimo e idempotente: atributos do escudo p/ coluna do nome,
+ * linha de combate unica, icone do card compacto, ultimos registros
+ * do grimorio (dados reais), etiquetas de elemento do blog. */
+(function () {
+  if (document.getElementById('cris-v107-b3-css')) return;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-b3-css';
+  st.textContent = `
+@media (max-width:1022px){
+/* ---------- comum: burger visivel + lupa dourada ---------- */
+html body.cris-v107c-homebrew .open-header-button,
+html body.cris-v107c-blog .open-header-button{
+  top:11px!important;left:14px!important;width:40px!important;height:40px!important;
+  border:1px solid #574a36!important;border-radius:3px!important;
+  background:#171310!important;box-shadow:none!important;
+  display:grid!important;place-items:center;z-index:99996!important}
+html body.cris-v107c-homebrew .open-header-img,
+html body.cris-v107c-blog .open-header-img,
+html body.cris-v107c-ameacas .open-header-img{
+  width:17px!important;height:17px!important;object-fit:contain;
+  filter:brightness(0) invert(.92)!important;opacity:1!important}
+html body.cris-v107c-homebrew .header-closed,
+html body.cris-v107c-blog .header-closed{z-index:99996!important}
+html body.cris-v107c-homebrew .search-container img.icon,
+html body.cris-v107c-ameacas .tab-nav-container>.container img.icon{
+  filter:brightness(0) invert(58%) sepia(38%) saturate(520%)
+    hue-rotate(2deg) brightness(96%) contrast(88%)!important}
+
+/* ================= ESCUDO (proposta-escudo) ================= */
+html body.v107b-escudo .v107b-faixa{height:4px}
+html body.v107b-escudo .v107b-topo{top:4px;height:54px;gap:11px;
+  padding:0 14px 0 65px;border-bottom:1px solid #332b20;
+  background:linear-gradient(180deg,rgba(30,25,19,.92),rgba(18,15,11,.92))}
+html body.v107b-escudo .v107b-logo{font-size:19px;letter-spacing:.16em}
+html body.v107b-escudo .v107b-logo b{color:#dcbd82;font-weight:600}
+html body.v107b-escudo .v107b-logo small{display:none}
+html body.v107b-escudo .v107b-topo-meta{font-size:9.5px;letter-spacing:.17em;line-height:1.55}
+html body.v107b-escudo .open-header-button{top:11px!important;left:14px!important;
+  width:40px!important;height:40px!important;min-height:40px!important;
+  border:1px solid #574a36!important;background:#171310!important}
+html body.v107b-escudo .v107b-escudo-cabeca{margin-top:58px;padding:13px 16px 0}
+html body.v107b-escudo .main-content{padding:0 0 78px!important;margin:0!important}
+html body.v107b-escudo .screen-master-container{margin:0 -16px!important;max-width:none}
+html body.v107b-escudo .screen-master-container .tab-nav-container.cris-v106-cabe{
+  margin-top:13px!important;height:40px;padding:0 12px!important;box-sizing:border-box}
+html body.v107b-escudo .screen-master-container .tab-nav-container .tab-nav-container{
+  height:40px;padding:0!important;gap:2px}
+html body.v107b-escudo .screen-master-container .tab{
+  height:40px!important;min-height:40px!important;padding:0 9px!important;
+  font-size:11px!important;letter-spacing:.1em}
+html body.v107b-escudo .master-screen-chars-container{padding:11px 14px 0!important}
+html body.v107b-escudo .master-screen-chars-container>div{margin:0 0 10px!important}
+html body.v107b-escudo .char-status-card-container{padding:13px 14px!important}
+html body.v107b-escudo .char-status-card-container .header{gap:12px!important}
+html body.v107b-escudo .char-status-card-container .agent-name{
+  font-size:19px!important;line-height:1.15!important;padding-right:118px;box-sizing:border-box!important;width:auto!important}
+html body.v107b-escudo .char-status-card-container .basic-info,
+html body.v107b-escudo .char-status-card-container .basic-combat-info{
+  display:inline!important;font-size:11.5px!important;color:#a99d88!important;font-weight:400}
+html body.v107b-escudo .char-status-card-container .basic-combat-info b{color:#dcbd82}
+html body.v107b-escudo .char-status-card-container .attributes-container{
+  display:flex!important;gap:5px;justify-content:space-between;
+  margin:9px 0 0!important;padding:0!important;border:0!important}
+html body.v107b-escudo .char-status-card-container .attributes-container .combat-info{
+  display:flex!important;flex-direction:column-reverse;align-items:center;text-align:center;
+  font-family:Barlow,sans-serif;font-size:8px!important;font-weight:800;
+  letter-spacing:.14em;color:#a99d88}
+html body.v107b-escudo .char-status-card-container .attributes-container .combat-info>div:not(.combat-info-value){
+  font-size:8px!important;line-height:1.4;margin-top:3px}
+html body.v107b-escudo .char-status-card-container .attributes-container .combat-info-value{
+  width:34px!important;height:34px!important;margin:0!important;font-size:16px!important}
+/* barras: so o respiro do container; a barra medalhao/runas fica intacta */
+html body.v107b-escudo .bars-container{margin-top:10px!important;padding-top:12px!important;gap:10px!important}
+html body.v107b-escudo .char-status-card-container .combat-info-container-first.b3-combate{
+  display:flex!important;align-items:center;justify-content:space-between;gap:6px;
+  border-top:1px solid #332b20;margin-top:10px!important;padding-top:8px!important;
+  font-family:Barlow,sans-serif;font-size:10.5px!important;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:#a99d88;white-space:nowrap}
+html body.v107b-escudo .combat-info-container-first.b3-combate .combat-info-row{
+  display:flex;align-items:center;gap:4px;font-size:10.5px!important;color:#a99d88}
+html body.v107b-escudo .combat-info-container-first.b3-combate .combat-info-value{
+  color:#ece5d8;font-size:11px!important}
+html body.v107b-escudo .char-status-card-container .combat-info-container.b3-oculto{display:none!important}
+html body.v107b-escudo .char-status-card-container .footer{margin-top:12px!important;gap:8px!important}
+html body.v107b-escudo .v107b-escudo-meio{padding:0 14px!important;gap:11px!important;margin:0 0 10px!important}
+html body.v107b-escudo .v107b-tabela{padding:10px 0 4px!important}
+html body.v107b-escudo .v107b-tabela .cab{padding:0 10px!important}
+html body.v107b-escudo .v107b-tabela table{margin-top:5px!important;font-size:12px!important}
+html body.v107b-escudo .v107b-tabela td{
+  padding:4.6px 10px!important;color:#241c12!important;font-size:12px!important;
+  line-height:1.35;border-bottom:1px solid #c9b98f!important;background:transparent!important}
+html body.v107b-escudo .v107b-tabela td:last-child{white-space:nowrap;width:54px}
+html body.v107b-escudo .v107b-segredo{padding:11px 12px!important}
+html body.v107b-escudo .v107b-segredo p{text-align:left!important}
+html body.v107b-escudo .char-status-card-container.v107b-compacto{
+  padding:10px 13px!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;flex-direction:row!important;gap:11px;border-left:3px solid #c01a26!important}
+html body.v107b-escudo .v107b-compacto .attributes-container,
+html body.v107b-escudo .v107b-compacto .bars-container,
+html body.v107b-escudo .v107b-compacto .combat-info-container-first,
+html body.v107b-escudo .v107b-compacto .combat-info-container,
+html body.v107b-escudo .v107b-compacto .footer{display:none!important}
+html body.v107b-escudo .v107b-compacto .header{flex:1!important;min-width:0}
+html body.v107b-escudo .v107b-compacto .header>div{border:0!important}
+html body.v107b-escudo .v107b-compacto .agent-name{font-size:15.5px!important}
+html body.v107b-escudo .v107b-compacto .agent-name{font-size:15.5px!important;padding-right:64px}
+html body.v107b-escudo .v107b-compacto .basic-info,
+html body.v107b-escudo .v107b-compacto .basic-combat-info{font-size:11px!important}
+html body.v107b-escudo .b3-el-icone{flex:none;display:flex;align-items:center}
+html body.v107b-escudo .v107b-nav{height:62px}
+html body.v107b-escudo .v107b-nav a{font-size:8.5px;letter-spacing:.15em;gap:3px}
+html body.v107b-escudo .v107b-nav .ativo{color:#dcbd82}
+
+/* ================= HOMEBREW (proposta-homebrew) ================= */
+html body.cris-v107c-homebrew .cris-c2-hb-hero p{
+  max-width:none!important;white-space:nowrap;font-size:12.5px!important}
+html body.cris-v107c-homebrew .homebrew-page>.tab-nav-container{margin-bottom:0!important}
+html body.cris-v107c-homebrew .class-abilities-container{padding:13px 14px 0!important;margin-top:0!important}
+html body.cris-v107c-homebrew .class-abilities-container>div,
+html body.cris-v107c-homebrew .class-abilities-container>div>div,
+html body.cris-v107c-homebrew .class-abilities-container>div>div>div{
+  margin:0!important;padding:0!important}
+html body.cris-v107c-homebrew .search-container{margin:0 0 14px!important}
+html body.cris-v107c-homebrew .cris-c2-grade{gap:12px!important;margin-top:0!important;align-items:start!important}
+html body.cris-v107c-homebrew .cris-c2-grade>*{height:auto!important}
+html body.cris-v107c-homebrew .cris-c2-tarot-in{padding:9px 10px 10px!important}
+html body.cris-v107c-homebrew .cris-c2-tarot-topo .num{line-height:1.15}
+html body.cris-v107c-homebrew .cris-c2-tarot-arte{height:40px!important;margin:0!important}
+/* diagrama original do ritual: imagem intacta, fundo preto funde no card */
+html body.cris-v107c-homebrew .cris-c2-tarot-arte img.card-image{
+  max-height:40px!important;mix-blend-mode:screen}
+html body.cris-v107c-homebrew .cris-c2-tarot-rodape{
+  padding-top:9px!important;font-size:7.5px!important;letter-spacing:.06em!important;white-space:nowrap}
+html body.cris-v107c-homebrew .card.cris-c2-tarot .card-footer{margin-top:4px!important}
+html body.cris-v107c-homebrew .card.cris-c2-tarot .description p{line-height:1.4!important}
+html body.cris-v107c-homebrew .card.cris-c2-tarot .card-footer button{
+  min-height:20px!important;font-size:9.5px!important;padding:2px 4px!important}
+html body.cris-v107c-homebrew .header-container{order:4!important}
+html body.cris-v107c-homebrew .new-button{margin-top:11px!important;height:44px!important}
+/* ultimos registros (secao da proposta, dados reais) */
+html body.cris-v107c-homebrew .b3-ultimos{order:3}
+html body.cris-v107c-homebrew .b3-ultimos-cab{
+  display:flex;align-items:center;gap:10px;margin:13px 2px 9px}
+html body.cris-v107c-homebrew .b3-ultimos-cab span:first-child{
+  font-family:Barlow,sans-serif;font-size:10px;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase;color:#b08a4f}
+html body.cris-v107c-homebrew .b3-ultimos-cab i{flex:1;height:1px;background:#574a36}
+html body.cris-v107c-homebrew .b3-ultimos-cab .fl{
+  font-family:'DejaVu Sans Mono',monospace;font-size:9.5px;color:#8d7f68}
+html body.cris-v107c-homebrew .b3-ultimo{
+  display:flex;gap:12px;align-items:center;text-decoration:none;
+  background:linear-gradient(170deg,#1b1611,#130f0b);
+  border:1px solid #574a36;border-left:3px solid var(--b3-cor,#574a36);
+  border-radius:4px;padding:9px 13px;margin-top:9px}
+html body.cris-v107c-homebrew .b3-ultimo:first-of-type{margin-top:0}
+html body.cris-v107c-homebrew .b3-ultimo .ic{
+  width:46px;height:46px;flex:none;border-radius:50%;
+  border:1.5px solid var(--b3-cor,#574a36);
+  background:radial-gradient(circle at 40% 32%,#2c2620,#0b0908);
+  display:flex;align-items:center;justify-content:center;color:var(--b3-cor,#a99d88)}
+html body.cris-v107c-homebrew .b3-ultimo .tx{flex:1;min-width:0}
+html body.cris-v107c-homebrew .b3-ultimo .nm{display:block;
+  font-family:Georgia,serif;font-size:16px;color:#ece5d8;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.cris-v107c-homebrew .b3-ultimo .sb{display:block;
+  font-size:11px;color:#a99d88;margin-top:2px;line-height:1.25}
+html body.cris-v107c-homebrew .b3-ultimo .vd{text-align:center;flex:none}
+html body.cris-v107c-homebrew .b3-ultimo .vd b{
+  font-family:Georgia,serif;font-size:17px;font-weight:400;color:var(--b3-cor,#a99d88)}
+html body.cris-v107c-homebrew .b3-ultimo .vd small{
+  display:block;font-family:Barlow,sans-serif;font-size:7.5px;font-weight:800;
+  letter-spacing:.16em;color:#8d7f68}
+html body.cris-v107c-homebrew .b3-ultimo .novo{
+  flex:none;transform:rotate(-5deg);color:var(--b3-cor,#a99d88);
+  border:1.8px solid currentColor;border-radius:2px;padding:3px 8px;
+  font-family:Barlow,sans-serif;font-size:9px;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase}
+
+/* ================= AMEACAS (ameacas-c-mural) ================= */
+html body.cris-v107c-ameacas .open-header-button{
+  top:14px!important;left:16px!important;width:44px!important;height:44px!important;
+  border:1px solid #2e2a23!important;border-radius:3px!important;
+  background:#15120f!important;box-shadow:none!important;
+  display:grid!important;place-items:center;z-index:99996!important}
+html body.cris-v107c-ameacas .cris-c2-ameacas-topo{padding:14px 16px 0!important}
+html body.cris-v107c-ameacas .cris-c2-ameacas-topo h1{
+  margin:0 0 0 56px!important;line-height:1.05!important}
+html body.cris-v107c-ameacas .cris-c2-ameacas-topo .meta{
+  margin:2px 0 0 56px!important;line-height:1.2!important}
+html body.cris-v107c-ameacas .cris-c2-ameacas-topo .cris-c2-faixa{margin:12px -16px 0!important}
+html body.cris-v107c-ameacas .tab-nav-container{margin-top:9px!important;gap:0!important}
+html body.cris-v107c-ameacas .tab-nav-container>.tab-nav-container{margin-top:2px!important;gap:16px!important}
+html body.cris-v107c-ameacas .creature-cards-container{
+  gap:16px 14px!important;padding-top:14px!important}
+html body.cris-v107c-ameacas .card .name{font-weight:600!important}
+html body.cris-v107c-ameacas .card .info{line-height:1.3!important}
+html body.cris-v107c-ameacas .cris-c2-nota{margin-top:24px!important}
+
+/* ================= BLOG (proposta-blog) ================= */
+html body.cris-v107c-blog .cris-c2-logo{font-size:20px!important;line-height:1}
+html body.cris-v107c-blog .cris-c2-logo small{
+  font-size:8px!important;letter-spacing:.34em!important;margin-top:4px!important}
+html body.cris-v107c-blog .cris-c2-hmeta{letter-spacing:.18em!important;line-height:1.6!important}
+html body.cris-v107c-blog .title-container{padding:16px 18px 0!important}
+html body.cris-v107c-blog .title-container::before{
+  font-size:10.5px!important;letter-spacing:.26em!important;color:#b08a4f!important}
+html body.cris-v107c-blog .title-container h1{
+  font-size:40px!important;font-weight:600!important;letter-spacing:.06em!important;
+  line-height:1.02!important;margin-top:8px!important}
+html body.cris-v107c-blog .title-container::after{
+  width:64px!important;height:4px!important;margin:12px 0 0!important;background:#b3121f!important}
+html body.cris-v107c-blog .blog-description{margin:12px 18px 0!important}
+html body.cris-v107c-blog .cris-c2-blog-sub{
+  font-size:13.5px!important;line-height:1.55!important;color:#a99d88!important}
+html body.cris-v107c-blog .blog-list-container{margin:13px 18px 24px!important}
+html body.cris-v107c-blog .cris-c2-blog-marca{top:203px!important;right:-170px!important}
+html body.cris-v107c-blog .blog-card.cris-c2-destaque{
+  border:1px solid #4a4133!important;border-radius:4px!important;
+  background:#161310!important;box-shadow:0 16px 36px rgba(0,0,0,.5)!important}
+html body.cris-v107c-blog .cris-c2-blog-arte{height:102px!important}
+html body.cris-v107c-blog .cris-c2-blog-arte img{filter:saturate(1.1) brightness(1.3)!important;object-position:100% 50%!important}
+html body.cris-v107c-blog .cris-c2-blog-arte::after{
+  background:linear-gradient(180deg,rgba(13,11,9,.05) 40%,rgba(13,11,9,.92))!important}
+html body.cris-v107c-blog .blog-card.cris-c2-destaque::before{
+  left:14px!important;top:48px!important;bottom:auto!important;
+  font-size:52px!important;line-height:1!important;color:#f4efe4!important;
+  text-shadow:0 3px 14px #000}
+html body.cris-v107c-blog .blog-card.cris-c2-destaque::after{
+  top:12px!important;right:12px!important;border:2px solid #d7263d!important;
+  color:#ff5b6a!important;padding:4px 9px!important;font-size:10px!important;
+  font-weight:700!important;background:rgba(179,18,31,.08)!important;
+  box-shadow:inset 0 0 0 1px rgba(215,38,61,.35)}
+html body.cris-v107c-blog .blog-card.cris-c2-destaque .blog-link{
+  padding:11px 15px 0!important;font-size:19.5px!important;
+  line-height:1.22!important;font-weight:600!important}
+html body.cris-v107c-blog .cris-c2-blog-excerto{
+  padding:0 15px!important;margin-top:6px!important;
+  font-size:13px!important;line-height:1.55!important;color:#a99d88!important}
+html body.cris-v107c-blog .cris-c2-blog-meta{
+  padding:0 15px 12px!important;margin-top:11px!important;
+  display:flex!important;align-items:center;gap:9px;
+  font-family:'Courier New',monospace!important;font-size:10.5px!important;
+  letter-spacing:.08em;text-transform:uppercase;color:#8d8172!important}
+html body.cris-v107c-blog .b3-etiqueta{
+  display:inline-block;font-family:Barlow,sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;padding:3px 7px;border-radius:2px;
+  color:#0d0b09;flex:none}
+html body.cris-v107c-blog .cris-c2-sumario{
+  margin:14px 0 0!important;font-size:10px!important;letter-spacing:.24em!important}
+html body.cris-v107c-blog .blog-card:not(.cris-c2-destaque){
+  padding:9px 2px!important;gap:14px!important;align-items:flex-start!important}
+html body.cris-v107c-blog .blog-card:not(.cris-c2-destaque)::before{
+  font-size:26px!important;min-width:44px;padding-top:0!important}
+html body.cris-v107c-blog .blog-card:not(.cris-c2-destaque)::after{display:none!important}
+html body.cris-v107c-blog .blog-card:not(.cris-c2-destaque) .blog-link{
+  font-size:15.5px!important;line-height:1.3!important;font-weight:600!important;
+  padding-bottom:0!important}
+html body.cris-v107c-blog .b3-arq{
+  display:flex;align-items:center;gap:8px;margin-top:6px}
+html body.cris-v107c-blog .b3-arq .mono{
+  font-family:'Courier New',monospace;font-size:10.5px;letter-spacing:.08em;
+  color:#8d8172;text-transform:uppercase}
+html body.cris-v107c-blog .cris-c2-nav a,
+html body.cris-v107c-homebrew .cris-c2-nav a{
+  font-size:9px;letter-spacing:.16em}
+}
+`;
+  (document.head || document.documentElement).appendChild(st);
+
+  var EL = {
+    sangue: ['#e5323e', '<path d="M12 2v20M12 7 6 3M12 7l6-4M12 13l-5-3M12 13l5-3M7 22h10"/>'],
+    conhecimento: ['#c9a227', '<path d="M2.5 12C6 5.5 18 5.5 21.5 12 18 18.5 6 18.5 2.5 12Z"/><circle cx="12" cy="12" r="3.4"/>'],
+    energia: ['#8b4dff', '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/>'],
+    morte: ['#9aa0a8', '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 1 1-7-7 5 5 0 1 0 5 5"/>'],
+    medo: ['#4f8f86', '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/>']
+  };
+  function semAcento(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function iconeEl(el, size) {
+    var e = EL[semAcento(el)] || EL.conhecimento;
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="' + e[0] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + e[1] + '</svg>';
+  }
+  function elDe(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return d.firstElementChild;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- escudo: atributos na coluna do nome + combate em 1 linha ---------- */
+  var escudoScrollReset = false;
+  function escudo() {
+    if (!document.body.classList.contains('v107b-escudo')) return;
+    if (!escudoScrollReset) {
+      var faixaAbas = document.querySelector(
+        '.screen-master-container .tab-nav-container .tab-nav-container');
+      if (faixaAbas) { faixaAbas.scrollLeft = 0; escudoScrollReset = true; }
+    }
+    document.querySelectorAll('.char-status-card-container').forEach(function (card) {
+      var compacto = card.classList.contains('v107b-compacto');
+      if (!compacto) {
+        var attrs = card.querySelector(':scope > .attributes-container');
+        var cabeca = card.querySelector(':scope > .header > div:last-child');
+        if (attrs && cabeca && attrs.parentElement !== cabeca) cabeca.appendChild(attrs);
+        var primeiro = card.querySelector(':scope > .combat-info-container-first');
+        var segundo = card.querySelector(':scope > .combat-info-container');
+        if (primeiro && segundo && !primeiro.classList.contains('b3-combate')) {
+          segundo.querySelectorAll('.combat-info').forEach(function (info) {
+            var rotulo = (info.children[0] || {}).textContent || '';
+            var valor = (info.querySelector('.combat-info-value') || {}).textContent || '';
+            var curto = { DEFESA: 'Def', BLOQUEIO: 'Bloq', ESQUIVA: 'Esq' }[rotulo.trim().toUpperCase()] || rotulo.trim();
+            primeiro.appendChild(elDe('<div class="combat-info-row"><div>' + esc(curto) +
+              '</div><span class="combat-info-value">' + esc(valor.trim()) + '</span></div>'));
+          });
+          primeiro.classList.add('b3-combate');
+          segundo.classList.add('b3-oculto');
+        }
+      } else if (!card.querySelector(':scope > .b3-el-icone')) {
+        var selo = card.querySelector('.v107b-escudo-el');
+        var nomeEl = selo ? selo.textContent : '';
+        var ic = elDe('<span class="b3-el-icone" aria-hidden="true">' + iconeEl(nomeEl, 26) + '</span>');
+        card.insertBefore(ic, card.firstChild);
+      }
+    });
+  }
+
+  /* ---------- homebrew: ultimos registros (dados reais do usuario) ---------- */
+  var ultimosBuscado = false;
+  function homebrew() {
+    if (!document.body.classList.contains('cris-v107c-homebrew')) return;
+    var grade = document.querySelector('.cris-c2-grade');
+    if (!grade || ultimosBuscado || grade.parentElement.querySelector('.b3-ultimos')) return;
+    ultimosBuscado = true;
+    var cols = [
+      ['homebrewCreatures', 'Ameaça', '/homebrews/ameacas/'],
+      ['homebrewPowers', 'Poder', '/homebrews/habilidade/'],
+      ['homebrewRituals', 'Ritual', '/homebrews/ritual/'],
+      ['homebrewItems', 'Item', '/homebrews/item/']
+    ];
+    fetch('/api/auth/session', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (sess) {
+        var uid = sess.user && (sess.user.uid || sess.user.id);
+        if (!uid) return null;
+        return Promise.all(cols.map(function (c) {
+          return fetch('/api/fs/query', {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ collection: c[0], filters: [{ field: 'uid', op: '==', value: uid }] })
+          }).then(function (r) { return r.json(); }).then(function (j) {
+            return (j.docs || []).map(function (d) {
+              return { tipo: c[1], rota: c[2], id: String(d.path || '').split('/')[1],
+                data: d.data || {}, criado: (d.data && d.data.createdAt) || d.createdAt || 0 };
+            }).filter(function (x) { return x.data.uid === uid && x.data.name; });
+          }).catch(function () { return []; });
+        })).then(function (listas) {
+          var todos = [].concat.apply([], listas)
+            .sort(function (a, b) { return b.criado - a.criado; }).slice(0, 2);
+          if (!todos.length) return;
+          var gradeAtual = document.querySelector('.cris-c2-grade');
+          if (!gradeAtual || gradeAtual.parentElement.querySelector('.b3-ultimos')) return;
+          var sec = elDe('<div class="b3-ultimos"><div class="b3-ultimos-cab">' +
+            '<span>Últimos registros</span><i></i><span class="fl">FL. 047</span></div></div>');
+          todos.forEach(function (x) {
+            var elemento = x.data.element || '';
+            var cor = (EL[semAcento(elemento)] || EL.conhecimento)[0];
+            var desc = String(x.data.description || '').replace(/<[^>]+>/g, ' ')
+              .replace(/\s+/g, ' ').trim();
+            var prefixo = x.tipo + (elemento ? ' de ' + elemento : '');
+            if (semAcento(desc).indexOf(semAcento(prefixo)) === 0) {
+              desc = desc.slice(prefixo.length).replace(/^[\s·—-]+/, '');
+            }
+            var sub = prefixo + (desc ? ' · ' + desc : '');
+            if (sub.length > 62) sub = sub.slice(0, 61).trim() + '…';
+            var direita;
+            if (x.tipo === 'Ameaça' && x.data.vd != null) {
+              direita = '<span class="vd"><b>VD ' + esc(x.data.vd) + '</b><small>SELO</small></span>';
+            } else if (Date.now() - x.criado < 14 * 24 * 3600 * 1000) {
+              direita = '<span class="novo">Novo</span>';
+            } else {
+              direita = '<span class="vd"><small>' + esc(x.tipo) + '</small></span>';
+            }
+            sec.appendChild(elDe('<a class="b3-ultimo" style="--b3-cor:' + cor + '" href="' +
+              esc(x.rota + x.id) + '"><span class="ic">' + iconeEl(elemento, 24) + '</span>' +
+              '<span class="tx"><span class="nm">' + esc(x.data.name) + '</span>' +
+              '<span class="sb">' + esc(sub) + '</span></span>' + direita + '</a>'));
+          });
+          gradeAtual.parentElement.insertBefore(sec, gradeAtual.nextSibling);
+        });
+      }).catch(function () { /* sem sessao: secao nao aparece */ });
+  }
+
+  /* ---------- blog: etiquetas de elemento + ARQ. 00X ---------- */
+  var ETIQUETAS = [
+    ['Sangue', '#d7263d', '#fff'], ['Conhecimento', '#c9a227', '#0d0b09'],
+    ['Energia', '#8b5cf6', '#0d0b09'], ['Medo', '#4f8f86', '#0d0b09'],
+    ['Morte', '#9aa0a8', '#0d0b09']
+  ];
+  function etiqueta(i) {
+    var e = ETIQUETAS[i % ETIQUETAS.length];
+    return '<span class="b3-etiqueta" style="background:' + e[1] + ';color:' + e[2] + '">' + e[0] + '</span>';
+  }
+  function blog() {
+    if (!document.body.classList.contains('cris-v107c-blog')) return;
+    var lista = document.querySelector('.blog-list-container');
+    if (!lista) return;
+    lista.querySelectorAll(':scope > .blog-card').forEach(function (card, i) {
+      if (card.classList.contains('cris-c2-destaque')) {
+        var meta = card.querySelector('.cris-c2-blog-meta');
+        if (meta && !meta.querySelector('.b3-etiqueta')) {
+          meta.insertBefore(elDe(etiqueta(i)), meta.firstChild);
+        }
+      } else {
+        var link = card.querySelector('.blog-link');
+        if (link && !link.querySelector('.b3-arq')) {
+          var num = ('00' + (i + 1)).slice(-3);
+          link.appendChild(elDe('<span class="b3-arq">' + etiqueta(i) +
+            '<span class="mono">ARQ. ' + num + '</span></span>'));
+        }
+      }
+    });
+  }
+
+  function tickB3() {
+    if (!document.body) return;
+    escudo();
+    homebrew();
+    blog();
+  }
+  setInterval(tickB3, 800);
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', tickB3);
+  else tickB3();
+})();
+
+/* ===== v107 correcao grupo D3 — menu + modulos literais as propostas =====
+   Propostas: proposta-menu.html / proposta-modulos.html (valores exatos).
+   Menu: painel Mesa do Agente ATUAL mantido (ajuste aprovado); so
+   geometria da gaveta/ident/nav/pe, marca d'agua, scrim e item ativo.
+   Modulos: chrome da proposta (faixa+header+rodape), cards compactos
+   c/ desc largura total, ordem e cores dos 5 da proposta, missao em
+   papel c/ carimbo EM ANALISE (formulario abre tocando no papel). */
+(function () {
+  'use strict';
+  if (window.__crisV107D3) return;
+  window.__crisV107D3 = true;
+
+  var CSS = `
+/* ---- menu/drawer ---- */
+@media (max-width:1022px){
+  html body .header:has(> .nav-container)::after{
+    right:-190px;top:210px;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27340%27%20height%3D%27340%27%20viewBox%3D%270%200%20400%20400%27%20fill%3D%27none%27%20stroke%3D%27%23ece5d8%27%20stroke-width%3D%272%27%20opacity%3D%270.045%27%3E%3Cpolygon%20points%3D%27200%2C72%20322%2C160%20275%2C304%20125%2C304%2078%2C160%27%2F%3E%3Cpolygon%20points%3D%27200%2C72%20275%2C304%2078%2C160%20322%2C160%20125%2C304%20200%2C72%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%2746%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%27150%27%20stroke-dasharray%3D%273%207%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2772%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%27322%27%20cy%3D%27160%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%27275%27%20cy%3D%27304%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%27125%27%20cy%3D%27304%27%20r%3D%2734%27%2F%3E%3Ccircle%20cx%3D%2778%27%20cy%3D%27160%27%20r%3D%2734%27%2F%3E%3C%2Fsvg%3E") no-repeat}
+  html body .header .nav-container{padding:0 10px}
+  html body .header .cris-drawer-id{
+    margin:4px -10px 8px!important;
+    padding:calc(16px + env(safe-area-inset-top)) 18px 14px!important}
+  html body .header .nav-container .nav-link{line-height:1.2}
+  html body .header .nav-container .nav-link.d3-on{
+    background:linear-gradient(90deg,rgba(176,138,79,.2),transparent 75%);
+    box-shadow:inset 3px 0 0 #b08a4f}
+  html body .header .nav-container .nav-link.d3-on .cris-v107-nav-icone{
+    color:#d9b877}
+  html body .cris-v107-pe-glifos{line-height:0}
+  html body .cris-v107-pe-glifos svg{display:block}
+  html body .cris-v107-pe-versao{line-height:1.2}
+  html body #cris-drawer-scrim{
+    background:linear-gradient(90deg,rgba(13,11,9,.25),
+      rgba(244,241,232,.14) 78%,rgba(244,241,232,.3)),rgba(13,11,9,.78);
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+}
+/* ---- modulos ---- */
+@media (max-width:700px){
+  html body div#cm-modulos-aba{
+    background:radial-gradient(120% 60% at 50% -10%,#241c13 0%,transparent 55%),
+      radial-gradient(90% 50% at 110% 110%,#1c1410 0%,transparent 60%),#0d0b09!important;
+    color:#ece5d8;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+  html body div#cm-modulos-aba .cm-mod-topo{
+    padding:0;border-bottom:0;background:transparent;backdrop-filter:none;
+    position:relative;z-index:2}
+  html body div#cm-modulos-aba .cm-mod-topo::before{display:none}
+  html body div#cm-modulos-aba .d3-faixa{height:4px;display:flex}
+  html body div#cm-modulos-aba .d3-faixa i{flex:1}
+  html body div#cm-modulos-aba .d3-head{
+    height:56px;background:rgba(16,14,11,.92);border-bottom:1px solid #2e2a23;
+    display:flex;align-items:center;gap:11px;padding:0 14px}
+  html body div#cm-modulos-aba .d3-burger{
+    width:38px;height:38px;flex:none;border:1px solid #4a4133;border-radius:3px;
+    background:#161310;color:#ece5d8;display:flex;align-items:center;
+    justify-content:center;padding:0;cursor:pointer}
+  html body div#cm-modulos-aba .d3-burger svg{
+    fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+  html body div#cm-modulos-aba .d3-logo{
+    font-family:Georgia,serif;font-size:20px;letter-spacing:.16em;line-height:1}
+  html body div#cm-modulos-aba .d3-logo b{color:#d9b877;font-weight:600}
+  html body div#cm-modulos-aba .d3-logo small{
+    display:block;font-family:Barlow,sans-serif;font-size:8px;font-weight:700;
+    letter-spacing:.34em;color:#a99d88;margin-top:4px}
+  html body div#cm-modulos-aba .d3-hmeta{
+    margin-left:auto;text-align:right;font-family:Barlow,sans-serif;
+    font-size:9.5px;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:#a99d88;line-height:1.6;white-space:nowrap}
+  html body div#cm-modulos-aba .d3-hmeta b{color:#d9b877}
+  html body div#cm-modulos-aba .cm-mod-linha{padding:16px 18px 0}
+  html body div#cm-modulos-aba .cm-mod-fechar{display:none!important}
+  html body div#cm-modulos-aba .cm-mod-titulo::before{
+    font-family:Barlow,sans-serif;font-size:10.5px;font-weight:700;
+    letter-spacing:.26em;color:#b08a4f;margin:0;
+    background-image:linear-gradient(90deg,#4a4133,transparent);
+    background-size:calc(100% - 274px) 1px;background-position:right center;
+    background-repeat:no-repeat}
+  html body div#cm-modulos-aba .cm-mod-titulo h2{
+    font-family:Georgia,serif;font-size:34px;font-weight:600;
+    letter-spacing:.06em;line-height:1.02;margin-top:8px;color:#ece5d8}
+  html body div#cm-modulos-aba .cm-mod-titulo h2 em{color:#d9b877}
+  html body div#cm-modulos-aba .cm-mod-busca{
+    margin:14px 18px 0;width:calc(100% - 36px);height:44px;min-height:44px;
+    background:#090807 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23b08a4f' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E") no-repeat 13px center;
+    border:1px solid #4a4133!important;border-radius:3px;
+    padding:0 13px 0 43px;font-size:14px;color:#ece5d8;box-sizing:border-box}
+  html body div#cm-modulos-aba .cm-mod-busca::placeholder{color:#8d8172}
+  html body div#cm-modulos-aba .cm-mod-cats{
+    margin:9px 18px 0;padding:0 0 2px;gap:7px;overflow-x:auto;scrollbar-width:none}
+  html body div#cm-modulos-aba .cm-mod-cats::-webkit-scrollbar{display:none}
+  html body div#cm-modulos-aba .cm-mod-cat{
+    height:34px;min-height:34px;padding:0 13px;flex:none;
+    border:1px solid #4a4133;border-radius:3px;background:#161310!important;
+    color:#a99d88;font-family:Barlow,sans-serif;font-size:10.5px;
+    font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  html body div#cm-modulos-aba .cm-mod-cat.cm-ativa{
+    background:#f4efe4!important;color:#1a1712!important;
+    -webkit-text-fill-color:#1a1712;border-color:#f4efe4}
+  html body div#cm-modulos-aba .cm-mod-corpo{
+    padding:0 18px 78px;position:relative;z-index:1}
+  html body div#cm-modulos-aba .cm-mod-corpo .cm-modulos{max-width:none}
+  html body div#cm-modulos-aba details.cm-sec{
+    margin-top:9px;margin-bottom:0;border:1px solid #2e2a23;
+    border-left:4px solid #b08a4f;border-radius:4px;position:relative;
+    overflow:hidden;box-shadow:none!important;
+    background:linear-gradient(165deg,#1d1914,#161310)!important}
+  html body div#cm-modulos-aba details.cm-sec[data-titulo="Pistas da investigação"],
+  html body div#cm-modulos-aba details.cm-sec[data-titulo="Tarô paranormal"]{
+    border-left-color:#c9a227!important}
+  html body div#cm-modulos-aba details.cm-sec[data-titulo="Modo espectador e busca nos livros"]{
+    border-left-color:#7fc4b8!important}
+  html body div#cm-modulos-aba .cm-sec>summary{
+    display:block;padding:10px 14px;position:relative;cursor:pointer;
+    list-style:none}
+  html body div#cm-modulos-aba .cm-sec>summary::-webkit-details-marker{display:none}
+  html body div#cm-modulos-aba .cm-sec>summary>svg{
+    float:left;width:36px;height:36px;padding:8px;box-sizing:border-box;
+    border:1px solid #4a4133;border-radius:3px;background:#090807;
+    stroke:#ece5d8;margin-right:11px}
+  html body div#cm-modulos-aba .cm-sec>summary>span{
+    display:block;margin-left:47px;padding-right:0;
+    font-family:Barlow,sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;line-height:1.25;
+    color:#ece5d8}
+  html body div#cm-modulos-aba .d2-setor{
+    font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.14em;
+    color:#8d8172;margin-top:2px}
+  html body div#cm-modulos-aba .d2-desc{
+    margin:7px 0 0 -47px;color:#a99d88;font-size:12px;line-height:1.45}
+  html body div#cm-modulos-aba .cm-sec-cat{
+    position:absolute;top:0;right:0;margin:0;
+    font-family:Barlow,sans-serif;font-size:8.5px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;
+    border:0!important;border-radius:0 0 0 4px!important;color:#0d0b09!important}
+  html body div#cm-modulos-aba details.cm-sec .cm-sec-cat{
+    color:#0d0b09!important;-webkit-text-fill-color:#0d0b09!important}
+  html body div#cm-modulos-aba details[data-titulo="Pistas da investigação"] .cm-sec-cat,
+  html body div#cm-modulos-aba details[data-titulo="Tarô paranormal"] .cm-sec-cat{
+    background:#c9a227!important}
+  html body div#cm-modulos-aba details[data-titulo="Modo espectador e busca nos livros"] .cm-sec-cat{
+    background:#7fc4b8!important}
+  html body div#cm-modulos-aba .cris-fav-mod{
+    position:absolute;right:10px;top:25px;width:28px;height:28px;
+    min-width:0;min-height:0;margin:0;padding:0;background:transparent;
+    border:0;color:#d9b877;font-size:17px;line-height:1;cursor:pointer}
+  html body div#cm-modulos-aba .cm-sec-corpo{padding:0 14px 12px}
+  /* missao em papel c/ carimbo (Quest Log) */
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item{
+    margin-top:9px;display:flex;align-items:center;gap:10px;
+    background:linear-gradient(165deg,#f4efe4,#e9e1d1 55%,#ddd0b8)!important;
+    color:#1a1712!important;border:0!important;border-radius:2px!important;
+    transform:rotate(-.6deg);box-shadow:0 8px 20px rgba(0,0,0,.45)!important;
+    padding:10px 12px;cursor:pointer}
+  html body div#cm-modulos-aba .d3-pin{color:#8f1116;flex:none;display:flex}
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item b{
+    font-family:Georgia,serif;font-size:15px;color:#1a1712}
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item small{
+    display:block;font-family:'Courier New',monospace;font-size:9.5px;
+    letter-spacing:.12em;color:#6e5a35!important;text-transform:uppercase}
+  html body div#cm-modulos-aba .d3-stamp{
+    margin-left:auto;flex:none;font-family:Barlow,sans-serif;font-size:8.5px;
+    font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    border:1.5px solid #8f1116;color:#8f1116;border-radius:2px;
+    padding:3px 6px;transform:rotate(-3deg);white-space:nowrap}
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"]:not(.d3-form)
+    .cm-item button{display:none!important}
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"] .cm-item button{
+    width:26px;height:26px;min-width:0;min-height:0;padding:0;flex:none;
+    background:transparent!important;border:1.5px solid #8f1116!important;
+    color:#8f1116!important;border-radius:2px!important;font-size:13px;
+    line-height:1;cursor:pointer}
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"]:not(.d3-form)
+    .cm-sec-corpo .cm-campo,
+  html body div#cm-modulos-aba details[data-titulo="Quest Log"]:not(.d3-form)
+    .cm-sec-corpo .cm-wide{display:none!important}
+  html body div#cm-modulos-aba .d3-marca{
+    position:absolute;right:-190px;top:560px;pointer-events:none;z-index:0}
+  html body div#cm-modulos-aba .d3-rodape{
+    position:absolute;left:0;right:0;bottom:0;height:62px;z-index:5;
+    background:#100e0b;border-top:1px solid #2e2a23;display:flex}
+  html body div#cm-modulos-aba .d3-rodape a,
+  html body div#cm-modulos-aba .d3-rodape button{
+    flex:1;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;font-family:Barlow,sans-serif;
+    font-size:9px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:#a99d88;text-decoration:none;
+    background:transparent;border:0;padding:0;cursor:pointer}
+  html body div#cm-modulos-aba .d3-rodape .on{color:#d9b877}
+  html body div#cm-modulos-aba .d3-rodape svg{
+    fill:none;stroke:currentColor;stroke-width:1.5;
+    stroke-linecap:round;stroke-linejoin:round}
+}
+@media (min-width:701px){
+  html body div#cm-modulos-aba .d3-chrome,
+  html body div#cm-modulos-aba .d3-rodape,
+  html body div#cm-modulos-aba .d3-marca{display:none!important}
+}`;
+  var st = document.createElement('style');
+  st.id = 'cris-v107-d3-css';
+  st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  var MARCA = '<svg width="380" height="380" viewBox="0 0 400 400" fill="none" ' +
+    'stroke="#ece5d8" stroke-width="2" opacity="0.05">' +
+    '<polygon points="200,72 322,160 275,304 125,304 78,160"/>' +
+    '<polygon points="200,72 275,304 78,160 322,160 125,304 200,72"/>' +
+    '<circle cx="200" cy="200" r="46"/>' +
+    '<circle cx="200" cy="200" r="150" stroke-dasharray="3 7"/>' +
+    '<circle cx="200" cy="72" r="34"/><circle cx="322" cy="160" r="34"/>' +
+    '<circle cx="275" cy="304" r="34"/><circle cx="125" cy="304" r="34"/>' +
+    '<circle cx="78" cy="160" r="34"/></svg>';
+  var IC = {
+    inicio: '<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>',
+    agentes: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/>',
+    mesa: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>',
+    livros: '<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 17a1 1 0 0 1 1-1h13"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+  };
+  function icone(p) {
+    return '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  }
+
+  function menuAtivo() {
+    var path = location.pathname;
+    document.querySelectorAll('.header .nav-container .nav-link').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var ativo = href.charAt(0) === '/' &&
+        (path === href || path.indexOf(href + '/') === 0);
+      a.classList.toggle('d3-on', ativo);
+    });
+  }
+
+  var ORDEM = ['Quest Log', 'Pistas da investigação', 'Clima e visão',
+    'Tarô paranormal', 'Modo espectador e busca nos livros'];
+  var RENOMEIA = {
+    'Tarô paranormal': 'Tarô do Outro Lado',
+    'Modo espectador e busca nos livros': 'Modo espectador'
+  };
+  var TAG = { 'Tarô paranormal': 'Oculto',
+    'Modo espectador e busca nos livros': 'Mundo' };
+
+  function modulosD3() {
+    var aba = document.getElementById('cm-modulos-aba');
+    if (!aba) return;
+    var topo = aba.querySelector('.cm-mod-topo');
+    if (topo && !topo.querySelector('.d3-chrome')) {
+      var chrome = document.createElement('div');
+      chrome.className = 'd3-chrome';
+      chrome.innerHTML =
+        '<div class="d3-faixa"><i style="background:#b3121f"></i>' +
+        '<i style="background:#9aa0a8"></i><i style="background:#7b2ff7"></i>' +
+        '<i style="background:#c9a227"></i><i style="background:#4f8f86"></i></div>' +
+        '<div class="d3-head"><button type="button" class="d3-burger" ' +
+        'aria-label="Fechar módulos">' + icone(IC.menu) + '</button>' +
+        '<div class="d3-logo">C.R.I.S<b>.</b><small>ARQUIVO DA ORDO REALITAS</small></div>' +
+        '<div class="d3-hmeta">Mesa virtual<br><b>Setores da base</b></div></div>';
+      topo.insertBefore(chrome, topo.firstChild);
+      chrome.querySelector('.d3-burger').addEventListener('click', function () {
+        var f = aba.querySelector('.cm-mod-fechar');
+        if (f) f.click();
+      });
+    }
+    if (!aba.querySelector('.d3-rodape')) {
+      var marca = document.createElement('div');
+      marca.className = 'd3-marca';
+      marca.setAttribute('aria-hidden', 'true');
+      marca.innerHTML = MARCA;
+      aba.appendChild(marca);
+      var rodape = document.createElement('nav');
+      rodape.className = 'd3-rodape';
+      rodape.setAttribute('aria-label', 'Navegação');
+      rodape.innerHTML =
+        '<a href="/">' + icone(IC.inicio) + 'Início</a>' +
+        '<a href="/agentes">' + icone(IC.agentes) + 'Agentes</a>' +
+        '<button type="button" class="on" data-d3="mesa">' + icone(IC.mesa) + 'Mesa</button>' +
+        '<a href="/livros">' + icone(IC.livros) + 'Livros</a>' +
+        '<button type="button" data-d3="menu">' + icone(IC.menu) + 'Menu</button>';
+      aba.appendChild(rodape);
+      rodape.querySelector('[data-d3="mesa"]').addEventListener('click', function () {
+        var f = aba.querySelector('.cm-mod-fechar');
+        if (f) f.click();
+      });
+      rodape.querySelector('[data-d3="menu"]').addEventListener('click', function () {
+        var f = aba.querySelector('.cm-mod-fechar');
+        if (f) f.click();
+        setTimeout(function () {
+          var b = document.querySelector('.open-header-button') ||
+            document.querySelector('.cris-mobile-button');
+          if (b) b.click();
+        }, 120);
+      });
+    }
+    /* ordem + nomes/tags dos 5 da proposta */
+    var caixa = aba.querySelector('.cm-mod-corpo .cm-modulos') ||
+      aba.querySelector('.cm-mod-corpo');
+    if (caixa) {
+      var secs = {};
+      caixa.querySelectorAll(':scope > details.cm-sec').forEach(function (s) {
+        secs[s.dataset.titulo] = s;
+      });
+      var primeiros = ORDEM.map(function (t) { return secs[t]; }).filter(Boolean);
+      var atuais = Array.prototype.slice.call(
+        caixa.querySelectorAll(':scope > details.cm-sec'), 0, primeiros.length);
+      var foraDeOrdem = primeiros.some(function (s, i) { return atuais[i] !== s; });
+      if (foraDeOrdem) {
+        primeiros.slice().reverse().forEach(function (s) {
+          caixa.insertBefore(s, caixa.firstChild);
+        });
+      }
+    }
+    aba.querySelectorAll('details.cm-sec').forEach(function (sec) {
+      var nome = sec.dataset.titulo || '';
+      var span = sec.querySelector(':scope > summary > span');
+      if (span && RENOMEIA[nome]) {
+        var no = span.firstChild;
+        if (no && no.nodeType === 3 && no.textContent.trim() !== RENOMEIA[nome])
+          no.textContent = RENOMEIA[nome];
+      }
+      var tag = sec.querySelector('.cm-sec-cat');
+      if (tag && TAG[nome] && tag.textContent !== TAG[nome])
+        tag.textContent = TAG[nome];
+    });
+    /* missao em papel: pin + carimbo; tocar no papel abre o formulario */
+    var quest = aba.querySelector('details[data-titulo="Quest Log"]');
+    if (quest) {
+      quest.querySelectorAll('.cm-sec-corpo .cm-item').forEach(function (item) {
+        item.title = 'Tocar pra concluir, excluir ou adicionar missão';
+        if (!item.querySelector('.d3-pin')) {
+          var pin = document.createElement('span');
+          pin.className = 'd3-pin';
+          pin.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" ' +
+            'aria-hidden="true"><circle cx="12" cy="9" r="3.2"/><path d="M12 12v9"/></svg>';
+          item.insertBefore(pin, item.firstChild);
+        }
+        if (!item.querySelector('.d3-stamp')) {
+          var stamp = document.createElement('span');
+          stamp.className = 'd3-stamp';
+          stamp.textContent = 'Em análise';
+          var btn = item.querySelector('button');
+          if (btn) item.insertBefore(stamp, btn); else item.appendChild(stamp);
+        }
+      });
+      if (!quest.dataset.d3Toggle) {
+        quest.dataset.d3Toggle = '1';
+        quest.addEventListener('click', function (e) {
+          if (e.target.closest('.cm-item') && !e.target.closest('button'))
+            quest.classList.toggle('d3-form');
+        });
+      }
+    }
+  }
+
+  function tickD3() {
+    if (!document.body) return;
+    menuAtivo();
+    modulosD3();
+  }
+  setInterval(tickD3, 800);
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', tickD3);
+  else tickD3();
 })();

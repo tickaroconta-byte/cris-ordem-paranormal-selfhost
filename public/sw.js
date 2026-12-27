@@ -17,7 +17,7 @@
 // anula o cache HTTP — mas NÃO o Cache Storage (quem grava aqui é o SW,
 // explicitamente). Por isso /__cris/*.js entra no pré-cache e no fetch:
 // sem shim/mesa/dados/fs a casca cacheada abria sem funcionar.
-const C = 'cris-v27';
+const C = 'cris-v28';
 const C_ASSET = 'cris-assets-v1';
 // assets que mudam no lugar (sem hash no nome): rede primeiro, cache só
 // como reserva offline. Cache-first aqui prendia a mesa na versão velha.
@@ -26,15 +26,15 @@ const MUTAVEL = /\/assets\/(index-[^/]+|[^/]*bundle76|mesa-paineis76|mesa76\.css
 // MUTAVEL tem prioridade: index-<hash>, *bundle76 e mesa-paineis76 mudam no
 // lugar apesar do nome, e NUNCA são migrados nem servidos do cache persistente.
 const COM_HASH = /^\/assets\/[^/]+-[A-Za-z0-9_-]{6,}\.(js|css)$/;
-// pré-cache do install: casca + scripts /__cris versionados (?v=106; o
+// pré-cache do install: casca + scripts /__cris versionados (?v=107; o
 // fallback do fetch usa ignoreSearch, então casa mesmo se o index ainda
 // pedir ?v=105/fs ?v=94 durante a transição de versão).
 const PRE_CACHE = [
   '/',
-  '/__cris/shim.js?v=106',
-  '/__cris/mesa-foundry.js?v=106',
-  '/__cris/dados3d.js?v=106',
-  '/__cris/fs-client.js?v=106',
+  '/__cris/shim.js?v=107',
+  '/__cris/mesa-foundry.js?v=107',
+  '/__cris/dados3d.js?v=107',
+  '/__cris/fs-client.js?v=107',
   '/fonts/google.css',
   '/manifest.webmanifest',
 ];
