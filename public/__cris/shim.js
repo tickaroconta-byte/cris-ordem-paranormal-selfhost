@@ -15567,3 +15567,68 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
   setInterval(tick, 900);
   tick();
 })();
+
+/* ===== v107 acesso Notificações no menu =====
+ * O sistema existe (admin envia em /__cris/admin, lista em
+ * /api/notifications, modal "Novidades" no bloco de notificações
+ * deste shim), mas o botão "Notificações" só vivia no dropdown
+ * do avatar (desktop). No drawer mobile da v107 ele sumia e não
+ * havia sino nem contador. Correção mínima: sino de linha fina
+ * no topo do drawer, ao lado da foto/nome, com selo de não lidas
+ * (mesma classe .cris-notif-badge que o updateBadge já mantém).
+ * O texto oculto "Notificações" faz o clique cair no handler que
+ * já abre o modal e marca como lidas. */
+(function () {
+  'use strict';
+  if (window.__crisMenuNotificacoes) return;
+  window.__crisMenuNotificacoes = true;
+  var CSS = [
+    '.cris-sino{position:relative;flex:0 0 auto;margin-left:auto;margin-right:4px;',
+    'width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;',
+    'background:transparent;border:1px solid #453d31;border-radius:3px;color:#a99d88;',
+    'cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.cris-sino:active,.cris-sino:hover{color:#d9b877;border-color:#b08a4f;',
+    'background:linear-gradient(180deg,rgba(176,138,79,.16),transparent)}',
+    '.cris-sino .cris-sino-txt{position:absolute;width:1px;height:1px;overflow:hidden;',
+    'clip:rect(0 0 0 0);white-space:nowrap}',
+    '.cris-sino .cris-notif-badge{position:absolute;top:-7px;right:-7px;margin:0;',
+    'background:#b3232f;min-width:20px;height:20px;font-size:11px;padding:0 5px;',
+    'border:1px solid #0d0b09;box-sizing:border-box}',
+    /* sino ocupa o lugar da setinha (tocar na foto/nome continua
+       abrindo Perfil/Admin) pra nao espremer o nome */
+    '.cris-drawer-id:has(.cris-sino) .cris-conta-seta{display:none}',
+    '.cris-drawer-id:has(.cris-sino) .cris-sino{margin-right:48px;width:42px;height:42px}',
+    '.cris-drawer-id:has(.cris-sino){gap:10px}',
+    '.cris-drawer-id:has(.cris-sino)>div{min-width:0}',
+    '.cris-drawer-id:has(.cris-sino) b,.cris-drawer-id:has(.cris-sino) small',
+    '{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+  ].join('');
+  function montar(id) {
+    if (!document.getElementById('cris-sino-css')) {
+      var st = document.createElement('style');
+      st.id = 'cris-sino-css'; st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var sino = document.createElement('button');
+    sino.type = 'button';
+    sino.className = 'cris-sino';
+    sino.setAttribute('aria-label', 'Notificações');
+    sino.title = 'Notificações';
+    sino.innerHTML =
+      '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/>' +
+      '<path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>' +
+      '<span class="cris-sino-txt">Notificações</span>';
+    var seta = id.querySelector('.cris-conta-seta');
+    if (seta) id.insertBefore(sino, seta);
+    else id.appendChild(sino);
+  }
+  function tick() {
+    var id = document.querySelector('.cris-drawer-id');
+    if (id && !id.querySelector('.cris-sino')) montar(id);
+  }
+  setInterval(tick, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  else tick();
+})();
