@@ -14773,3 +14773,111 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
   else tick();
 })();
+
+/* ===== v107 acesso Perfil/Admin no menu =====
+   Tocar na foto/nome do drawer abre o painel com Perfil e
+   Admin (só admin), fiel ao menu aprovado. Sem links na lista. */
+(function () {
+  'use strict';
+  if (window.__crisMenuPerfilAdmin) return;
+  window.__crisMenuPerfilAdmin = true;
+  var uid = null, ehAdmin = false, buscou = false;
+  function buscar() {
+    if (buscou) return; buscou = true;
+    fetch('/api/auth/session', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.user) uid = d.user.uid || d.user.id; })
+      .catch(function () {});
+    fetch('/api/admin/me', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { ehAdmin = !!(j && j.admin); sincronizar(); })
+      .catch(function () {});
+  }
+  function irPerfil() { location.href = uid ? '/perfil/' + uid : '/perfil'; }
+  var CSS = [
+    '.cris-drawer-id{cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.cris-drawer-id .cris-conta-seta{margin-left:auto;margin-right:52px;flex:0 0 auto;color:#a99d88;',
+    'font-size:18px;line-height:1;transition:transform .25s ease}',
+    '.cris-drawer-id[aria-expanded="true"] .cris-conta-seta{transform:rotate(180deg);color:#d9b877}',
+    '.cris-conta-painel{overflow:hidden;max-height:0;opacity:0;',
+    'transition:max-height .3s ease,opacity .25s ease,margin .3s ease;',
+    'margin:0 -10px;border-bottom:1px solid transparent}',
+    '.cris-conta-painel.aberto{max-height:220px;opacity:1;margin:0 -10px 8px;',
+    'border-bottom-color:#2e2a23}',
+    '.cris-conta-opcao{display:flex;align-items:center;gap:13px;width:100%;',
+    'box-sizing:border-box;padding:12px 18px;background:transparent;border:0;',
+    'border-left:3px solid transparent;color:#ece5d8;text-align:left;cursor:pointer;',
+    "font-family:'Barlow',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}",
+    '.cris-conta-opcao:active,.cris-conta-opcao:hover{',
+    'background:linear-gradient(90deg,rgba(176,138,79,.2),transparent 75%);',
+    'border-left-color:#b08a4f}',
+    '.cris-conta-opcao svg{flex:0 0 auto;color:#a99d88}',
+    '.cris-conta-opcao:active svg,.cris-conta-opcao:hover svg{color:#d9b877}',
+    '.cris-conta-opcao b{display:block;font-size:13.5px;font-weight:600;',
+    'letter-spacing:.18em;text-transform:uppercase}',
+    '.cris-conta-opcao small{display:block;margin-top:2px;font-size:10px;',
+    'letter-spacing:.14em;text-transform:uppercase;color:#7d7263}',
+    '.cris-conta-opcao .cris-conta-ir{margin-left:auto;color:#7d7263;font-size:16px}'
+  ].join('');
+  function sincronizar() {
+    var painel = document.querySelector('.cris-conta-painel');
+    if (!painel) return;
+    var adm = painel.querySelector('[data-conta="admin"]');
+    if (adm) adm.style.display = ehAdmin ? '' : 'none';
+  }
+  function montar(id) {
+    if (!document.getElementById('cris-conta-css')) {
+      var st = document.createElement('style');
+      st.id = 'cris-conta-css'; st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    id.dataset.crisConta = '1';
+    id.setAttribute('role', 'button');
+    id.setAttribute('tabindex', '0');
+    id.setAttribute('aria-haspopup', 'true');
+    id.setAttribute('aria-expanded', 'false');
+    id.setAttribute('aria-label', 'Abrir opções da conta: perfil e admin');
+    id.title = 'Perfil e admin';
+    var seta = document.createElement('span');
+    seta.className = 'cris-conta-seta'; seta.textContent = '⌄';
+    seta.setAttribute('aria-hidden', 'true');
+    id.appendChild(seta);
+    var painel = document.createElement('div');
+    painel.className = 'cris-conta-painel';
+    painel.innerHTML =
+      '<button type="button" class="cris-conta-opcao" data-conta="perfil">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg>' +
+      '<span><b>Perfil</b><small>Crachá do agente</small></span>' +
+      '<span class="cris-conta-ir">›</span></button>' +
+      '<button type="button" class="cris-conta-opcao" data-conta="admin" style="display:none">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><circle cx="12" cy="11" r="2.6"/></svg>' +
+      '<span><b>Admin</b><small>Base da Ordo</small></span>' +
+      '<span class="cris-conta-ir">›</span></button>';
+    id.parentNode.insertBefore(painel, id.nextSibling);
+    function alternar(ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      var aberto = painel.classList.toggle('aberto');
+      id.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      sincronizar();
+    }
+    id.addEventListener('click', alternar);
+    id.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') alternar(ev);
+      if (ev.key === 'Escape' && painel.classList.contains('aberto')) alternar(ev);
+    });
+    painel.querySelector('[data-conta="perfil"]')
+      .addEventListener('click', irPerfil);
+    painel.querySelector('[data-conta="admin"]')
+      .addEventListener('click', function () { location.href = '/__cris/admin'; });
+    sincronizar();
+  }
+  function tick() {
+    buscar();
+    var id = document.querySelector('.cris-drawer-id');
+    if (id && !id.dataset.crisConta) montar(id);
+    sincronizar();
+  }
+  setInterval(tick, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  else tick();
+})();
