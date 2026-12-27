@@ -190,7 +190,14 @@
         try {
           var tx = req.result.transaction(['firebaseLocalStorage'], 'readonly');
           var get = tx.objectStore('firebaseLocalStorage').getAll();
-          get.onsuccess = function () { cb(!!(get.result && get.result.length)); };
+          get.onsuccess = function () {
+            /* registro 'authUser:undefined' (bug antigo do restore) nao
+               conta como sessao: senao o navegador nunca se recupera */
+            var ok = (get.result || []).some(function (r) {
+              return r && /^firebase:authUser:(?!undefined)/.test(r.fbase_key || '');
+            });
+            cb(ok);
+          };
           get.onerror = function () { cb(false); };
         } catch (e) { cb(false); }
       };
@@ -6293,7 +6300,12 @@
   var PATENTES = ['Sem patente', 'Mundano', 'Recruta', 'Operador', 'Agente Especial', 'Agente de Elite', 'Parceiro', 'Equipe'];
   var perfilCache = null;
   function drawerIdentidade() {
-    var nav = document.querySelector('.header-content, .nav-container');
+    /* escopado no header do site (idem painelMenu): '.header-content'
+       solto casa com o cabecalho da ficha de ameaca (QA v107) */
+    var nav = document.querySelector('.header .nav-container, .header .header-content');
+    document.querySelectorAll('.cris-drawer-id').forEach(function (x) {
+      if (!x.closest('.header')) x.remove();
+    });
     if (window.innerWidth > 1022) {
       var idDesktop = document.querySelector('.cris-drawer-id');
       if (idDesktop) idDesktop.remove();
@@ -6382,14 +6394,16 @@
     /* alvo: drawer mobile (abaixo da identidade) ou dropdown de perfil */
     var alvo = null, referencia = null;
     if (window.innerWidth <= 1022) {
-      var nav = document.querySelector('.header-content, .nav-container');
+      /* escopado no header do site: '.header-content' solto casa com o
+         cabecalho da ficha de ameaca e o painel caia sobre ela (QA v107) */
+      var nav = document.querySelector('.header .nav-container, .header .header-content');
       if (nav) {
         alvo = nav;
         var idBox = nav.querySelector('.cris-drawer-id');
         referencia = idBox ? idBox.nextSibling : nav.firstChild;
       }
     } else {
-      var drop = document.querySelector('.dropdown-container');
+      var drop = document.querySelector('.header .dropdown-container, header .dropdown-container');
       if (drop) { alvo = drop; referencia = drop.firstChild; }
     }
     if (!alvo) { if (existente) existente.remove(); return; }
@@ -9235,8 +9249,11 @@ html body .char-status-card-container .combat-info>div:first-child{
     var flutuantes = document.querySelectorAll(
       '.apps-button,.campaign-log-button-mobile');
     if (!flutuantes.length) return;
+    /* QA frente1: fantasma so sobre as barras (>/>>); sobre campos
+       genericos ele matava a navegacao da ficha (ex.: Descricao,
+       textareas de largura total = grade sempre intocavel). */
     var alvos = document.querySelectorAll(
-      '.info-bar-wrapper .info-bar,input,textarea,select,[contenteditable="true"]');
+      '.info-bar-wrapper .info-bar,.info-bar-container .info-bar');
     flutuantes.forEach(function (b) {
       var r = b.getBoundingClientRect(), cobre = false;
       if (r.width && window.innerWidth <= 1023) {
@@ -10843,12 +10860,18 @@ html body.cris-na-mesa div#cris-versao{display:none!important}
           elementoDe((card.querySelector('.info') || {}).textContent || '');
         if (el && card.dataset.crisEl !== el) card.dataset.crisEl = el;
         var box = card.querySelector('.img-container');
-        if (box && el && !box.querySelector(':scope > .cris-mural-fita')) {
-          var fita = document.createElement('span');
-          fita.className = 'cris-mural-fita';
-          fita.setAttribute('aria-hidden', 'true');
-          fita.textContent = el;
-          box.appendChild(fita);
+        if (box) {
+          /* o Vue recicla o card ao filtrar: a fita precisa acompanhar
+             o elemento novo, senao fica 'SANGUE' em card de Energia */
+          var fita = box.querySelector(':scope > .cris-mural-fita');
+          if (el && !fita) {
+            fita = document.createElement('span');
+            fita.className = 'cris-mural-fita';
+            fita.setAttribute('aria-hidden', 'true');
+            box.appendChild(fita);
+          }
+          if (fita && el && fita.textContent !== el) fita.textContent = el;
+          if (fita && !el) fita.remove();
         }
       });
   }
@@ -15056,4 +15079,491 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
     'html body.v107b-campanha .card.cris-agent-card .name{font-size:1rem}' +
     '}';
   (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ===== v107 fotos: cards sem foto ganham arte original =====
+ * Livros (entradas + capas), Homebrew (tarot/placeholder/ultimos
+ * registros), Ameacas (mural), Campanhas sem capa, Blog destaque e
+ * galeria de extras. Artes: diagramas/criaturas/itens originais do
+ * proprio site (public/img/rituals|creatures|items, por elemento),
+ * capas dos livros e artes dos extras do Drive (public/img/livros/,
+ * pasta local gitignored: wallpapers de abertura + Itens do AS03).
+ * Escolha deterministica pelo nome (mesmo card = mesma foto sempre);
+ * nome igual ao de conteudo oficial usa a arte exata dele. Se a arte
+ * local dos livros nao existir na instalacao, cai pra arte do site.
+ * Origem detalhada: design-review/v107/qa-final/fotos-origem.md */
+(function () {
+  'use strict';
+  if (document.getElementById('cris-v107-fotos-css')) return;
+  var POOLS = {"criaturas": {"conhecimento": ["anjo-profile.webp", "bicho-papao-profile.webp", "discernido-profile.webp", "espreitador-profile.webp", "estrangeiro-profile.webp", "existido-profile.webp", "ilusionista-profile.webp", "images%2F8eff5c41-cb2f-44d9-a556-ae936175c1e1?alt=media&token=3fe304cb-5355-4beb-a1db-03d73b3ae5b1", "ladra-de-faces-profile.webp", "lembrado-profile.webp", "mascara-do-desespero-profile.webp", "ocioso-profile.webp", "parasita-de-culpa-profile.webp", "rastejador-sombrio-profile.webp", "silhueta-profile.webp", "vulto-profile.webp"], "sangue": ["aberracao-de-carne-profile.webp", "abocanhador-profile.webp", "aniquilacao-profile.webp", "carente-profile.webp", "dama-de-sangue-profile.webp", "enpap-x-profile.webp", "fetilho-profile.webp", "kerberos-profile.webp", "krampus-profile.webp", "minotauro-profile.webp", "mulher-afogada.webp", "o-diabo-profile.webp", "preceptora-profile.webp", "tita-de-sangue-profile.webp", "uivante-profile.webp", "wendigo-profile.webp", "zumbi-de-sangue-bestial-profile.webp", "zumbi-de-sangue-profile.webp"], "morte": ["anamnese-profile.webp", "aracnasita-profile.webp", "carnical-preto-da-morte-profile.webp", "ceifador-espiral-profile.webp", "enraizado-profile.webp", "escutado-profile.webp", "esqueleto-de-lodo-profile.webp", "kalamudae-profile.webp", "marionete-profile.webp", "mumia-xipofaga-profile.webp", "nidere-profile.webp", "o-deus-da-morte-profile.webp", "sempiternal-profile.webp", "succ-profile.webp", "vampiro-profile.webp"], "energia": ["anarquico-descontrolado-profile.webp", "anarquico-profile.webp", "anfitriao-profile.webp", "anomalia-profile.webp", "anomiatico-profile.webp", "avarento-profile.webp", "ciborgue-profile.webp", "combustao-carnifice-profile.webp", "incinerado-profile.webp", "infecticidio-profile.webp", "perturbado-de-energia-profile.webp", "possessor-profile.webp", "sukkalgir-profile.webp", "telopsia-profile.webp", "tempestuoso-profile.webp", "viajante-profile.webp"], "medo": ["corpo-seco-profile.webp", "degolificada-profile.webp", "hachishaku-sama-profile.webp"]}, "rituais": {"conhecimento": ["alterar-memoria.webp", "aprimorar-mente.webp", "bloquear-saber.webp", "circulo-do-desespero.webp", "compreensao-paranormal.webp", "contato-paranormal.webp", "controle-mental.webp", "enfeiticar.webp", "esconder-os-olhos.webp", "inexistir.webp", "invadir-mente.webp", "leitura-psiquica.webp", "localizacao.webp", "membro-sombrio.webp", "memoria-seletiva.webp", "mente-fortalecida.webp", "mergulho-mental.webp", "ouvir-os-sussurros.webp", "perturbacao.webp", "possessao.webp", "reescrever-ferimentos.webp", "revelar-verdade.webp", "tecer-ilusao.webp", "terceiro-olho.webp", "transe-vertiginoso.webp", "ver-historia.webp", "videncia.webp"], "energia": ["afogar.webp", "alterar-destino.webp", "amaldicoar-tecnologia.webp", "cauterizar.webp", "cegar.webp", "chamas-do-caos.webp", "chamas-do-caos.webp", "chiados-internos.webp", "coincidencia-forcada.webp", "contencao-fantasmagorica.webp", "convocacao-instantanea.webp", "deflagracao-de-energia.webp", "dissonancia-acustica.webp", "eletrocussao.webp", "embaralhar.webp", "escudo-aquatico.webp", "florescer-caotico.webp", "luz.webp", "mare-de-azar.webp", "polarizacao-caotica.webp", "premonicao.webp", "ressecar.webp", "salto-fantasma.webp", "sopro-do-caos.webp", "tela-de-ruido.webp", "teletransporte.webp", "transfigurar-agua.webp"], "morte": ["ancora-temporal.webp", "arma-espiral.webp", "chiados-internos.webp", "cicatrizacao.webp", "consumir-manancial.webp", "continuidade-retroativa.webp", "decadencia.webp", "decaimento-mortal.webp", "definhar.webp", "desacelerar-impacto.webp", "distorcao-temporal.webp", "distorcer-o-tempo.webp", "eco-espiral.webp", "encontro-anacronico.webp", "espirais-da-perdicao.webp", "fim-inevitavel.webp", "memento-mori.webp", "miasma-entropico.webp", "nuvem-de-cinzas.webp", "paradoxo.webp", "passa-tempo.webp", "tentaculos-de-lodo.webp", "tormenta-cinerea.webp", "velocidade-mortal.webp", "visita-ao-estige.webp", "zerar-entropia.webp"], "sangue": ["absorver-emocoes.webp", "agonia-controlada.webp", "amaldicoar-ventre.webp", "aprimorar-fisico.webp", "arma-atroz.webp", "armadura-de-sangue.webp", "capturar-o-coracao.webp", "corpo-adaptado.webp", "descarnar.webp", "devorar-sentimento.webp", "distorcer-aparencia.webp", "empatia-sanguinea.webp", "ferver-sangue.webp", "flagelo-de-sangue.webp", "forma-monstruosa.webp", "fortalecimento-sensorial.webp", "hemofagia.webp", "hemomancia.webp", "inferno.webp", "involucro-de-carne.webp", "odio-incontrolavel.webp", "perigoso-como-uma-rosa.webp", "purgatorio.webp", "reestruturacao-corporal.webp", "regenerar-organismo.webp", "sangue-latejante.webp", "transfusao-vital.webp", "vinculo-de-sangue.webp", "vomitar-pestes.webp"], "medo": ["canalizar-o-medo.webp", "cineraria.webp", "conhecendo-o-medo.webp", "lamina-do-medo.webp", "medo-tangivel.webp", "presenca-do-medo.webp", "protecao-contra-rituais.webp", "rejeitar-nevoa.webp"]}, "itensEl": {"conhecimento": ["cabeca-petrificante.webp", "chapeu-do-espantalho.webp"], "medo": ["corvus-post-mortem.webp", "esqueleto-escondido.webp"], "energia": ["calice-do-discernimento.webp", "veu-mesogleio.webp"], "sangue": ["asas-impulsivas.webp", "galhada-carmesin.webp"], "morte": ["estaca-vampirica.webp", "granada-de-lodo.webp"]}, "itens": ["3-sois.webp", "acacia.webp", "angulamina.webp", "asas-impulsivas.webp", "bestial.webp", "bordo-escarlate.webp", "cabeca-petrificante.webp", "calice-do-discernimento.webp", "chapeu-do-espantalho.webp", "conciliadora.webp", "corta-membranas.webp", "corvus-post-mortem.webp", "cranio-fulgido.webp", "demon-duo.webp", "demoportal.webp", "diabreth.webp", "dracopacto.webp", "esmaga-kraken.webp", "esqueleto-escondido.webp", "estaca-vampirica.webp", "estilha-alvo.webp", "fracktur.webp", "frascolamina.webp", "galhada-carmesin.webp", "garra-diabral.webp", "geoativa.webp", "granada-de-lodo.webp", "guarda-heroica.webp", "insanigladius.webp", "ira-ancestral.webp", "lodo-etereo.webp", "magmadaga.webp", "necroafetiva.webp", "ossos-da-lingua.webp", "parasita-do-abismo.webp", "parte-galaxias.webp", "pena-da-fenix.webp", "presas-de-kharr.webp", "primeira-estrela.webp", "pulso-estatico.webp", "quebra-reinados.webp", "ressoar-estridente.webp", "revisiter.webp", "rios-de-lodo.webp", "ruido-das-entidades.webp", "ruinosa.webp", "sede-de-morte.webp", "seis.webp", "sem-escape.webp", "strega-mortale.webp", "tiranogume.webp", "tordenv-aer.webp", "vazio-crescente.webp", "vendetta.webp", "veu-mesogleio.webp", "vidabreve.webp"], "itensLivros": ["item-amarra-ritualistica.webp", "item-amuleto-sinalizador.webp", "item-arpao-do-pescador.webp", "item-bloody-mary-batizada-no-sangue.webp", "item-caixa-de-musica-perturbadoura.webp", "item-camiseta-psikolera.webp", "item-combustivel-de-sangue.webp", "item-cranio-dominador.webp", "item-florete-obsessivo.webp", "item-gaiola-do-corvo.webp", "item-garra-do-harpia.webp", "item-lamina-pena-de-anjo.webp", "item-maca-obsessiva.webp", "item-marreta-transtornada.webp", "item-pacoca.webp", "item-rubra.webp", "item-tomo-cinzento-do-amalgamar.webp"], "walls": ["wall-as01-agatha.webp", "wall-as02-mascarados.webp", "wall-as03-couracas.webp", "wall-as03-psikolera.webp", "wall-as04-anfitriao.webp", "wall-as04-regras-caoticas.webp", "wall-as06-abertura1.webp", "wall-as06-capa.webp", "wall-as07-abertura1.webp", "wall-as07-abertura2.webp", "wall-as09-2.webp", "wall-as09-3.webp"], "retratos": ["adrian.webp", "bix.webp", "caroline-soares.webp", "catarina.webp", "cecilia-pereira.webp", "charlie.webp", "gabriel.webp", "guido.webp", "hashid.webp", "lucio-fonseca.webp", "marcelo.webp", "nikolai.webp", "pedro.webp", "samira.webp", "teo-garner.webp"], "slugRituais": ["absorver-emocoes", "afogar", "agonia-controlada", "alterar-destino", "alterar-memoria", "amaldicoar-arma", "amaldicoar-tecnologia", "amaldicoar-ventre", "ancora-temporal", "aprimorar-fisico", "aprimorar-mente", "arma-atroz", "arma-espiral", "armadura-de-sangue", "bloquear-saber", "canalizar-o-medo", "capturar-o-coracao", "cauterizar", "cegar", "chamas-do-caos", "chiados-internos", "cicatrizacao", "cineraria", "circulo-do-desespero", "coincidencia-forcada", "compreensao-paranormal", "conhecendo-o-medo", "consumir-manancial", "contato-paranormal", "contencao-fantasmagorica", "continuidade-retroativa", "controle-mental", "convocacao-instantanea", "corpo-adaptado", "decadencia", "decaimento-mortal", "definhar", "deflagracao-de-energia", "desacelerar-impacto", "descarnar", "devorar-sentimento", "dissonancia-acustica", "distorcao-temporal", "distorcer-aparencia", "distorcer-o-tempo", "eco-espiral", "eletrocussao", "embaralhar", "empatia-sanguinea", "encontro-anacronico", "enfeiticar", "esconder-os-olhos", "escudo-aquatico", "espirais-da-perdicao", "ferver-sangue", "fim-inevitavel", "flagelo-de-sangue", "florescer-caotico", "forma-monstruosa", "fortalecimento-sensorial", "hemofagia", "hemomancia", "inexistir", "inferno", "invadir-mente", "involucro-de-carne", "lamina-do-medo", "leitura-psiquica", "localizacao", "luz", "mare-de-azar", "medo-tangivel", "membro-sombrio", "memento-mori", "memoria-seletiva", "mente-fortalecida", "mergulho-mental", "miasma-entropico", "nuvem-de-cinzas", "odio-incontrolavel", "ouvir-os-sussurros", "paradoxo", "passa-tempo", "perigoso-como-uma-rosa", "perturbacao", "polarizacao-caotica", "possessao", "premonicao", "presenca-do-medo", "protecao-contra-rituais", "purgatorio", "reescrever-ferimentos", "reestruturacao-corporal", "regenerar-organismo", "rejeitar-nevoa", "ressecar", "revelar-verdade", "salto-fantasma", "sangue-latejante", "sopro-do-caos", "tecer-ilusao", "tela-de-ruido", "teletransporte", "tentaculos-de-lodo", "terceiro-olho", "tormenta-cinerea", "transe-vertiginoso", "transfigurar-agua", "transfusao-vital", "velocidade-mortal", "ver-historia", "videncia", "vinculo-de-sangue", "visita-ao-estige", "vomitar-pestes", "zerar-entropia"], "slugItens": ["3-sois", "acacia", "angulamina", "asas-impulsivas", "bestial", "bordo-escarlate", "cabeca-petrificante", "calice-do-discernimento", "chapeu-do-espantalho", "conciliadora", "corta-membranas", "corvus-post-mortem", "cranio-fulgido", "demon-duo", "demoportal", "diabreth", "dracopacto", "esmaga-kraken", "esqueleto-escondido", "estaca-vampirica", "estilha-alvo", "fracktur", "frascolamina", "galhada-carmesin", "garra-diabral", "geoativa", "granada-de-lodo", "guarda-heroica", "insanigladius", "ira-ancestral", "lodo-etereo", "magmadaga", "necroafetiva", "ossos-da-lingua", "parasita-do-abismo", "parte-galaxias", "pena-da-fenix", "presas-de-kharr", "primeira-estrela", "pulso-estatico", "quebra-reinados", "ressoar-estridente", "revisiter", "rios-de-lodo", "ruido-das-entidades", "ruinosa", "sede-de-morte", "seis", "sem-escape", "strega-mortale", "tiranogume", "tordenv-aer", "vazio-crescente", "vendetta", "veu-mesogleio", "vidabreve"], "slugCriaturas": ["aberracao-de-carne", "abocanhador", "anamnese", "anarquico", "anarquico-descontrolado", "anfitriao", "aniquilacao", "anjo", "anomalia", "anomiatico", "aracnasita", "avarento", "bicho-papao", "cao-de-guarda", "carente", "carnical-preto-da-morte", "ceifador-espiral", "ciborgue", "combustao-carnifice", "corpo-seco", "corvo-cruel", "dama-de-sangue", "degolificada", "discernido", "enpap-x", "enraizado", "escutado", "espreitador", "esqueleto-de-lodo", "estrangeiro", "existido", "fetilho", "hachishaku-sama", "ilusionista", "incinerado", "infecticidio", "kalamudae", "kerberos", "kian", "krampus", "ladra-de-faces", "larva-de-lodo", "lembrado", "marionete", "mascara-do-desespero", "minotauro", "mulher-afogada", "mumia-xipofaga", "nidere", "o-deus-da-morte", "o-diabo", "ocioso", "parasita-de-culpa", "perturbado-de-energia", "possessor", "preceptora", "rastejador-sombrio", "sempiternal", "silhueta", "succ", "sukkalgir", "telopsia", "tempestuoso", "tita-de-sangue", "uivante", "vampiro", "viajante", "vulto", "wendigo", "zumbi-de-sangue", "zumbi-de-sangue-bestial", "zumbificado"]};
+  var ELEMENTOS = ['sangue', 'morte', 'energia', 'conhecimento', 'medo'];
+  /* (o concat do pool de medo vive no bloco de fotos, onde POOLS existe;
+     aqui ele lancava ReferenceError e matava o JS da frente C inteiro) */
+  var CAPA_POR_ARQUIVO = {
+    'livro-de-regras': 'regras', 'sobrevivendo-ao-horror': 'sah',
+    'arquivos-secretos-01': 'as01', 'arquivos-secretos-02': 'as02',
+    'arquivos-secretos-03': 'as03', 'arquivos-secretos-04': 'as04',
+    'arquivos-secretos-05': 'as05', 'arquivos-secretos-06': 'as06',
+    'arquivos-secretos-07': 'as07', 'arquivos-secretos-09': 'as09',
+    'vendeta-oculta': 'vendeta'
+  };
+  var ARQUIVO_POR_CAPA = {};
+  Object.keys(CAPA_POR_ARQUIVO).forEach(function (k) { ARQUIVO_POR_CAPA[CAPA_POR_ARQUIVO[k]] = k; });
+
+  function semAcento(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function slug(s) {
+    return semAcento(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      .replace(/^(o|a|os|as|um|uma)-/, '');
+  }
+  function hash(s) {
+    var h = 2166136261, t = semAcento(s);
+    for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function elementoDe(txt) {
+    var t = semAcento(txt);
+    for (var i = 0; i < ELEMENTOS.length; i++) if (t.indexOf(ELEMENTOS[i]) >= 0) return ELEMENTOS[i];
+    return null;
+  }
+  function escolher(lista, nome) {
+    return lista && lista.length ? lista[hash(nome) % lista.length] : null;
+  }
+  /* arte principal + reserva (site) pra um card sem foto */
+  function artePara(tipo, nome, elemento) {
+    var s = slug(nome), el = elemento || elementoDe(nome) || 'conhecimento';
+    if (tipo === 'ritual' || tipo === 'poder') {
+      if (POOLS.slugRituais.indexOf(s) >= 0) return ['/img/rituals/' + s + '.webp'];
+      var r = escolher(POOLS.rituais[el] || POOLS.rituais.conhecimento, nome);
+      return r ? ['/img/rituals/' + r] : ['/img/' + el + '-banner.webp'];
+    }
+    if (tipo === 'item') {
+      if (POOLS.slugItens.indexOf(s) >= 0) return ['/img/items/' + s + '.webp'];
+      var livro = 'item-' + s + '.webp';
+      if (POOLS.itensLivros.indexOf(livro) >= 0)
+        return ['/img/livros/artes/' + livro, '/img/items/' + escolher(POOLS.itens, nome)];
+      var porEl = POOLS.itensEl[el];
+      if (porEl && porEl.length && hash(nome) % 2 === 0)
+        return ['/img/items/' + escolher(porEl, nome)];
+      var todos = POOLS.itens.concat(POOLS.itensLivros.map(function (f) { return 'livros/artes/' + f; }));
+      var it = escolher(todos, nome);
+      return it.indexOf('livros/') === 0
+        ? ['/img/' + it, '/img/items/' + escolher(POOLS.itens, nome + 'x')]
+        : ['/img/items/' + it];
+    }
+    if (tipo === 'criatura') {
+      if (POOLS.slugCriaturas.indexOf(s) >= 0)
+        return ['/img/creatures/' + s + '-profile.webp', '/img/creatures/' + s + '.webp'];
+      var c = escolher(POOLS.criaturas[el] || POOLS.criaturas.conhecimento, nome);
+      return c ? ['/img/creatures/' + c] : ['/img/' + el + '-banner.webp'];
+    }
+    if (tipo === 'retrato') {
+      var p = escolher(POOLS.retratos, nome);
+      return ['/img/arquivos-confidenciais/' + p];
+    }
+    /* capa/campanha/blog: wallpaper de abertura dos livros, reserva banner */
+    var w = escolher(POOLS.walls, nome);
+    return ['/img/livros/artes/' + w, '/img/' + el + '-banner.webp'];
+  }
+  function imgFoto(candidatas, classe, alt) {
+    var img = document.createElement('img');
+    img.className = classe;
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    img.setAttribute('aria-hidden', 'true');
+    var i = 0;
+    img.addEventListener('error', function () {
+      i++;
+      if (i < candidatas.length) img.src = candidatas[i];
+      else img.remove();
+    });
+    img.src = candidatas[0];
+    return img;
+  }
+
+  var st = document.createElement('style');
+  st.id = 'cris-v107-fotos-css';
+  st.textContent = `
+/* foto de verdade no lugar do placeholder de sigilo/inicial */
+html body .hb-foto-vazia.cris-com-foto::before,
+html body .hb-foto-vazia.cris-com-foto::after{display:none!important}
+html body .hb-foto-vazia.cris-com-foto .hb-foto-inicial{display:none!important}
+html body .cris-foto-arte{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:top center;display:block}
+html body .hb-foto-vazia.cris-com-foto{background:#0d0b09}
+html body .hb-foto-card.cris-com-foto .cris-foto-arte,
+html body .hb-foto-item.cris-com-foto .cris-foto-arte,
+html body .hb-foto-item-el.cris-com-foto .cris-foto-arte{object-fit:contain;
+  background:radial-gradient(90% 90% at 50% 45%,#241c12,#0d0b09 75%)}
+/* mural de ameacas: foto preenche a area da polaroid */
+html body.cris-v107c-ameacas .card>.card-flex>.img-container .hb-foto-vazia{
+  width:100%!important;height:148px!important;border:0!important;border-radius:0!important}
+html body.cris-v107c-ameacas .cris-ameaca-sem-foto{display:none!important}
+/* tarot do homebrew: arte maior, diagrama/item original contido */
+html body.cris-v107c-homebrew .cris-c2-tarot-arte{height:92px!important;margin:2px 0 4px!important}
+html body.cris-v107c-homebrew .cris-c2-tarot-arte img.card-image,
+html body.cris-v107c-homebrew .cris-c2-tarot-arte img.cris-tarot-foto{
+  max-height:92px!important;max-width:100%!important;width:auto!important;height:auto!important;
+  object-fit:contain!important;mix-blend-mode:screen;border:0!important;background:transparent!important}
+html body.cris-v107c-homebrew .cris-c2-tarot-arte img.cris-tarot-foto.item{mix-blend-mode:normal}
+/* ultimos registros: foto redonda no lugar do icone do elemento */
+html body .b3-ultimo .ic{overflow:hidden;padding:0!important}
+html body .b3-ultimo .ic img.cris-foto-arte{position:static;border-radius:50%}
+/* entradas dos livros: miniatura da criatura/ritual/item/poder */
+html body .cl-item .cris-cl-foto{flex:none;width:52px;height:52px;object-fit:cover;
+  object-position:top center;border:1px solid var(--d-linha,#453d31);border-radius:3px;
+  background:#0d0b09}
+html body .cl-item .cris-cl-foto.contain{object-fit:contain;
+  background:radial-gradient(90% 90% at 50% 45%,#241c12,#0d0b09 75%)}
+/* capa vazia dos livros: arte de capa/abertura no lugar do sigilo */
+html body .cl-capa-vazia.cris-com-foto{padding:0!important}
+html body .cl-capa-vazia.cris-com-foto::before,
+html body .cl-capa-vazia.cris-com-foto::after,
+html body .cl-capa-vazia.cris-com-foto .cl-capa-vazia-titulo{display:none!important}
+html body .cl-capa-vazia .cris-foto-arte{object-position:center}
+/* agente sem foto na campanha: retrato na coluna da foto */
+html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
+  position:relative;overflow:hidden;border-right:1px solid var(--d-acento,#b08a4f);
+  background:#0d0b09;min-height:180px}
+@media (min-width:701px){html body .cris-agente-sem-foto{flex-basis:148px;width:148px}}
+`;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* ---------- Homebrew/Ameacas: placeholder -> foto ---------- */
+  function tipoDoCard(card, ph) {
+    if (ph && ph.classList.contains('hb-foto-criatura')) return 'criatura';
+    if (ph && ph.classList.contains('hb-foto-ritual')) return 'ritual';
+    if (ph && ph.classList.contains('hb-foto-poder')) return 'poder';
+    if (ph && (ph.classList.contains('hb-foto-item') || ph.classList.contains('hb-foto-item-el'))) return 'item';
+    if (card.querySelector('.ritual-circle,.ritual-info')) return 'ritual';
+    if (card.querySelector('.item-element')) return 'item';
+    if (card.querySelector('.card-flex')) return 'criatura';
+    return 'poder';
+  }
+  function nomeDoCard(card) {
+    var n = card.querySelector('.header .title,.content-container .name,.name,.title');
+    return n ? n.textContent.trim() : '';
+  }
+  function placeholders() {
+    document.querySelectorAll('.hb-foto-vazia:not([data-cris-foto])').forEach(function (ph) {
+      var card = ph.closest('.card') || ph.parentElement;
+      if (!card) return;
+      ph.dataset.crisFoto = '1';
+      var elemento = null;
+      ELEMENTOS.concat(['realidade']).forEach(function (e) {
+        if (ph.classList.contains('hb-el-' + e)) elemento = e === 'realidade' ? null : e;
+      });
+      var nome = nomeDoCard(card);
+      ph.appendChild(imgFoto(artePara(tipoDoCard(card, ph), nome, elemento), 'cris-foto-arte'));
+      ph.classList.add('cris-com-foto');
+    });
+    /* mural: caixa de foto sem img e sem placeholder do homebrew */
+    document.querySelectorAll('.card>.card-flex>.img-container').forEach(function (box) {
+      if (box.dataset.crisFoto || box.querySelector('.hb-foto-vazia,.cris-foto-arte')) return;
+      var img = box.querySelector('img.card-img');
+      var valida = img && img.style.display !== 'none' &&
+        !(img.complete && img.naturalWidth === 0 && img.getAttribute('src'));
+      if (valida) return;
+      box.dataset.crisFoto = '1';
+      var card = box.closest('.card');
+      var nome = nomeDoCard(card);
+      var estilo = card.getAttribute('style') || '';
+      var m = estilo.match(/(sangue|morte|energia|conhecimento|medo)-banner/);
+      var elemento = m ? m[1] : elementoDe(card.textContent);
+      if (img) img.style.display = 'none';
+      box.appendChild(imgFoto(artePara('criatura', nome, elemento), 'cris-foto-arte'));
+    });
+  }
+
+  /* ---------- Homebrew tarot: sigilo generico -> arte ---------- */
+  function tarot() {
+    document.querySelectorAll('.cris-c2-tarot-arte:not([data-cris-foto])').forEach(function (arte) {
+      var img = arte.querySelector('img.card-image');
+      var quebrada = img && img.complete && img.naturalWidth === 0 && img.getAttribute('src');
+      if (img && !quebrada) { arte.dataset.crisFoto = '1'; return; }
+      var card = arte.closest('.card');
+      if (!card) return;
+      arte.dataset.crisFoto = '1';
+      var nome = nomeDoCard(card);
+      var rodape = card.querySelector('.cris-c2-tarot-rodape');
+      var tipoTxt = card.querySelector('.cris-c2-tarot-topo .tipo');
+      var elemento = elementoDe(rodape ? rodape.textContent : '');
+      var t = semAcento(tipoTxt ? tipoTxt.textContent : '');
+      var abaItens = !!document.querySelector('.tab.active') &&
+        /itens/.test(semAcento(document.querySelector('.tab.active').textContent));
+      var tipo = (t.indexOf('item') >= 0 || abaItens || /dano:|critico:/.test(semAcento(card.textContent)))
+        ? 'item' : t.indexOf('ritual') >= 0 ? 'ritual' : 'poder';
+      arte.innerHTML = '';
+      arte.appendChild(imgFoto(artePara(tipo, nome, elemento),
+        'cris-tarot-foto' + (tipo === 'item' ? ' item' : '')));
+    });
+  }
+
+  /* ---------- Ultimos registros: icone -> foto ---------- */
+  function ultimos() {
+    document.querySelectorAll('.b3-ultimo:not([data-cris-foto])').forEach(function (a) {
+      a.dataset.crisFoto = '1';
+      var ic = a.querySelector('.ic');
+      if (!ic) return;
+      var nome = (a.querySelector('.nm') || {}).textContent || '';
+      var sub = (a.querySelector('.sb') || {}).textContent || '';
+      var href = a.getAttribute('href') || '';
+      var tipo = /ameacas/.test(href) ? 'criatura' : /ritual/.test(href) ? 'ritual'
+        : /item/.test(href) ? 'item' : 'poder';
+      ic.innerHTML = '';
+      ic.appendChild(imgFoto(artePara(tipo, nome.trim(), elementoDe(sub)), 'cris-foto-arte'));
+    });
+  }
+
+  /* ---------- Livros: entradas com miniatura ---------- */
+  function livrosEntradas() {
+    document.querySelectorAll('#cris-livros .cl-item[data-rota]:not([data-cris-foto])')
+      .forEach(function (item) {
+        item.dataset.crisFoto = '1';
+        var rota = item.getAttribute('data-rota') || '';
+        var tipo = /ameacas/.test(rota) ? 'criatura' : /ritual/.test(rota) ? 'ritual'
+          : /item/.test(rota) ? 'item' : 'poder';
+        var b = item.querySelector('.cl-item-txt b');
+        var nome = b ? b.childNodes[0] ? b.childNodes[0].textContent.trim() : b.textContent.trim() : '';
+        var sub = item.querySelector('.cl-item-txt span');
+        var elemento = elementoDe(sub ? sub.textContent : '');
+        var foto = imgFoto(artePara(tipo, nome, elemento),
+          'cris-cl-foto' + (tipo === 'item' || tipo === 'ritual' || tipo === 'poder' ? ' contain' : ''));
+        item.insertBefore(foto, item.firstChild);
+      });
+  }
+
+  /* ---------- Livros: capa que falta -> capa/arte do livro ---------- */
+  function capaReserva(img) {
+    var src = img.getAttribute('src') || '';
+    var m = src.match(/\/img\/livros\/([a-z0-9]+)\.jpg/);
+    if (m && ARQUIVO_POR_CAPA[m[1]])
+      return ['/__cris/livros/capa/' + ARQUIVO_POR_CAPA[m[1]]]
+        .concat(artePara('capa', m[1], null));
+    m = src.match(/\/__cris\/livros\/capa\/([a-z0-9-]+)/);
+    if (m) {
+      var chave = CAPA_POR_ARQUIVO[m[1]];
+      var base = m[1].replace(/-extras$/, '');
+      if (!chave && ARQUIVO_POR_CAPA[base]) chave = base;
+      if (chave) return ['/img/livros/' + chave + '.jpg'].concat(artePara('capa', m[1], null));
+      return artePara('capa', m[1], null);
+    }
+    return artePara('capa', img.alt || 'livro', null);
+  }
+  function livrosCapas() {
+    document.querySelectorAll('#cris-livros .cl-capa-vazia:not([data-cris-foto])')
+      .forEach(function (ph) {
+        var pai = ph.parentElement;
+        var img = pai ? pai.querySelector(':scope > img') : null;
+        if (!img) return;
+        /* thumb da galeria tem reserva propria (arquivo original) */
+        if (pai.classList.contains('cl-thumb')) return;
+        ph.dataset.crisFoto = '1';
+        ph.appendChild(imgFoto(capaReserva(img), 'cris-foto-arte'));
+        ph.classList.add('cris-com-foto');
+      });
+    /* galeria de extra: thumb que falta -> imagem original do ZIP
+       (se nao for gigante) ou arte de abertura */
+    document.querySelectorAll('#cris-livros .cl-thumb.cl-sem-capa:not([data-cris-foto])')
+      .forEach(function (a) {
+        var img = a.querySelector(':scope > img');
+        if (!img || !(img.complete && img.naturalWidth === 0)) return;
+        a.dataset.crisFoto = '1';
+        var meta = a.querySelector('small');
+        var mm = meta ? meta.textContent.match(/([\d.,]+)\s*(KB|MB|GB)/i) : null;
+        var mb = mm ? parseFloat(mm[1].replace(',', '.')) *
+          (mm[2].toUpperCase() === 'GB' ? 1024 : mm[2].toUpperCase() === 'KB' ? 0.001 : 1) : 99;
+        var href = a.getAttribute('href') || '';
+        var candidatas = (href && mb <= 8 && !a.hasAttribute('download'))
+          ? [href].concat(artePara('capa', img.alt || 'extra', null))
+          : artePara('capa', img.alt || 'extra', null);
+        var ph = a.querySelector('.cl-capa-vazia');
+        if (ph) {
+          ph.appendChild(imgFoto(candidatas, 'cris-foto-arte'));
+          ph.classList.add('cris-com-foto');
+        }
+      });
+  }
+
+  /* ---------- Campanhas sem capa: wallpaper do livro ---------- */
+  function campanhas() {
+    document.querySelectorAll('.cards-container .card:not([data-cris-foto])').forEach(function (card) {
+      var titulo = card.querySelector('.title');
+      if (!titulo) return;
+      card.dataset.crisFoto = '1';
+      var bg = card.style.backgroundImage || '';
+      var generica = !bg || /cris-banner|-banner\.webp|criaturas-invadem/.test(bg);
+      if (!generica) return; /* capa escolhida pelo mestre fica */
+      var candidatas = artePara('capa', titulo.textContent.trim(), null);
+      var sonda = new Image();
+      sonda.onload = function () {
+        card.style.backgroundImage = 'url("' + candidatas[0] + '")';
+        card.style.backgroundSize = 'cover';
+        card.style.backgroundPosition = 'center 22%';
+      };
+      sonda.onerror = function () {
+        card.style.backgroundImage = 'url("' + candidatas[1] + '")';
+        card.style.backgroundSize = 'cover';
+        card.style.backgroundPosition = 'center';
+      };
+      sonda.src = candidatas[0];
+    });
+  }
+
+  /* ---------- Blog destaque: banner generico -> arte do livro ---------- */
+  function blog() {
+    document.querySelectorAll('.cris-c2-blog-arte img:not([data-cris-foto])').forEach(function (img) {
+      img.dataset.crisFoto = '1';
+      var src = img.getAttribute('src') || '';
+      if (!/-banner\.webp|cris-banner/.test(src)) return;
+      var card = img.closest('.blog-card');
+      var titulo = card ? (card.querySelector('.blog-link') || {}).textContent || 'blog' : 'blog';
+      var candidatas = artePara('capa', titulo.trim(), elementoDe(src));
+      var sonda = new Image();
+      sonda.onload = function () { img.src = candidatas[0]; };
+      sonda.src = candidatas[0];
+    });
+  }
+
+  /* ---------- Agente sem foto (campanha/lista): retrato ---------- */
+  function agentes() {
+    /* card compacto da campanha: inicial -> retrato original */
+    document.querySelectorAll('.v107b-agente:not(.novo):not([data-cris-foto])').forEach(function (card) {
+      card.dataset.crisFoto = '1';
+      var circulo = card.firstElementChild;
+      if (!circulo || circulo.querySelector('img')) return;
+      var nome = card.textContent.trim().slice(1);
+      var foto = imgFoto(artePara('retrato', nome, null), 'cris-foto-arte');
+      foto.style.objectFit = 'contain';
+      foto.style.objectPosition = 'center bottom';
+      circulo.textContent = '';
+      circulo.style.overflow = 'hidden';
+      circulo.style.position = 'relative';
+      circulo.style.background = 'radial-gradient(90% 90% at 50% 40%,#2a2118,#14110d 78%)';
+      circulo.appendChild(foto);
+    });
+    var naCampanha = document.body && document.body.classList.contains('v107b-campanha');
+    var naLista = location.pathname === '/agentes';
+    if (!naCampanha && !naLista) return;
+    document.querySelectorAll('.card.cris-agent-card:not([data-cris-foto])').forEach(function (card) {
+      card.dataset.crisFoto = '1';
+      if (card.querySelector('.card-img')) return;
+      var nome = nomeDoCard(card);
+      if (naLista && !naCampanha) {
+        /* lista de agentes: retrato pequeno ao lado do nome */
+        var conteudo = card.querySelector('.card-content') || card;
+        var mini = imgFoto(artePara('retrato', nome, null), 'cris-foto-arte');
+        mini.style.cssText = 'position:static;float:left;width:64px;height:64px;' +
+          'object-fit:contain;object-position:center bottom;margin:2px 12px 6px 0;' +
+          'border:1px solid rgba(201,168,106,.45);border-radius:8px;' +
+          'background:radial-gradient(90% 90% at 50% 40%,#2a2118,#14110d 78%)';
+        conteudo.insertBefore(mini, conteudo.firstChild);
+        return;
+      }
+      var foto = document.createElement('div');
+      foto.className = 'cris-agente-sem-foto';
+      foto.appendChild(imgFoto(artePara('retrato', nome, null), 'cris-foto-arte'));
+      foto.firstChild.style.objectFit = 'contain';
+      foto.firstChild.style.objectPosition = 'center bottom';
+      card.insertBefore(foto, card.firstChild);
+      card.style.display = 'flex';
+    });
+  }
+
+  /* ---------- Origens da criacao: retrato no card ---------- */
+  function origens() {
+    document.querySelectorAll('.background .card-gray:not([data-cris-foto])').forEach(function (card) {
+      card.dataset.crisFoto = '1';
+      var header = card.querySelector('.header') || card;
+      if (header.querySelector('img.cris-foto-arte')) return;
+      var nome = header.textContent.replace(/escolher/i, '').trim();
+      var foto = imgFoto(artePara('retrato', nome, null), 'cris-foto-arte');
+      foto.style.cssText = 'position:static;flex:none;width:52px;height:52px;' +
+        'object-fit:contain;object-position:center bottom;border-radius:8px;' +
+        'border:1px solid rgba(201,168,106,.45);margin:0 4px;' +
+        'background:radial-gradient(90% 90% at 50% 40%,#2a2118,#14110d 78%)';
+      header.insertBefore(foto, header.children[1] || null);
+    });
+  }
+
+  function tick() {
+    placeholders(); tarot(); ultimos();
+    livrosEntradas(); livrosCapas();
+    campanhas(); blog(); agentes(); origens();
+  }
+  var timer = null;
+  function agendar() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; tick(); }, 120);
+  }
+  new MutationObserver(agendar).observe(document.documentElement,
+    { childList: true, subtree: true });
+  setInterval(tick, 1500);
+  tick();
+})();
+
+/* ===== QA v107 frente 1 (home/login/agentes/ficha/criacao/campanhas/
+ * campanha/escudo/menu) — correcoes funcionais, sem mudar o design
+ * aprovado. Bugs reproduzidos em 390x844 com dados semeados:
+ * 1. Criacao: botao FINALIZAR com texto cortado (96px) e inputs de
+ *    nome/jogador com metade da largura.
+ * 2. Escudo/campanha abriam com o scroll da pagina anterior (tela
+ *    preta/vazia ao tocar ESCUDO DO MESTRE no meio da campanha).
+ * 3. Campanha: abas AGENTES/JOGADORES/COMBATES atras da nav inferior.
+ * 4. Criar campanha: nome pre-preenchido "Nova campanha" concatenava
+ *    com o digitado ("Nova campanhaCaso..."). Seleciona ao focar.
+ * (O fantasma da ficha foi corrigido no tick106, acima.) */
+(function () {
+  'use strict';
+  if (window.__crisQaFrente1) return;
+  window.__crisQaFrente1 = 1;
+  var st = document.createElement('style');
+  st.id = 'cris-qa-frente1-css';
+  st.textContent =
+    'html body.qa1-criacao .finish-button{width:auto!important;min-width:168px;' +
+    'padding:.85rem 1.6rem!important;white-space:nowrap;box-sizing:border-box}' +
+    'html body.qa1-criacao .content .input-primary{width:min(100%,430px)!important;box-sizing:border-box}' +
+    '@media (max-width:1023px){' +
+    'html body.v107b-campanha .main-content{padding-bottom:104px!important}' +
+    'html body.v107b-campanha .campaign-list-container{padding-bottom:24px}' +
+    '}';
+  (document.head || document.documentElement).appendChild(st);
+
+  var ROTAS_TOPO = /^\/(escudo-do-mestre|campanha|campanhas|agentes|agente|novo-agente|criar-campanha)(\/|$)/;
+  var ultimaRota = location.pathname;
+  function tick() {
+    if (!document.body) return;
+    document.body.classList.toggle('qa1-criacao', /^\/novo-agente/.test(location.pathname));
+    if (location.pathname !== ultimaRota) {
+      var destino = location.pathname;
+      ultimaRota = destino;
+      if (ROTAS_TOPO.test(destino)) {
+        /* SPA mantinha o scroll da tela anterior: escudo abria preto */
+        requestAnimationFrame(function () { window.scrollTo(0, 0); });
+        setTimeout(function () {
+          if (location.pathname === destino && window.scrollY > 4 &&
+              !document.querySelector('.nav-option-button')) window.scrollTo(0, 0);
+        }, 450);
+      }
+      if (/^\/escudo-do-mestre\//.test(destino)) {
+        /* trilho de abas comeca em AGENTES, nao rolado ate o LOG */
+        setTimeout(function () {
+          document.querySelectorAll('.screen-master-container .tab-nav-container')
+            .forEach(function (nav) { nav.scrollLeft = 0; });
+        }, 600);
+      }
+    }
+  }
+  document.addEventListener('focusin', function (ev) {
+    var i = ev.target;
+    if (/^\/criar-campanha/.test(location.pathname) && i && i.tagName === 'INPUT' &&
+        i.value === 'Nova campanha') {
+      try { i.select(); } catch (e) {}
+    }
+  });
+  new MutationObserver(tick).observe(document.documentElement,
+    { childList: true, subtree: true });
+  setInterval(tick, 900);
+  tick();
 })();

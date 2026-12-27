@@ -1056,7 +1056,12 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 function counts(){return{notificacoes:S?S.notifications.length:0,usuarios:S?S.users.length:0,avisos:S?S.banners.length:0,conteudo:S?S.content.length:0}}
 function renderTabs(){
  const c=counts();
- document.getElementById('tabs').innerHTML=TABS.map(([k,label])=>'<button type="button" class="tab'+(TAB===k?' on':'')+'" data-tab="'+k+'" onclick="setTab(\\''+k+'\\')">'+label+(c[k]?'<span class="n">'+c[k]+'</span>':'')+'</button>').join('');
+ /* placeTabs move #tabs pra dentro de #app e render() troca o innerHTML
+    do app: sem recriar, as abas somiam apos qualquer acao (QA v107) */
+ let tabs=document.getElementById('tabs');
+ if(!tabs){tabs=document.createElement('nav');tabs.className='tabs';tabs.id='tabs';
+  tabs.setAttribute('aria-label','Seções do admin');app.parentNode.insertBefore(tabs,app)}
+ tabs.innerHTML=TABS.map(([k,label])=>'<button type="button" class="tab'+(TAB===k?' on':'')+'" data-tab="'+k+'" onclick="setTab(\\''+k+'\\')">'+label+(c[k]?'<span class="n">'+c[k]+'</span>':'')+'</button>').join('');
 }
 function placeTabs(){
  const tabs=document.getElementById('tabs');
@@ -1075,7 +1080,7 @@ function setTab(k,scroll=true){
 window.addEventListener('hashchange',()=>{const k=(location.hash||'').replace('#','');if(TABS.some(t=>t[0]===k)&&k!==TAB)setTab(k)});
 async function load(){
  const y=window.scrollY;
- try{S=await api('/api/admin/state');V=await api('/api/admin/homebrew-visibility').catch(()=>null);render();window.scrollTo(0,y)}
+ try{S=await api('/api/admin/state');V=await api('/api/admin/homebrew-visibility').catch(()=>null);render();placeTabs();window.scrollTo(0,y)}
  catch(e){renderTabs();app.innerHTML='<div class="card denied"><div class="big">🔒</div><h2 class="sec">Acesso negado</h2><p class="sub">Entre com a conta admin no site primeiro, depois volte aqui.</p><a class="back" href="/">← Voltar pro site</a></div>'}
 }
 const CT_LABEL={characters:'Agente',campaigns:'Campanha',creatures:'Criatura',homebrewCreatures:'Criatura',homebrewPowers:'Poder',homebrewRituals:'Ritual',homebrewItems:'Item'};

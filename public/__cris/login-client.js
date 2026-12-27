@@ -8,6 +8,12 @@
 (function () {
   'use strict';
 
+  /* A pagina de login injeta window.CRIS_API_KEY; nas paginas do app
+     (restauracao de sessao do shim) ela nao existe — sem o fallback a
+     sessao era gravada em 'firebase:authUser:undefined' e o bundle
+     nunca reconhecia o login. Fallback = apiKey do bundle/config. */
+  function apiKey() { return window.CRIS_API_KEY || 'AIzaSyADXkE6U5j_hlSRxK3nfqyylmPXgUeGWsQ'; }
+
   function openDb() {
     return new Promise(function (resolve, reject) {
       var req = indexedDB.open('firebaseLocalStorageDb', 1);
@@ -43,14 +49,14 @@
       },
       createdAt: String(user.createdAt || Date.now()),
       lastLoginAt: String(Date.now()),
-      apiKey: window.CRIS_API_KEY,
+      apiKey: apiKey(),
       appName: '[DEFAULT]'
     };
   }
 
   function writeSession(user, tokens) {
     var record = {
-      fbase_key: 'firebase:authUser:' + window.CRIS_API_KEY + ':[DEFAULT]',
+      fbase_key: 'firebase:authUser:' + apiKey() + ':[DEFAULT]',
       value: buildUser(user, tokens)
     };
     return openDb().then(function (db) {
@@ -67,7 +73,7 @@
     return openDb().then(function (db) {
       return new Promise(function (resolve) {
         var tx = db.transaction(['firebaseLocalStorage'], 'readwrite');
-        tx.objectStore('firebaseLocalStorage').delete('firebase:authUser:' + window.CRIS_API_KEY + ':[DEFAULT]');
+        tx.objectStore('firebaseLocalStorage').delete('firebase:authUser:' + apiKey() + ':[DEFAULT]');
         tx.oncomplete = function () { resolve(); };
         tx.onerror = function () { resolve(); };
       });

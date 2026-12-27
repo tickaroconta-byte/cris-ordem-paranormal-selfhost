@@ -152,10 +152,9 @@ function manifesto(admin, uid, veMestre) {
       escondido,
       url: '/__cris/livros/arquivo/' + item.id,
     };
-    /* card com capa: ZIP (extra) e PDF avulso das seções (1ª página);
-     * PDF de livro usa a capa pública da estante, sem capa aqui */
-    if (item.tipo === 'zip' || item.secao !== 'livros')
-      entrada.capa = '/__cris/livros/capa/' + item.id;
+    /* card com capa: todos os 37 arquivos (livro inclusive: a capa
+     * atrás de login é a reserva quando public/img/livros/ falta) */
+    entrada.capa = '/__cris/livros/capa/' + item.id;
     if (item.tipo === 'zip' && !admin && galeriaNegada(uid)) {
       entrada.extra = null; entrada.semGaleria = true;
     } else if (item.tipo === 'zip') {
@@ -524,7 +523,6 @@ function serveWebpCache(req, res, abs) {
 }
 
 function serveCapa(req, res, item, admin, uid) {
-  if (item.secao === 'livros') return sendJson(res, 404, { error: 'not-found' });
   if (arquivoEscondido(item, uid) && !admin) return sendJson(res, 403, { error: 'forbidden' });
   serveWebpCache(req, res, path.join(CAPAS_DIR, item.id + '.webp')); /* id é slug do manifesto */
 }
