@@ -11535,7 +11535,9 @@ body.cris-v107c-blog .blog-card:not(.cris-c2-destaque) .blog-link{font-size:16.5
       rodape += infos.categoria ? ' · Prestígio ' + (ROMANO[infos.categoria] || infos.categoria) : '';
     }
     var dentro = el('<div class="cris-c2-tarot-in"></div>');
-    dentro.appendChild(el('<div class="cris-c2-tarot-topo"><span class="num">III</span>' +
+    var numTopo = ehRitual ? (ROMANO[circulo] || '◆')
+      : ehItem ? (ROMANO[infos.categoria] || '◆') : '◆';
+    dentro.appendChild(el('<div class="cris-c2-tarot-topo"><span class="num">' + numTopo + '</span>' +
       '<span class="tipo">' + tipo + '</span></div>'));
     var arte = el('<div class="cris-c2-tarot-arte"></div>');
     var img = card.querySelector('img.card-image');
@@ -15130,33 +15132,160 @@ html body div#cris-mesa-painel .c3-registro .c3-reg-valor{line-height:1}
   function escolher(lista, nome) {
     return lista && lista.length ? lista[hash(nome) % lista.length] : null;
   }
+  /* Homebrew fotos certas: arma/item padrao ganha arte do proprio tipo.
+   * Arte limpa dos extras dos livros (AS03/AS07/AS09, pasta local
+   * gitignored) com reserva em silhueta original versionada
+   * (public/img/homebrew/*.svg, linha fina marfim/dourado, transparente,
+   * molde da arte grande integrada ao fundo escuro). Sem correspondencia
+   * semantica NAO sorteia mais arte por hash (era a foto errada: bastao
+   * com pacoca, bazuca com faca): cai na silhueta generica de item. */
+  var HB = '/img/homebrew/', LV = '/img/livros/artes/';
+  /* Artes melhoradas (pedido "da pra melhorar ne?"): gerada detalhada
+     estilo OP > arte real dos livros/extras > silhueta refinada v2
+     (gradiente/sombra/brilho) > silhueta v1. */
+  var ARTE_GERADA = {'algemas':1,'arco':1,'arco-composto':1,'baioneta':1,'balas':1,'balestra':1,'bastao':1,'bastao-policial':1,'bazuca':1,'besta':1,'binoculos':1,'cajado':1,'camera':1,'cartuchos':1,'cassetete':1,'celular':1,'corda':1,'coronhada':1,'corrente':1,'dinamite':1,'espada':1,'espingarda':1,'espingarda-cano-duplo':1,'estilingue':1,'faca':1,'faca-tatica':1,'flechas':1,'florete':1,'foguete':1,'fuzil-assalto':1,'fuzil-caca':1,'fuzil-precisao':1,'gadanho':1,'gancho-de-carne':1,'granada':1,'granadeira':1,'katana':1,'kit':1,'lanca':1,'lanca-chamas':1,'lanterna':1,'maca':1,'machado':1,'machete':1,'marreta':1,'martelo':1,'mascara':1,'metralhadora':1,'mina':1,'mochila':1,'montante':1,'motosserra':1,'notebook':1,'nunchaku':1,'pe-de-cabra':1,'picareta':1,'pistola':1,'pregador-pneumatico':1,'protecao-leve':1,'protecao-pesada':1,'punhal':1,'revolver':1,'shuriken':1,'soqueira':1,'spray':1,'submetralhadora':1,'tonfa':1};
+  var ARTE_REAL = {'algemas':1,'bastao':1,'bastao-policial':1,'binoculos':1,'cajado':1,'camera':1,'cartuchos':1,'celular':1,'corda':1,'escudo':1,'espingarda':1,'espingarda-cano-duplo':1,'faca':1,'faca-tatica':1,'florete':1,'fuzil-assalto':1,'fuzil-caca':1,'fuzil-precisao':1,'granada':1,'granadeira':1,'katana':1,'kit':1,'lanterna':1,'maca':1,'machado':1,'machete':1,'marreta':1,'mochila':1,'notebook':1,'pe-de-cabra':1,'picareta':1,'pistola':1,'protecao-pesada':1,'revolver':1,'shuriken':1};
+  function cadeiaArte(candidatas) {
+    var slugArte = null;
+    candidatas.forEach(function (c) {
+      var m = /\/img\/homebrew\/([a-z0-9-]+)\.svg$/.exec(c);
+      if (m) slugArte = m[1];
+    });
+    if (!slugArte) return candidatas;
+    var out = [];
+    if (ARTE_GERADA[slugArte]) out.push('/img/homebrew-gerado/' + slugArte + '.webp');
+    if (ARTE_REAL[slugArte]) out.push('/img/homebrew-real/' + slugArte + '.webp');
+    candidatas.forEach(function (c) {
+      if (c.indexOf('/img/homebrew/') === 0) {
+        out.push(c.replace('/img/homebrew/', '/img/homebrew-v2/'));
+        out.push(c);
+      } else if (out.indexOf(c) < 0) out.push(c);
+    });
+    return out;
+  }
+  var MAPA_ITEM = [
+    [/balestra/, [HB + 'balestra.svg']],
+    [/^besta/, [HB + 'besta.svg']],
+    [/arco-composto/, [HB + 'arco-composto.svg']],
+    [/^arco/, [HB + 'arco.svg']],
+    [/bazuca|lanca-foguete/, [HB + 'bazuca.svg']],
+    [/lanca-chamas/, [HB + 'lanca-chamas.svg']],
+    [/submetralhadora/, [HB + 'submetralhadora.svg']],
+    [/metralhadora/, [HB + 'metralhadora.svg']],
+    [/granadeira/, [LV + 'item-as09-granadeira.webp', HB + 'granadeira.svg']],
+    [/fuzil-de-precisao|dmr/, [LV + 'item-as09-fuzil-precisao.webp', HB + 'fuzil-precisao.svg']],
+    [/fuzil-de-assalto/, [HB + 'fuzil-assalto.svg']],
+    [/fuzil-de-caca/, [HB + 'fuzil-caca.svg']],
+    [/espingarda-cano-duplo|escopeta/, [HB + 'espingarda-cano-duplo.svg']],
+    [/espingarda/, [LV + 'item-as09-espingarda.webp', HB + 'espingarda.svg']],
+    [/taser/, [LV + 'item-as09-taser.webp', HB + 'pistola.svg']],
+    [/pistola/, [HB + 'pistola.svg']],
+    [/revolver/, [HB + 'revolver.svg']],
+    [/machadinha/, [HB + 'machadinha.svg']],
+    [/machado|acha/, [LV + 'item-as09-machado.webp', HB + 'machado.svg']],
+    [/marreta/, [LV + 'item-marreta-transtornada.webp', HB + 'marreta.svg']],
+    [/martelo/, [HB + 'martelo.svg']],
+    [/^maca|maca-/, [LV + 'item-maca-obsessiva.webp', HB + 'maca.svg']],
+    [/florete/, [LV + 'item-florete-obsessivo.webp', HB + 'florete.svg']],
+    [/katana/, [HB + 'katana.svg']],
+    [/montante/, [HB + 'montante.svg']],
+    [/espada/, [HB + 'espada.svg']],
+    [/machete/, [HB + 'machete.svg']],
+    [/faca-tatica/, [HB + 'faca-tatica.svg']],
+    [/baioneta/, [HB + 'baioneta.svg']],
+    [/punhal|adaga/, [HB + 'punhal.svg']],
+    [/^faca/, [HB + 'faca.svg']],
+    [/gadanho|foice/, [HB + 'gadanho.svg']],
+    [/^lanca|arpao/, [LV + 'item-arpao-do-pescador.webp', HB + 'lanca.svg']],
+    [/bastao-policial|tonfa/, [HB + 'bastao-policial.svg']],
+    [/cassetete/, [HB + 'cassetete.svg']],
+    [/cajado/, [LV + 'item-as07-cajado.webp', HB + 'cajado.svg']],
+    [/bastao/, [HB + 'bastao.svg']],
+    [/coronhada/, [HB + 'coronhada.svg']],
+    [/nunchaku/, [HB + 'nunchaku.svg']],
+    [/corrente/, [HB + 'corrente.svg']],
+    [/motosserra/, [HB + 'motosserra.svg']],
+    [/estilingue/, [HB + 'estilingue.svg']],
+    [/shuriken/, [HB + 'shuriken.svg']],
+    [/picareta/, [HB + 'picareta.svg']],
+    [/gancho/, [HB + 'gancho-de-carne.svg']],
+    [/pregador/, [HB + 'pregador-pneumatico.svg']],
+    [/estaca/, ['/img/items/estaca-vampirica.webp', HB + 'estaca.svg']],
+    [/dinamite/, [HB + 'dinamite.svg']],
+    [/granada/, [HB + 'granada.svg']],
+    [/^mina/, [HB + 'mina.svg']],
+    [/escudo/, [LV + 'item-as09-escudo.webp', HB + 'escudo.svg']],
+    [/capacete|protecao-pesada/, [LV + 'item-as09-capacete.webp', HB + 'protecao-pesada.svg']],
+    [/protecao|colete/, [HB + 'protecao-leve.svg']],
+    [/cartucho/, [HB + 'cartuchos.svg']],
+    [/flecha/, [HB + 'flechas.svg']],
+    [/foguete/, [HB + 'foguete.svg']],
+    [/combustivel/, [LV + 'item-combustivel-de-sangue.webp', HB + 'item-generico.svg']],
+    [/^balas|municao/, [HB + 'balas.svg']],
+    [/algema/, [HB + 'algemas.svg']],
+    [/lanterna/, [HB + 'lanterna.svg']],
+    [/mochila/, [HB + 'mochila.svg']],
+    [/binoculo/, [HB + 'binoculos.svg']],
+    [/^corda/, [HB + 'corda.svg']],
+    [/kit|cicatrizante|medico/, [HB + 'kit.svg']],
+    [/soqueira/, [HB + 'soqueira.svg']],
+    [/spray/, [HB + 'spray.svg']],
+    [/mascara|hazmat|oculos/, [HB + 'mascara.svg']],
+    [/camera|scanner|medidor|emissor|escuta/, [HB + 'camera.svg']],
+    [/notebook/, [HB + 'notebook.svg']],
+    [/celular/, [HB + 'celular.svg']],
+    [/pe-de-cabra/, [HB + 'pe-de-cabra.svg']],
+    [/ariete/, [LV + 'item-as09-ariete.webp', HB + 'item-generico.svg']],
+    [/drone/, [LV + 'item-as09-drone.webp', HB + 'item-generico.svg']],
+    [/boroscopio/, [LV + 'item-as09-boroscopio.webp', HB + 'camera.svg']],
+    [/terco/, [LV + 'item-as07-terco.webp', HB + 'item-generico.svg']],
+    [/pe-de-coelho/, [LV + 'item-as07-pe-de-coelho.webp', HB + 'item-generico.svg']]
+  ];
+  function arteItemSemantica(nome) {
+    var s = slug(nome);
+    for (var i = 0; i < MAPA_ITEM.length; i++)
+      if (MAPA_ITEM[i][0].test(s)) return cadeiaArte(MAPA_ITEM[i][1].slice());
+    return null;
+  }
   /* arte principal + reserva (site) pra um card sem foto */
   function artePara(tipo, nome, elemento) {
     var s = slug(nome), el = elemento || elementoDe(nome) || 'conhecimento';
-    if (tipo === 'ritual' || tipo === 'poder') {
+    if (tipo === 'ritual') {
+      /* simbolo ORIGINAL do ritual; sem original, banner do elemento —
+         nunca o diagrama de outro ritual */
       if (POOLS.slugRituais.indexOf(s) >= 0) return ['/img/rituals/' + s + '.webp'];
-      var r = escolher(POOLS.rituais[el] || POOLS.rituais.conhecimento, nome);
-      return r ? ['/img/rituals/' + r] : ['/img/' + el + '-banner.webp'];
+      return ['/img/' + el + '-banner.webp'];
+    }
+    if (tipo === 'poder') {
+      /* poder nao tinha arte propria no projeto (usava diagrama de
+         ritual sorteado): ilustracao propria por poder, figura + efeito
+         em tinta sobre papel (public/img/poderes-ilustracoes/*.webp),
+         diferente dos diagramas dos rituais */
+      var POD = [[/golpe|ataque|brutal/, 'golpe'], [/reflexo|rapido|agil/, 'reflexo'],
+        [/mente|mental|psiqu/, 'mente'], [/passo|sombrio|furtiv/, 'passo'],
+        [/furia|raiva/, 'furia'], [/olho|visao|clinico/, 'olho'],
+        [/corpo|fechado|pele/, 'corpo'], [/instinto|sobreviv/, 'instinto'],
+        [/mao|firme|precis/, 'maos'], [/voz|comando|grito/, 'voz'],
+        [/sorte|azar|destino/, 'sorte'], [/resist|paranormal|defesa/, 'resistencia']];
+      for (var pi = 0; pi < POD.length; pi++)
+        if (POD[pi][0].test(s)) return ['/img/poderes-ilustracoes/' + POD[pi][1] + '.webp'];
+      return ['/img/poderes-ilustracoes/generico.webp'];
     }
     if (tipo === 'item') {
+      /* tipo certo primeiro (arma padrao), depois arte exata do item
+         amaldiçoado oficial, depois arte exata dos extras; sem sorteio */
+      var semantica = arteItemSemantica(nome);
+      if (semantica) return semantica;
       if (POOLS.slugItens.indexOf(s) >= 0) return ['/img/items/' + s + '.webp'];
       var livro = 'item-' + s + '.webp';
       if (POOLS.itensLivros.indexOf(livro) >= 0)
-        return ['/img/livros/artes/' + livro, '/img/items/' + escolher(POOLS.itens, nome)];
-      var porEl = POOLS.itensEl[el];
-      if (porEl && porEl.length && hash(nome) % 2 === 0)
-        return ['/img/items/' + escolher(porEl, nome)];
-      var todos = POOLS.itens.concat(POOLS.itensLivros.map(function (f) { return 'livros/artes/' + f; }));
-      var it = escolher(todos, nome);
-      return it.indexOf('livros/') === 0
-        ? ['/img/' + it, '/img/items/' + escolher(POOLS.itens, nome + 'x')]
-        : ['/img/items/' + it];
+        return ['/img/livros/artes/' + livro, HB + 'item-generico.svg'];
+      return cadeiaArte([HB + 'item-generico.svg']);
     }
     if (tipo === 'criatura') {
       if (POOLS.slugCriaturas.indexOf(s) >= 0)
         return ['/img/creatures/' + s + '-profile.webp', '/img/creatures/' + s + '.webp'];
-      var c = escolher(POOLS.criaturas[el] || POOLS.criaturas.conhecimento, nome);
-      return c ? ['/img/creatures/' + c] : ['/img/' + el + '-banner.webp'];
+      return ['/img/' + el + '-banner.webp']; /* sem arte exata, nao usa outra criatura */
     }
     if (tipo === 'retrato') {
       var p = escolher(POOLS.retratos, nome);
@@ -15631,4 +15760,413 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
   setInterval(tick, 700);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
   else tick();
+})();
+
+/* ===== v107 homebrew fotos certas (pedido 2026-12-27) =====
+ * Relato: varios cards com foto errada e feia, sem integrar com a
+ * pagina; molde aprovado = arte grande integrada ao fundo escuro
+ * (card do Bastao Policial). Causas: arte sorteada por hash, foto
+ * screenshot/caixa gravada no banco e tarot chamando arma de
+ * PODER III CONHECIMENTO. Correcao:
+ * 1. Arma/item padrao (nome semantico conhecido ou Dano/Critico no
+ *    card) troca a foto pela arte do proprio tipo, mesmo se houver
+ *    pictureURL errada gravada; rotulo vira ARMA/ITEM e o rodape
+ *    sai de CONHECIMENTO pra EQUIPAMENTO.
+ * 2. Area de arte do tarot maior (92 -> 132px), arte contida sem
+ *    caixa, fundo transparente do card (mix-blend screen so no
+ *    diagrama de ritual, preservado como e).
+ * 3. Foto screenshot de card (item amaldicoado oficial 3500x3500 /
+ *    1920x2716) e recortada no centro, escondendo titulo/texto da
+ *    caixa e integrando a arma ao fundo escuro. */
+(function () {
+  'use strict';
+  if (window.__crisHomebrewFotos) return;
+  window.__crisHomebrewFotos = true;
+  var st = document.createElement('style');
+  st.id = 'cris-homebrew-fotos-css';
+  st.textContent = [
+    /* conjunto proprio (plano Lucifero): mesma luz/paleta/escala em
+       todos os cards — base preto quente, radial marrom-dourado,
+       grade e circulo de catalogo a 5%, fade inferior pra cor do card */
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte{height:148px!important;',
+    'margin:4px 0 6px!important;position:relative;overflow:hidden;',
+    'background:',
+    'radial-gradient(62% 72% at 50% 46%,transparent 58%,rgba(176,138,79,.13) 59%,transparent 61%),',
+    'repeating-linear-gradient(0deg,rgba(232,220,192,.045) 0 1px,transparent 1px 26px),',
+    'repeating-linear-gradient(90deg,rgba(232,220,192,.045) 0 1px,transparent 1px 26px),',
+    'radial-gradient(90% 105% at 38% 30%,rgba(176,138,79,.20),rgba(26,18,11,.55) 55%,transparent 78%)!important;',
+    '-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);',
+    'mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte::after{content:"ARQ · HB";',
+    'position:absolute;right:6px;bottom:8px;font:600 8px/1 monospace;',
+    'letter-spacing:.18em;color:rgba(176,138,79,.55);pointer-events:none}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte img.card-image,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte img.cris-tarot-foto{',
+    'max-height:148px!important;max-width:96%!important;width:auto!important;',
+    'height:auto!important;object-fit:contain!important;border:0!important;',
+    'background:transparent!important;',
+    /* gradacao comum: pretos quentes, dessatura azuis/verdes, sepia leve */
+    'filter:sepia(.22) saturate(.82) contrast(1.04) brightness(1.02) drop-shadow(0 7px 11px rgba(0,0,0,.6))}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte img.cris-foto-screenshot{',
+    'width:100%!important;height:148px!important;max-height:148px!important;',
+    'object-fit:cover!important;object-position:50% 44%!important;',
+    'mix-blend-mode:normal!important;',
+    '-webkit-mask-image:radial-gradient(88% 92% at 50% 50%,#000 62%,transparent 98%);',
+    'mask-image:radial-gradient(88% 92% at 50% 50%,#000 62%,transparent 98%)}',
+    'html body .hb-foto-item.cris-com-foto img.cris-foto-screenshot,',
+    'html body .hb-foto-item-el.cris-com-foto img.cris-foto-screenshot{',
+    'object-fit:cover!important;object-position:50% 44%!important}',
+    /* revisao 2026-12-27 (Lucifero): template por tipo, sem violeta fora
+       de Energia, sem overflow, ritual sem grade, ameaca preenchendo */
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container h3{',
+    'color:#dcbd82!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-cris-el="energia"] .item-info h3{color:#a583d6!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container{',
+    'display:flex!important;flex-direction:column;gap:2px;min-width:0}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container h3{',
+    'font-size:.74rem!important;min-width:0;white-space:nowrap}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .header .title,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .title{text-align:left!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte::after{content:none!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte img.cris-foto-screenshot{transform:scale(1.5)}',
+    /* ritual/poder: sem grade de papel quadriculado atras do simbolo */
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="ritual"] .cris-c2-tarot-arte,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .cris-c2-tarot-arte{',
+    'background:radial-gradient(90% 105% at 38% 30%,rgba(176,138,79,.16),rgba(26,18,11,.5) 55%,transparent 78%)!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="ritual"] .cris-c2-tarot-arte img{',
+    'filter:brightness(.94) sepia(.18)!important}',
+    /* ameaca homebrew: foto preenche, sem faixa preta nem sigilo fantasma */
+    'html body.cris-v107c-homebrew .hb-foto-criatura{height:100%!important;min-height:148px}',
+    'html body.cris-v107c-homebrew .hb-foto-vazia.cris-com-foto::before,',
+    'html body.cris-v107c-homebrew .hb-foto-vazia.cris-com-foto::after{display:none!important;content:none!important}',
+    'html body.cris-v107c-homebrew .hb-foto-criatura .cris-foto-arte{',
+    'object-fit:cover;object-position:50% 18%;filter:sepia(.2) saturate(.8) contrast(1.04)}',
+    /* ameacas do homebrew em mural/polaroide (pedido com foto), com
+       edicao/deletar do homebrew mantidos (engrenagem + botoes) */
+    'html body.cris-v107c-homebrew .creature-cards-container{display:grid!important;width:100%!important;',
+    'grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .9rem}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex){position:relative;overflow:visible!important;',
+    'height:auto!important;width:100%!important;box-sizing:border-box;background:#f0e6cf!important;background-image:none!important;color:#241c12;',
+    'border:0!important;border-radius:2px;padding:7px 7px 10px;box-shadow:0 12px 26px rgba(0,0,0,.6)}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex):nth-child(odd){transform:rotate(-1.3deg)}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex):nth-child(even){transform:rotate(1.1deg) translateY(8px)}',
+    'html body.cris-v107c-homebrew .card>.card-flex{flex-direction:column;gap:0;height:auto!important}',
+    'html body.cris-v107c-homebrew .card>.card-flex>.img-container{flex:none;width:100%;height:148px;',
+    'position:relative;overflow:hidden;background:#100d0a;border-right:0}',
+    'html body.cris-v107c-homebrew .card>.card-flex>.img-container img.card-img{width:100%!important;',
+    'height:100%!important;object-fit:cover!important;object-position:50% 16%;',
+    'filter:sepia(.2) saturate(.8) contrast(1.04)}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .content-container{padding:.55rem .15rem 0;min-width:0}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .name{font-family:Georgia,serif;',
+    'font-size:1.06rem;line-height:1.12;color:#241c12!important}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .info,',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .vd{color:#6d5a38!important}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .vd{font-size:1rem;font-weight:800}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .settings-row{position:absolute;top:12px;right:12px;z-index:6;margin:0}',
+    'html body .cris-hb-pin{position:absolute;top:-7px;left:50%;z-index:5;transform:translateX(-50%);',
+    'width:15px;height:15px;border-radius:50%;pointer-events:none;',
+    'background:radial-gradient(circle at 35% 30%,#e8c98a,#b08a4f 60%,#6d5326);box-shadow:0 3px 6px rgba(0,0,0,.55)}',
+    'html body .cris-hb-fita{position:absolute;left:-4px;bottom:10px;z-index:4;transform:rotate(-4deg);',
+    'background:var(--cris-el-cor,#b08a4f);color:#fff;padding:3px 10px 3px 12px;font-size:10px;',
+    'font-weight:800;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 3px 8px rgba(0,0,0,.45);pointer-events:none}',
+    'html body .cris-hb-evid{font:600 9px/1 monospace;letter-spacing:.16em;color:#6d5a38;text-transform:uppercase}',
+    'html body.cris-v107c-homebrew .homebrew-page div:has(>.card>.card-flex){display:grid!important;',
+    'grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .9rem}',
+    'html body.cris-v107c-homebrew .card>.card-flex>.img-container .hb-foto-criatura{width:100%!important;height:148px!important}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) button{color:#241c12!important;border-color:#241c12!important}',
+    'html body.cris-v107c-homebrew .hb-foto-vazia::before,',
+    'html body.cris-v107c-homebrew .hb-foto-vazia::after{display:none!important;content:none!important}',
+    'html body.cris-v107c-homebrew .hb-foto-criatura .hb-foto-inicial{display:none!important}',
+    'html body.cris-v107c-homebrew .class-abilities-content{display:grid!important;',
+    'grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .9rem;width:100%!important}',
+    'html body.cris-v107c-homebrew .class-abilitie-card{display:block!important;width:100%!important;min-width:0!important}',
+    'html body.cris-v107c-homebrew .class-abilitie-card>.card{grid-column:1/-1!important;width:100%!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte img.cris-tarot-foto,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot-arte img.card-image{',
+    '-webkit-mask-image:radial-gradient(96% 96% at 50% 50%,#000 78%,transparent 99%);',
+    'mask-image:radial-gradient(96% 96% at 50% 50%,#000 78%,transparent 99%)}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="ritual"] .cris-c2-tarot-arte img{',
+    '-webkit-mask-image:none;mask-image:none}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(st);
+
+  /* mesmo mapa semantico do bloco de fotos, versao curta pro tarot:
+     so os tipos que aparecem como arma/item padrao no homebrew */
+  var HB = '/img/homebrew/', LV = '/img/livros/artes/';
+  /* Artes melhoradas (pedido "da pra melhorar ne?"): gerada detalhada
+     estilo OP > arte real dos livros/extras > silhueta refinada v2
+     (gradiente/sombra/brilho) > silhueta v1. */
+  var ARTE_GERADA = {'algemas':1,'arco':1,'arco-composto':1,'baioneta':1,'balas':1,'balestra':1,'bastao':1,'bastao-policial':1,'bazuca':1,'besta':1,'binoculos':1,'cajado':1,'camera':1,'cartuchos':1,'cassetete':1,'celular':1,'corda':1,'coronhada':1,'corrente':1,'dinamite':1,'espada':1,'espingarda':1,'espingarda-cano-duplo':1,'estilingue':1,'faca':1,'faca-tatica':1,'flechas':1,'florete':1,'foguete':1,'fuzil-assalto':1,'fuzil-caca':1,'fuzil-precisao':1,'gadanho':1,'gancho-de-carne':1,'granada':1,'granadeira':1,'katana':1,'kit':1,'lanca':1,'lanca-chamas':1,'lanterna':1,'maca':1,'machado':1,'machete':1,'marreta':1,'martelo':1,'mascara':1,'metralhadora':1,'mina':1,'mochila':1,'montante':1,'motosserra':1,'notebook':1,'nunchaku':1,'pe-de-cabra':1,'picareta':1,'pistola':1,'pregador-pneumatico':1,'protecao-leve':1,'protecao-pesada':1,'punhal':1,'revolver':1,'shuriken':1,'soqueira':1,'spray':1,'submetralhadora':1,'tonfa':1};
+  var ARTE_REAL = {'algemas':1,'bastao':1,'bastao-policial':1,'binoculos':1,'cajado':1,'camera':1,'cartuchos':1,'celular':1,'corda':1,'escudo':1,'espingarda':1,'espingarda-cano-duplo':1,'faca':1,'faca-tatica':1,'florete':1,'fuzil-assalto':1,'fuzil-caca':1,'fuzil-precisao':1,'granada':1,'granadeira':1,'katana':1,'kit':1,'lanterna':1,'maca':1,'machado':1,'machete':1,'marreta':1,'mochila':1,'notebook':1,'pe-de-cabra':1,'picareta':1,'pistola':1,'protecao-pesada':1,'revolver':1,'shuriken':1};
+  function cadeiaArte(candidatas) {
+    var slugArte = null;
+    candidatas.forEach(function (c) {
+      var m = /\/img\/homebrew\/([a-z0-9-]+)\.svg$/.exec(c);
+      if (m) slugArte = m[1];
+    });
+    if (!slugArte) return candidatas;
+    var out = [];
+    if (ARTE_GERADA[slugArte]) out.push('/img/homebrew-gerado/' + slugArte + '.webp');
+    if (ARTE_REAL[slugArte]) out.push('/img/homebrew-real/' + slugArte + '.webp');
+    candidatas.forEach(function (c) {
+      if (c.indexOf('/img/homebrew/') === 0) {
+        out.push(c.replace('/img/homebrew/', '/img/homebrew-v2/'));
+        out.push(c);
+      } else if (out.indexOf(c) < 0) out.push(c);
+    });
+    return out;
+  }
+  var MAPA = [
+    [/balestra/, [HB + 'balestra.svg']],
+    [/^besta/, [HB + 'besta.svg']],
+    [/arco-composto/, [HB + 'arco-composto.svg']],
+    [/^arco/, [HB + 'arco.svg']],
+    [/bazuca/, [HB + 'bazuca.svg']],
+    [/lanca-chamas/, [HB + 'lanca-chamas.svg']],
+    [/submetralhadora/, [HB + 'submetralhadora.svg']],
+    [/metralhadora/, [HB + 'metralhadora.svg']],
+    [/granadeira/, [LV + 'item-as09-granadeira.webp', HB + 'granadeira.svg']],
+    [/fuzil-de-precisao|dmr/, [LV + 'item-as09-fuzil-precisao.webp', HB + 'fuzil-precisao.svg']],
+    [/fuzil-de-assalto/, [HB + 'fuzil-assalto.svg']],
+    [/fuzil-de-caca/, [HB + 'fuzil-caca.svg']],
+    [/espingarda-cano-duplo/, [HB + 'espingarda-cano-duplo.svg']],
+    [/espingarda/, [LV + 'item-as09-espingarda.webp', HB + 'espingarda.svg']],
+    [/taser/, [LV + 'item-as09-taser.webp', HB + 'pistola.svg']],
+    [/pistola/, [HB + 'pistola.svg']],
+    [/revolver/, [HB + 'revolver.svg']],
+    [/machadinha/, [HB + 'machadinha.svg']],
+    [/machado|acha/, [LV + 'item-as09-machado.webp', HB + 'machado.svg']],
+    [/marreta/, [LV + 'item-marreta-transtornada.webp', HB + 'marreta.svg']],
+    [/martelo/, [HB + 'martelo.svg']],
+    [/^maca|maca-/, [LV + 'item-maca-obsessiva.webp', HB + 'maca.svg']],
+    [/florete/, [LV + 'item-florete-obsessivo.webp', HB + 'florete.svg']],
+    [/katana/, [HB + 'katana.svg']],
+    [/montante/, [HB + 'montante.svg']],
+    [/espada/, [HB + 'espada.svg']],
+    [/machete/, [HB + 'machete.svg']],
+    [/faca-tatica/, [HB + 'faca-tatica.svg']],
+    [/baioneta/, [HB + 'baioneta.svg']],
+    [/punhal|adaga/, [HB + 'punhal.svg']],
+    [/^faca/, [HB + 'faca.svg']],
+    [/gadanho|foice/, [HB + 'gadanho.svg']],
+    [/^lanca|arpao/, [LV + 'item-arpao-do-pescador.webp', HB + 'lanca.svg']],
+    [/bastao-policial|tonfa/, [HB + 'bastao-policial.svg']],
+    [/cassetete/, [HB + 'cassetete.svg']],
+    [/cajado/, [LV + 'item-as07-cajado.webp', HB + 'cajado.svg']],
+    [/bastao/, [HB + 'bastao.svg']],
+    [/coronhada/, [HB + 'coronhada.svg']],
+    [/nunchaku/, [HB + 'nunchaku.svg']],
+    [/corrente/, [HB + 'corrente.svg']],
+    [/motosserra/, [HB + 'motosserra.svg']],
+    [/estilingue/, [HB + 'estilingue.svg']],
+    [/shuriken/, [HB + 'shuriken.svg']],
+    [/picareta/, [HB + 'picareta.svg']],
+    [/gancho/, [HB + 'gancho-de-carne.svg']],
+    [/pregador/, [HB + 'pregador-pneumatico.svg']],
+    [/granada/, [HB + 'granada.svg']],
+    [/escudo/, [LV + 'item-as09-escudo.webp', HB + 'escudo.svg']],
+    [/protecao-pesada|capacete/, [HB + 'protecao-pesada.svg']],
+    [/protecao|colete/, [HB + 'protecao-leve.svg']],
+    [/cartucho/, [HB + 'cartuchos.svg']],
+    [/flecha/, [HB + 'flechas.svg']],
+    [/foguete/, [HB + 'foguete.svg']],
+    [/^balas|municao/, [HB + 'balas.svg']]
+  ];
+  function slug(s) {
+    return String(s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '').replace(/^(o|a|os|as|um|uma)-/, '');
+  }
+  function arteSemantica(nome) {
+    var s = slug(nome);
+    for (var i = 0; i < MAPA.length; i++)
+      if (MAPA[i][0].test(s)) return cadeiaArte(MAPA[i][1].slice());
+    return null;
+  }
+  function porCandidatas(img, candidatas) {
+    var i = 0;
+    img.addEventListener('error', function () {
+      i++;
+      if (i < candidatas.length) img.src = candidatas[i];
+    });
+    img.src = candidatas[0];
+  }
+  function ehScreenshot(img) {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    return w >= 1000 && h >= 1000 && (Math.abs(w - h) < 4 || h / w > 1.3);
+  }
+  function tick() {
+    if (!document.body) return;
+    /* tarot do homebrew */
+    document.querySelectorAll('.cris-c2-tarot:not([data-hb-foto])').forEach(function (card) {
+      var arte = card.querySelector('.cris-c2-tarot-arte');
+      var titulo = card.querySelector('.header .title,.title');
+      if (!arte || !titulo) return;
+      var nome = titulo.textContent.trim();
+      var texto = card.textContent || '';
+      var ehArma = /dano:|critico:/i.test(texto);
+      var tipoEl = card.querySelector('.cris-c2-tarot-topo .tipo');
+      var tipoTxt = tipoEl ? tipoEl.textContent : '';
+      var ehRitualCard = /ritual/i.test(tipoTxt);
+      var rodapeEl = card.querySelector('.cris-c2-tarot-rodape');
+      var ehAmaldicoado = /amaldicoado/i.test(tipoTxt) ||
+        card.classList.contains('cursed-item') ||
+        !!card.querySelector('.cursed-item,.item-element');
+      card.dataset.hbTipo = ehRitualCard ? 'ritual' : ehAmaldicoado ? 'amaldicoado'
+        : ehArma ? 'arma' : /categoria:|espacos|defesa:/i.test(texto) ? 'item' : 'poder';
+      var candidatas = arteSemantica(nome);
+      var img = arte.querySelector('img');
+      if (candidatas && (ehArma || img) && !ehAmaldicoado) {
+        /* arte do tipo certo, mesmo com pictureURL errada gravada;
+           item amaldicoado com nome de arma tambem entra (marreta etc) */
+        card.dataset.hbFoto = '1';
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'cris-tarot-foto item';
+          img.alt = '';
+          arte.innerHTML = '';
+          arte.appendChild(img);
+        }
+        img.classList.remove('cris-foto-screenshot');
+        img.style.mixBlendMode = 'normal';
+        porCandidatas(img, candidatas);
+      } else if (img && img.complete && img.naturalWidth) {
+        card.dataset.hbFoto = '1';
+        if (ehScreenshot(img)) img.classList.add('cris-foto-screenshot');
+      } else if (img) {
+        img.addEventListener('load', function () {
+          if (ehScreenshot(img)) img.classList.add('cris-foto-screenshot');
+        });
+        card.dataset.hbFoto = '1';
+      } else {
+        card.dataset.hbFoto = '1';
+      }
+      var tipo = card.querySelector('.cris-c2-tarot-topo .tipo');
+      var num = card.querySelector('.cris-c2-tarot-topo .num');
+      var rodape = card.querySelector('.cris-c2-tarot-rodape');
+      if (ehArma && !ehAmaldicoado) {
+        if (tipo) tipo.textContent = 'Arma';
+        if (num) num.textContent = '◆';
+        if (rodape && /conhecimento/i.test(rodape.textContent))
+          rodape.textContent = 'Equipamento';
+      } else if (ehAmaldicoado) {
+        if (tipo) tipo.textContent = 'Item amaldiçoado';
+        var catM = texto.match(/categoria:\s*([IVX]+|\d+)/i);
+        if (num && catM) num.textContent = catM[1].toUpperCase();
+        if (img) img.classList.add('cris-foto-screenshot');
+      } else if (card.dataset.hbTipo === 'item') {
+        if (tipo) tipo.textContent = /defesa:/i.test(texto) ? 'Proteção' : 'Item geral';
+        if (num) num.textContent = '◆';
+        if (rodape && /conhecimento/i.test(rodape.textContent))
+          rodape.textContent = 'Equipamento';
+      } else if (card.dataset.hbTipo === 'poder') {
+        if (tipo) tipo.textContent = 'Poder';
+        if (num) num.textContent = '◆';
+        if (rodape && /conhecimento/i.test(rodape.textContent))
+          rodape.textContent = 'Habilidade';
+      }
+    });
+    /* mural de ameacas do homebrew: alfinete, fita do elemento, evidencia */
+    document.querySelectorAll('.homebrew-page .card:has(> .card-flex):not([data-hb-mural])')
+      .forEach(function (card, i) {
+        card.dataset.hbMural = '1';
+        if (card.parentElement) {
+          card.parentElement.style.display = 'block';
+          card.parentElement.style.width = '100%';
+          card.parentElement.style.minWidth = '0';
+        }
+        var grade = card.parentElement && card.parentElement.parentElement;
+        if (grade && !grade.dataset.hbMuralGrade) {
+          grade.dataset.hbMuralGrade = '1';
+          grade.style.display = 'grid';
+          grade.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
+          grade.style.gap = '1.15rem .9rem';
+          grade.style.width = '100%';
+        }
+        var estilo = card.getAttribute('style') || '';
+        var m = estilo.match(/(sangue|morte|energia|conhecimento|medo)-banner/);
+        var el = m ? m[1] : card.dataset.crisEl;
+        if (el) card.dataset.crisEl = el;
+        var pin = document.createElement('span');
+        pin.className = 'cris-hb-pin'; pin.setAttribute('aria-hidden', 'true');
+        card.appendChild(pin);
+        var box = card.querySelector('.card-flex > .img-container');
+        if (box && el) {
+          var fita = document.createElement('span');
+          fita.className = 'cris-hb-fita'; fita.textContent = el;
+          box.appendChild(fita);
+        }
+        var cont = card.querySelector('.content-container');
+        if (cont && !cont.querySelector('.cris-hb-evid')) {
+          var ev = document.createElement('div');
+          ev.className = 'cris-hb-evid';
+          ev.textContent = 'Evidência Nº ' + String(i + 1).padStart(2, '0');
+          cont.insertBefore(ev, cont.firstChild);
+        }
+      });
+    /* placeholders de item fora do tarot (detalhe/listas) */
+    document.querySelectorAll('.hb-foto-vazia.cris-com-foto img.cris-foto-arte')
+      .forEach(function (img) {
+        if (img.complete && img.naturalWidth && ehScreenshot(img))
+          img.classList.add('cris-foto-screenshot');
+      });
+  }
+  new MutationObserver(function () { setTimeout(tick, 60); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(tick, 1200);
+  tick();
+})();
+
+
+/* ===== v107 poderes ilustracoes proprias (pedido 2026-12-27: usuario
+ * nao gostou do sigilo, mandou folha de tecnicas — figura simples +
+ * efeito ilustrado em tinta sobre papel, cada poder com ilustracao
+ * propria, acabamento de ilustrador humano) =====
+ * Carta de papel de arquivo (familia do mural de ameacas e da
+ * proposta B que ele aprovou): papel creme, ilustracao em tinta
+ * sangrando na area de arte, titulo serifado tinta, selo HABILIDADE
+ * carimbado torto. Diferente dos diagramas dos rituais (intocados).
+ * Sem III/CONHECIMENTO errados. So data-hb-tipo=poder. */
+(function () {
+  'use strict';
+  if (document.getElementById('cris-poderes-css')) return;
+  var st = document.createElement('style');
+  st.id = 'cris-poderes-css';
+  var P = 'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"]';
+  st.textContent = [
+    P + '{position:relative;border-radius:3px!important;padding:6px!important;',
+    'background:linear-gradient(168deg,#f4ead2,#e9dbba 55%,#ddc99e)!important;',
+    'border:1px solid #8a6a35!important;color:#241c12!important;',
+    'box-shadow:0 14px 28px rgba(0,0,0,.6),inset 0 0 22px rgba(138,106,53,.18)!important}',
+    P + ' .cris-c2-tarot-in{border:1px solid rgba(58,44,23,.5)!important;border-radius:2px!important;',
+    'padding:9px 10px 10px!important;overflow:hidden;background:transparent!important}',
+    P + ' .cris-c2-tarot-topo{border-bottom:1px solid rgba(58,44,23,.35);padding-bottom:6px}',
+    P + ' .cris-c2-tarot-topo .num{color:#8a6a35!important;font-size:11px!important;',
+    'border:1px solid rgba(58,44,23,.55);border-radius:50%;width:20px;height:20px;display:grid;place-items:center}',
+    P + ' .cris-c2-tarot-topo .tipo{color:#6d5a38!important;font-size:9px!important;letter-spacing:.34em!important}',
+    P + ' .cris-c2-tarot-arte{height:190px!important;margin:4px -4px 2px!important;',
+    'background:transparent!important;-webkit-mask-image:none!important;mask-image:none!important}',
+    P + ' .cris-c2-tarot-arte img{height:190px!important;width:100%!important;max-height:190px!important;',
+    'max-width:100%!important;object-fit:cover!important;object-position:50% 38%!important;',
+    /* tratamento tinta/papel ja assado na arte (borda rasgada com alfa,
+       tom igual ao papel do card): sem filtro nem mascara lavando */
+    'filter:none!important;mix-blend-mode:normal!important;opacity:1!important;',
+    '-webkit-mask-image:none!important;mask-image:none!important}',
+    P + ' .header .title,' + P + ' .title{text-align:center!important;color:#241c12!important;',
+    'font-size:17px!important;letter-spacing:.015em;text-shadow:none!important}',
+    P + ' .cris-c2-tarot-div{position:relative;overflow:visible;margin:9px 6px 8px!important;',
+    'background:linear-gradient(90deg,transparent,#8a6a35,transparent)!important}',
+    P + ' .cris-c2-tarot-div::after{content:"◆";position:absolute;left:50%;top:-7px;',
+    'transform:translateX(-50%);font-size:9px;color:#8a6a35;background:#ecdfc0;padding:0 5px}',
+    P + ' .description p{color:#5d4c2e!important}',
+    P + ' .cris-c2-tarot-rodape{display:block;width:fit-content;margin:10px auto 2px;text-align:center;',
+    'border:1.6px solid #a33b32;color:#a33b32!important;letter-spacing:.3em!important;font-size:9px!important;',
+    'padding:3px 9px 3px 12px;transform:rotate(-3deg);background:rgba(163,59,50,.06)}',
+    P + ' .cris-c2-tarot-rodape::before,' + P + ' .cris-c2-tarot-rodape::after{content:none!important}',
+    P + ' .card-footer button{color:#6d5a38!important}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(st);
 })();
