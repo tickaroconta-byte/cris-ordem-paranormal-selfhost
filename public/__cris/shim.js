@@ -518,7 +518,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v104'; /* Mesa do Agente no menu; home so pagina inicial */
+  var VERSAO = 'v105'; /* drawer compacto com scrim; Livros titulo/abas/FAB */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -8805,4 +8805,137 @@ html body.cris-na-mesa .modal-button,html body.cris-na-mesa button[type=submit]{
 html body .loading-spinner,html body [class*=spinner]{border-top-color:var(--d-acento)!important;border-bottom-color:var(--d-acento)!important}
 `;
   (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ===== v105: drawer + Livros (screenshots reais do aparelho) =====
+ * Drawer: a faixa dos 5 elementos (.header::after, bottom:-1px) rolava
+ * junto com o conteudo do drawer e cruzava os links (AMEACAS); o
+ * "scrim" era so box-shadow 100vmax e a pagina vazava a direita; o
+ * conteudo (933px) passava da tela (844px) e o perfil saia da dobra.
+ * Livros: titulo espremido entre Voltar/Fechar, placeholder cortado,
+ * abas cortadas sem fade e FAB creme chamativo. So pele + scrim. */
+(function () {
+  'use strict';
+  if (document.getElementById('cris-v105-css')) return;
+  var st = document.createElement('style'); st.id = 'cris-v105-css';
+  st.textContent = `
+/* ---------- drawer mobile ---------- */
+@media (max-width:1022px){
+  /* faixa dos elementos e do header desktop; no drawer ela rolava
+     com o conteudo e cruzava os links */
+  html body .header::after{display:none!important}
+  html body .header:has(> .nav-container){
+    z-index:99997!important; /* acima do scrim (99996) e de Livros (9996) */
+    border-right:1px solid var(--d-linha2);
+    box-shadow:12px 0 40px rgba(0,0,0,.65)!important;
+    padding-top:calc(.25rem + env(safe-area-inset-top))!important;
+    padding-bottom:calc(.6rem + env(safe-area-inset-bottom))!important}
+  /* compacto: perfil + painel + links cabem sem rolar (390x844) */
+  html body .header .header-row{margin-bottom:.15rem!important}
+  html body .header:has(.cris-drawer-id) .login-button{display:none!important}
+  html body .header .logo img{height:36px!important;width:auto!important}
+  html body .header .logo{justify-content:flex-start!important}
+  html body .cris-drawer-id{padding:.55rem .4rem!important;margin:.15rem .2rem!important}
+  html body .cris-drawer-id img{width:44px!important;height:44px!important}
+  html body .cris-painel-menu{margin:.55rem .2rem .25rem!important}
+  html body .cris-mesa-linha{min-height:48px!important;padding:.45rem .8rem!important}
+  html body .header .nav-container{gap:.3rem!important}
+  html body .header .nav-link{min-height:48px;display:flex;align-items:center;
+    padding:.55rem .2rem!important}
+  html body.cris-drawer-aberto{overflow:hidden!important}
+}
+/* scrim de verdade (o box-shadow 100vmax nao escurecia a pagina) */
+html body #cris-drawer-scrim{position:fixed;inset:0;z-index:99996;
+  background:rgba(5,4,3,.68);backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);opacity:0;transition:opacity .18s ease}
+html body #cris-drawer-scrim.cris-scrim-on{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  html body #cris-drawer-scrim{transition:none}
+}
+
+/* ---------- Livros ---------- */
+/* FAB dossiê escuro (creme chamava mais que o conteudo) */
+html body .cl-pb-fab{background:var(--d-sup2)!important;color:var(--d-acento)!important;
+  border:1px solid var(--d-acento)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.55)!important}
+html body .cl-pb-fab:hover,html body .cl-pb-fab:active{
+  background:var(--d-sup)!important;color:var(--d-txt)!important}
+@media (max-width:700px){
+  html body #cris-livros .cl-top{padding-left:.85rem!important;padding-right:.85rem!important;
+    padding-top:calc(.65rem + env(safe-area-inset-top,0px))!important}
+  /* respiro so na linha dos botoes (hamburguer fixed a esquerda);
+     titulo, abas e busca usam a largura toda */
+  html body .cl-top-row{flex-wrap:wrap;padding-left:3.3rem}
+  html body #cris-livros.cl-detalhe .cl-titulo{order:3;flex:1 1 100%;margin-top:.4rem}
+  html body #cris-livros.cl-detalhe #cl-voltar{margin-right:auto}
+  html body .cl-titulo h1{font-size:1.45rem!important;line-height:1.15!important;
+    overflow-wrap:normal!important;word-break:normal!important}
+  html body .cl-titulo p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* abas de secao: grade 3x2, nada cortado nem rolagem escondida */
+  html body .cl-secoes{display:grid!important;grid-template-columns:repeat(3,1fr);
+    gap:.45rem;overflow:visible!important;margin-top:.6rem}
+  html body .cl-secoes .cl-chip{flex:none!important;min-width:0!important;
+    padding:.5rem .2rem!important;font-size:.74rem!important;letter-spacing:0!important;
+    white-space:normal;line-height:1.2;text-align:center}
+  /* chips de tipo quebram em linhas em vez de cortar */
+  html body #cl-chips{flex-wrap:wrap;overflow:visible!important}
+  html body #cl-chips .cl-chip{flex:1 1 30%;min-width:0;padding:.5rem .3rem;
+    font-size:.8rem;text-align:center}
+  html body .cl-busca{height:48px!important;font-size:.95rem!important;
+    padding-left:2.5rem!important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08a4f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important;
+    background-repeat:no-repeat!important;background-position:.85rem center!important;
+    background-size:18px!important}
+  html body .cl-pb-fab{width:48px!important;height:48px!important;min-height:48px!important}
+  html body .cl-pb-fab svg{width:20px;height:20px}
+}
+`;
+  (document.head || document.documentElement).appendChild(st);
+
+  function drawerAberto() {
+    if (window.innerWidth > 1022) return null;
+    var h = document.querySelector('.header > .nav-container');
+    if (!h) return null;
+    var header = h.parentElement;
+    var r = header.getBoundingClientRect();
+    return (r.width > 0 && r.left < window.innerWidth) ? header : null;
+  }
+  function tick105() {
+    if (!document.body) return;
+    /* scrim do drawer */
+    var aberto = drawerAberto();
+    var scrim = document.getElementById('cris-drawer-scrim');
+    if (aberto && !scrim) {
+      scrim = document.createElement('div');
+      scrim.id = 'cris-drawer-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+      scrim.addEventListener('click', function (ev) {
+        /* sem isto o clique borbulha e o app reabre o menu */
+        ev.stopPropagation(); ev.preventDefault();
+        setTimeout(function () {
+          var fechar = document.querySelector('.close-header-button');
+          if (fechar) fechar.click();
+        }, 0);
+      });
+      document.body.appendChild(scrim);
+      requestAnimationFrame(function () { scrim.classList.add('cris-scrim-on'); });
+    } else if (!aberto && scrim) {
+      scrim.remove();
+    }
+    document.body.classList.toggle('cris-drawer-aberto', !!aberto);
+    /* Livros: estado detalhe (botao Voltar visivel) + placeholder curto */
+    var ov = document.getElementById('cris-livros');
+    if (ov) {
+      var voltar = ov.querySelector('#cl-voltar');
+      ov.classList.toggle('cl-detalhe', !!(voltar && voltar.style.display !== 'none'));
+      var busca = ov.querySelector('#cl-busca');
+      if (busca && window.innerWidth <= 700 &&
+          /^Buscar criatura/.test(busca.placeholder)) {
+        busca.placeholder = 'Buscar nos livros…';
+      }
+    }
+  }
+  setInterval(tick105, 600);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick105);
+  else tick105();
 })();
