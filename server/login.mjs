@@ -1313,8 +1313,6 @@ export function renderLoginPage(req, res, url) {
   <div class="carimbo" aria-hidden="true">Acesso restrito</div>
   <div id="accounts-box" style="display:none">
     <div class="divider" style="margin-top:0">Conta neste servidor</div>
-    <label class="sr-only" for="acc-search">Buscar conta pelo nome do agente</label>
-    <input id="acc-search" type="search" placeholder="Buscar conta pelo nome do agente" autocomplete="off">
     <div class="accounts" id="accounts"></div>
     <div class="account-count" id="acc-count"></div>
   </div>
@@ -1411,7 +1409,7 @@ export function renderLoginPage(req, res, url) {
 
   loadAccounts('');
 
-  searchEl.addEventListener('input', function () {
+  if (searchEl) searchEl.addEventListener('input', function () {
     clearTimeout(debounceTimer);
     var q = searchEl.value.trim();
     debounceTimer = setTimeout(function () { loadAccounts(q); }, 250);

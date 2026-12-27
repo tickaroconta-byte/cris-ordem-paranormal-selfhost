@@ -497,8 +497,8 @@ export async function handleApi(req, res, url) {
     const q = (url.searchParams.get('q') || '').trim().toLowerCase();
     const limitParam = Number(url.searchParams.get('limit') || 0);
     const limit = Math.min(limitParam > 0 ? Math.floor(limitParam) : 10, 10);
-    let all = q.length >= 3 ? Object.values(dbMod.getDb().accounts) : [];
-    if (q.length >= 3) {
+    let all = Object.values(dbMod.getDb().accounts);
+    if (q) {
       all = all.filter(a => (a.displayName || '').toLowerCase().includes(q));
     }
     // usadas por último aparecem primeiro; entre as nunca usadas, ordem alfabética
@@ -508,7 +508,8 @@ export async function handleApi(req, res, url) {
     const accounts = all.slice(0, limit).map(a => {
       const doc = getDoc('users/' + a.uid);
       const tier = Math.max(0, Math.min(7, Number(doc?.data?.tier) || 0));
-      return { id: opaqueAccountId(a.uid), displayName: doc?.data?.name || a.displayName || 'Agente' };
+      return { id: opaqueAccountId(a.uid), displayName: doc?.data?.name || a.displayName || 'Agente',
+        photoURL: a.photoURL || doc?.data?.pictureURL || '', patente: PATENTES[tier] };
     });
     return sendJson(res, 200, { accounts, total, openRegistration: registrationOpen(), google: !!config.googleClientId });
   }
