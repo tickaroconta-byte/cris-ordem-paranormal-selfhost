@@ -1329,7 +1329,7 @@ export function renderLoginPage(req, res, url) {
       <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
       <button type="button" id="toggle-password" class="ghost toggle-senha" aria-pressed="false">Mostrar</button>
     </div>
-    <p class="account-count"><b>Primeira vez nesta conta?</b> A senha digitada vira a senha dela. Depois, só entra com ela.</p>
+    <p class="account-count">Conta sem senha definida: peça ao admin uma senha temporária.</p>
     <button class="primary" type="submit">Entrar na base →</button>
   </form>
   <div class="error" id="error" role="status" aria-live="polite"></div>

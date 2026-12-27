@@ -15822,12 +15822,77 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
     'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container h3{',
     'color:#dcbd82!important}',
     'html body.cris-v107c-homebrew .cris-c2-tarot[data-cris-el="energia"] .item-info h3{color:#a583d6!important}',
-    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info,',
+    /* layout real 2026-12-27 (fotos do usuario): stats colados/sobrepostos
+       ("Categoria: IEspacos: 1", "1d10Critico: 19"). Causa: a regra antiga
+       mirava .item-info (filho) com min-width:0, entao a 1a coluna encolhia
+       abaixo do texto nowrap e vazava sobre a 2a. Agora quem manda e o
+       container: linha com wrap + gap, cada stat sem encolher — cabe lado
+       a lado com respiro ou quebra empilhado, nunca sobrepoe. */
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info-container,',
     'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container{',
-    'display:flex!important;flex-direction:column;gap:2px;min-width:0}',
+    'display:flex!important;flex-wrap:wrap;gap:2px 14px;min-width:0;max-width:100%;',
+    'margin:3px 0 0!important;box-sizing:border-box}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info{',
+    'flex:0 0 auto;margin:0!important;min-width:0;max-width:100%}',
     'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3,',
     'html body.cris-v107c-homebrew .cris-c2-tarot .header .info-container h3{',
-    'font-size:.74rem!important;min-width:0;white-space:nowrap}',
+    'font-size:.74rem!important;line-height:1.4;min-width:0;white-space:nowrap;margin:0!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3 span{',
+    'font-size:.82rem;color:#ece5d8}',
+    /* amaldiçoado: rotulo longo + elemento no topo sem estourar o card */
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="amaldicoado"] .cris-c2-tarot-topo{gap:4px}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="amaldicoado"] .cris-c2-tarot-topo .num{flex:none}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="amaldicoado"] .cris-c2-tarot-topo .tipo{',
+    'font-size:7.2px!important;letter-spacing:.11em!important;white-space:nowrap;',
+    'min-width:0;overflow:hidden;text-overflow:ellipsis}',
+    /* poder: prefixo roxo inline da descricao ("Poder geral/origem") vira
+       latao/tinta sobre o papel, sem tocar no resto do texto */
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description span,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description a,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description strong,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description b,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description em,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description i,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description font{',
+    'color:#8a6a35!important}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description span,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .description a{font-weight:700}',
+    /* mural de ameacas: engrenagem menor e integrada (latao sobre a foto),
+       sem a caixa branca de 44px; alvo de toque segue >=32px */
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .settings-row{top:10px;right:10px}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) button.settings-button{',
+    'width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;',
+    'padding:0!important;display:grid;place-items:center;border-radius:50%!important;',
+    'background:rgba(13,11,9,.55)!important;border:1px solid rgba(176,138,79,.6)!important;',
+    'box-shadow:0 2px 6px rgba(0,0,0,.45)!important;cursor:pointer}',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) button.settings-button .settings-img,',
+    'html body.cris-v107c-homebrew .card:has(>.card-flex) .settings-row img.settings-img{',
+    'width:15px!important;height:15px!important;max-width:15px!important;object-fit:contain;',
+    'filter:grayscale(1) sepia(1) saturate(3.4) hue-rotate(-12deg) brightness(.74)!important}',
+    /* revisao Lucifero 2026-12-27: grade com alturas sãs — descricao vira
+       resumo (7 linhas, corte com reticencias + fade so quando transborda),
+       fonte citada sai do texto pra campo proprio, acoes discretas */
+    'html body.cris-v107c-homebrew .cris-c2-tarot .description{',
+    'display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;',
+    'line-clamp:7;overflow:hidden}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .description.cris-hb-resumo{',
+    '-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);',
+    'mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}',
+    'html body .cris-hb-fonte{margin-top:8px;padding-top:6px;text-align:center;',
+    'border-top:1px dashed rgba(176,138,79,.35);font:600 8.5px/1.45 monospace;',
+    'letter-spacing:.03em;color:#b08a4f}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .cris-hb-fonte{',
+    'color:#8a6a35;border-top-color:rgba(58,44,23,.35)}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .card-footer button{',
+    'font-size:9px!important;letter-spacing:.14em;text-transform:uppercase;',
+    'opacity:.5;min-height:30px;padding:2px 4px!important;transition:opacity .15s}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .card-footer button:hover,',
+    'html body.cris-v107c-homebrew .cris-c2-tarot .card-footer button:focus-visible{opacity:1}',
+    /* titulo com placeholder literal ("<Habilidade> Aprimorada"): marca
+       visual de lacuna, sem inventar o nome que falta */
+    'html body .cris-hb-placeholder{font-style:italic;color:#b08a4f;',
+    'border-bottom:1px dashed rgba(176,138,79,.65);font-size:.84em}',
+    'html body.cris-v107c-homebrew .cris-c2-tarot[data-hb-tipo="poder"] .cris-hb-placeholder{color:#8a6a35}',
     'html body.cris-v107c-homebrew .cris-c2-tarot .header .title,',
     'html body.cris-v107c-homebrew .cris-c2-tarot .title{text-align:left!important}',
     'html body.cris-v107c-homebrew .cris-c2-tarot-arte::after{content:none!important}',
@@ -16007,16 +16072,58 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
       if (!arte || !titulo) return;
       var nome = titulo.textContent.trim();
       var texto = card.textContent || '';
-      var ehArma = /dano:|critico:/i.test(texto);
+      /* sem acento: "Item amaldiçoado"/"Crítico"/"Espaços" do DOM real
+         nao casavam com regex pelada — era por isso que amaldiçoado
+         (itemType cursedItem, selo .item-element ja descartado pelo
+         tarot) caia no ramo de item e virava ITEM GERAL no topo */
+      var norm = function (s) {
+        return String(s || '').normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      };
+      var textoN = norm(texto);
+      var ehArma = /dano:|critico:/.test(textoN);
       var tipoEl = card.querySelector('.cris-c2-tarot-topo .tipo');
       var tipoTxt = tipoEl ? tipoEl.textContent : '';
       var ehRitualCard = /ritual/i.test(tipoTxt);
       var rodapeEl = card.querySelector('.cris-c2-tarot-rodape');
-      var ehAmaldicoado = /amaldicoado/i.test(tipoTxt) ||
+      var rodapeN = norm(rodapeEl ? rodapeEl.textContent : '');
+      var naAbaAmaldicoados = Array.prototype.some.call(
+        document.querySelectorAll('.homebrew-page .tab.active'),
+        function (t) { return norm(t.textContent).indexOf('amaldicoado') >= 0; });
+      var temStatsItem = /categoria:|espacos:/.test(textoN);
+      /* municao e item geral usam o mesmo MiscCard no bundle: quem
+         distingue e a sub-aba ativa (itemType ammunition so aparece
+         em Municoes) — Dardos/Flechas nao sao ITEM GERAL */
+      var naAbaMunicoes = Array.prototype.some.call(
+        document.querySelectorAll('.homebrew-page .tab.active'),
+        function (t) { return norm(t.textContent).indexOf('municoes') >= 0; });
+      /* stats: Categoria 0/null e placeholder (oculta); Espacos 0.5
+         vira 0,5. Critico fica como o bundle mostra (19 sem x2). */
+      card.querySelectorAll('.item-info h3').forEach(function (h) {
+        var m = h.textContent.match(/^\s*([^:]+):\s*(.+?)\s*$/);
+        if (!m) return;
+        var rotulo = norm(m[1]), valor = m[2].trim();
+        var caixa = h.closest('.item-info');
+        if (rotulo === 'categoria' &&
+            /^(0|null|undefined|-|—)$/i.test(valor) && caixa)
+          caixa.style.display = 'none';
+        if (rotulo === 'espacos') {
+          if (/^(null|undefined|-|—)$/i.test(valor) && caixa)
+            caixa.style.display = 'none';
+          var spanV = h.querySelector('span');
+          if (spanV) spanV.textContent = valor.replace('.', ',');
+        }
+      });
+      var elementoCurs = card.dataset.crisEl ||
+        (rodapeN.match(/^(sangue|morte|energia|medo|varia)\b/) || [])[1] || '';
+      var ehAmaldicoado = !ehRitualCard && (
+        norm(tipoTxt).indexOf('amaldicoado') >= 0 ||
         card.classList.contains('cursed-item') ||
-        !!card.querySelector('.cursed-item,.item-element');
+        !!card.querySelector('.cursed-item,.item-element') ||
+        (naAbaAmaldicoados && temStatsItem) ||
+        (temStatsItem && !!elementoCurs && !ehArma));
       card.dataset.hbTipo = ehRitualCard ? 'ritual' : ehAmaldicoado ? 'amaldicoado'
-        : ehArma ? 'arma' : /categoria:|espacos|defesa:/i.test(texto) ? 'item' : 'poder';
+        : ehArma ? 'arma' : /categoria:|espacos:|defesa:/.test(textoN) ? 'item' : 'poder';
       var candidatas = arteSemantica(nome);
       var img = arte.querySelector('img');
       if (candidatas && (ehArma || img) && !ehAmaldicoado) {
@@ -16053,12 +16160,21 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
         if (rodape && /conhecimento/i.test(rodape.textContent))
           rodape.textContent = 'Equipamento';
       } else if (ehAmaldicoado) {
-        if (tipo) tipo.textContent = 'Item amaldiçoado';
+        /* topo: ITEM AMALDIÇOADO · <elemento>; numero = categoria;
+           rodape segue o elemento (nao vira Equipamento) */
+        var elRotulo = elementoCurs ||
+          (norm(rodape ? rodape.textContent : '')
+            .match(/^(sangue|morte|energia|conhecimento|medo|varia)\b/) || [])[1] || '';
+        var elTopo = elRotulo === 'conhecimento' ? 'Conhec.' :
+          elRotulo ? elRotulo.charAt(0).toUpperCase() + elRotulo.slice(1) : '';
+        if (tipo) tipo.textContent = 'Item amaldiçoado' +
+          (elTopo ? ' · ' + elTopo : '');
         var catM = texto.match(/categoria:\s*([IVX]+|\d+)/i);
         if (num && catM) num.textContent = catM[1].toUpperCase();
         if (img) img.classList.add('cris-foto-screenshot');
       } else if (card.dataset.hbTipo === 'item') {
-        if (tipo) tipo.textContent = /defesa:/i.test(texto) ? 'Proteção' : 'Item geral';
+        if (tipo) tipo.textContent = /defesa:/.test(textoN) ? 'Proteção'
+          : naAbaMunicoes ? 'Munição' : 'Item geral';
         if (num) num.textContent = '◆';
         if (rodape && /conhecimento/i.test(rodape.textContent))
           rodape.textContent = 'Equipamento';
@@ -16068,7 +16184,69 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
         if (rodape && /conhecimento/i.test(rodape.textContent))
           rodape.textContent = 'Habilidade';
       }
+      /* titulo com placeholder literal: marca a lacuna, nao inventa nome */
+      if (titulo && /<[^>]+>/.test(titulo.textContent) &&
+          !titulo.querySelector('.cris-hb-placeholder')) {
+        titulo.innerHTML = titulo.textContent
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/&lt;([^&>]+?)>/g,
+            '<span class="cris-hb-placeholder">$1</span>');
+      }
+      /* fonte citada no fim da descricao -> campo proprio visual;
+         resto vira resumo com clamp (CSS) + fade se transbordar */
+      var desc = card.querySelector('.description');
+      if (desc && !card.querySelector('.cris-hb-fonte')) {
+        var fonteTxt = '';
+        var italicos = desc.querySelectorAll('i,em');
+        var ultimoIt = italicos[italicos.length - 1];
+        if (ultimoIt && ultimoIt.textContent.trim().length <= 140 &&
+            /(livro|arquivos secretos|sobrevivendo|vendeta|suplemento|\bpp?\.)/i
+              .test(ultimoIt.textContent)) {
+          fonteTxt = ultimoIt.textContent.trim();
+          ultimoIt.remove();
+        } else {
+          var walker = document.createTreeWalker(desc, NodeFilter.SHOW_TEXT);
+          var ultimoNo = null, noAtual;
+          while ((noAtual = walker.nextNode()))
+            if (noAtual.textContent.trim()) ultimoNo = noAtual;
+          var mFonte = ultimoNo && ultimoNo.textContent.match(
+            /\s*((?:Livro de Regras|Arquivos Secretos|Sobrevivendo ao Horror|Vendeta Oculta)[^.]{0,80}\.)\s*$/);
+          if (mFonte) {
+            fonteTxt = mFonte[1].trim();
+            ultimoNo.textContent = ultimoNo.textContent
+              .slice(0, ultimoNo.textContent.length - mFonte[0].length);
+          }
+        }
+        if (fonteTxt) {
+          var fonteEl = document.createElement('div');
+          fonteEl.className = 'cris-hb-fonte';
+          fonteEl.textContent = fonteTxt;
+          desc.after(fonteEl);
+        }
+        if (desc.scrollHeight > desc.clientHeight + 4)
+          desc.classList.add('cris-hb-resumo');
+      }
     });
+    /* poderes: ordenacao visual da grade ignorando placeholder/pontuacao
+       ("<Habilidade> Aprimorada" entra no H, nao no topo); so CSS order,
+       DOM do Vue intocado */
+    var poderCards = Array.prototype.slice.call(
+      document.querySelectorAll('.cris-c2-tarot[data-hb-tipo="poder"]'));
+    if (poderCards.length > 1) {
+      var chavePoder = function (c) {
+        var t = c.querySelector('.title');
+        return (t ? t.textContent : '').replace(/[<>\[\]]/g, '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .trim().toLowerCase();
+      };
+      poderCards.slice().sort(function (a, b) {
+        return chavePoder(a).localeCompare(chavePoder(b), 'pt',
+          { numeric: true });
+      }).forEach(function (c, i) {
+        var wrap = c.closest('.class-abilitie-card') || c.parentElement;
+        if (wrap && wrap.style.order !== String(i)) wrap.style.order = i;
+      });
+    }
     /* mural de ameacas do homebrew: alfinete, fita do elemento, evidencia */
     document.querySelectorAll('.homebrew-page .card:has(> .card-flex):not([data-hb-mural])')
       .forEach(function (card, i) {
@@ -16087,9 +16265,13 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
           grade.style.width = '100%';
         }
         var estilo = card.getAttribute('style') || '';
-        var m = estilo.match(/(sangue|morte|energia|conhecimento|medo)-banner/);
-        var el = m ? m[1] : card.dataset.crisEl;
+        var m = estilo.match(/(sangue|morte|energia|conhecimento|medo|varia)-banner/);
+        var elBruto = m ? m[1] : card.dataset.crisEl;
+        /* elemento placeholder (Varia etc): sem etiqueta no mural */
+        var el = /^(varia|placeholder|desconhecido|sem-elemento|nenhum|realidade)$/
+          .test(elBruto || '') ? null : elBruto;
         if (el) card.dataset.crisEl = el;
+        else if (card.dataset.crisEl) delete card.dataset.crisEl;
         var pin = document.createElement('span');
         pin.className = 'cris-hb-pin'; pin.setAttribute('aria-hidden', 'true');
         card.appendChild(pin);
@@ -16098,6 +16280,9 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
           var fita = document.createElement('span');
           fita.className = 'cris-hb-fita'; fita.textContent = el;
           box.appendChild(fita);
+        } else if (box) {
+          var fitaVelha = box.querySelector('.cris-hb-fita');
+          if (fitaVelha) fitaVelha.remove();
         }
         var cont = card.querySelector('.content-container');
         if (cont && !cont.querySelector('.cris-hb-evid')) {
@@ -16169,4 +16354,67 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
     P + ' .card-footer button{color:#6d5a38!important}'
   ].join('');
   (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ===== v107 real: zero card sem ilustracao (mapas itens/poderes/ameacas) ===== */
+(function(){
+'use strict'; if(document.getElementById('cris-real-arte'))return;
+var m=document.createElement('meta');m.id='cris-real-arte';document.head.appendChild(m);
+var D={"itens": [{"arquivo": "garra-do-harpia.webp", "palavras_chave_regex": "(?i)garra.*harpia|harpia|rastelo", "tipo": "arma"}, {"arquivo": "arbalete.webp", "palavras_chave_regex": "(?i)arbalete|arp[aã]o|pesca submarina", "tipo": "arma"}, {"arquivo": "dardos-condutores.webp", "palavras_chave_regex": "(?i)dardos?.*condutor|condutor", "tipo": "municao"}, {"arquivo": "antitermico.webp", "palavras_chave_regex": "(?i)antit[eé]rmico", "tipo": "medicamento"}, {"arquivo": "aneis-elo-mental.webp", "palavras_chave_regex": "(?i)an[eé]is.*elo|elo mental", "tipo": "amaldicoado"}, {"arquivo": "aplicador-adrenalina.webp", "palavras_chave_regex": "(?i)aplicador.*adrenalina|adrenalina", "tipo": "medicamento"}, {"arquivo": "anel-invertido.webp", "palavras_chave_regex": "(?i)anel invertido", "tipo": "amaldicoado"}, {"arquivo": "a-antena.webp", "palavras_chave_regex": "(?i)^a antena$|antena amaldi", "tipo": "amaldicoado"}, {"arquivo": "escudo-balistico-led.webp", "palavras_chave_regex": "(?i)escudo.*(bal[ií]stico|led|lanterna)|escudo", "tipo": "protecao"}, {"arquivo": "pistola-taser.webp", "palavras_chave_regex": "(?i)taser|choque|stun", "tipo": "arma"}, {"arquivo": "rifle-precisao.webp", "palavras_chave_regex": "(?i)rifle.*precis|precis[aã]o|sniper", "tipo": "arma"}, {"arquivo": "escopeta-tatica.webp", "palavras_chave_regex": "(?i)escopeta", "tipo": "arma"}, {"arquivo": "machado-guerra.webp", "palavras_chave_regex": "(?i)machado.*guerra|machado de guerra", "tipo": "arma"}, {"arquivo": "chicote.webp", "palavras_chave_regex": "(?i)chicote", "tipo": "arma"}, {"arquivo": "granada-flash.webp", "palavras_chave_regex": "(?i)granada.*(flash|luz|atordo|stun)|flashbang", "tipo": "arma"}, {"arquivo": "municao-especial.webp", "palavras_chave_regex": "(?i)muni[cç][aã]o especial|balas? de prata|muni[cç][aã]o", "tipo": "municao"}, {"arquivo": "adaga-ritual.webp", "palavras_chave_regex": "(?i)adaga.*ritual|punhal.*ritual", "tipo": "amaldicoado"}, {"arquivo": "cajado-ritual.webp", "palavras_chave_regex": "(?i)cajado.*ritual|cajado", "tipo": "amaldicoado"}, {"arquivo": "colete-balistico.webp", "palavras_chave_regex": "(?i)colete", "tipo": "protecao"}, {"arquivo": "capacete-tatico.webp", "palavras_chave_regex": "(?i)capacete", "tipo": "protecao"}, {"arquivo": "kit-medico.webp", "palavras_chave_regex": "(?i)kit.*(m[eé]dico|primeiros socorros)|maleta.*m[eé]dica", "tipo": "geral"}, {"arquivo": "gazuas.webp", "palavras_chave_regex": "(?i)gazuas?|lockpick|chave mestra", "tipo": "geral"}, {"arquivo": "mascara-gas.webp", "palavras_chave_regex": "(?i)m[aá]scara.*(g[aá]s|respirat)", "tipo": "protecao"}, {"arquivo": "botas-taticas.webp", "palavras_chave_regex": "(?i)botas?|coturno", "tipo": "protecao"}, {"arquivo": "luvas-taticas.webp", "palavras_chave_regex": "(?i)luvas?", "tipo": "protecao"}, {"arquivo": "capa-ritual.webp", "palavras_chave_regex": "(?i)capa|manto|capuz", "tipo": "amaldicoado"}, {"arquivo": "coldre.webp", "palavras_chave_regex": "(?i)coldre|bandoleira", "tipo": "geral"}, {"arquivo": "amuleto.webp", "palavras_chave_regex": "(?i)amuleto|talism[aã]|pingente", "tipo": "amaldicoado"}, {"arquivo": "grimorio.webp", "palavras_chave_regex": "(?i)grim[oó]rio|livro.*ritua|tomo", "tipo": "amaldicoado"}, {"arquivo": "frasco-alquimico.webp", "palavras_chave_regex": "(?i)frasco|po[cç][aã]o|elixir", "tipo": "geral"}, {"arquivo": "seringa.webp", "palavras_chave_regex": "(?i)seringa|injetor|inje[cç][aã]o", "tipo": "medicamento"}, {"arquivo": "espelho-ritual.webp", "palavras_chave_regex": "(?i)espelho", "tipo": "amaldicoado"}, {"arquivo": "vela-ritual.webp", "palavras_chave_regex": "(?i)vela", "tipo": "geral"}, {"arquivo": "sal-grosso.webp", "palavras_chave_regex": "(?i)sal grosso|\\bsal\\b", "tipo": "geral"}, {"arquivo": "lanterna-tatica.webp", "palavras_chave_regex": "(?i)lanterna.*t[aá]tica|lanterna", "tipo": "geral"}, {"arquivo": "visao-noturna.webp", "palavras_chave_regex": "(?i)vis[aã]o noturna|infravermelho|night vision", "tipo": "geral"}], "fallbacks": [{"arquivo": "tipo-arma.webp", "palavras_chave_regex": ".*", "tipo": "fallback-arma", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'arma'"}, {"arquivo": "tipo-protecao.webp", "palavras_chave_regex": ".*", "tipo": "fallback-protecao", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'protecao'"}, {"arquivo": "tipo-geral.webp", "palavras_chave_regex": ".*", "tipo": "fallback-geral", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'geral'"}, {"arquivo": "tipo-medicamento.webp", "palavras_chave_regex": ".*", "tipo": "fallback-medicamento", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'medicamento'"}, {"arquivo": "tipo-municao.webp", "palavras_chave_regex": ".*", "tipo": "fallback-municao", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'municao'"}, {"arquivo": "tipo-amaldicoado.webp", "palavras_chave_regex": ".*", "tipo": "fallback-amaldicoado", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'amaldicoado'"}, {"arquivo": "tipo-ritual.webp", "palavras_chave_regex": ".*", "tipo": "fallback-ritual", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'ritual'"}, {"arquivo": "tipo-tecnologia.webp", "palavras_chave_regex": ".*", "tipo": "fallback-tecnologia", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'tecnologia'"}, {"arquivo": "tipo-explosivo.webp", "palavras_chave_regex": ".*", "tipo": "fallback-explosivo", "usar_quando": "nenhuma regex especifica casar e o tipo/categoria do card for 'explosivo'"}], "pod": [{"tema": "sangue", "variantes": ["/img/poderes-ilustracoes/sangue.webp", "/img/poderes-ilustracoes/sangue-2.webp", "/img/poderes-ilustracoes/furia.webp"], "palavras_chave_regex": "sangue|hemorrag|veia|coracao|vitalidade|ferida aberta|hemato"}, {"tema": "morte", "variantes": ["/img/poderes-ilustracoes/morte.webp", "/img/poderes-ilustracoes/morte-2.webp", "/img/poderes-ilustracoes/sombra.webp"], "palavras_chave_regex": "morte|morto|cadaver|espirito|fantasma|alma|funebre|sepulcr|necrom|esqueleto|cranio|decadencia|apodrec"}, {"tema": "energia", "variantes": ["/img/poderes-ilustracoes/energia.webp", "/img/poderes-ilustracoes/energia-2.webp", "/img/poderes-ilustracoes/raio.webp"], "palavras_chave_regex": "energia|eletric|raio|relampago|choque|plasma|vibracao|frequencia|onda|caos|entropia|instavel"}, {"tema": "conhecimento", "variantes": ["/img/poderes-ilustracoes/conhecimento.webp", "/img/poderes-ilustracoes/conhecimento-2.webp", "/img/poderes-ilustracoes/olho.webp"], "palavras_chave_regex": "conhecimento|segredo|revelacao|verdade|simbolo|sigilo|runas|escritura|profecia|premonicao|visao do outro lado"}, {"tema": "medo", "variantes": ["/img/poderes-ilustracoes/medo.webp", "/img/poderes-ilustracoes/sombra.webp", "/img/poderes-ilustracoes/instinto.webp"], "palavras_chave_regex": "medo|terror|pavor|panico|horror|fobia|assombr|pesadelo|sanidade|abalo"}, {"tema": "ritual", "variantes": ["/img/poderes-ilustracoes/ritual.webp", "/img/poderes-ilustracoes/ocultismo.webp", "/img/poderes-ilustracoes/conhecimento-2.webp"], "palavras_chave_regex": "ritual|invocac|conjura|cerimonia|oferenda|circulo|selamento|exorcis|banimento"}, {"tema": "ocultismo", "variantes": ["/img/poderes-ilustracoes/ocultismo.webp", "/img/poderes-ilustracoes/ritual.webp", "/img/poderes-ilustracoes/mente-2.webp"], "palavras_chave_regex": "ocult|arcano|mistico|paranormal|outro lado|membrana|esoter|grimorio|maldi"}, {"tema": "cura", "variantes": ["/img/poderes-ilustracoes/cura.webp", "/img/poderes-ilustracoes/medicina.webp"], "palavras_chave_regex": "cura|curar|restaur|regener|recuper|remedio|antidoto|purifica|renasc"}, {"tema": "protecao", "variantes": ["/img/poderes-ilustracoes/protecao.webp", "/img/poderes-ilustracoes/escudo.webp", "/img/poderes-ilustracoes/defesa.webp"], "palavras_chave_regex": "protec|barreira|escudo|aura protetora|amuleto|talisma|blindagem|imunidade|resguardo"}, {"tema": "dano", "variantes": ["/img/poderes-ilustracoes/dano.webp", "/img/poderes-ilustracoes/golpe.webp", "/img/poderes-ilustracoes/brutalidade.webp"], "palavras_chave_regex": "dano|destru|explos|devast|aniquil|dilacer|ruptura|impacto"}, {"tema": "fogo", "variantes": ["/img/poderes-ilustracoes/fogo.webp", "/img/poderes-ilustracoes/energia.webp"], "palavras_chave_regex": "fogo|chama|incendi|queim|brasa|cinza|combust"}, {"tema": "gelo", "variantes": ["/img/poderes-ilustracoes/gelo.webp", "/img/poderes-ilustracoes/sentidos.webp"], "palavras_chave_regex": "gelo|congel|frio|geada|neve|cristal"}, {"tema": "raio", "variantes": ["/img/poderes-ilustracoes/raio.webp", "/img/poderes-ilustracoes/energia-2.webp"], "palavras_chave_regex": "trovao|tempestade|fulgor|descarga"}, {"tema": "sombra", "variantes": ["/img/poderes-ilustracoes/sombra.webp", "/img/poderes-ilustracoes/furtividade.webp", "/img/poderes-ilustracoes/passo.webp"], "palavras_chave_regex": "sombra|trevas|escuridao|penumbra|oculto nas|invisib|camufl"}, {"tema": "fera", "variantes": ["/img/poderes-ilustracoes/fera.webp", "/img/poderes-ilustracoes/instinto.webp", "/img/poderes-ilustracoes/furia.webp"], "palavras_chave_regex": "fera|animal|bestial|lobo|garra|presa|selvag|predador|faro animal"}, {"tema": "arma", "variantes": ["/img/poderes-ilustracoes/arma.webp", "/img/poderes-ilustracoes/luta.webp", "/img/poderes-ilustracoes/pontaria.webp"], "palavras_chave_regex": "arma|lamina|espada|faca|machado|martelo|lanca|arco|besta|pistola|rifle|municao|tiro|disparo"}, {"tema": "escudo", "variantes": ["/img/poderes-ilustracoes/escudo.webp", "/img/poderes-ilustracoes/defesa.webp", "/img/poderes-ilustracoes/protecao.webp"], "palavras_chave_regex": "escudo|broquel|paves"}, {"tema": "luta", "variantes": ["/img/poderes-ilustracoes/luta.webp", "/img/poderes-ilustracoes/golpe.webp", "/img/poderes-ilustracoes/brutalidade.webp"], "palavras_chave_regex": "luta|combate corpo|artes marciais|pugil|boxe|judo|agarr|derrub|imobiliz|desarmar|contra-ataque|ataque|golpe|soco|chute|cotovelada"}, {"tema": "pontaria", "variantes": ["/img/poderes-ilustracoes/pontaria.webp", "/img/poderes-ilustracoes/precisao.webp", "/img/poderes-ilustracoes/olhar.webp"], "palavras_chave_regex": "pontaria|mirar|mira|atirador|franco|precisao de tiro|balistica"}, {"tema": "furtividade", "variantes": ["/img/poderes-ilustracoes/furtividade.webp", "/img/poderes-ilustracoes/passo.webp", "/img/poderes-ilustracoes/sombra.webp"], "palavras_chave_regex": "furtiv|esgueir|silencio|sorrateir|infiltr|emboscada|passos leves"}, {"tema": "investigacao", "variantes": ["/img/poderes-ilustracoes/investigacao.webp", "/img/poderes-ilustracoes/olhar.webp", "/img/poderes-ilustracoes/intelecto.webp"], "palavras_chave_regex": "investig|pista|deduc|analise de cena|pericia|rastreador|procurar|busca|examinar"}, {"tema": "medicina", "variantes": ["/img/poderes-ilustracoes/medicina.webp", "/img/poderes-ilustracoes/cura.webp", "/img/poderes-ilustracoes/maos.webp"], "palavras_chave_regex": "medic|primeiros socorros|cirurg|anatomia|diagnost|tratamento|veneno|doenca|infecc"}, {"tema": "tecnologia", "variantes": ["/img/poderes-ilustracoes/tecnologia.webp", "/img/poderes-ilustracoes/maos-2.webp", "/img/poderes-ilustracoes/intelecto.webp"], "palavras_chave_regex": "tecnolog|eletronic|computad|hacker|engenh|mecanica|dispositivo|gadget|drone|radio|circuito|inven"}, {"tema": "social", "variantes": ["/img/poderes-ilustracoes/social.webp", "/img/poderes-ilustracoes/voz.webp", "/img/poderes-ilustracoes/presenca.webp"], "palavras_chave_regex": "diplomac|persuas|enganac|mentir|intimid|charme|sedu|negociac|blefe|empatia|psicologia|convencer|manipul"}, {"tema": "lideranca", "variantes": ["/img/poderes-ilustracoes/lideranca.webp", "/img/poderes-ilustracoes/voz-2.webp", "/img/poderes-ilustracoes/presenca.webp"], "palavras_chave_regex": "lider|comando|inspirar aliados|moral|tatica|estrateg|coorden|ordem de batalha|comandante"}, {"tema": "sentidos", "variantes": ["/img/poderes-ilustracoes/sentidos.webp", "/img/poderes-ilustracoes/olho.webp", "/img/poderes-ilustracoes/instinto.webp"], "palavras_chave_regex": "sentido|audicao|olfato|paladar|tato|percepcao|escutar|farejar|vigilancia|alerta|reflexo de perigo"}, {"tema": "olhar", "variantes": ["/img/poderes-ilustracoes/olhar.webp", "/img/poderes-ilustracoes/olho.webp"], "palavras_chave_regex": "olhar|olho|visao|enxergar|mirada|foco visual|leitura labial"}, {"tema": "voz", "variantes": ["/img/poderes-ilustracoes/voz.webp", "/img/poderes-ilustracoes/voz-2.webp"], "palavras_chave_regex": "voz|grito|berro|canto|eco|palavra de poder|ecoar|rugido"}, {"tema": "maos", "variantes": ["/img/poderes-ilustracoes/maos.webp", "/img/poderes-ilustracoes/maos-2.webp", "/img/poderes-ilustracoes/precisao.webp"], "palavras_chave_regex": "mao|dedos|prestidigit|ladin|arromb|fechadura|prestidigitacao|malabar|delicadeza|artesao|oficio"}, {"tema": "forca", "variantes": ["/img/poderes-ilustracoes/forca.webp", "/img/poderes-ilustracoes/brutalidade.webp", "/img/poderes-ilustracoes/corpo.webp"], "palavras_chave_regex": "forca|muscul|levantar|empurrar|arrombar|potencia fisica|brutal"}, {"tema": "agilidade", "variantes": ["/img/poderes-ilustracoes/agilidade.webp", "/img/poderes-ilustracoes/esquiva.webp", "/img/poderes-ilustracoes/reflexo.webp"], "palavras_chave_regex": "agilidade|acrobac|equilibrio|saltar|escalar|contorcion|flexib"}, {"tema": "velocidade", "variantes": ["/img/poderes-ilustracoes/velocidade.webp", "/img/poderes-ilustracoes/movimento.webp", "/img/poderes-ilustracoes/passo.webp"], "palavras_chave_regex": "velocidade|rapidez|correr|corrida|aceler|celeridade|deslocamento rapido"}, {"tema": "movimento", "variantes": ["/img/poderes-ilustracoes/movimento.webp", "/img/poderes-ilustracoes/passos.webp", "/img/poderes-ilustracoes/velocidade.webp"], "palavras_chave_regex": "movimento|desloc|teleport|passo|atravessar|fuga|escapar|posicionamento|investida|carga"}, {"tema": "passos", "variantes": ["/img/poderes-ilustracoes/passos.webp", "/img/poderes-ilustracoes/passo.webp"], "palavras_chave_regex": "passos|pegadas|rastro|trilha|pegada"}, {"tema": "esquiva", "variantes": ["/img/poderes-ilustracoes/esquiva.webp", "/img/poderes-ilustracoes/reflexo.webp", "/img/poderes-ilustracoes/agilidade.webp"], "palavras_chave_regex": "esquiva|desviar|evadir|reflexo|reacao|aparar"}, {"tema": "defesa", "variantes": ["/img/poderes-ilustracoes/defesa.webp", "/img/poderes-ilustracoes/resistencia.webp", "/img/poderes-ilustracoes/escudo.webp"], "palavras_chave_regex": "defesa|defensiv|guarda|bloqueio|postura|armadura|pele grossa"}, {"tema": "resistencia", "variantes": ["/img/poderes-ilustracoes/resistencia.webp", "/img/poderes-ilustracoes/corpo.webp", "/img/poderes-ilustracoes/vigor.webp"], "palavras_chave_regex": "resist|tolerancia|imune a|suportar|firmeza|determinacao fisica|corpo fechado"}, {"tema": "vigor", "variantes": ["/img/poderes-ilustracoes/vigor.webp", "/img/poderes-ilustracoes/resistencia.webp", "/img/poderes-ilustracoes/corpo.webp"], "palavras_chave_regex": "vigor|fôlego|folego|respiracao|durabilidade|incansavel|stamina|saúde|saude"}, {"tema": "atleta", "variantes": ["/img/poderes-ilustracoes/atleta.webp", "/img/poderes-ilustracoes/velocidade.webp", "/img/poderes-ilustracoes/agilidade.webp"], "palavras_chave_regex": "atleta|atletismo|natacao|esporte|salto|maratona|parkour"}, {"tema": "intelecto", "variantes": ["/img/poderes-ilustracoes/intelecto.webp", "/img/poderes-ilustracoes/mente.webp", "/img/poderes-ilustracoes/conhecimento.webp"], "palavras_chave_regex": "intelecto|inteligencia|memoria|raciocinio|logica|estudo|erudic|ciencias|matematica|linguistica|historia|academico"}, {"tema": "mente", "variantes": ["/img/poderes-ilustracoes/mente.webp", "/img/poderes-ilustracoes/mente-2.webp", "/img/poderes-ilustracoes/conhecimento-2.webp"], "palavras_chave_regex": "mente|mental|psiqu|telepat|hipnos|controle mental|ilusao|sonho|concentrac|meditac|vontade"}, {"tema": "presenca", "variantes": ["/img/poderes-ilustracoes/presenca.webp", "/img/poderes-ilustracoes/social.webp", "/img/poderes-ilustracoes/lideranca.webp"], "palavras_chave_regex": "presenca|carisma|aura|imponente|magnetismo|autoridade|reputacao"}, {"tema": "precisao", "variantes": ["/img/poderes-ilustracoes/precisao.webp", "/img/poderes-ilustracoes/maos.webp", "/img/poderes-ilustracoes/olhar.webp"], "palavras_chave_regex": "precisao|exatidao|cirurgico|ponto fraco|critico|acerto|mira certeira"}, {"tema": "brutalidade", "variantes": ["/img/poderes-ilustracoes/brutalidade.webp", "/img/poderes-ilustracoes/furia.webp", "/img/poderes-ilustracoes/dano.webp"], "palavras_chave_regex": "brutalidade|furia|raiva|selvageria|violencia|massacre|frenesi|berserk"}, {"tema": "sorte", "variantes": ["/img/poderes-ilustracoes/sorte.webp", "/img/poderes-ilustracoes/sorte-2.webp"], "palavras_chave_regex": "sorte|azar|destino|acaso|fortuna|probabilidade|coincidencia|pressagio"}, {"tema": "instinto", "variantes": ["/img/poderes-ilustracoes/instinto.webp", "/img/poderes-ilustracoes/fera.webp", "/img/poderes-ilustracoes/sentidos.webp"], "palavras_chave_regex": "instinto|sobrevivencia|intuicao|pressentimento|sexto sentido|natureza|selva|floresta|caça|caca"}, {"tema": "corpo", "variantes": ["/img/poderes-ilustracoes/corpo.webp", "/img/poderes-ilustracoes/vigor.webp", "/img/poderes-ilustracoes/resistencia.webp"], "palavras_chave_regex": "corpo|pele|ossos|musculo|transformacao corporal|mutacao|forma fisica"}], "pool": ["/img/poderes-ilustracoes/generico.webp", "/img/poderes-ilustracoes/ocultismo.webp", "/img/poderes-ilustracoes/conhecimento.webp", "/img/poderes-ilustracoes/mente-2.webp", "/img/poderes-ilustracoes/presenca.webp", "/img/poderes-ilustracoes/instinto.webp", "/img/poderes-ilustracoes/olhar.webp", "/img/poderes-ilustracoes/ritual.webp"], "amRegras": [{"arquivo": "cultista.webp", "regex": "cultista|ocultista|seita|ritualista|fanatico|devoto|inquisidor|padre|monge|bruxa|bruxo|feiticeir|mago|necromante"}, {"arquivo": "pessoa-armada.webp", "regex": "atirador|sniper|mercenario|assassino|pistoleiro|soldado|militar|policial|guarda|capanga|cacador|seguranca|armad[oa]"}, {"arquivo": "enxame.webp", "regex": "enxame|nuvem-de|revoada|cardume|multidao-de|praga-de"}, {"arquivo": "inseto.webp", "regex": "inseto|besouro|aranha|escorpiao|formiga|abelha|vespa|mosca|barata|louva|centopeia|larva|verme|parasita"}, {"arquivo": "serpente.webp", "regex": "serpente|cobra|vibora|anaconda|naja|jiboia|hidra"}, {"arquivo": "ave.webp", "regex": "ave|corvo|urubu|abutre|coruja|aguia|falcao|harpia|grifo|passaro"}, {"arquivo": "zumbi.webp", "regex": "zumbi|engradado|morto-vivo|cadaver|carcaca|podre|decomposto|esqueleto|mumia|vampiro|ghoul|carniçal|carnical"}, {"arquivo": "espectro.webp", "regex": "espectro|fantasma|espirito|assombracao|aparição|aparicao|poltergeist|banshee|alma-penada"}, {"arquivo": "gigante.webp", "regex": "gigante|colosso|tita|ogro|troll|ciclope|behemoth|leviata"}, {"arquivo": "entidade.webp", "regex": "entidade|deus|divindade|anjo|demonio|diabo|arconte|primordial|ancestral|inefavel|cosmico"}, {"arquivo": "reliquia.webp", "regex": "reliquia|artefato|idolo|totem|amuleto|relicario|objeto-amaldicoado|estatua|boneca|espelho|mascara"}, {"arquivo": "fera.webp", "regex": "fera|lobo|lobisomem|cao|cachorro|urso|tigre|leao|pantera|javali|bestial|predador|quibungo|kerberos"}, {"arquivo": "humanoide.webp", "regex": "humanoide|goblin|orco|mutante|aberracao|monstro|criatura|ser-|bicho"}], "amExatos": {"fantasma": ["/img/livros/artes/ameaca-kemi.webp", "/img/homebrew-ameacas/espectro.webp"], "kemi": ["/img/livros/artes/ameaca-kemi.webp", "/img/homebrew-ameacas/pessoa-armada.webp"], "ketan-arjuna": ["/img/livros/artes/ameaca-ketan-arjuna.webp", "/img/homebrew-ameacas/pessoa-misteriosa.webp"], "labirinto": ["/img/livros/artes/ameaca-labirinto.webp", "/img/homebrew-ameacas/pessoa-misteriosa.webp"]}, "amElemento": {"conhecimento": "criatura-conhecimento.webp", "energia": "criatura-energia.webp", "medo": "criatura-medo.webp", "morte": "criatura-morte.webp", "realidade": "generico.webp", "sangue": "criatura-sangue.webp", "sem-elemento": "generico.webp"}};
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;}
+function rx(p){try{p=p.replace(/^\(\?i\)/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'[- ]');return new RegExp(p,'i');}catch(e){return /$^/;}}
+var ultimos=[];
+function variante(lista,nome){var v=lista[hash(nome)%lista.length];var i=0;
+ while(ultimos.indexOf(v)>=0&&i<lista.length){v=lista[(hash(nome)+ ++i)%lista.length];}
+ ultimos.push(v); if(ultimos.length>6)ultimos.shift(); return v;}
+function placeholder(img){if(!img)return true;var s=img.getAttribute('src')||'';
+ return !s||/banner\.webp|item-generico|generico\.svg|energia|placeholder/i.test(s);}
+function porImg(arte,src){var img=arte.querySelector('img');
+ if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';arte.innerHTML='';arte.appendChild(img);}
+ if(img.getAttribute('src')!==src){img.onerror=function(){img.onerror=null;};img.src=src;}
+ img.style.mixBlendMode='normal'; return img;}
+function tick(){
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  var arte=card.querySelector('.cris-c2-tarot-arte');var tit=card.querySelector('.header .title,.title');
+  if(!arte||!tit)return; var nome=tit.textContent.trim();var texto=card.textContent||'';
+  var tipo=card.dataset.hbTipo||''; var busca=norm(nome)+' '+norm(texto.slice(0,400));
+  var img=arte.querySelector('img'); var src=null;
+  if(tipo==='ritual'){card.dataset.realArte='1';return;}
+  if(card.dataset.realSrc&&(tipo==='poder')){src=card.dataset.realSrc;} else if(tipo==='poder'||/poder de origem|poder geral/i.test(texto)){
+   for(var i=0;i<D.pod.length;i++){if(rx(D.pod[i].palavras_chave_regex).test(busca)){src=variante(D.pod[i].variantes,norm(nome));break;}}
+   if(!src)src=variante(D.pool,norm(nome));
+  } else {
+   for(var j=0;j<D.itens.length;j++){if(rx(D.itens[j].palavras_chave_regex).test(norm(nome))){src='/img/homebrew-gerado/'+D.itens[j].arquivo;break;}}
+   if(!src&&placeholder(img)){
+    var fb=/defesa:/i.test(texto)?'tipo-protecao.webp':/categoria:|espacos/i.test(texto)?'tipo-geral.webp':'tipo-arma.webp';
+    if(/amaldicoado/i.test(texto))fb='tipo-amaldicoado.webp';
+    if(/municao|flecha|dardo|cartucho|balas/i.test(busca))fb='tipo-municao.webp';
+    src='/img/homebrew-gerado/'+fb;
+   }
+  }
+  if(src){card.dataset.realSrc=src;porImg(arte,src);}
+  card.dataset.realArte='1';
+ });
+ document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  var box=card.querySelector('.card-flex > .img-container'); if(!box)return;
+  var tit=card.querySelector('.content-container h2,.content-container .title,.title,h2,h3');
+  var texto=card.textContent||''; var nome=tit?tit.textContent.trim():'';
+  if(!nome||/evidencia/i.test(nome)){var linhas=texto.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean); nome=linhas.filter(function(x){return !/evidencia|vd:|pessoa|criatura|ficha/i.test(x);})[0]||nome;}
+  var img=box.querySelector('img'); var src=null; var s=norm(nome);
+  for(var ek in D.amExatos){if(norm(texto).indexOf(ek)>=0){src=D.amExatos[ek][0];break;}}
+  if(!src&&(placeholder(img)||!img)){
+   for(var i=0;i<D.amRegras.length;i++){if(rx(D.amRegras[i].regex).test(s+' '+norm(texto.slice(0,300)))){src='/img/homebrew-ameacas/'+D.amRegras[i].arquivo;break;}}
+   if(!src&&/pessoa/i.test(texto))src='/img/homebrew-ameacas/pessoa-misteriosa.webp';
+   if(!src){var el=(texto.match(/sangue|morte|energia|conhecimento|medo/i)||[])[0];
+    src='/img/homebrew-ameacas/'+(el?D.amElemento[el.toLowerCase()]:'generico.webp');}
+  }
+  box.querySelectorAll(':scope > *:not(img):not(.cris-hb-fita)').forEach(function(e){if(e.querySelector&&e.querySelector('img'))return;e.style.display='none';});
+  if(src){box.querySelectorAll(':scope > *:not(img):not(.cris-hb-fita)').forEach(function(e){e.style.display='none';});
+   var im=porImg(box,src); im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';}
+  card.dataset.realArte='1';
+ });
+}
+new MutationObserver(function(){setTimeout(tick,80);}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,1500);tick();
 })();

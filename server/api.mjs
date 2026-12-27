@@ -445,9 +445,9 @@ export async function handleApi(req, res, url) {
     const dbMod = await import('./store.mjs');
     const q = (url.searchParams.get('q') || '').trim().toLowerCase();
     const limitParam = Number(url.searchParams.get('limit') || 0);
-    const limit = limitParam > 0 ? Math.min(Math.floor(limitParam), 500) : (q ? 50 : 30);
-    let all = Object.values(dbMod.getDb().accounts);
-    if (q) {
+    const limit = Math.min(limitParam > 0 ? Math.floor(limitParam) : 10, 10);
+    let all = q.length >= 3 ? Object.values(dbMod.getDb().accounts) : [];
+    if (q.length >= 3) {
       all = all.filter(a => (a.displayName || '').toLowerCase().includes(q));
     }
     // usadas por último aparecem primeiro; entre as nunca usadas, ordem alfabética
@@ -457,15 +457,14 @@ export async function handleApi(req, res, url) {
     const accounts = all.slice(0, limit).map(a => {
       const doc = getDoc('users/' + a.uid);
       const tier = Math.max(0, Math.min(7, Number(doc?.data?.tier) || 0));
-      return { id: opaqueAccountId(a.uid), displayName: doc?.data?.name || a.displayName || 'Agente',
-        patente: PATENTES[tier], tier, photoURL: doc?.data?.pictureURL || a.photoURL || '', hasPassword: !!a.passwordHash };
+      return { id: opaqueAccountId(a.uid), displayName: doc?.data?.name || a.displayName || 'Agente' };
     });
     return sendJson(res, 200, { accounts, total, openRegistration: registrationOpen(), google: !!config.googleClientId });
   }
 
   if (pathname === '/api/auth/login' && method === 'POST') {
     const body = await readJson(req);
-    let account = null;
+    let account = null; let justCreated = false;
     if (body.accountId) {
       account = accountByOpaqueId(String(body.accountId));
     } else if (body.email) {
@@ -476,9 +475,7 @@ export async function handleApi(req, res, url) {
         if (!registrationOpen() && !config.adminEmails.includes(email.toLowerCase())) {
           return sendJson(res, 403, { error: 'registration-closed' });
         }
-        account = createAccount({ email, displayName: String(body.displayName || email.split('@')[0]).slice(0, 60) });
-      } else if (body.displayName) {
-        account = upsertAccount({ uid: account.uid, displayName: String(body.displayName).slice(0, 60) });
+        account = createAccount({ email, displayName: String(body.displayName || email.split('@')[0]).slice(0, 60) }); justCreated = true;
       }
     } else {
       return sendJson(res, 400, { error: 'missing-identifier' });
@@ -488,10 +485,16 @@ export async function handleApi(req, res, url) {
     if (account.passwordHash) {
       if (!body.password) return sendJson(res, 401, { error: 'password-required' });
       if (!checkAccountPassword(account, body.password)) return sendJson(res, 401, { error: 'wrong-password' });
-    } else if (body.password) {
+    } else if (justCreated && body.password) {
       if (String(body.password).length < 4) return sendJson(res, 400, { error: 'password-too-short' });
       setAccountPassword(account.uid, body.password);
+    } else if (!justCreated) {
+      /* conta existente sem senha: nunca definir senha no login (tomada de conta);
+         admin define temporaria ou link de claim */
+      return sendJson(res, 403, { error: 'password-not-set' });
     }
+    if (body.displayName && !justCreated)
+      account = upsertAccount({ uid: account.uid, displayName: String(body.displayName).slice(0, 60) });
     account = upsertAccount({ uid: account.uid });
     const token = createSession(account.uid);
     setCookie(res, config.cookieName, token, { req });
