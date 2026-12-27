@@ -28,7 +28,7 @@
  *
  * Visibilidade (mesmo estado do Admin, ver homebrew-visibility.mjs):
  *  - anônimo: 401 em todas as rotas;
- *  - logado sem permissão "pdfs" (opt-in do admin; conta nova nasce sem):
+ *  - logado com permissão "pdfs" revogada pelo admin (nasce liberada):
  *    403 em arquivo/download, galeria, entrada, thumb e busca — ZIP de
  *    extras/fichas também, pois carrega PDF dentro; manifesto volta sem
  *    arquivos e com permissoes.pdfs:false. Admin sempre pode;
@@ -122,9 +122,9 @@ export function arquivoEscondido(item, uid) {
         || avulsos.includes('livros-arquivo/' + item.id)) return true;
   }
   /* permissão por player (global acima vale por cima): livro/seção negados
-   * escondem o item pra este uid; sem a permissão opt-in "pdfs" NENHUM
-   * arquivo sai (PDF direto e ZIP de extras/fichas, que carrega PDF
-   * dentro) — conta nova nasce sem ela, admin concede no painel */
+   * escondem o item pra este uid; com "pdfs" revogada NENHUM arquivo
+   * sai (PDF direto e ZIP de extras/fichas, que carrega PDF dentro) —
+   * nasce liberada, admin revoga individualmente no painel */
   if (uid) {
     const perm = permissionsFor(uid);
     if (item.livroId && perm.deniedBooks.includes(item.livroId)) return true;
@@ -710,8 +710,8 @@ export function handleLivrosFiles(req, res, url) {
   if (isBanned(acc.uid)) { sendJson(res, 403, { error: 'banned' }); return true; }
   const admin = isAdmin(acc);
   const veMestre = admin || isMasterUid(acc.uid); /* pasta APENAS PARA O MESTRE */
-  /* Abrir/baixar exige login AUTORIZADO: admin ou permissão opt-in
-   * "pdfs" concedida no painel (conta nova nasce sem). Vale pro PDF,
+  /* Abrir/baixar exige login: admin ou permissão "pdfs" não revogada
+   * (nasce liberada; admin revoga no painel). Vale pro PDF,
    * pro ZIP de extras/fichas, pra entrada/thumb da galeria e pra busca
    * no texto; manifesto/capa seguem e já filtram por arquivoEscondido. */
   if (!admin && !permissionsFor(acc.uid).pdfs && (m || mGaleria || mEntrada || mThumb || isBusca)) {

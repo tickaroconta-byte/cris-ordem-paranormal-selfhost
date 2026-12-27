@@ -29,13 +29,13 @@ export function setHomebrewHidden(path,hidden){ const s=load(); s.hiddenHomebrew
 /* types já validado pelo chamador (1 coleção ou as 4, no "all"). */
 export function setTypesHidden(types,hidden){ const s=load(); const scope=new Set(types); s.hiddenTypes=hidden?[...new Set([...s.hiddenTypes,...scope])]:s.hiddenTypes.filter(t=>!scope.has(t)); save(); return s.hiddenTypes; }
 
-/* Permissões por player (Admin → Usuários → Permissões): galerias e
- * criarHomebrew nascem liberados (guarda só o false), mas PDFs são
- * OPT-IN: conta nova/existente sem concessão explícita do admin NÃO
- * abre/baixa arquivo dos livros (pdfs só vale com pdfs:true gravado).
+/* Permissões por player (Admin → Usuários → Permissões): galerias,
+ * criarHomebrew e PDFs nascem LIBERADOS pra conta existente/nova
+ * (guarda só o false): admin revoga individualmente no painel
+ * (pdfs:false gravado = revogado até religar). Deslogado nunca acessa.
  * Guarda em data/admin.json userPermissions[uid] =
  * {deniedBooks:[],deniedSections:[],hiddenElements:[],hiddenTypes:[],
- * pdfs:true,galerias:false,criarHomebrew:false}. hiddenTypes = coleções
+ * pdfs:false,galerias:false,criarHomebrew:false}. hiddenTypes = coleções
  * homebrew escondidas em massa só pra este player (flag por tipo, sem
  * expandir pros paths). Admin ignora (sempre tudo). */
 /* Papel na mesa: 'mestre' | 'jogador' (padrão). Guarda só mestres em
@@ -54,7 +54,7 @@ export function permissionsFor(uid){
     deniedSections:Array.isArray(raw.deniedSections)?raw.deniedSections:[],
     hiddenElements:Array.isArray(raw.hiddenElements)?raw.hiddenElements:[],
     hiddenTypes:Array.isArray(raw.hiddenTypes)?raw.hiddenTypes:[],
-    pdfs:raw.pdfs===true, galerias:raw.galerias!==false,
+    pdfs:raw.pdfs!==false, galerias:raw.galerias!==false,
     criarHomebrew:raw.criarHomebrew!==false };
 }
 export function setUserPermissions(uid,perms){
@@ -72,9 +72,8 @@ export function setUserPermissions(uid,perms){
     ? permissionsFor(uid).hiddenTypes
     : [...new Set(perms.hiddenTypes||[])];
   if(hiddenTypes.length)clean.hiddenTypes=hiddenTypes;
-  /* pdfs é opt-in: grava o true concedido (e o false revogado) */
-  if(perms.pdfs===true)clean.pdfs=true;
-  else if(perms.pdfs===false)clean.pdfs=false;
+  /* pdfs liberado por padrão: grava só o false revogado */
+  if(perms.pdfs===false)clean.pdfs=false;
   if(perms.galerias===false)clean.galerias=false;
   if(perms.criarHomebrew===false)clean.criarHomebrew=false;
   if(!clean.deniedBooks.length&&!clean.deniedSections.length&&!clean.hiddenElements&&!clean.hiddenTypes&&clean.pdfs===undefined&&clean.galerias===undefined&&clean.criarHomebrew===undefined)

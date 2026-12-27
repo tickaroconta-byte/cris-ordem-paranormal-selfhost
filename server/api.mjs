@@ -417,8 +417,8 @@ export async function handleApi(req, res, url) {
         ? body.hiddenTypes.filter(t=>HOMEBREW_TYPE_KEYS.has(t))
         : undefined;
       const permissions = setUserPermissions(uid,{ deniedBooks, deniedSections, hiddenElements, hiddenTypes,
-        /* pdfs opt-in: só concede com true explícito (omitido = negado) */
-        pdfs:body.pdfs===true, galerias:body.galerias!==false, criarHomebrew:body.criarHomebrew!==false });
+        /* pdfs liberado por padrão: só revoga com false explícito */
+        pdfs:body.pdfs!==false, galerias:body.galerias!==false, criarHomebrew:body.criarHomebrew!==false });
       audit('user-permissions', uid+' '+JSON.stringify(permissions));
       notifyHomebrewCountChanged();
       return sendJson(res,200,{ok:true,permissions});
