@@ -518,7 +518,7 @@
  * (sem controller anterior) nao recarrega. Tambem procura update ao
  * voltar pra aba e a cada 60s, e mostra o marcador de versao discreto. */
 (function () {
-  var VERSAO = 'v105'; /* drawer compacto com scrim; Livros titulo/abas/FAB */
+  var VERSAO = 'v106'; /* ficha/escudo/mesa dossie, offline SW, defer */
   window.CRIS = window.CRIS || {}; window.CRIS.versao = VERSAO;
   function marcador() {
     if (!document.body || document.getElementById('cris-versao')) return;
@@ -536,15 +536,50 @@
   if (!('serviceWorker' in navigator)) return;
   var tinhaController = !!navigator.serviceWorker.controller;
   var recarregando = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function () {
-    if (!tinhaController) { tinhaController = true; return; } /* 1a instalacao */
-    if (recarregando) return;
+  /* v106: nunca recarregar sozinho no meio da Mesa Virtual; avisa e
+     aplica ao sair da mesa (guard nao consumido enquanto na mesa) */
+  var reloadPendente = false;
+  function naMesa() {
+    return location.pathname.indexOf('/mesa-virtual/') === 0 ||
+      !!(document.body && document.body.classList.contains('cris-na-mesa'));
+  }
+  function tentarReload() {
+    if (!reloadPendente || recarregando || naMesa()) return;
     try {
       if (sessionStorage.getItem('cris-sw-reload-' + VERSAO)) return;
       sessionStorage.setItem('cris-sw-reload-' + VERSAO, '1');
     } catch (e) {}
     recarregando = true;
     location.reload();
+  }
+  function avisarNovaVersao() {
+    if (document.getElementById('cris-nova-versao') || !document.body) return;
+    var el = document.createElement('button');
+    el.id = 'cris-nova-versao';
+    el.type = 'button';
+    el.textContent = 'Nova versão disponível — recarregar';
+    el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);' +
+      'bottom:calc(84px + env(safe-area-inset-bottom));z-index:99991;cursor:pointer;' +
+      'background:rgba(13,11,9,.88);border:1px solid #b08a4f;color:#ece5d8;' +
+      'border-radius:3px;padding:.45rem .8rem;font-size:11px;font-weight:600;' +
+      'letter-spacing:.08em;text-transform:uppercase';
+    el.onclick = function () { el.remove();
+      try { sessionStorage.setItem('cris-sw-reload-' + VERSAO, '1'); } catch (e) {}
+      recarregando = true; location.reload(); };
+    document.body.appendChild(el);
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!tinhaController) { tinhaController = true; return; } /* 1a instalacao */
+    if (recarregando) return;
+    reloadPendente = true;
+    if (naMesa()) {
+      avisarNovaVersao();
+      var vigia = setInterval(function () {
+        if (!naMesa()) { clearInterval(vigia); tentarReload(); }
+      }, 2000);
+    } else {
+      tentarReload();
+    }
   });
   navigator.serviceWorker.register('/sw.js').then(function (reg) {
     var procurar = function () { try { reg.update(); } catch (e) {} };
@@ -8938,4 +8973,662 @@ html body .cl-pb-fab:hover,html body .cl-pb-fab:active{
   setInterval(tick105, 600);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick105);
   else tick105();
+})();
+
+/* ===== v106: FICHA + ESCUDO (mobile 390x844, sem quebrar desktop) =====
+ * Bloco pronto para colar no fim do shim.js, apos o bloco v105.
+ * Mesmo padrao v104/v105: IIFE + <style id="cris-v106-css"> + tick.
+ * (Arquivo .css por convencao da frente; o conteudo e o bloco JS completo.)
+ *
+ * Diagnostico (bundle + shim v105):
+ * - Barras: .info-bar-container (padding-left 1.9rem mobile) + .cris-medalhao
+ *   absoluto left:0 (3.3rem mobile) + .cris-runas inset:-.55rem (v104).
+ *   Rotulo .info-bar-label comecava em 2.3rem, dentro do anel (ate 3.85rem),
+ *   e as runas vazavam 8.8px a esquerda do container (margem 0 no mobile).
+ * - NEX/PE/DESL: .info-row1 > .nex-container (dropdown NEX + .pe-container
+ *   dentro) e .desl-container; inputs internos ganhavam caixa propria da
+ *   regra global de input do tema e estouravam as caixas do bundle.
+ * - Flutuantes do bundle: .campaign-log-button-mobile (bottom:4rem) e
+ *   .apps-button (bottom via var, right:1rem), 52px pelo shim.
+ * - Escudo: .char-status-card-container com height fixa 25.941rem (conteudo
+ *   estoura e corta o .sheet-link "Ficha"); .stats-row com padding 1rem e
+ *   rotulos 14px nao cabe em 16.75rem (ESQUIVA corta); abas deslocadas pelo
+ *   padding-left:3.9rem da v94 (reserva pro hamburguer, mas as abas do
+ *   escudo ficam abaixo do titulo, fora da faixa do hamburguer).
+ * Simbolo de atributos intocado: nenhuma regra mexe em .att-image/.attr-image
+ * nem nas posicoes % dos valores; so a area de toque cresce em volta. */
+(function () {
+  'use strict';
+  if (document.getElementById('cris-v106-css')) return;
+  var st = document.createElement('style'); st.id = 'cris-v106-css';
+  st.textContent = `
+/* ================================================================
+   FICHA 2 + ESCUDO runas: rotulo fora do anel, runas dentro da tela
+   (vale p/ desktop tambem: la o rotulo tambem cruzava o anel)
+   ================================================================ */
+/* ficha: rotulo comeca depois do medalhao+runas (2.1+.4+1.75=4.25rem) */
+html body .info-bar-container:not(.master-info-bar-container) .info-bar-label{
+  margin-left:1.75rem;margin-bottom:.3rem;line-height:1.15}
+/* escudo: medalhao 2.2rem + runas .35 = 2.55; rotulo em 1.55+.4+.65=2.6rem */
+html body .master-info-bar-container .info-bar-label{
+  margin-left:.65rem;margin-bottom:.2rem;line-height:1.15}
+/* respiro vertical: anel vaza ~.9rem acima/abaixo do trilho */
+html body .info-bar-wrapper{gap:1.05rem!important}
+html body .bars-container{gap:.7rem!important}
+@media (max-width:1023px){
+  /* runas nao cortam na borda esquerda: margem p/ o vazamento do anel.
+     Pos-QA: .6/.15 -> .35/0 devolve .4rem de trilho p/ as setas caberem
+     (runas comecam em ~14.8px de 390, ainda dentro da tela) */
+  html body .info-bar-container:not(.master-info-bar-container){
+    margin-left:.35rem!important;margin-right:0!important}
+  /* rotulo mobile: medalhao 3.3 + runas .55 = 3.85; 1.9+.4+1.6=3.9rem
+     (+.25rem compensa a margem menor: rotulo fica onde estava) */
+  html body .info-bar-container:not(.master-info-bar-container) .info-bar-label{
+    margin-left:1.85rem;font-size:.95rem}
+  html body .info-bar-wrapper{gap:1.15rem!important}
+  /* escudo: anel dentro do card (card tem padding 1rem; .45 de folga) */
+  html body .bars-container{padding-left:.45rem;box-sizing:border-box}
+  html body .master-info-bar-container{margin-right:.1rem!important}
+}
+
+/* ================================================================
+   FICHA 1: flutuantes (chat/apps) nao cobrem > / >> da barra
+   Menores e encostados na borda; quando o tick detecta sobreposicao
+   com uma .info-bar, .cris-v106-fantasma deixa o toque passar.
+   ================================================================ */
+@media (max-width:1023px){
+  html body .apps-button,html body .campaign-log-button-mobile{
+    width:48px!important;height:48px!important;min-width:48px;min-height:48px;
+    right:calc(.65rem + env(safe-area-inset-right))!important;
+    transition:opacity .18s ease}
+  html body .apps-button{
+    bottom:calc(.65rem + env(safe-area-inset-bottom))!important}
+  html body .campaign-log-button-mobile{
+    bottom:calc(4.3rem + env(safe-area-inset-bottom))!important}
+  html body .apps-button.cris-v106-fantasma,
+  html body .campaign-log-button-mobile.cris-v106-fantasma{
+    opacity:.16!important;pointer-events:none!important}
+  /* fim da ficha rola alem dos flutuantes */
+  html body .mobile-container{padding-bottom:7.5rem!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body .apps-button,html body .campaign-log-button-mobile{transition:none}
+}
+
+/* ================================================================
+   FICHA 3: bloco NEX / PE-TURNO / DESLOCAMENTO organizado
+   Linha 1: NEX (flexivel) + PE/TURNO (caixa fixa, rotulo embaixo).
+   Linha 2: DESLOCAMENTO (caixa unica, rotulo embaixo, alinhado).
+   ================================================================ */
+@media (max-width:1023px){
+  html body .info-row1{align-items:stretch!important;gap:.95rem!important;
+    width:100%;box-sizing:border-box}
+  html body .nex-container{display:grid!important;width:100%;
+    grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.85rem}
+  /* NEX: rotulo + botao do dropdown na mesma linha, alvo de 44px */
+  html body .nex-container .dropdown-container,
+  html body .nex-container .dropdown-container-mobile{
+    flex-direction:row!important;align-items:center;gap:.6rem;min-width:0}
+  html body .nex-container .sheet-subtitle{white-space:nowrap;margin:0}
+  html body .nex-container .dropdown-button-container{flex:1 1 auto;min-width:0}
+  html body .nex-container .dropdown-button,
+  html body .mundano-nex-button{height:44px!important;min-height:44px;
+    width:100%;box-sizing:border-box}
+  html body .mundano-nex-container{gap:.6rem;min-width:0}
+  /* PE/TURNO (e NEX alt): caixa 44px, rotulo centrado embaixo, sem espremer */
+  html body .pe-container{display:flex;flex-direction:column;align-items:center}
+  html body .pe-container .pe{margin:0!important;width:3.6rem!important;
+    height:44px!important;box-sizing:border-box}
+  html body .pe-container .pe-input{width:100%!important;height:100%!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+    text-align:center;font-size:16px;padding:0!important;box-sizing:border-box}
+  html body .pe-container h4{margin:.35rem 0 0!important;font-size:.65rem!important;
+    letter-spacing:.1em;white-space:nowrap;text-align:center}
+  html body .pe-container h4.alt-nex{padding-left:0!important}
+  /* DESLOCAMENTO: uma caixa so; inputs internos sem caixa propria */
+  html body .desl-container{align-items:flex-start!important;margin-right:0!important}
+  html body .desl-input-container{width:9.25rem!important;height:44px!important;
+    padding:0 .55rem!important;box-sizing:border-box;gap:.15rem}
+  html body .desl-input-container input{width:2.3rem!important;height:100%!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+    text-align:center;font-size:16px;padding:0!important;box-sizing:border-box}
+  html body .desl-input-container h4{margin:0!important;white-space:nowrap}
+  html body .desl-container h3{width:auto!important;margin:.35rem 0 0 .1rem!important;
+    font-size:.65rem!important;letter-spacing:.14em;white-space:nowrap}
+}
+
+/* ================================================================
+   FICHA 4: alvos de toque >= 44px (sem mover o desenho)
+   ================================================================ */
+/* valores de atributo (modo rolagem .attr 32x30; modo edicao .input):
+   crescem em volta do centro original via margem negativa */
+html body .image-container > .attr{min-width:44px;min-height:44px;
+  margin-left:-6px;margin-top:-7px;line-height:1}
+html body .image-container:has(> .att-image) > .input{
+  min-width:44px;min-height:44px;margin-left:-3px;margin-top:-7px;
+  padding-block:.3rem!important;box-sizing:border-box}
+/* botao editar/concluir (.change-button era 2x15, invisivel):
+   container do bundle tem .1rem; vira botao fixo no canto do simbolo,
+   absoluto p/ nao empurrar o simbolo (que fica intocado) */
+html body .attr-container{position:relative}
+html body .change-button-container{position:absolute;top:.15rem;right:.15rem;
+  width:44px!important;height:44px;z-index:4}
+html body .change-button{width:44px;height:44px;display:grid!important;
+  place-items:center;background:var(--d-sup,#15120f)!important;
+  border:1px solid var(--d-linha2,#453d31)!important;
+  border-radius:var(--d-raio,3px);box-sizing:border-box}
+html body .change-button img{width:22px;height:22px;object-fit:contain}
+/* PERSONALIZACAO + compartilhar/config */
+html body .customize-button{min-height:44px;padding:.6rem 1rem!important;
+  font-size:.8rem!important;box-sizing:border-box}
+html body .share-button{min-width:44px;min-height:44px;box-sizing:border-box}
+html body .share-button img{height:20px}
+/* link da campanha + botao de log */
+html body .campaign-nav-link{min-height:44px;padding-block:.5rem;
+  box-sizing:border-box}
+html body .campaign-title{width:auto!important;max-width:10rem}
+html body .campaign-log-button{width:44px!important;height:44px!important;
+  min-width:44px;min-height:44px}
+/* setas das barras (« ‹ › »): geometria pos-QA. Antes o conteudo somava
+   ~354px (4 setas de 36.8 + 2 inputs fixos de 96 + "/") num trilho de
+   ~314px: o » nascia fora da tela (x 378-415 em 390) e o « atras do
+   medalhao (61-98, medalhao ate 78). Agora: components ganha respiro a
+   esquerda p/ o « comecar depois das runas (~85px), setas de 44x44,
+   inputs flexiveis absorvendo a sobra (valores encostados no "/").
+   Em telas <390 as setas encolhem ate 32px antes de espremer os inputs. */
+@media (max-width:1023px){
+  html body .info-bar{height:2.875rem!important}
+  html body .info-bar-components{height:100%!important}
+  html body .info-bar-container:not(.master-info-bar-container) .info-bar-components{
+    padding-left:2rem!important;padding-right:.25rem!important;box-sizing:border-box}
+  html body .info-bar-container:not(.master-info-bar-container) .buttons-container{
+    flex:0 1 5.75rem;min-width:4.25rem;height:100%;padding:0!important;
+    display:flex;align-items:stretch;gap:.25rem;box-sizing:border-box}
+  html body .info-bar-container:not(.master-info-bar-container) .info-bar-button{
+    flex:1 1 2.75rem;width:2.75rem;min-width:2rem;height:auto!important;
+    min-height:44px;box-sizing:border-box}
+  html body .info-bar-container:not(.master-info-bar-container) .inputs-container{
+    flex:1 1 0;min-width:4.75rem;display:flex;align-items:center;
+    justify-content:center}
+  html body .info-bar-container:not(.master-info-bar-container) .info-bar-input{
+    flex:1 1 0;min-width:0;width:auto!important}
+  html body .info-bar-container:not(.master-info-bar-container) .left-input{
+    text-align:right}
+  html body .master-info-bar{height:1.9rem!important}
+  html body .master-info-bar-components{height:100%!important}
+}
+
+/* ================================================================
+   ESCUDO: card sem corte, ESQUIVA dentro, abas sem vao a esquerda
+   ================================================================ */
+/* card: altura fixa cortava o link "Ficha"; cresce com o conteudo */
+html body .char-status-card-container{height:auto!important;
+  min-height:25.941rem;width:min(16.75rem,100%)!important;
+  box-sizing:border-box;display:flex;flex-direction:column}
+html body .char-status-card-container .sheet-link{
+  display:inline-flex;align-items:center;align-self:flex-end;
+  min-height:44px;margin-top:auto;padding:.65rem .15rem .1rem 1.25rem;
+  font-size:.85rem;box-sizing:border-box}
+/* DEFESA/BLOQUEIO/ESQUIVA: grade de 3 colunas iguais, rotulo menor */
+html body .char-status-card-container .stats-row{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding-left:0!important;padding-right:0!important;gap:.25rem;
+  box-sizing:border-box}
+html body .char-status-card-container .stats-container{min-width:0}
+html body .char-status-card-container .stats-label{
+  font-size:.72rem!important;letter-spacing:.05em;white-space:nowrap}
+/* DEFESA/BLOQUEIO/ESQUIVA no DOM real e .combat-info-container (a regra
+   .stats-row acima nao casa com nada): a linha flex estourava o card e a
+   ESQUIVA encostava na borda (259-320, card ate 321). Grade de 3 colunas
+   iguais dentro do padding do card, rotulo centrado. */
+html body .char-status-card-container .combat-info-container{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.25rem;width:100%;box-sizing:border-box}
+html body .char-status-card-container .combat-info{
+  min-width:0;align-items:center;text-align:center}
+html body .char-status-card-container .combat-info>div:first-child{
+  font-size:.72rem;letter-spacing:.04em;white-space:nowrap}
+@media (max-width:1023px){
+  /* abas do escudo: sem a reserva do hamburguer (v94) — o titulo ja
+     ocupa a faixa dele; LOG volta p/ a esquerda. Pos-QA: o fade esquerdo
+     de 4.2rem da v105 (pensado p/ a reserva) apagava o LOG; aqui o fade
+     segue a rolagem via classes do tick106: parado no inicio, fade so a
+     direita; rolou, fade nas duas pontas; no fim, so a esquerda; se
+     couber tudo, sem fade. Gap menor p/ INVESTIGACAO caber inteira. */
+  html body:has(.screen-master-container) .tab-nav-container{
+    padding-left:.25rem!important;padding-right:.5rem!important;
+    justify-content:flex-start;gap:.9rem!important;
+    scroll-padding-inline:.5rem 2rem;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 1.5rem),transparent);
+            mask-image:linear-gradient(90deg,#000 calc(100% - 1.5rem),transparent)}
+  html body:has(.screen-master-container) .tab-nav-container.cris-v106-rolou{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5rem,#000 calc(100% - 1.5rem),transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 1.5rem,#000 calc(100% - 1.5rem),transparent)}
+  html body:has(.screen-master-container) .tab-nav-container.cris-v106-fim{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5rem);
+            mask-image:linear-gradient(90deg,transparent,#000 1.5rem)}
+  html body:has(.screen-master-container) .tab-nav-container.cris-v106-cabe{
+    -webkit-mask-image:none;mask-image:none}
+  html body:has(.screen-master-container) .tab-nav-container .tab{
+    min-height:44px;padding:.6rem .15rem;box-sizing:border-box}
+  /* cards centrados e sem estourar em 320-390px */
+  html body .master-screen-chars-container{width:100%;box-sizing:border-box}
+}
+`;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* FICHA 1 (JS minimo): flutuante sobre uma barra vira fantasma
+     (opacity + pointer-events:none) p/ o toque alcancar > / >>.
+     Pos-QA: vale p/ qualquer campo focavel visivel (RESISTENCIAS/
+     PROFICIENCIAS ao rolar), nao so as barras.
+     ESCUDO: classes de fade das abas conforme a rolagem do trilho. */
+  function tick106() {
+    document.querySelectorAll(
+      '.screen-master-container .tab-nav-container').forEach(function (nav) {
+      var cabe = nav.scrollWidth <= nav.clientWidth + 1;
+      var fim = !cabe &&
+        nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4;
+      nav.classList.toggle('cris-v106-cabe', cabe);
+      nav.classList.toggle('cris-v106-fim', fim);
+      nav.classList.toggle('cris-v106-rolou', !cabe && !fim && nav.scrollLeft > 4);
+    });
+    var flutuantes = document.querySelectorAll(
+      '.apps-button,.campaign-log-button-mobile');
+    if (!flutuantes.length) return;
+    var alvos = document.querySelectorAll(
+      '.info-bar-wrapper .info-bar,input,textarea,select,[contenteditable="true"]');
+    flutuantes.forEach(function (b) {
+      var r = b.getBoundingClientRect(), cobre = false;
+      if (r.width && window.innerWidth <= 1023) {
+        alvos.forEach(function (alvo) {
+          if (cobre || alvo.type === 'hidden') return;
+          var q = alvo.getBoundingClientRect();
+          if (q.width && q.height &&
+              r.left < q.right && r.right > q.left &&
+              r.top < q.bottom && r.bottom > q.top) cobre = true;
+        });
+      }
+      b.classList.toggle('cris-v106-fantasma', cobre);
+    });
+  }
+  var agendado = false;
+  function agendar106() {
+    if (agendado) return; agendado = true;
+    requestAnimationFrame(function () { agendado = false; tick106(); });
+  }
+  /* capture: pega tambem a rolagem interna do trilho de abas do escudo */
+  window.addEventListener('scroll', agendar106, { passive: true, capture: true });
+  window.addEventListener('resize', agendar106);
+  setInterval(tick106, 600);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tick106);
+  } else tick106();
+})();
+
+/* ===== v106: MESA VIRTUAL (sem cena, navbar, zoom/chat, ferramentas) =====
+ * Bloco pronto para colar no fim do shim.js, apos o bloco v105.
+ * Mesmo padrao v104/v105: IIFE + <style id="cris-v106-mesa-css">.
+ * (Arquivo .css por convencao da frente; o conteudo e o bloco JS completo.
+ *  Se o integrador juntar as frentes num bloco v106 so, manter UM guard/id.)
+ * SEM JS/tick: faixa = ::before do container, carimbo = ::after do cartao,
+ * badge/logo = CSS puro. Nenhum no estrangeiro dentro do DOM do Vue.
+ *
+ * DIAGNOSTICO (por que a v102/v104 nao pintava a mesa nas fotos v105):
+ * O roxo nao vem (so) do shim: vem do patch88 no FIM de
+ * public/assets/mesa76.css (linhas 49-221, vars --m88-* violeta
+ * dessaturado: painel rgba(22,19,29,.96), borda rgba(150,136,184,.22),
+ * acento-claro #b3a6d6, ativo #463a63). Esse CSS e do chunk da mesa e
+ * carrega DEPOIS do shim (link dinamico do Vite / aquecer() do shim),
+ * entao empata e vence por ordem onde a especificidade e igual a da
+ * v104 (html body.cris-na-mesa .X) e vence por especificidade onde a
+ * v102/v104 usou so "html body .X" (ex.: #cris-mesa-btn, #cf-tools).
+ * Caso-limite da foto sem-cena: o fundo do Confirmar e o --m88-ativo
+ * do patch88 (!important, empate ganho por ordem) e o texto preto e
+ * o color:#171310 da v104 (especificidade maior, via :last-of-type):
+ * #171310 sobre #463a63 = contraste 1.8:1. Nenhum dos dois sozinho
+ * era "o" bug; e a combinacao das duas camadas.
+ *
+ * ESTRATEGIA DE ESPECIFICIDADE (sem depender da ordem de carga):
+ * - Dentro da mesa, prefixo com um nivel a mais que o patch88:
+ *   "html body.cris-na-mesa .virtual-table-container .X" (3 classes)
+ *   contra "html body.cris-na-mesa .X" (2 classes) do mesa76.css.
+ *   Navbar, zoom, sem-cena e logo flutuante vivem dentro de
+ *   .virtual-table-container (conferido no render do bundle76:
+ *   VirtualTablePage > .virtual-table-container > navbar/zoom/
+ *   cris-mobile-button e, sem cena, initial-view/no-scene).
+ * - Fora do container (#cris-mesa-btn e #cf-tools sao filhos do body,
+ *   criados pelo shim/foundry), o nivel a mais e a tag:
+ *   "button#cris-mesa-btn" / "div#cf-tools" (+1 elemento sobre o
+ *   patch88, que usa so o id). Tags conferidas na criacao dos nos.
+ * - !important so onde a regra antiga ja usa !important (padrao
+ *   v102/v104); onde o antigo e normal, a especificidade resolve.
+ * - Camada extra barata: remapear as vars --m88-* e --color-primary
+ *   para os tokens dossie (--d-*) no container e nos dois flutuantes.
+ *   As regras do patch88 que leem var() passam a pintar dossie mesmo
+ *   onde nao ha regra explicita aqui (modal VTT, foco, cards de cena).
+ *   Nao depender so disso: valores fixos do patch88 (#262033 do zoom,
+ *   rgba(179,166,214,.55) da ferramenta ativa) tem regra explicita.
+ *
+ * Tokens: --d-* da v102 + --d-filete-elementos/--d-borda-interativa/
+ * --d-sombra* da v103. Simbolo de atributos intocado (nada de
+ * .attr-image/.att-image aqui). Geometria funcional intocada, exceto
+ * o item 5 (centralizar icone da sidebar, que e o proprio bug). */
+(function () {
+  'use strict';
+  if (document.getElementById('cris-v106-mesa-css')) return;
+  var st = document.createElement('style'); st.id = 'cris-v106-mesa-css';
+  st.textContent = `
+/* ================================================================
+   0. Raiz: vars do patch88 (--m88-*) e acento nativo viram dossie.
+   Declaradas no container/flutuantes (heranca mais perto que o
+   body.cris-na-mesa do mesa76.css), nao no body: assim vencem sem
+   precisar de especificidade maior que a definicao original.
+   ================================================================ */
+html body.cris-na-mesa .virtual-table-container,
+html body.cris-na-mesa div#cf-tools,
+html body.cris-na-mesa button#cris-mesa-btn{
+  --m88-fundo:var(--d-bg);
+  --m88-painel:var(--d-sup);
+  --m88-painel2:var(--d-sup2);
+  --m88-borda:var(--d-linha);
+  --m88-acento:var(--d-acento);
+  --m88-acento-claro:var(--d-mut);
+  --m88-ativo:var(--d-sup2);
+  --m88-texto:var(--d-txt);
+  --m88-suave:var(--d-mut);
+  --color-primary:var(--d-acento);
+}
+
+/* ================================================================
+   1. TELA SEM CENA / CRIAR CENA (.initial-view-*, .no-scene-*)
+   Fundo grafite quente, cartao dossie raio 4, faixa dos 5
+   elementos no topo, carimbo de arquivo, Confirmar marfim.
+   DOM (bundle): .initial-view-container > .initial-view-content
+   > (.cris-mobile-button-container>img | .title | .sub-title |
+      .inputs-column>.input-container>(.input-label+.text-input /
+      .img-input>.img-input-label) | .buttons-row>button.form-button
+      + button.form-button.form-button-enabled|disabled)
+   e .no-scene-container > .content-container > (.icon-container
+   >img | .title | .sub-title). Nao ha .confirm-button/.choose-
+   button nesta tela: o primario e .form-button-enabled.
+   ================================================================ */
+/* fundo: vinheta quente sobre grafite (mesma da v104, agora vencendo) */
+html body.cris-na-mesa .virtual-table-container .initial-view-container,
+html body.cris-na-mesa .virtual-table-container .no-scene-container{
+  background:radial-gradient(90% 55% at 50% -8%,rgba(176,138,79,.07),transparent 62%),var(--d-bg)!important}
+/* faixa dos 5 elementos: fixa no topo da tela (container e fixed
+   inset:0 z9000 pelo tema77); nao rola com o cartao, sem JS */
+html body.cris-na-mesa .virtual-table-container .initial-view-container::before,
+html body.cris-na-mesa .virtual-table-container .no-scene-container::before{
+  content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:2;
+  background:var(--d-filete-elementos);opacity:.85;pointer-events:none}
+/* cartao: superficie dossie, filete latao no topo, raio curto.
+   position:relative so ancora o carimbo; tamanho/padding sao os
+   que tema77/v104 ja davam (min(560px,92vw), padding 20px 18px) */
+html body.cris-na-mesa .virtual-table-container .initial-view-content,
+html body.cris-na-mesa .virtual-table-container .no-scene-container>.content-container{
+  position:relative;
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;
+  border-top:2px solid var(--d-acento)!important;
+  border-radius:var(--d-raio-card)!important;
+  box-shadow:var(--d-sombra-card)!important;
+  backdrop-filter:none!important;color:var(--d-txt)}
+/* carimbo de arquivo (mesmo desenho do .cris-carimbo da v103, mas
+   pseudo proprio: o .cris-carimbo some no mobile <=1023).
+   Item flex com order:-1 = primeira linha do cartao, a direita,
+   sem sobrepor logo/titulo. O sem-cena vira flex column so pra
+   isso (filhos ja sao centrados/texto centrado, nada muda). */
+html body.cris-na-mesa .virtual-table-container .no-scene-container>.content-container{
+  display:flex;flex-direction:column}
+html body.cris-na-mesa .virtual-table-container .initial-view-content::after,
+html body.cris-na-mesa .virtual-table-container .no-scene-container>.content-container::after{
+  content:"Arquivo \\00B7 Ordo Realitas";
+  order:-1;align-self:flex-end;display:block;width:fit-content;
+  margin:0 0 .35rem auto;
+  transform:rotate(-2deg);pointer-events:none;
+  font-family:var(--d-rotulo);font-size:.62rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  color:rgba(192,90,100,.9);background:rgba(13,11,9,.35);
+  border:1px solid rgba(166,61,52,.65);outline:1px solid rgba(166,61,52,.35);
+  outline-offset:2px;border-radius:2px;padding:.2rem .45rem}
+/* titulo Georgia marfim, subtitulo mut (sem glow roxo do tema77) */
+html body.cris-na-mesa .virtual-table-container .initial-view-content .title,
+html body.cris-na-mesa .virtual-table-container .no-scene-container .title{
+  font-family:var(--d-serif);color:var(--d-txt);text-shadow:none!important;
+  letter-spacing:.04em}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .sub-title,
+html body.cris-na-mesa .virtual-table-container .no-scene-container .sub-title{
+  color:var(--d-mut)}
+/* rotulos de campo: Barlow uppercase mut (padrao dossie) */
+html body.cris-na-mesa .virtual-table-container .initial-view-content .input-label{
+  font-family:var(--d-rotulo);font-size:.82rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--d-mut)}
+/* campo de texto e area do mapa: inset grafite, borda interativa
+   visivel, raio 3 (reforco do que a v104 ja tentava) */
+html body.cris-na-mesa .virtual-table-container .initial-view-content .text-input{
+  background:var(--d-inset)!important;
+  border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;
+  box-shadow:none!important}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .img-input,
+html body.cris-na-mesa .virtual-table-container .initial-view-content .img-preview-container{
+  background:var(--d-inset)!important;
+  border:1px dashed var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .img-input-label{
+  color:var(--d-mut)}
+/* botoes: secundario transparente / primario marfim / desabilitado
+   legivel. Gancho e a classe de estado do bundle, nao a posicao
+   (:last-of-type era o que cruzava com o patch88). Contrastes:
+   marfim x #171310 = 14.7:1; desabilitado mut x sup2 = 6.6:1. */
+html body.cris-na-mesa .virtual-table-container .initial-view-content .buttons-row .form-button{
+  background:transparent!important;background-image:none!important;
+  color:var(--d-txt)!important;
+  border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;min-height:48px}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .buttons-row .form-button:hover{
+  background:var(--d-sup2)!important;filter:none!important}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .buttons-row .form-button.form-button-enabled{
+  background:var(--d-txt)!important;color:#171310!important;
+  border-color:var(--d-txt)!important}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .buttons-row .form-button.form-button-enabled:hover{
+  background:#fff!important}
+html body.cris-na-mesa .virtual-table-container .initial-view-content .buttons-row .form-button.form-button-disabled{
+  background:var(--d-sup2)!important;color:var(--d-mut)!important;
+  border-color:var(--d-linha)!important;cursor:not-allowed}
+/* logo C.R.I.S. sem neon: mesmo filtro do logo do header (v102/v103)
+   dessatura o roxo da arte para marfim/latao, sem remover o simbolo.
+   Escopo fechado nos containers do logo: NUNCA ".initial-view-
+   content img" generico, que pegaria o preview do mapa do usuario. */
+html body.cris-na-mesa .virtual-table-container .initial-view-content .cris-mobile-button-container img,
+html body.cris-na-mesa .virtual-table-container .initial-view-container .cris-desktop-button-container img,
+html body.cris-na-mesa .virtual-table-container .no-scene-container .icon-container img{
+  filter:grayscale(1) brightness(1.65) sepia(.32)!important}
+/* logo desktop da sem-cena (fixed top-left): vira chip dossie */
+html body.cris-na-mesa .virtual-table-container .initial-view-container .cris-desktop-button-container{
+  background:var(--d-sup);border:1px solid var(--d-linha2);
+  border-radius:var(--d-raio-card);padding:4px;line-height:0;
+  box-shadow:var(--d-sombra)}
+/* modais VTT da mesa (cenas/tokens): mesmo raio/superficie, e o
+   par confirm/choose dos paineis no mesmo par primario/secundario
+   (patch88 pintava os dois de --m88-ativo) */
+html body.cris-na-mesa .virtual-table-container .vtt-modal-content{
+  background:var(--d-sup)!important;
+  border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio-card)!important;
+  box-shadow:var(--d-sombra-card)!important;backdrop-filter:none!important}
+html body.cris-na-mesa .virtual-table-container button.confirm-button{
+  background:var(--d-txt)!important;background-image:none!important;
+  color:#171310!important;border:1px solid var(--d-txt)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase}
+html body.cris-na-mesa .virtual-table-container button.choose-button{
+  background:transparent!important;background-image:none!important;
+  color:var(--d-txt)!important;
+  border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase}
+
+/* ================================================================
+   2. NAVBAR DA MESA (.navbar-container: lateral 74px desktop,
+   inferior mobile; .button > img + .button-label)
+   ================================================================ */
+html body.cris-na-mesa .virtual-table-container .navbar-container{
+  background:#100e0b!important;background-image:none!important;
+  border-color:var(--d-linha)!important;box-shadow:none!important;
+  backdrop-filter:none!important}
+@media (max-width:1023px){
+  html body.cris-na-mesa .virtual-table-container .navbar-container{
+    border-top:1px solid var(--d-linha)!important;border-radius:0!important}
+  /* uppercase nao pode estourar o item (5 itens em 390px) */
+  html body.cris-na-mesa .virtual-table-container .navbar-container .button-label{
+    font-size:.72rem}
+}
+/* rotulos: Barlow uppercase; selecionado em latao (era #a347ff do
+   bundle / --m88-acento-claro lilas do patch88) */
+html body.cris-na-mesa .virtual-table-container .navbar-container .button-label{
+  font-family:var(--d-rotulo);font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--d-mut)}
+html body.cris-na-mesa .virtual-table-container .navbar-container .button-label-selected{
+  color:var(--d-acento)}
+html body.cris-na-mesa .virtual-table-container .navbar-container .button-divider{
+  background:var(--d-linha)}
+html body.cris-na-mesa .virtual-table-container .navbar-container .button:hover{
+  background:var(--d-sup2);box-shadow:inset 0 0 0 1px var(--d-linha2);
+  transform:none}
+/* logo da navbar (desktop) e do botao "Voltar ao CRIS" sem neon;
+   a seta (.arrow-icon) e branca e fica como esta */
+html body.cris-na-mesa .virtual-table-container .navbar-container .cris-icon-container img,
+html body.cris-na-mesa .virtual-table-container .navbar-container .cris-button img{
+  filter:grayscale(1) brightness(1.65) sepia(.32)!important}
+/* "Voltar ao CRIS" (navbar aberta): secundario dossie, era #A347FF */
+html body.cris-na-mesa .virtual-table-container .navbar-container .cris-button{
+  background:transparent!important;background-image:none!important;
+  color:var(--d-txt)!important;
+  border:1px solid var(--d-borda-interativa)!important;
+  border-radius:var(--d-raio)!important;box-shadow:none!important;
+  font-family:var(--d-rotulo);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase}
+html body.cris-na-mesa .virtual-table-container .navbar-container .cris-button:hover{
+  background:var(--d-sup2)!important;filter:none!important}
+
+/* ================================================================
+   3. ZOOM -/+ E BOTAO CHAT-DADOS
+   Zoom: .zoom-button-container > button.zoom-button(-left/-right)
+   + .zoom-value. Chat: button#cris-mesa-btn (filho do body).
+   ================================================================ */
+html body.cris-na-mesa .virtual-table-container .zoom-button-container{
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;
+  box-shadow:var(--d-sombra)!important;backdrop-filter:none!important}
+html body.cris-na-mesa .virtual-table-container .zoom-button-container .zoom-button{
+  background:var(--d-sup2)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio)!important;color:var(--d-txt)!important;
+  box-shadow:none!important}
+html body.cris-na-mesa .virtual-table-container .zoom-button-container .zoom-button:hover{
+  background:var(--d-sup)!important;border-color:var(--d-linha2)!important;
+  filter:none!important}
+html body.cris-na-mesa .virtual-table-container .zoom-button-container .zoom-value{
+  background:transparent!important;border-color:transparent!important;
+  color:var(--d-txt)!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.04em}
+html body.cris-na-mesa button#cris-mesa-btn{
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha2)!important;
+  border-radius:var(--d-raio)!important;
+  box-shadow:var(--d-sombra)!important;color:var(--d-txt)!important;
+  font-family:var(--d-rotulo);font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase}
+html body.cris-na-mesa button#cris-mesa-btn:hover{
+  background:var(--d-sup2)!important;border-color:var(--d-acento)!important}
+/* residuo do mesmo patch88: token selecionado com anel lilas */
+html body.cris-na-mesa .virtual-table-container .token-component-active{
+  border-color:var(--d-acento)!important;
+  box-shadow:0 0 0 1px rgba(176,138,79,.35)!important}
+
+/* ================================================================
+   4. FERRAMENTAS (#cf-tools > button > span>svg + small) E LOGO
+   FLUTUANTE (.cris-mobile-button, mobile sobre a cena)
+   Rotulos small so aparecem no mobile (foundry); ativa marfim
+   com texto escuro, igual as abas DADOS/CHAT do painel.
+   ================================================================ */
+html body.cris-na-mesa div#cf-tools{
+  background:var(--d-sup)!important;background-image:none!important;
+  border:1px solid var(--d-linha)!important;
+  border-radius:var(--d-raio-card)!important;
+  box-shadow:var(--d-sombra)!important;backdrop-filter:none!important}
+html body.cris-na-mesa div#cf-tools button{
+  background:transparent;border:1px solid transparent;
+  border-radius:var(--d-raio);color:var(--d-mut);box-shadow:none}
+html body.cris-na-mesa div#cf-tools button:hover{
+  background:var(--d-sup2);border-color:var(--d-linha);color:var(--d-txt)}
+html body.cris-na-mesa div#cf-tools button small{
+  color:var(--d-mut);font-family:var(--d-rotulo);font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase}
+html body.cris-na-mesa div#cf-tools button.cf-ativa{
+  background:var(--d-txt)!important;background-image:none!important;
+  border:1px solid var(--d-txt)!important;color:#171310!important;
+  box-shadow:none!important}
+html body.cris-na-mesa div#cf-tools button.cf-ativa small,
+html body.cris-na-mesa div#cf-tools button.cf-ativa span{
+  color:#171310!important}
+/* logo flutuante mobile: chip dossie + arte dessaturada (o clique
+   de voltar pra campanha e do div, nao muda) */
+html body.cris-na-mesa .virtual-table-container .cris-mobile-button{
+  background:var(--d-sup);border:1px solid var(--d-linha2);
+  border-radius:var(--d-raio-card);padding:4px;line-height:0;
+  box-shadow:var(--d-sombra)}
+html body.cris-na-mesa .virtual-table-container .cris-mobile-button img{
+  filter:grayscale(1) brightness(1.65) sepia(.32)!important}
+
+/* ================================================================
+   5. DESKTOP: ICONES DA SIDEBAR CORTADOS (barra de 74px)
+   Causa: bundle poe .button{width:100%;margin-left:48px} contando
+   com o align-items:center da coluna pra centralizar o icone
+   (74+48 centrado = icone em ~36px); o tema77 do shim trocou por
+   margin:6px (especificidade maior) e o icone foi pra borda
+   esquerda, com o rotulo invisivel (opacity:0) ocupando largura.
+   Correcao sem margem magica: botao ocupa a barra, icone centra,
+   rotulo fechado sai do layout; aberta (204px), icone+rotulo a
+   esquerda alinhados ao botao "Voltar ao CRIS" (148px centrado
+   = margem de 28px). Largura da barra nao muda: #cf-tools e o
+   painel foundry, que medem a navbar, nao percebem diferenca.
+   ================================================================ */
+@media (min-width:1024px){
+  html body.cris-na-mesa .virtual-table-container .navbar-container .buttons-container .button{
+    width:100%;margin:0;padding:0;box-sizing:border-box;
+    justify-content:center;gap:0;border-radius:var(--d-raio)}
+  html body.cris-na-mesa .virtual-table-container .navbar-container .buttons-container .button img{
+    flex:0 0 auto}
+  /* fechada: rotulo fora do layout (senao desloca o icone do centro;
+     o nome acessivel continua no alt do icone) */
+  html body.cris-na-mesa .virtual-table-container .navbar-container:not(.navbar-container-open) .button-label{
+    display:none}
+  /* aberta: icone + rotulo visivel, alinhados a esquerda */
+  html body.cris-na-mesa .virtual-table-container .navbar-container.navbar-container-open .buttons-container .button{
+    justify-content:flex-start;gap:12px;padding-left:28px}
+  html body.cris-na-mesa .virtual-table-container .navbar-container .button-label-open{
+    font-size:.95rem}
+  html body.cris-na-mesa .virtual-table-container .navbar-container .buttons-container .button-divider{
+    align-self:center;margin:0}
+}
+
+/* ================================================================
+   6. BADGE DE VERSAO NA MESA: esconder.
+   Decisao: a cena e canvas imersivo e o badge (fixed, canto
+   inferior direito) compete com zoom/painel de dados no desktop;
+   no mobile ele ja some <=1023 (v104 campanha). A versao continua
+   visivel fora da mesa, onde o QA confere o deploy. Se preferirem
+   manter na mesa, trocar por opacity:.35 (sem display:none).
+   ================================================================ */
+html body.cris-na-mesa div#cris-versao{display:none!important}
+`;
+  (document.head || document.documentElement).appendChild(st);
 })();
