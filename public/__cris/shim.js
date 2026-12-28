@@ -16893,6 +16893,7 @@ function tick(){
   var src=null;
   if(card.dataset.hbTipo==='ritual')return; /* diagrama original intocado */
   if(card.dataset.hbTipo==='poder')return; /* poder: dono unico e o bloco ZERO IA (sem briga de tick) */
+  if(card.dataset.aprovada110)return; /* pacote 110 aprovado manda */
   if(tem('oficial-itens',slug))src='/img/oficial-itens/'+slug+'.webp';
   else if(tem('fanart-itens',slug))src='/img/fanart-itens/'+slug+'.webp';
   else if(ALIAS_ITEM[slug])src='/img/'+ALIAS_ITEM[slug]+'.webp';
@@ -16910,6 +16911,7 @@ function tick(){
   img.style.mixBlendMode='normal'; card.dataset.oficialArte='1';
  });
  document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  if(card.dataset.aprovada110)return; /* pacote 110 aprovado manda */
   var box=card.querySelector('.card-flex > .img-container'); if(!box)return;
   var nome=((card.querySelector('.name')||{}).textContent||'').trim();
   if(!nome){var t=card.querySelector('.content-container h2,.title,h2,h3');nome=t?t.textContent.trim():'';}
@@ -17237,7 +17239,8 @@ function tick(){
   var nome=((card.querySelector('.name')||{}).textContent||'').trim();
   if(!nome){var t=card.querySelector('.content-container h2,.title,h2,h3');nome=t?t.textContent.trim():'';}
   if(!nome)return;
-  var novo=arteAmeaca(nome,card);
+  var novo=(card.dataset.aprovada110&&card.dataset.arteFixa&&card.dataset.arteNome===nome)
+    ? card.dataset.arteFixa : arteAmeaca(nome,card);
   if(!img){img=document.createElement('img');img.className='card-img';box.appendChild(img);}
   por(img,novo); img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
   card.dataset.zeroIa='1'; card.dataset.oficialArte='1'; /* trava pools gerados */
@@ -17873,7 +17876,8 @@ function tick(){
   var arte=card.querySelector('.cris-c2-tarot-arte'); if(!arte)return;
   var img=arte.querySelector('img'); if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';arte.appendChild(img);}
   var src=null;
-  Object.keys(PESSOAS).forEach(function(p){if(slug.indexOf(p)>=0)src='/img/oficial-ameacas/'+p+'.webp';});
+  if(card.dataset.aprovada110&&card.dataset.arteFixa&&card.dataset.arteNome===nome)src=card.dataset.arteFixa;
+  if(!src)Object.keys(PESSOAS).forEach(function(p){if(slug.indexOf(p)>=0)src='/img/oficial-ameacas/'+p+'.webp';});
   if(!src){
    var pref=[]; PREF.forEach(function(r){if(r[0].test(slug))pref=pref.concat(r[1]);});
    var cand=pref.concat(POOL.filter(function(x){return pref.indexOf(x)<0;}));
@@ -17929,7 +17933,12 @@ function tick(){
   var img=arte.querySelector('img');
   if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';arte.appendChild(img);}
   var src;
-  if(DIAGRAMAS[slug])src='/img/rituals/'+slug+'.webp';
+  var PACDIAG={'passagem-de-conhecimento':1,'aura-de-pavor':1,'capturar-momento':1,
+   'labirinto-mental':1,'mapa-sanguineo':1,'passagem-expandido':1};
+  var elemR=norm(card.textContent).match(/conhecimento|energia|sangue/);
+  if(slug==='amaldicoar-arma'&&elemR)src='/img/aprovadas-110/amaldicoar-arma-'+elemR[0]+'.webp';
+  else if(DIAGRAMAS[slug])src='/img/rituals/'+slug+'.webp';
+  else if(PACDIAG[slug])src='/img/aprovadas-110/'+slug+'.webp';
   else src='/img/ritual-sem-diagrama.jpg';
   if(img.getAttribute('src')!==src){img.onerror=null;img.src=src;}
   img.loading='lazy'; img.decoding='async';
@@ -17941,6 +17950,69 @@ function tick(){
 var ag=false; function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},60);}}
 new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(tick,2500); tick();
+})();
+
+
+/* ===== pacote aprovadas 110 (2026-12-28, Talyson auditou, sunny aprovou) =====
+ * Arte DESENHADA estilo Ordem Paranormal (oficial/fanart creditada no
+ * mapa design-review/aprovadas-110/mapa-slug.csv): foto real nenhuma,
+ * IA nenhuma. Slug exato do nome vence pool/familia/banner. Ritual nao
+ * entra aqui: diagrama original manda (bloco acima; pacote so preenche
+ * diagrama que faltava). Foto propria do usuario intocada. */
+(function(){
+'use strict'; if(window.__crisAprovadas110)return; window.__crisAprovadas110=true;
+var ARTES=["lobo", "jaguatirica", "comissaria-de-bordo", "bebado", "colecionador", "manda-chuva", "frasco-de-vitalidade", "gorila", "jacare", "leao", "cavalo", "pa", "balistica-avancada", "capivara", "urso-pardo", "oculos-de-visao-noturna", "paraquedas", "guarda-costas", "cultista-do-sangue", "zona-dos-sussurros", "doutor", "mascate", "drone-de-eficiencia", "drone-de-combate", "vestimenta", "cajado-ritualistico", "possessao-coletiva", "experimento", "lider-de-culto", "fome-do-outro-lado", "carrara", "cientista-da-panacea", "juan", "predador-paranormal", "balestra", "marreta", "martelo", "bastao", "a-antena", "armaduras-dos-couracas", "garra-do-harpia", "zona-dos-sussurros-alt", "passagem-de-conhecimento", "amaldicoar-arma-conhecimento", "amaldicoar-arma-energia", "amaldicoar-arma-sangue", "sangue-prazeroso-sangue-fervente", "sangue-vivo", "transcender", "aura-de-pavor", "catalisador-ritualistico-ampliador", "catalisador-ritualistico-perturbador", "catalisador-ritualistico-potencializador", "distintivo-sci", "acha", "arpao", "florete", "maca", "pistola-pesada", "punhal", "escudo", "coroa-de-espinhos", "frasco-de-lodo", "mascara", "punhos-enraivecidos", "tela-do-pesadelo", "dedo-decepado", "larva-da-furia", "backup", "capturar-momento", "labirinto-mental", "rajada-caotica", "vampirismo", "esconder-dos-olhos", "mapa-sanguineo", "passagem-expandido", "controle-mental", "invadir-mente", "vinculo-de-sangue", "teletransporte", "decadencia", "javali", "juan-diabolico", "labirinto", "luiz-marzio", "matheus", "ramiro", "ariranha", "enxame-de-abelhas", "enxame-de-ratos", "touro", "javaporco", "componentes-ritualisticos", "isqueiro", "traje-de-mergulho", "soqueira", "assistente", "bandido", "burocrata", "cacador-de-gente", "capanga", "chefe-de-policia", "iniciado", "investigador", "policial", "soldado", "condenado", "predador", "selvagem", "artista-da-morte"];
+var ALIAS={'sangue-fervente':'sangue-prazeroso-sangue-fervente',
+ 'sangue-prazeroso':'sangue-prazeroso-sangue-fervente',
+ 'garra-da-harpia':'garra-do-harpia','antena':'a-antena',
+ 'componente-ritualistico':'componentes-ritualisticos',
+};
+var RITUAL={'rajada-caotica':1,'vampirismo':1,'controle-mental':1,'invadir-mente':1,
+ 'vinculo-de-sangue':1,'teletransporte':1,'decadencia':1,'passagem-de-conhecimento':1,
+ 'aura-de-pavor':1,'capturar-momento':1,'labirinto-mental':1,'mapa-sanguineo':1,
+ 'passagem-expandido':1,'amaldicoar-arma':1,'esconder-os-olhos':1,'esconder-dos-olhos':1};
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function propria(src){return /^(https?:|data:|blob:)/.test(src||'')||/\/uploads?\//.test(src||'');}
+function gerada(src){return /homebrew-ameacas|homebrew-gerado|poderes-ilustracoes|tipo-[a-z]+\.webp|generico|placeholder/.test(src||'');}
+function arte(nome){
+ var slug=norm(nome), sem=slug.replace(/^(o|a|os|as)-/,'');
+ if(RITUAL[slug]||RITUAL[sem])return null;
+ var c=[slug,sem,ALIAS[slug],ALIAS[sem]];
+ for(var i=0;i<c.length;i++)if(c[i]&&ARTES.indexOf(c[i])>=0)
+  return '/img/aprovadas-110/'+c[i]+'.webp';
+ return null;
+}
+function por(card,img,nome,src){
+ if(img&&propria(img.getAttribute('src')||'')&&!gerada(img.getAttribute('src')||''))return;
+ if(img.getAttribute('src')!==src){img.onerror=null;img.src=src;}
+ img.loading='lazy'; img.decoding='async';
+ card.dataset.arteFixa=src; card.dataset.arteNome=nome;
+ card.dataset.oficialArte='1'; card.dataset.zeroIa='1'; card.dataset.aprovada110='1';
+}
+function tick(){
+ if(!document.body)return;
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.hbTipo==='ritual')return;
+  var tit=card.querySelector('.header .title,.title'); if(!tit)return;
+  var nome=tit.textContent.trim(), src=arte(nome); if(!src)return;
+  var box=card.querySelector('.cris-c2-tarot-arte'); if(!box)return;
+  var img=box.querySelector('img');
+  if(!img){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';box.appendChild(img);}
+  por(card,img,nome,src);
+ });
+ document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  var nome=((card.querySelector('.name')||{}).textContent||'').trim(); if(!nome)return;
+  var src=arte(nome); if(!src)return;
+  var box=card.querySelector('.card-flex > .img-container'); if(!box)return;
+  var img=box.querySelector('img');
+  if(!img){img=document.createElement('img');img.className='card-img';box.appendChild(img);}
+  por(card,img,nome,src);
+  img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+ });
+}
+var ag=false; function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},120);}}
+new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,3000); tick();
 })();
 
 /* perf governador: restaura globais nativos pro bundle do app
