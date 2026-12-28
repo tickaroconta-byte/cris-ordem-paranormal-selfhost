@@ -11721,7 +11721,7 @@ body.cris-v107c-blog .blog-card:not(.cris-c2-destaque) .blog-link{font-size:16.5
         reg = el('<span class="cris-c2-registros"></span>');
         caixaBusca.appendChild(reg);
       }
-      var txt = cards.length + ' REGISTROS';
+      var txt = cards.length + (cards.length===1?' REGISTRO':' REGISTROS');
       if (reg.textContent !== txt) reg.textContent = txt;
     }
     /* grade 2 colunas: pai comum dos cards de tarot */
@@ -16702,7 +16702,7 @@ function tick(){
  });
 }
 new MutationObserver(function(){setTimeout(tick,90);}).observe(document.documentElement,{childList:true,subtree:true});
-setInterval(tick,1600);tick();
+setInterval(tick,700);tick();
 })();
 
 /* anti-duplicata vizinha global + placeholders finais */
@@ -17671,7 +17671,7 @@ setInterval(tick,2500); tick();
     var page = document.querySelector('.homebrew-page');
     var el = page && page.querySelector('.cris-c2-registros');
     if (!el || !totalVisivel) return;
-    var txt = totalVisivel + ' REGISTROS';
+    var txt = totalVisivel + (totalVisivel===1?' REGISTRO':' REGISTROS');
     if (el.textContent !== txt) el.textContent = txt;
     if (el !== elRegistros) { /* homebrew() reescreve a cada 900ms */
       elRegistros = el;
@@ -17961,8 +17961,8 @@ setInterval(tick,2500); tick();
  * diagrama que faltava). Foto propria do usuario intocada. */
 (function(){
 'use strict'; if(window.__crisAprovadas110)return; window.__crisAprovadas110=true;
-var ARTES=["lobo", "jaguatirica", "comissaria-de-bordo", "bebado", "colecionador", "manda-chuva", "frasco-de-vitalidade", "gorila", "jacare", "leao", "cavalo", "pa", "balistica-avancada", "capivara", "urso-pardo", "oculos-de-visao-noturna", "paraquedas", "guarda-costas", "cultista-do-sangue", "zona-dos-sussurros", "doutor", "mascate", "drone-de-eficiencia", "drone-de-combate", "vestimenta", "cajado-ritualistico", "possessao-coletiva", "experimento", "lider-de-culto", "fome-do-outro-lado", "carrara", "cientista-da-panacea", "juan", "predador-paranormal", "balestra", "marreta", "martelo", "bastao", "a-antena", "armaduras-dos-couracas", "garra-do-harpia", "zona-dos-sussurros-alt", "passagem-de-conhecimento", "amaldicoar-arma-conhecimento", "amaldicoar-arma-energia", "amaldicoar-arma-sangue", "sangue-prazeroso-sangue-fervente", "sangue-vivo", "transcender", "aura-de-pavor", "catalisador-ritualistico-ampliador", "catalisador-ritualistico-perturbador", "catalisador-ritualistico-potencializador", "distintivo-sci", "acha", "arpao", "florete", "maca", "pistola-pesada", "punhal", "escudo", "coroa-de-espinhos", "frasco-de-lodo", "mascara", "punhos-enraivecidos", "tela-do-pesadelo", "dedo-decepado", "larva-da-furia", "backup", "capturar-momento", "labirinto-mental", "rajada-caotica", "vampirismo", "esconder-dos-olhos", "mapa-sanguineo", "passagem-expandido", "controle-mental", "invadir-mente", "vinculo-de-sangue", "teletransporte", "decadencia", "javali", "juan-diabolico", "labirinto", "luiz-marzio", "matheus", "ramiro", "ariranha", "enxame-de-abelhas", "enxame-de-ratos", "touro", "javaporco", "componentes-ritualisticos", "isqueiro", "traje-de-mergulho", "soqueira", "assistente", "bandido", "burocrata", "cacador-de-gente", "capanga", "chefe-de-policia", "iniciado", "investigador", "policial", "soldado", "condenado", "predador", "selvagem", "artista-da-morte"];
-var ALIAS={'sangue-fervente':'sangue-prazeroso-sangue-fervente',
+var ARTES=["lobo", "jaguatirica", "comissaria-de-bordo", "bebado", "colecionador", "manda-chuva", "frasco-de-vitalidade", "gorila", "jacare", "leao", "cavalo", "pa", "balistica-avancada", "capivara", "urso-pardo", "oculos-de-visao-noturna", "paraquedas", "guarda-costas", "cultista-do-sangue", "zona-dos-sussurros", "doutor", "mascate", "drone-de-eficiencia", "drone-de-combate", "vestimenta", "cajado-ritualistico", "possessao-coletiva", "experimento", "lider-de-culto", "fome-do-outro-lado", "carrara", "cientista-da-panacea", "juan", "predador-paranormal", "balestra", "marreta", "martelo", "bastao", "a-antena", "armaduras-dos-couracas", "garra-do-harpia", "zona-dos-sussurros-alt", "passagem-de-conhecimento", "amaldicoar-arma-conhecimento", "amaldicoar-arma-energia", "amaldicoar-arma-sangue", "sangue-prazeroso-sangue-fervente", "sangue-vivo", "transcender", "aura-de-pavor", "catalisador-ritualistico-ampliador", "catalisador-ritualistico-perturbador", "catalisador-ritualistico-potencializador", "distintivo-sci", "acha", "arpao", "florete", "maca", "pistola-pesada", "punhal", "escudo", "coroa-de-espinhos", "frasco-de-lodo", "mascara", "punhos-enraivecidos", "tela-do-pesadelo", "dedo-decepado", "larva-da-furia", "capturar-momento", "labirinto-mental", "rajada-caotica", "vampirismo", "esconder-dos-olhos", "mapa-sanguineo", "passagem-expandido", "controle-mental", "invadir-mente", "vinculo-de-sangue", "teletransporte", "decadencia", "javali", "juan-diabolico", "labirinto", "luiz-marzio", "matheus", "ramiro", "ariranha", "enxame-de-abelhas", "enxame-de-ratos", "touro", "javaporco", "componentes-ritualisticos", "isqueiro", "traje-de-mergulho", "soqueira", "assistente", "bandido", "burocrata", "cacador-de-gente", "capanga", "chefe-de-policia", "iniciado", "investigador", "policial", "soldado", "condenado", "predador", "selvagem", "artista-da-morte"];
+var ALIAS={/* frente1: sangue-fervente/backup tem arte propria, sem duplicar */
  'sangue-prazeroso':'sangue-prazeroso-sangue-fervente',
  'garra-da-harpia':'garra-do-harpia','antena':'a-antena',
  'componente-ritualistico':'componentes-ritualisticos',
@@ -17977,6 +17977,7 @@ function gerada(src){return /homebrew-ameacas|homebrew-gerado|poderes-ilustracoe
 function arte(nome){
  var slug=norm(nome), sem=slug.replace(/^(o|a|os|as)-/,'');
  if(RITUAL[slug]||RITUAL[sem])return null;
+ if(slug==='experimento'||slug==='sangue-prazeroso'||slug==='sangue-fervente')return null; /* video 2026-12-28 */
  var c=[slug,sem,ALIAS[slug],ALIAS[sem]];
  for(var i=0;i<c.length;i++)if(c[i]&&ARTES.indexOf(c[i])>=0)
   return '/img/aprovadas-110/'+c[i]+'.webp';
@@ -18083,4 +18084,166 @@ setInterval(tick,3000); tick();
   if (!n) return;
   if (n.mo) window.MutationObserver = n.mo;
   if (n.si) window.setInterval = n.si;
+})();
+
+/* ===== frente1 pendencias pos-6f31c2e (2026-12-28, proposta p/ aprovacao) =====
+ * Arte desenhada: oficial Ordem > fanart/creditada; sem IA/foto real,
+ * sem duplicada/genérica. Ritual nao entra (diagrama/símbolo roxo mandam).
+ * Fontes/creditos: design-review/frente1-pendencias/relatorio.md */
+(function(){
+'use strict'; if(window.__crisFrente1)return; window.__crisFrente1=true;
+var MAP={
+ 'comissaria':'/img/aprovadas-110/comissaria-de-bordo.webp',
+ 'comissaria-de-bordo':'/img/aprovadas-110/comissaria-de-bordo.webp',
+ 'jaguatirica':'/img/aprovadas-110/jaguatirica.webp',
+ 'lobo':'/img/aprovadas-110/lobo.webp',
+ 'ariranha':'/img/aprovadas-110/ariranha.webp',
+ /* aprovadas no video do sunny (2026-12-28), arquivo 125 cards Lucifero */
+ 'onca-sangrenta':'/img/aprovadas-video/onca-sangrenta.webp',
+ 'doppelganger-civil':'/img/aprovadas-video/doppelganger-civil.webp',
+ 'eloy':'/img/aprovadas-video/eloy-furtado.webp',
+ 'eloy-furtado':'/img/aprovadas-video/eloy-furtado.webp',
+ 'manda-chuva':'/img/aprovadas-110/manda-chuva.webp',
+ 'experimento':'/img/aprovadas-video/experimento.webp',
+ 'lider-de-culto':'/img/aprovadas-110/lider-de-culto.webp',
+ 'combustivel':'/img/aprovadas-video/combustivel.webp',
+ 'utensilio':'/img/oficial-itens/caixa-de-ferramentas.webp',
+ 'utensilio-de-cozinha':'/img/aprovadas-video/utensilio-de-cozinha.webp',
+ 'atraves-da-lente':'/img/oficial-poderes/origem-fotografo.webp',
+ 'grito':'/img/aprovadas-video/grito-de-guerra.webp',
+ 'grito-de-guerra':'/img/aprovadas-video/grito-de-guerra.webp',
+ 'intencao-dos-mortos':'/img/aprovadas-video/intencao-dos-mortos.webp',
+ 'a-intencao-dos-mortos':'/img/aprovadas-video/intencao-dos-mortos.webp',
+ 'sangue-fervente':'/img/aprovadas-video/sangue-fervente.webp',
+ 'sangue-prazeroso':'/img/aprovadas-video/sangue-prazeroso.webp',
+ 'dupla-obsessiva':'/img/aprovadas-video/dupla-obsessiva.webp'
+ /* REPROVADAS no video, sem arte nova ate sunny aprovar candidata:
+  * onca-pintada, comandante(-mercenario), arbalete, alarme,
+  * aura-de-confianca, backup */
+};
+/* recorte: inteira sem cortar cabeca/orelha */
+var INTEIRA={'jaguatirica':1,'lobo':1,'ariranha':1,'onca-sangrenta':1,'combustivel':1,'doppelganger-civil':1,'eloy':1,'eloy-furtado':1,'utensilio-de-cozinha':1};
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function slugNome(nome){var s=norm(nome);return MAP[s]?s:s.replace(/-vd-?\d+$/,'').replace(/-\d+$/,'');}
+function por(card,img,nome){
+ var slug=slugNome(nome),src=MAP[slug]; if(!src||!img)return;
+ var atual=img.getAttribute('src')||'';
+ if(/^(https?:|data:|blob:)/.test(atual)&&!/banner|placeholder|generico/.test(atual)&&atual!==src&&card.dataset.frente1!==nome)return;
+ if(atual!==src){img.onerror=null;img.src=src;}
+ img.loading='lazy';img.decoding='async';
+ if(INTEIRA[slug]){img.classList.add('cris-frente1-inteira');img.style.setProperty('object-fit','contain','important');
+  img.style.setProperty('object-position','50% 50%','important');
+  img.style.setProperty('background','#14100b','important');}
+ else{img.classList.remove('cris-frente1-inteira');img.style.setProperty('object-fit','cover','important');
+  img.style.setProperty('object-position','50% 18%','important');}
+ card.dataset.arteFixa=src;card.dataset.arteNome=nome;
+ card.dataset.oficialArte='1';card.dataset.zeroIa='1';card.dataset.aprovada110='1';
+ card.dataset.frente1=nome;
+}
+var st=document.createElement('style');st.id='cris-frente1-css';
+st.textContent=[
+ /* metadados arma/item: nao sobrepor nem espremer card unico */
+ 'html body.cris-v107c-homebrew .cris-c2-grade{width:100%!important;box-sizing:border-box}',
+ 'html body.cris-v107c-homebrew .cris-c2-grade>*{min-width:0!important}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot{width:100%!important;min-width:0!important;box-sizing:border-box}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info-container{grid-template-columns:repeat(2,minmax(0,1fr))!important}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3{white-space:normal!important;overflow-wrap:anywhere!important}',
+ 'html body.cris-v107c-homebrew .search-container{flex:0 0 auto!important;min-width:0!important;width:100%!important;box-sizing:border-box}',
+ 'html body.cris-v107c-homebrew .search-container input{min-width:0!important;width:100%!important}',
+ 'html body.cris-v107c-homebrew .cris-c2-grade.cris-frente1-itens>*:has(.class-abilities-content){grid-column:1/-1!important;min-width:0!important}',
+ 'html body.cris-v107c-homebrew .class-abilities-content{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;box-sizing:border-box}',
+ 'html body.cris-v107c-homebrew .homebrew-page .header-container{display:none!important}',
+ /* overlay Livros: rola ate o fim, fechar visivel, respiro inferior */
+ 'html body #cris-livros{height:100dvh!important;overflow-y:auto!important;padding-bottom:84px!important;box-sizing:border-box}',
+ 'html body #cris-livros .cl-top{position:sticky!important;top:0!important;z-index:5;background:#0d0b09!important}',
+ 'html body.cris-v107c-homebrew .card>.card-flex>.img-container img.card-img.cris-frente1-inteira,html body.cris-v107c-homebrew .cris-c2-tarot img.cris-frente1-inteira{object-fit:contain!important;object-position:50% 50%!important;background:#14100b!important}',
+ 'html body.cris-v107c-homebrew .search-container{height:auto!important;min-height:0!important;align-items:center!important}',
+ 'html body.cris-v107c-homebrew .class-abilities-content{margin-top:14px!important}'
+].join('');(document.head||document.documentElement).appendChild(st);
+/* busca: contagem acompanha resultado; voltar preserva busca+rolagem */
+var CHAVE='cris-frente1-busca';
+function salvar(){
+ if(!/homebrews/.test(location.pathname))return;
+ var inp=document.querySelector('.search-container input,input[placeholder*="Buscar no grim"]');
+ var aba=(document.querySelector('.homebrew-page .tab.active')||{}).textContent||'';
+ try{sessionStorage.setItem(CHAVE,JSON.stringify({q:inp?inp.value:'',aba:aba.trim(),y:window.scrollY}));}catch(e){}
+}
+var restaurando=false;
+function restaurar(){
+ if(!/homebrews/.test(location.pathname)||restaurando)return;
+ var dados; try{dados=JSON.parse(sessionStorage.getItem(CHAVE)||'null');}catch(e){}
+ if(!dados||(!dados.q&&!dados.y))return;
+ var inp=document.querySelector('.search-container input,input[placeholder*="Buscar no grim"]');
+ if(!inp)return;
+ restaurando=true;
+ if(dados.aba){var t=[].slice.call(document.querySelectorAll('.tab')).find(function(x){return x.textContent.trim()===dados.aba;});
+  if(t&&!t.classList.contains('active'))t.click();}
+ setTimeout(function(){
+  if(dados.q&&inp.value!==dados.q){inp.focus();
+   document.execCommand('selectAll',false,null);
+   document.execCommand('insertText',false,dados.q);
+   inp.dispatchEvent(new Event('input',{bubbles:true}));}
+  setTimeout(function(){window.scrollTo(0,dados.y||0);restaurando=false;},700);
+ },500);
+}
+function contagem(){
+ var inp=document.querySelector('.search-container input,input[placeholder*="Buscar no grim"]');
+ if(!inp)return;
+ var alvo=[].slice.call(document.querySelectorAll('.search-container *, .homebrew-page *')).find(function(e){
+  return e.children.length<=1&&/^\d+\s+REGISTROS?$/i.test(e.textContent.trim())&&!e.querySelector('input');});
+ if(!alvo)return;
+ if(!inp.value.trim()){if(alvo.dataset.frente1Original)alvo.textContent=alvo.dataset.frente1Original;return;}
+ if(!alvo.dataset.frente1Original)alvo.dataset.frente1Original=alvo.textContent.trim();
+ var n=0;
+ document.querySelectorAll('.cris-c2-tarot,.homebrew-page .card:has(> .card-flex)').forEach(function(c){
+  if(c.offsetParent!==null)n++;});
+ alvo.textContent=n+(n===1?' REGISTRO':' REGISTROS');
+ document.querySelectorAll('.search-container *').forEach(function(e){if(e.children.length===0&&/^1\s+REGISTROS$/i.test(e.textContent.trim()))e.textContent='1 REGISTRO';});
+}
+function tick(){
+ if(!document.body)return;
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.hbTipo==='ritual')return;
+  var tit=card.querySelector('.header .title,.title');if(!tit)return;
+  var box=card.querySelector('.cris-c2-tarot-arte');if(!box)return;
+  var img=box.querySelector('img');
+  if(!img&&MAP[slugNome(tit.textContent)]){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';box.appendChild(img);}
+  por(card,img,tit.textContent.trim());
+ });
+ document.querySelectorAll('.homebrew-page .card:has(> .card-flex)').forEach(function(card){
+  var nome=((card.querySelector('.name')||{}).textContent||'').trim();if(!nome)return;
+  var box=card.querySelector('.card-flex > .img-container');if(!box)return;
+  var img=box.querySelector('img');
+  if(!img&&MAP[slugNome(nome)]){img=document.createElement('img');img.className='card-img';box.appendChild(img);}
+  por(card,img,nome);
+ });
+ /* ficha da ameaca: arte visivel no cabecalho, nao fundo apagado */
+ if(/\/ameaca\//.test(location.pathname)){
+  document.querySelectorAll('h1,h2,div,span').forEach(function(h){
+   if(h.children.length)return;
+   var src=MAP[slugNome(h.textContent)];if(!src||h.dataset.frente1Ficha)return;
+   var caixa=h.parentElement&&h.parentElement.parentElement;if(!caixa)return;
+   h.dataset.frente1Ficha='1';
+   caixa.style.backgroundImage='linear-gradient(90deg,rgba(10,8,6,.88),rgba(10,8,6,.35)),url('+src+')';
+   caixa.style.backgroundSize='cover';caixa.style.backgroundPosition='center 22%';
+   caixa.style.minHeight='220px';
+  });
+ }
+ document.querySelectorAll('.cris-c2-grade').forEach(function(g){
+  var primeiro=g.children[0];
+  if(primeiro&&/Armas/.test(primeiro.textContent||''))g.classList.add('cris-frente1-itens');
+ });
+ contagem();
+}
+document.addEventListener('input',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('input[placeholder*="Buscar"]'))setTimeout(salvar,300);
+},true);
+document.addEventListener('click',function(){setTimeout(salvar,350);},true);
+var rolT=null;
+window.addEventListener('scroll',function(){clearTimeout(rolT);rolT=setTimeout(salvar,400);},{passive:true});
+window.addEventListener('popstate',function(){setTimeout(restaurar,600);});
+var ag=false;function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},100);}}
+new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,700);tick();
+try{if(performance.getEntriesByType('navigation')[0]&&performance.getEntriesByType('navigation')[0].type==='back_forward')setTimeout(restaurar,1200);}catch(e){}
 })();
