@@ -17938,6 +17938,7 @@ function tick(){
   var elemR=norm(card.textContent).match(/conhecimento|energia|sangue/);
   if(slug==='amaldicoar-arma'&&elemR)src='/img/aprovadas-110/amaldicoar-arma-'+elemR[0]+'.webp';
   else if(DIAGRAMAS[slug])src='/img/rituals/'+slug+'.webp';
+  else if(/^backup/.test(slug))src='/img/aprovadas-video/backup.webp'; /* aprovado sunny 2026-12-28 */
   else if(PACDIAG[slug])src='/img/aprovadas-110/'+slug+'.webp';
   else src='/img/ritual-sem-diagrama.jpg';
   if(img.getAttribute('src')!==src){img.onerror=null;img.src=src;}
@@ -18116,13 +18117,19 @@ var MAP={
  'a-intencao-dos-mortos':'/img/aprovadas-video/intencao-dos-mortos.webp',
  'sangue-fervente':'/img/aprovadas-video/sangue-fervente.webp',
  'sangue-prazeroso':'/img/aprovadas-video/sangue-prazeroso.webp',
- 'dupla-obsessiva':'/img/aprovadas-video/dupla-obsessiva.webp'
- /* REPROVADAS no video, sem arte nova ate sunny aprovar candidata:
-  * onca-pintada, comandante(-mercenario), arbalete, alarme,
-  * aura-de-confianca, backup */
+ 'dupla-obsessiva':'/img/aprovadas-video/dupla-obsessiva.webp',
+ /* 6 novas aprovadas por sunny (2026-12-28), design-review/reprovadas-novas */
+ 'onca-pintada':'/img/aprovadas-video/onca-pintada.webp',
+ 'comandante':'/img/aprovadas-video/comandante-mercenario.webp',
+ 'comandante-mercenario':'/img/aprovadas-video/comandante-mercenario.webp',
+ 'arbalete':'/img/aprovadas-video/arbalete.webp',
+ 'alarme':'/img/aprovadas-video/alarme.webp',
+ 'aura-de-confianca':'/img/aprovadas-video/aura-de-confianca.webp',
+ 'backup':'/img/aprovadas-video/backup.webp',
+ 'backup-de-memoria':'/img/aprovadas-video/backup.webp'
 };
 /* recorte: inteira sem cortar cabeca/orelha */
-var INTEIRA={'jaguatirica':1,'lobo':1,'ariranha':1,'onca-sangrenta':1,'combustivel':1,'doppelganger-civil':1,'eloy':1,'eloy-furtado':1,'utensilio-de-cozinha':1};
+var INTEIRA={'jaguatirica':1,'lobo':1,'ariranha':1,'onca-sangrenta':1,'combustivel':1,'doppelganger-civil':1,'eloy':1,'eloy-furtado':1,'utensilio-de-cozinha':1,'onca-pintada':1,'arbalete':1,'alarme':1};
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function slugNome(nome){var s=norm(nome);return MAP[s]?s:s.replace(/-vd-?\d+$/,'').replace(/-\d+$/,'');}
 function por(card,img,nome){
@@ -18203,8 +18210,9 @@ function contagem(){
 function tick(){
  if(!document.body)return;
  document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
-  if(card.dataset.hbTipo==='ritual')return;
   var tit=card.querySelector('.header .title,.title');if(!tit)return;
+  /* ritual: diagrama manda; so Backup aprovado preenche sem-diagrama */
+  if(card.dataset.hbTipo==='ritual'&&!/^backup/.test(slugNome(tit.textContent)))return;
   var box=card.querySelector('.cris-c2-tarot-arte');if(!box)return;
   var img=box.querySelector('img');
   if(!img&&MAP[slugNome(tit.textContent)]){img=document.createElement('img');img.className='cris-tarot-foto item';img.alt='';box.appendChild(img);}
