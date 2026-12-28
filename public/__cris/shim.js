@@ -18015,6 +18015,66 @@ new MutationObserver(agenda).observe(document.documentElement,{childList:true,su
 setInterval(tick,3000); tick();
 })();
 
+/* ===== descricoes aprovadas 25 (2026-12-28, sunny aprovou) =====
+ * Resumos curtos do lote descricoes-fonte.md (Lucifero): so preenche
+ * card sem descricao ou so com Fonte; descricao real existente fica.
+ * 3 ambiguos e 7 sem fonte fora. Fonte do card preservada. */
+(function(){
+'use strict'; if(window.__crisDescricoes25)return; window.__crisDescricoes25=true;
+var DESC={
+ "capturar-o-momento": "Marca um local ou área com um símbolo invisível que capta imagens e sons ao redor; o conjurador pode ver e ouvir o que o símbolo captar. Ritual usado por Labirinto/Remi em Hexatombe.",
+ "capturar-coracao": "Ritual de Sangue de 4º círculo. Desperta no alvo uma paixão obsessiva pelo conjurador: ele tenta agradá-lo e protegê-lo a qualquer custo, mesmo contra os próprios aliados, com testes de Vontade repetidos podendo encerrar o efeito.",
+ "capturar-o-coracao": "Ritual de Sangue de 4º círculo. Desperta no alvo uma paixão obsessiva pelo conjurador: ele tenta agradá-lo e protegê-lo a qualquer custo, mesmo contra os próprios aliados, com testes de Vontade repetidos podendo encerrar o efeito.",
+ "mapa-sanguineo": "O conjurador desenha um mapa com gotas de sangue que indicam, em tempo real, a localização dos seres num raio de cerca de 1 km. Ritual de Labirinto/Remi em Hexatombe.",
+ "passagem": "Ritual de Passagem de Conhecimento (Sangue + Conhecimento): troca ou substituição de mentes entre duas ou mais pessoas — pode resultar em troca completa de corpos ou em mais de uma mente dividindo o mesmo corpo em tempos alternados.",
+ "passagem-expandido": "Versão modificada por Agatha Volkomenn do Ritual de Passagem de Conhecimento: troca simultânea de consciências entre 10 pessoas (cinco agentes nos corpos de cinco assassinos), usada para infiltrar o Hexatombe. Corpos esvaziados podem virar Anulados.",
+ "passagem-de-conhecimento-expandido": "Versão modificada por Agatha Volkomenn do Ritual de Passagem de Conhecimento: troca simultânea de consciências entre 10 pessoas (cinco agentes nos corpos de cinco assassinos), usada para infiltrar o Hexatombe. Corpos esvaziados podem virar Anulados.",
+ "deflagracao-de-energia": "Ritual de Energia de 4º círculo. O conjurador acumula Energia e a libera numa explosão de 15 m de raio que causa dano massivo de Energia (150) e desliga/quebra itens tecnológicos na área; Fortitude reduz à metade. O conjurador não é afetado; a forma Verdadeira afeta só alvos escolhidos.",
+ "paradoxo": "Ritual de Morte de 2º círculo. Cria uma implosão de distorção temporal contraditória numa esfera de 6 m, causando 6d6 de dano de Morte em quem estiver na área (Fortitude reduz à metade). Formas aprimoradas criam uma esfera móvel persistente e aumentam o dano, podendo reduzir a cinzas quem cair a 0 PV e falhar em Fortitude.",
+ "a-antena": "Antena parabólica acoplada ao topo de um cabo de ferro com arames, arma de Labirinto (usada por Remi em Hexatombe). Serve para pancadas corpo a corpo, mas seu uso principal é armazenar um ritual conjurado antes do combate e liberá-lo depois com uma ação padrão, sem gastar o tempo de conjuração. Só contém um ritual por vez.",
+ "combustivel-de-sangue": "Tanque de combustível inflamável misturado com Sangue (item paranormal de Sangue, categoria III, 1 espaço). Usado como munição de lança-chamas ou para encher galões: troca todo o dano para Sangue e aumenta os dados de dano em uma categoria — ferramenta poderosa contra criaturas de Conhecimento.",
+ "talisma-da-sorte": "Item amaldiçoado especial de Energia: um amuleto de sorte (figa, moeda, pé de coelho) modificado por ritual. Ao sofrer dano vestindo o talismã, o portador pode gastar uma reação e 3 PE e rolar 1d4 — 2 ou 3 evita o dano; 4 evita, mas o talismã queima; 1 dobra o dano e o talismã queima.",
+ "anular-ritual": "Habilidade da trilha Conduíte (Ocultista), NEX 65%. Quando é alvo de um ritual, o ocultista pode gastar PE igual ao custo pago pelo ritual e fazer um teste oposto de Ocultismo contra o conjurador; se vencer, anula o ritual e cancela todos os efeitos.",
+ "combate-defensivo": "Poder de Combatente (pré-requisito Int 1). Ao usar a ação agredir, pode gastar 1 PE para lutar na defensiva: até o próximo turno sofre –1 dado nos testes de ataque, mas recebe +5 na Defesa.",
+ "combater-com-duas-armas": "Poder de Combatente (pré-requisitos Agi 2, treinado em Luta ou Pontaria; também conta como poder geral no Sobrevivendo ao Horror). Com duas armas (ao menos uma leve), ao agredir pode gastar 2 PE para atacar uma vez com cada arma, sofrendo –1 dado nos testes de ataque até o próximo turno.",
+ "conhecimento-oculto": "Poder da origem Fanático por Criaturas. Permite testar Ocultismo para identificar uma criatura a partir de imagem, rastros ou outros indícios suficientes: em caso de sucesso, revela as características dela (não a identidade/tipo específico) e concede +2 em todos os testes contra ela até o fim da missão.",
+ "discurso-motivador": "Habilidade da trilha Negociador (Especialista), NEX 40%. Com uma ação padrão e 4 PE, inspira os aliados: o especialista e aliados em alcance curto ganham +1 dado em testes de perícia até o fim da cena; a partir de NEX 65%, pode gastar 8 PE para bônus total de +2 dados.",
+ "eu-conheco-um-cara": "Habilidade da trilha Negociador (Especialista), NEX 65%. Uma vez por missão, ativa sua rede de contatos para pedir um favor — por exemplo trocar o equipamento do grupo (nova preparação), conseguir local de descanso ou um resgate. O mestre decide quando é possível e quais favores valem.",
+ "ingrediente-secreto": "Poder da origem Chef. Em cena de interlúdio, ao fazer a ação alimentar-se, cozinha um prato especial: ele e os membros do grupo que se alimentarem recebem o benefício de dois pratos (efeitos acumulam se o mesmo benefício for escolhido duas vezes).",
+ "instinto-de-fuga": "Poder de Combatente sobrevivente (pré-requisito: treinado em Intuição). No início de uma cena de perseguição ou semelhante, pode testar Intuição (DT 20); se passar, recebe +2 em todos os testes de perícia durante a cena. (Edições mais novas do Sobrevivendo ao Horror podem dispensar o teste — conferir a edição do site.)",
+ "manipular-entropia": "Poder paranormal de Energia (pré-requisito Energia 1). Gastando 2 PE, faz outro ser em alcance curto rolar novamente um dos dados de um teste de perícia; com afinidade com Energia, o alvo rerrola todos os dados que o usuário escolher.",
+ "poder-da-amizade": "Poder da origem Colegial. Escolhe um personagem como amigo (mais um a cada subida de patente); estando em alcance médio de um amigo e podendo ao menos trocar olhares, recebe +2 em todos os testes de perícia (não cumulativo). Se um amigo morrer, o total de PE cai em 1 para cada 5% de NEX até o fim da missão, e um novo amigo pode ser escolhido na missão seguinte.",
+ "potencia-maxima": "Habilidade da trilha Guerreiro (Combatente), NEX 99%. Ao usar Ataque Especial com armas corpo a corpo, todos os bônus numéricos são dobrados depois de definida a distribuição (ataque, dano e margem de ameaça).",
+ "resistir-a-pressao": "Poder de Especialista sobrevivente (pré-requisito: treinado em Investigação). Uma vez por cena de investigação, gastando 5 PE, coordena os companheiros: a urgência da investigação aumenta em 1 rodada e, nessa rodada adicional, todos os personagens recebem +2 em testes de perícia.",
+ "rituais-eficientes": "Habilidade da trilha Graduado (Ocultista), NEX 65%. A DT para resistir a todos os rituais do ocultista aumenta em +5.",
+ "tecnica-letal": "Habilidade da trilha Guerreiro (Combatente), NEX 10%. Aumenta em +2 a margem de ameaça de todos os ataques corpo a corpo.",
+ "truque-de-mestre": "Habilidade da trilha Negociador (Especialista), NEX 99%. Gastando 5 PE, simula o efeito de qualquer habilidade que um aliado tenha usado durante a cena, ignorando pré-requisitos, mas pagando todos os custos (ações, PE, materiais) e usando os próprios parâmetros.",
+ "capturar-momento": "Marca um local ou área com um símbolo invisível que capta imagens e sons ao redor; o conjurador pode ver e ouvir o que o símbolo captar. Ritual usado por Labirinto/Remi em Hexatombe.",
+ "antena": "Antena parabólica acoplada ao topo de um cabo de ferro com arames, arma de Labirinto (usada por Remi em Hexatombe). Serve para pancadas corpo a corpo, mas seu uso principal é armazenar um ritual conjurado antes do combate e liberá-lo depois com uma ação padrão, sem gastar o tempo de conjuração. Só contém um ritual por vez."
+};
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function tick(){
+ if(!document.body||!document.body.classList.contains('cris-v107c-homebrew'))return;
+ document.querySelectorAll('.cris-c2-tarot').forEach(function(card){
+  if(card.dataset.desc25)return;
+  var tit=card.querySelector('.header .title,.title'); if(!tit)return;
+  var texto=DESC[norm(tit.textContent)]; if(!texto)return;
+  var desc=card.querySelector('.description'); if(!desc)return;
+  var atual=desc.textContent.replace(/\s+/g,' ').trim();
+  var soFonte=/^(fonte\b.*)?$/i.test(atual)&&atual.length<160;
+  if(atual.length>=40&&!soFonte){card.dataset.desc25='real';return;}
+  var fonte=/fonte/i.test(atual)?atual:'';
+  desc.innerHTML='';
+  var p=document.createElement('p'); p.textContent=texto; desc.appendChild(p);
+  if(fonte){var f=document.createElement('p');f.className='cris-hb-fonte';f.textContent=fonte;desc.appendChild(f);}
+  card.dataset.desc25='1';
+ });
+}
+var ag=false; function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},90);}}
+new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,3000); tick();
+})();
+
 /* perf governador: restaura globais nativos pro bundle do app
    (registros do shim ja feitos seguem governados; clearInterval
    governado fica pra limpar os ids falsos do shim) */
