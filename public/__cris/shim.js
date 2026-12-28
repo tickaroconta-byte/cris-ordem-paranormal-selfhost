@@ -18126,10 +18126,13 @@ var MAP={
  'alarme':'/img/aprovadas-video/alarme.webp',
  'aura-de-confianca':'/img/aprovadas-video/aura-de-confianca.webp',
  'backup':'/img/aprovadas-video/backup.webp',
- 'backup-de-memoria':'/img/aprovadas-video/backup.webp'
+ 'backup-de-memoria':'/img/aprovadas-video/backup.webp',
+ /* aprovada por sunny (2026-12-28): Army Ants, Magic 1997, Geofrey Darrow & I. Rabarot */
+ 'enxame-de-tocandiras':'/img/aprovadas-video/enxame-de-tocandiras.webp',
+ 'tocandiras':'/img/aprovadas-video/enxame-de-tocandiras.webp'
 };
 /* recorte: inteira sem cortar cabeca/orelha */
-var INTEIRA={'jaguatirica':1,'lobo':1,'ariranha':1,'onca-sangrenta':1,'combustivel':1,'doppelganger-civil':1,'eloy':1,'eloy-furtado':1,'utensilio-de-cozinha':1,'onca-pintada':1,'arbalete':1,'alarme':1};
+var INTEIRA={'jaguatirica':1,'lobo':1,'ariranha':1,'onca-sangrenta':1,'combustivel':1,'doppelganger-civil':1,'eloy':1,'eloy-furtado':1,'utensilio-de-cozinha':1,'onca-pintada':1,'arbalete':1,'alarme':1,'enxame-de-tocandiras':1,'tocandiras':1};
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function slugNome(nome){var s=norm(nome);return MAP[s]?s:s.replace(/-vd-?\d+$/,'').replace(/-\d+$/,'');}
 function por(card,img,nome){
