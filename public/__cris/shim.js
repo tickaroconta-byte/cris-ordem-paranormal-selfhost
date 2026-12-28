@@ -1,3 +1,95 @@
+/* ===== perf governador (2026-12-27, Poderes travando) =====
+ * O shim registra ~33 MutationObservers subtree + ~68 setInterval
+ * que varrem o DOM e mutam; cada mutacao redispara todos (cascata).
+ * Este bloco roda ANTES de todos e e restaurado no FIM do arquivo:
+ * so os registros do proprio shim (execucao sincrona) sao governados;
+ * o bundle do app, carregado depois, recebe os globais nativos.
+ * - MutationObserver: 1a chamada imediata, depois no maximo 1 a cada
+ *   250ms por observer, com trailing (registros acumulados entregues).
+ * - setInterval: tick pula com aba oculta ou durante scroll ativo
+ *   (proximo periodo roda; nada se perde, ticks sao idempotentes) e
+ *   comeca escalonado pra nao alinhar todos no mesmo instante.
+ * Visual final identico; so muda QUANDO o trabalho de fundo roda. */
+(function () {
+  if (window.__crisPerfGov) return; window.__crisPerfGov = true;
+  var MO_NATIVO = window.MutationObserver;
+  var SI_NATIVO = window.setInterval;
+  var CI_NATIVO = window.clearInterval;
+  window.__crisPerfGovNativos = { mo: MO_NATIVO, si: SI_NATIVO };
+  var ultimoScroll = 0;
+  document.addEventListener('scroll', function () {
+    ultimoScroll = Date.now();
+  }, { passive: true, capture: true });
+  function ocupado() {
+    return document.hidden || (Date.now() - ultimoScroll < 150);
+  }
+  if (MO_NATIVO) {
+    window.MutationObserver = function (fn) {
+      var ultimo = 0, timer = null, pendentes = [], obs = null;
+      function entregar(adiamentos) {
+        /* durante scroll, adia (arte nao troca rolando); teto ~1s */
+        if (ocupado() && (adiamentos || 0) < 8) {
+          timer = setTimeout(function () {
+            entregar((adiamentos || 0) + 1);
+          }, 120);
+          return;
+        }
+        timer = null; ultimo = Date.now();
+        var muts = pendentes; pendentes = [];
+        if (muts.length) fn(muts, obs);
+      }
+      obs = new MO_NATIVO(function (muts) {
+        for (var i = 0; i < muts.length; i++) pendentes.push(muts[i]);
+        var espera = 250 - (Date.now() - ultimo);
+        if (espera <= 0 && !ocupado()) entregar();
+        else if (!timer) timer = setTimeout(entregar,
+          Math.max(espera, 60));
+      });
+      var disconnect = obs.disconnect.bind(obs);
+      obs.disconnect = function () {
+        if (timer) { clearTimeout(timer); timer = null; }
+        pendentes = []; disconnect();
+      };
+      return obs;
+    };
+    window.MutationObserver.prototype = MO_NATIVO.prototype;
+  }
+  var registro = new Map(), seq = 0;
+  window.setInterval = function (fn, ms) {
+    var args = Array.prototype.slice.call(arguments, 2);
+    if (typeof fn !== 'function' || !(ms >= 100)) {
+      return SI_NATIVO.apply(window, arguments);
+    }
+    var id = ++seq;
+    var fase = (id * 53) % Math.min(ms, 500);
+    var entrada = { timeout: null, interval: null };
+    registro.set(id, entrada);
+    var ultimoRun = 0;
+    entrada.timeout = setTimeout(function () {
+      entrada.interval = SI_NATIVO(function () {
+        /* pula no scroll/oculto, mas nunca atrasa >2 periodos */
+        if (document.hidden) return;
+        if (ocupado() && Date.now() - ultimoRun < ms * 2) return;
+        ultimoRun = Date.now();
+        fn.apply(window, args);
+      }, ms);
+    }, fase);
+    return id;
+  };
+  /* clearInterval governado fica (ids do shim sao os falsos acima);
+     id desconhecido cai no nativo — app nao e afetado */
+  window.clearInterval = function (id) {
+    var entrada = registro.get(id);
+    if (entrada) {
+      if (entrada.timeout) clearTimeout(entrada.timeout);
+      if (entrada.interval) CI_NATIVO(entrada.interval);
+      registro.delete(id);
+      return;
+    }
+    return CI_NATIVO(id);
+  };
+})();
+
 /* cris-storage-local: Firebase Storage -> servidor local */
 (function () {
   var ORIGIN = 'https://firebasestorage.googleapis.com';
@@ -746,13 +838,23 @@
 (function () {
   function fix() {
     if (window.innerWidth > 1022) return;
+    /* perf: menu fechado nao precisa (getComputedStyle por ancestral
+       a cada mutacao era quente na aba Poderes) */
+    if (document.querySelector('.header.header-closed') &&
+        !document.querySelector('.header:not(.header-closed) .nav-link')) return;
     document.querySelectorAll('.nav-link').forEach(function (a) {
+      if (a.dataset.crisMenuFix) return;
       if (!/Agentes/.test(a.textContent)) return;
       var el = a;
       for (var i = 0; i < 8 && el.parentElement; i++) {
         el = el.parentElement;
+        /* perf: ja estilizado nao relê getComputedStyle nem reescreve
+           style a cada mutacao (invalidava layout e redisparava
+           observers); Vue remontar o no limpa o marcador sozinho */
+        if (el.dataset && el.dataset.crisMenuFix) return;
         var cs = getComputedStyle(el);
         if (cs.position === 'fixed' || cs.position === 'absolute') {
+          el.dataset.crisMenuFix = '1'; a.dataset.crisMenuFix = '1';
           el.style.background = '#0b0b10';
           el.style.width = 'min(86vw,340px)'; el.style.maxWidth = '340px'; el.style.boxShadow = '0 0 0 100vmax rgba(0,0,0,.72), 8px 0 32px rgba(0,0,0,.6)';
           el.style.height = '100dvh'; el.style.minHeight = '100dvh';
@@ -6288,9 +6390,15 @@
     document.querySelectorAll('.close-icon').forEach(function (img) {
       var b = img.closest('button'); if (b && !b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Fechar');
     });
+    /* perf: innerText forca layout; leituras em lote, writes depois
+       (445 cards = ~1000 botoes; intercalado travava a aba) */
+    var botoes = [];
     document.querySelectorAll('button:not([aria-label])').forEach(function (b) {
       var img = b.querySelector('img[alt]');
-      if (img && !(b.innerText || '').trim()) b.setAttribute('aria-label', img.alt);
+      if (img) botoes.push({ b: b, alt: img.alt, vazio: !(b.innerText || '').trim() });
+    });
+    botoes.forEach(function (x) {
+      if (x.vazio) x.b.setAttribute('aria-label', x.alt);
     });
     var app = document.getElementById('app');
     if (app && !app.getAttribute('role')) app.setAttribute('role', 'main');
@@ -6455,7 +6563,9 @@
     if (location.pathname !== rotaAtual) { rotaAtual = location.pathname; rotaDesde = Date.now(); }
     var app = document.getElementById('app');
     var sk = document.getElementById('cris-skeleton');
-    var vazio = app && (app.innerText || '').trim().length < 30;
+    /* perf: textContent nao forca layout (innerText da pagina
+       inteira a cada tick94 custava caro com 445 cards) */
+    var vazio = app && (app.textContent || '').trim().length < 30;
     if (vazio && Date.now() - rotaDesde > 900 && !sk && document.body) {
       sk = document.createElement('div'); sk.id = 'cris-skeleton'; sk.className = 'cris-skeleton';
       sk.setAttribute('role', 'status'); sk.setAttribute('aria-label', 'Carregando');
@@ -16115,6 +16225,21 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
   }
   function tick() {
     if (!document.body) return;
+    /* perf 2026-12-27: abas ativas 1x por tick (era 2 querySelectorAll
+       por card) e leitura de layout (scrollHeight) em lote no fim:
+       intercalada com writes forcava layout sincrono por card —
+       445 poderes = long task de ~30s. Visual identico. */
+    var abasAtivas = Array.prototype.map.call(
+      document.querySelectorAll('.homebrew-page .tab.active'),
+      function (t) {
+        return String(t.textContent || '').normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      });
+    var naAbaAmaldicoados = abasAtivas.some(function (t) {
+      return t.indexOf('amaldicoado') >= 0; });
+    var naAbaMunicoes = abasAtivas.some(function (t) {
+      return t.indexOf('municoes') >= 0; });
+    var descsResumo = [];
     /* tarot do homebrew */
     document.querySelectorAll('.cris-c2-tarot:not([data-hb-foto])').forEach(function (card) {
       var arte = card.querySelector('.cris-c2-tarot-arte');
@@ -16137,16 +16262,11 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
       var ehRitualCard = /ritual/i.test(tipoTxt);
       var rodapeEl = card.querySelector('.cris-c2-tarot-rodape');
       var rodapeN = norm(rodapeEl ? rodapeEl.textContent : '');
-      var naAbaAmaldicoados = Array.prototype.some.call(
-        document.querySelectorAll('.homebrew-page .tab.active'),
-        function (t) { return norm(t.textContent).indexOf('amaldicoado') >= 0; });
       var temStatsItem = /categoria:|espacos:/.test(textoN);
       /* municao e item geral usam o mesmo MiscCard no bundle: quem
          distingue e a sub-aba ativa (itemType ammunition so aparece
-         em Municoes) — Dardos/Flechas nao sao ITEM GERAL */
-      var naAbaMunicoes = Array.prototype.some.call(
-        document.querySelectorAll('.homebrew-page .tab.active'),
-        function (t) { return norm(t.textContent).indexOf('municoes') >= 0; });
+         em Municoes) — Dardos/Flechas nao sao ITEM GERAL
+         (naAbaAmaldicoados/naAbaMunicoes calculadas 1x no tick) */
       /* stats: Categoria 0/null e placeholder (oculta); Espacos 0.5
          vira 0,5. Critico fica como o bundle mostra (19 sem x2). */
       card.querySelectorAll('.item-info h3').forEach(function (h) {
@@ -16273,9 +16393,15 @@ html body .cris-agente-sem-foto{flex:0 0 128px;width:128px;align-self:stretch;
           fonteEl.textContent = fonteTxt;
           desc.after(fonteEl);
         }
-        if (desc.scrollHeight > desc.clientHeight + 4)
-          desc.classList.add('cris-hb-resumo');
+        descsResumo.push(desc); /* leitura em lote abaixo */
       }
+    });
+    /* lote: 1 layout forcado pra todas as leituras, depois writes */
+    var transborda = descsResumo.map(function (desc) {
+      return desc.scrollHeight > desc.clientHeight + 4;
+    });
+    descsResumo.forEach(function (desc, i) {
+      if (transborda[i]) desc.classList.add('cris-hb-resumo');
     });
     /* poderes: ordenacao visual da grade ignorando placeholder/pontuacao
        ("<Habilidade> Aprimorada" entra no H, nao no topo); so CSS order,
@@ -17308,7 +17434,10 @@ setInterval(tick,2500); tick();
   'use strict';
   if (window.__crisPagReal) return;
   window.__crisPagReal = true;
-  var PASSO = 60, QUIETO = 350, ESPERA_MAX = 1500;
+  /* perf: detach mais cedo (era 350/1500) — ticks decorando 445
+     cards antes do detach era o travamento; busca/filtro seguem
+     protegidos pelo restaurarTudo em capture + suspensoAte */
+  var PASSO = 60, QUIETO = 150, ESPERA_MAX = 800;
   var estados = new WeakMap();   /* grade -> estado */
   var limites = new Map();       /* chave -> limite (cache entre abas) */
   var gradesConhecidas = new Set();
@@ -17644,7 +17773,11 @@ setInterval(tick,2500); tick();
       paginarTudo();
     }, atraso);
   }
-  obsPagina = new MutationObserver(function (muts) {
+  /* perf: paginacao usa observer nativo (detach sem atraso do
+     governador; e ela quem tira os 385 cards do DOM) */
+  var MO_PAG = (window.__crisPerfGovNativos &&
+    window.__crisPerfGovNativos.mo) || MutationObserver;
+  obsPagina = new MO_PAG(function (muts) {
     if (aplicando || !naHomebrew()) return;
     for (var i = 0; i < muts.length; i++) {
       var alvo = muts[i].target;
@@ -17808,4 +17941,14 @@ function tick(){
 var ag=false; function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},60);}}
 new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(tick,2500); tick();
+})();
+
+/* perf governador: restaura globais nativos pro bundle do app
+   (registros do shim ja feitos seguem governados; clearInterval
+   governado fica pra limpar os ids falsos do shim) */
+(function () {
+  var n = window.__crisPerfGovNativos;
+  if (!n) return;
+  if (n.mo) window.MutationObserver = n.mo;
+  if (n.si) window.setInterval = n.si;
 })();
