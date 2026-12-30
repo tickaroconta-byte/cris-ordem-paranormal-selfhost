@@ -17768,6 +17768,10 @@ setInterval(tick,2500); tick();
   function agendar(espera) {
     var agora = Date.now();
     if (!primeiroAgendamento) primeiroAgendamento = agora;
+    /* teto vencido: nao cancelar o timer pendente, senao mutacao
+       continua (decorar 445 cards) adia a paginacao pra sempre e
+       o total fica no filtrado antigo ao limpar a busca */
+    if (timer && agora - primeiroAgendamento >= ESPERA_MAX) return;
     if (timer) clearTimeout(timer);
     var atraso = Math.min(espera || QUIETO,
       Math.max(0, primeiroAgendamento + ESPERA_MAX - agora));
@@ -18257,4 +18261,231 @@ var ag=false;function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;ti
 new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(tick,700);tick();
 try{if(performance.getEntriesByType('navigation')[0]&&performance.getEntriesByType('navigation')[0].type==='back_forward')setTimeout(restaurar,1200);}catch(e){}
+})();
+
+/* ===== interface/busca aprovada por sunny em foto (2026-12-30) =====
+ * 1 contagem = total filtrado inteiro (nao so 60 renderizados),
+ *   "Mostrando X de Y" + MOSTRAR MAIS (N restantes).
+ * 2 voltar restaura busca/filtros/expandidos/rolagem + destaca ficha.
+ * 3 Livros: nenhuma camada bloqueando sem acionamento, Fechar no topo.
+ * 4 metadados arma: grade 2 colunas rotulo/valor, critico inteiro,
+ *   EQUIPAMENTO cabendo. Bloco final: vence frente1/pagReal no texto. */
+(function(){
+'use strict'; if(window.__crisInterfaceBusca)return; window.__crisInterfaceBusca=true;
+var st=document.createElement('style');st.id='cris-interface-busca-css';
+st.textContent=[
+ '.cris-ib-mostrando{width:100%;box-sizing:border-box;margin:10px 2px 2px;color:#b08a4f;font:700 .78rem Barlow,sans-serif;letter-spacing:.04em}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info-container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 12px!important;width:100%;box-sizing:border-box}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info{min-width:0!important;margin:0!important}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3{display:flex!important;flex-direction:column;gap:1px;white-space:normal!important;overflow:visible!important;margin:0!important;line-height:1.25!important}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3 small{color:#9a8a72;font-size:.62rem;font-weight:600;letter-spacing:.02em;text-transform:none}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot .item-info h3 span{color:#c9a45c!important;font-size:.86rem!important;font-weight:800;white-space:nowrap!important}',
+ 'html body.cris-v107c-homebrew .card.cris-c2-tarot{padding-bottom:12px!important;box-sizing:border-box}',
+ 'html body.cris-v107c-homebrew .cris-c2-tarot-rodape{margin:12px auto 6px!important;padding-bottom:2px!important;line-height:1.3!important}',
+ '.cris-ib-destaque{outline:2px solid #c9a227!important;outline-offset:2px}',
+ /* Livros: pseudo/skeleton/fabs nunca interceptam; modal so acionado */
+ 'html body #cris-livros::before,html body #cris-livros::after{pointer-events:none!important}',
+ 'html body:has(#cris-livros) #cris-skeleton,html body:has(#cris-livros) .apps-button,html body:has(#cris-livros) .open-header-button{display:none!important}',
+ 'html body #cris-livros .cl-pb-painel[hidden]{display:none!important;pointer-events:none!important}',
+ 'html body #cris-livros .cl-top{position:sticky!important;top:0!important;z-index:20!important}',
+ 'html body #cris-livros #cl-fechar{min-width:44px;min-height:44px}'
+].join('');(document.head||document.documentElement).appendChild(st);
+
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function naHomebrew(){return /homebrews/.test(location.pathname)&&document.querySelector('.homebrew-page');}
+function inpBusca(){return document.querySelector('.homebrew-page .search-container input,input[placeholder*="Buscar no grim"]');}
+
+/* ---------- 1: contagem total filtrado ---------- */
+function contagem(){
+ if(!naHomebrew())return;
+ var page=document.querySelector('.homebrew-page');
+ var reg=page.querySelector('.cris-c2-registros');
+ var inp=inpBusca();
+ var cards=page.querySelectorAll('.card.cris-c2-tarot,.card:has(> .card-flex)');
+ /* visiveis = unidades na grade visivel (pagReal detached fora) */
+ var vis=0;
+ page.querySelectorAll('[data-cris-pag-unit]').forEach(function(u){
+  if(u.getClientRects().length)vis++;});
+ var cardsVis=0;
+ cards.forEach(function(c){if(c.getClientRects().length)cardsVis++;});
+ if(cardsVis>vis)vis=cardsVis;
+ /* total pelo DOM: paginado = unidades+restantes do botao; entre o
+  * patch do Vue e a repaginacao (limpar busca com 445 cards demora)
+  * o Vue ja renderizou a lista filtrada inteira e __crisPagTotal
+  * ainda e o total anterior — cardsVis manda nesse intervalo. */
+ var restantes=0;
+ page.querySelectorAll('[data-cris-pag-mais]').forEach(function(b){
+  if(b.getClientRects().length)
+   restantes+=parseInt(b.dataset.restantes||'0',10)||0;});
+ var totalDom=Math.max(cardsVis,vis+restantes);
+ var total=totalDom>0?totalDom:
+  ((typeof window.__crisPagTotal==='number')?window.__crisPagTotal:null);
+ if(inp&&inp.value.trim()&&cards.length===0)total=0;
+ if(total===null||(!total&&cards.length))return;
+ var txt=total+(total===1?' REGISTRO':' REGISTROS');
+ if(reg){if(reg.textContent!==txt)reg.textContent=txt;
+  /* frente1 restaura dataset.frente1Original ao limpar a busca:
+   * sem sincronizar, volta o total filtrado antigo (199) por cima */
+  reg.dataset.frente1Original=txt;}
+ if(!vis)vis=cards.length;
+ var caixa=inp&&inp.closest('.search-container');
+ var mos=page.querySelector('.cris-ib-mostrando');
+ if(total>vis&&vis>0){
+  if(!mos){mos=document.createElement('div');mos.className='cris-ib-mostrando';
+   if(caixa&&caixa.parentElement)caixa.after(mos);else page.appendChild(mos);}
+  var mt='Mostrando '+vis+' de '+total;
+  if(mos.textContent!==mt)mos.textContent=mt;
+  if(mos.style.display==='none')mos.style.display='';
+ }else if(mos){var mt2='Mostrando '+vis+' de '+total;
+  if(mos.textContent!==mt2)mos.textContent=mt2;
+  if(mos.style.display!=='none')mos.style.display='none';}
+ page.querySelectorAll('[data-cris-pag-mais]').forEach(function(b){
+  var n=parseInt(b.dataset.restantes||'0',10);
+  var bt=n>0?('MOSTRAR MAIS ('+n+' RESTANTES)'):'MOSTRAR MAIS';
+  if(b.textContent!==bt)b.textContent=bt;
+ });
+}
+
+/* ---------- 4: metadados rotulo/valor ---------- */
+function metadados(){
+ if(!naHomebrew())return;
+ var abaAtiva=(document.querySelector('.homebrew-page .tab.active')||{}).textContent||'';
+ if(!/itens/i.test(abaAtiva))return;
+ document.querySelectorAll('.cris-c2-tarot .item-info h3').forEach(function(h){
+  if(h.dataset.ibMeta)return;
+  var m=h.textContent.trim().match(/^([^:]+):\s*(.+)$/);if(!m)return;
+  var rot=m[1].trim(),val=m[2].trim();
+  if(/^(critico)$/i.test(norm(rot))){
+   if(/^\d{2}$/.test(val))val=val+'/x2';
+   else if(/^x\d$/i.test(val))val='20/'+val.toLowerCase();
+  }
+  if(norm(rot)==='espacos')val=val.replace('.',',');
+  h.dataset.ibMeta='1';
+  h.innerHTML='';
+  var s=document.createElement('small');s.textContent=rot;
+  var oculto=document.createElement('span');
+  oculto.textContent=':';oculto.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+  var v=document.createElement('span');v.textContent=val;
+  h.appendChild(s);h.appendChild(oculto);h.appendChild(v);
+ });
+}
+
+/* ---------- 3: Livros sem camada bloqueando ---------- */
+function livros(){
+ var ov=document.getElementById('cris-livros');if(!ov)return;
+ var sk=document.getElementById('cris-skeleton');if(sk)sk.remove();
+ var fechar=ov.querySelector('#cl-fechar');
+ if(fechar&&fechar.textContent.trim()!=='Fechar')fechar.textContent='Fechar';
+ var painel=ov.querySelector('.cl-pb-painel');
+ if(painel&&painel.hidden)panelOff(painel);
+ function panelOff(p){p.style.pointerEvents='none';}
+}
+
+/* ---------- 2: voltar restaura estado ---------- */
+var CHAVE='cris-ib-voltar', pendente=false, restaurando=false, detalheVisto=false;
+function estadoAtual(card){
+ var inp=inpBusca();
+ var abas=[].slice.call(document.querySelectorAll('.homebrew-page .tab.active'))
+  .map(function(t){return t.textContent.trim();});
+ var vis=document.querySelectorAll('.homebrew-page [data-cris-pag-unit]').length;
+ return {q:inp?inp.value:'',abas:abas,y:window.scrollY,vis:vis,
+  card:card||'',ts:Date.now()};
+}
+function salvar(card,marcar){
+ if(!naHomebrew()||restaurando)return;
+ try{var e=estadoAtual(card);
+  if(marcar)e.pendente=1;
+  else{var old=JSON.parse(sessionStorage.getItem(CHAVE)||'null');
+   if(old&&old.pendente)e.pendente=1; if(old&&old.card&&!e.card)e.card=old.card;}
+  sessionStorage.setItem(CHAVE,JSON.stringify(e));}catch(err){}
+}
+function ler(){try{return JSON.parse(sessionStorage.getItem(CHAVE)||'null');}catch(e){return null;}}
+function restaurar(){
+ var d=ler();if(!d||!d.pendente||restaurando||!naHomebrew())return;
+ var inp=inpBusca();if(!inp)return;
+ restaurando=true;
+ /* filtros: clica abas salvas que nao estao ativas (principal+sub) */
+ (d.abas||[]).forEach(function(nome){
+  var t=[].slice.call(document.querySelectorAll('.homebrew-page .tab'))
+   .find(function(x){return x.textContent.trim()===nome;});
+  if(t&&!t.classList.contains('active'))t.click();
+ });
+ setTimeout(function(){
+  var i2=inpBusca();
+  if(i2&&d.q&&i2.value!==d.q){
+   i2.focus();document.execCommand('selectAll',false,null);
+   document.execCommand('insertText',false,d.q);
+   i2.dispatchEvent(new Event('input',{bubbles:true}));
+   i2.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  /* expandidos: MOSTRAR MAIS ate alcancar o salvo */
+  var tent=0;
+  (function expandir(){
+   var vis=document.querySelectorAll('.homebrew-page [data-cris-pag-unit]').length;
+   var btn=document.querySelector('.homebrew-page [data-cris-pag-mais]');
+   if(d.vis&&vis<d.vis&&btn&&tent++<12){btn.click();setTimeout(expandir,350);return;}
+   setTimeout(function(){
+    window.scrollTo(0,d.y||0);
+    if(d.card){
+     document.querySelectorAll('.cris-c2-tarot,.homebrew-page .card:has(> .card-flex)')
+     .forEach(function(c){
+      var t=c.querySelector('.header .title,.title,.name');
+      if(t&&t.textContent.trim()===d.card)c.classList.add('cris-ib-destaque');});
+    }
+    try{var e=ler();if(e){delete e.pendente;
+     sessionStorage.setItem(CHAVE,JSON.stringify(e));}}catch(err){}
+    restaurando=false;contagem();
+   },450);
+  })();
+ },450);
+}
+document.addEventListener('input',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('input[placeholder*="Buscar"]'))
+  setTimeout(function(){salvar();},250);
+},true);
+var rolT=null;
+window.addEventListener('scroll',function(){
+ clearTimeout(rolT);rolT=setTimeout(function(){salvar();},350);
+},{passive:true});
+document.addEventListener('click',function(e){
+ if(!naHomebrew())return;
+ var card=e.target.closest&&e.target.closest('.cris-c2-tarot,.card:has(> .card-flex)');
+ if(card&&!e.target.closest('.card-footer,.settings-row,.buttons-row,button,a')){
+  var t=card.querySelector('.header .title,.title,.name');
+  salvar(t?t.textContent.trim():'',true);return;
+ }
+ setTimeout(function(){salvar();},300);
+},true);
+window.addEventListener('popstate',function(){
+ if(naHomebrew()){var d=ler();if(d){d.pendente=1;
+  try{sessionStorage.setItem(CHAVE,JSON.stringify(d));}catch(e){}}
+  setTimeout(restaurar,700);}
+});
+/* busca nova limpa nao herda estado: usuario limpou o campo.
+ * NAO reemitir input/change aqui: o evento sintetico caia neste
+ * mesmo handler e agendava outro a cada 900ms, e cada um renovava
+ * o suspensoAte da paginacao real (1200ms) — ela nunca repaginava,
+ * __crisPagTotal ficava no total filtrado (199) e a contagem nao
+ * voltava a 445, embora o Vue ja tivesse restaurado a lista. */
+document.addEventListener('input',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('input[placeholder*="Buscar"]')
+    &&!e.target.value.trim()&&!restaurando){
+  try{sessionStorage.removeItem(CHAVE);}catch(err){}
+ }
+},true);
+
+function tick(){contagem();metadados();livros();
+ if(document.querySelector('.cris-hb-detalhe'))detalheVisto=true;
+ if(naHomebrew()&&!document.querySelector('.cris-hb-detalhe')){
+  var d=ler();
+  if(d&&d.pendente&&(detalheVisto||Date.now()-(d.ts||0)>3000)){
+   detalheVisto=false;restaurar();}}}
+var ag=false;function agenda(){if(!ag){ag=true;setTimeout(function(){ag=false;tick();},120);}}
+new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(tick,600);tick();
+try{if(performance.getEntriesByType('navigation')[0]&&
+ performance.getEntriesByType('navigation')[0].type==='back_forward'){
+ var d0=ler();if(d0){d0.pendente=1;
+  sessionStorage.setItem(CHAVE,JSON.stringify(d0));}
+ setTimeout(restaurar,1000);}}catch(e){}
 })();
